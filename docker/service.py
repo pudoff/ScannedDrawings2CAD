@@ -48,6 +48,7 @@ def main(mode):
         return
     settings = replace(Settings.environment(), lease_seconds=90)
     if mode == 'init':
+        from cad_recovery.cad_editor_store_v1 import EditorStore
         from cad_recovery.web_v1.reviews import Reviews
         from cad_recovery.web_correction_store_v2 import CorrectionStore
         from cad_recovery.web_tables_store_v2 import TableStore
@@ -57,6 +58,7 @@ def main(mode):
         Reviews(settings).initialize()
         CorrectionStore(queue).initialize()
         TableStore(queue).initialize()
+        EditorStore(queue).initialize()
         print('Database and document storage initialized.', flush=True)
         return
     if mode == 'web':
@@ -73,6 +75,14 @@ def main(mode):
     if mode == 'worker':
         from cad_recovery.service_profiles_v22.worker import process_once
         process = lambda configured: process_once(configured, runner=runner)
+    elif mode == 'trainer':
+        from cad_recovery.cad_editor_learning_v1 import process_once
+        from cad_recovery.cad_editor_store_v1 import EditorStore
+        from cad_recovery.service_profiles_v10.storage import Storage
+        store, files = EditorStore(Queue(settings)), Storage(settings)
+        process = lambda configured: process_once(store, files)
+        run(settings, process=process, label=mode, sleep=lambda seconds: time.sleep(max(15., seconds)))
+        return
     elif mode == 'corrections':
         from cad_recovery.web_correction_worker_v2 import process_once
         from cad_recovery.web_correction_store_v2 import CorrectionStore
@@ -88,5 +98,5 @@ def main(mode):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['check', 'init', 'web', 'worker', 'corrections', 'tables'])
+    parser.add_argument('mode', choices=['check', 'init', 'web', 'worker', 'corrections', 'tables', 'trainer'])
     main(parser.parse_args().mode)

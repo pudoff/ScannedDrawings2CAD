@@ -43,3 +43,18 @@ RUN python /app/docker/service.py check
 EXPOSE 8000
 ENTRYPOINT ["python", "/app/docker/service.py"]
 CMD ["web"]
+
+FROM base AS gpu-deps
+COPY docker/requirements.gpu.lock /tmp/requirements.gpu.lock
+RUN python -m pip install --no-cache-dir --no-compile --no-deps --target /opt/cad-gpu \
+    -r /tmp/requirements.gpu.lock
+
+FROM runtime AS training-gpu
+USER root
+COPY --from=gpu-deps /opt/cad-gpu /opt/cad-gpu
+RUN echo /opt/cad-gpu/nvidia/cu13/lib > /etc/ld.so.conf.d/cad-gpu.conf && ldconfig
+ENV PYTHONPATH=/app/src:/app/scripts:/app/runtime/algorithm-deps:/app/docker:/opt/cad-gpu \
+    CUPY_CACHE_DIR=/app/artifacts/profile-service-v1/cache/cupy CUDA_PATH=/opt/cad-gpu/nvidia/cu13
+USER cad
+
+FROM runtime AS service

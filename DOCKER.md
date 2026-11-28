@@ -12,6 +12,7 @@
 | `worker` | Последовательная обработка чертежей |
 | `corrections` | Текстовые/инженерные правки |
 | `tables` | Табличные правки |
+| `trainer` | Пакетное обучение модели ролей штрихов |
 
 Том `documents` смонтирован в `/app/artifacts/profile-service-v1`, оригиналы и результаты — в его подкаталоге `storage`. Этот путь находится под корнем приложения: алгоритмы проверяют принадлежность промежуточных файлов рабочему каталогу. Том `database` смонтирован в `/var/lib/postgresql` (расположение данных PostgreSQL 18). Имена томов имеют префикс Compose-проекта `scanned-drawings-to-cad`. Windows-файлы из `artifacts/profile-service-v1/storage` и локальная БД не используются контейнерами.
 
@@ -27,15 +28,16 @@
 
 ```bash
 docker compose ps -a
-docker compose logs --tail 100 db setup web worker corrections tables
+docker compose logs --tail 100 db setup web worker corrections tables trainer
 ```
 
-Необязательные проверки после запуска; два теста выполняйте по порядку:
+Для проверки в отдельном Compose-проекте выполните по порядку:
 
 ```bash
 docker compose run --rm --no-deps web check
 docker compose exec -T web python /app/docker/smoke_test.py
 docker compose exec -T web python /app/docker/smoke_edits.py
+docker compose exec -T web python /app/docker/smoke_cad_editor.py
 ```
 
 Тест создаёт синтетический чертёж с кириллицей, отправляет его через API в профиль по умолчанию, ждёт публикации, скачивает DXF, проверяет SHA и открывает его через ezdxf. Результат записывается в `/app/artifacts/profile-service-v1/docker-smoke-result.json`. Тестовый документ остаётся в списке документов.
@@ -43,6 +45,32 @@ docker compose exec -T web python /app/docker/smoke_edits.py
 `smoke_edits.py` затем проверяет подготовку и публикацию размеченной области и правки названия через очереди `tables` и `corrections`, создавая новые версии тестового документа. Перед повторным запуском этого теста создайте новый тестовый документ командой `smoke_test.py`. В текущем Web V31 табличный редактор не принимает версии с `_manual_correction`: сначала выполняйте табличные правки, затем ручные правки метаданных. Это ограничение проверки исходного профиля приложения, независимо от Docker.
 
 Для Docker Desktop выделите не менее 6 ГБ RAM. Каждый worker ограничен 4 ГБ; одновременная обработка документов и правок требует больше общей памяти.
+
+## Редактор и пары
+
+Ревизия фиксируется в PostgreSQL одной транзакцией вместе с DXF, SHA-256, цепочкой правок и согласием на обучение. У опубликованной версии конверсии остаётся собственный DXF. При повторном запросе с тем же идентификатором сервис возвращает уже сохранённую ревизию. Контроль родительской ревизии защищает от перезаписи правок из другой вкладки.
+
+- `GET /v1/cad-editor/training` показывает число доступных пар, порог, статус последней попытки и метрики валидации.
+- `GET /v1/cad-editor/training/pairs?limit=50` выдаёт каталог. Для следующей страницы передайте значение `next_after` как `after`.
+- Ссылка из каталога скачивает ZIP с `source.png`, `original.dxf`, `corrected.dxf` и `pair.json`. В манифест входят преобразование DXF в пиксели, формат, DPI при наличии, группа документа, разбиение, операции и отпечатки файлов.
+
+Порог `CAD_EDITOR_TRAIN_MIN_PAIRS` по умолчанию равен 24. Тренер периодически проверяет поступление новых или обновлённых пар. Статус `awaiting_labels` означает, что в обучающей части пока мало классов. `trained` означает, что кандидат рассчитан, но ещё не прошёл критерии отбора. `qualified` включает его предложения в редакторе.
+
+Для проверки фонового обучения в изолированном проекте запустите стек с `CAD_EDITOR_TRAIN_MIN_PAIRS=4`, выполните `smoke_test.py`, затем `smoke_cad_editor.py --exercise-training cpu`. Тест добавляет синтетические пары в хранилище проекта. После пересоздания стека `smoke_cad_editor.py --persistence` проверяет сохранность ревизии и DXF.
+
+Браузерная проверка `tests/cad_editor_browser.cjs` использует Playwright. Запускайте её с адресом проверочного стека и ID документа из `smoke_test.py`. `NODE_PATH` должен указывать на каталог с пакетом `playwright`. Для установленного Chrome задайте `CAD_TEST_CHROME` с путём к исполняемому файлу.
+
+## Обучение на NVIDIA GPU
+
+Конфигурация CUDA выделяет видеокарту только тренеру. Используйте драйвер и Docker с доступом к NVIDIA GPU, совместимым с CUDA 13.5. Построение модели выполняется в CuPy. [Требования CuPy](https://docs.cupy.dev/en/stable/install.html).
+
+```bash
+docker compose -f compose.yaml -f compose.gpu.yaml build web trainer
+docker compose -f compose.yaml -f compose.gpu.yaml up -d --wait --wait-timeout 300
+docker compose -f compose.yaml -f compose.gpu.yaml exec -T trainer nvidia-smi
+```
+
+Используйте оба Compose-файла при управлении GPU-стеком. В изолированном тестовом проекте передайте `--exercise-training cuda`, чтобы проверка потребовала GPU в отчёте обучения.
 
 ## Лимит обработки
 
@@ -82,14 +110,14 @@ docker compose up --build -d --wait --wait-timeout 300
 Остановите приём/обработку, затем создайте согласованную копию базы и хранилища. Бинарные файлы копируются командами Docker, без перенаправления бинарного вывода PowerShell:
 
 ```bash
-docker compose stop web worker corrections tables
+docker compose stop web worker corrections tables trainer
 docker compose exec db pg_dump -U cad_demo -d cad_recovery -Fc -f /tmp/cad-db.dump
 docker compose cp db:/tmp/cad-db.dump ./cad-db.dump
 docker compose run --rm --no-deps --entrypoint tar web -czf /app/artifacts/profile-service-v1/cad-storage.tar.gz -C /app/artifacts/profile-service-v1 storage
 docker compose run --name cad-backup-copy --no-deps --entrypoint true web
 docker cp cad-backup-copy:/app/artifacts/profile-service-v1/cad-storage.tar.gz ./cad-storage.tar.gz
 docker rm cad-backup-copy
-docker compose start web worker corrections tables
+docker compose start web worker corrections tables trainer
 ```
 
 Храните обе копии вместе: база привязана к идентификатору файлового хранилища. Для восстановления остановите приложение, восстановите дамп в БД и `storage` в томе `documents` с владельцем UID/GID 10001, затем запустите приложение. Не подменяйте работающие тома частичной копией.

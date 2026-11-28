@@ -1,6 +1,6 @@
 # Запуск ScannedDrawings2CAD через Docker
 
-Docker Compose запускает весь сервис: PostgreSQL, веб-интерфейс Web V31, обработчик чертежей и обработчики ручных и табличных правок. Python, `.venv`, установка пакетов через `pip` и Windows runtime ZIP на компьютере не требуются.
+Docker Compose запускает PostgreSQL, веб-интерфейс с редактором DXF, обработчики конверсии и правок, а также фоновый тренер. Python, `.venv`, установка пакетов через `pip` и Windows runtime ZIP на компьютере не требуются.
 
 ## 1. Подготовить Docker
 
@@ -53,7 +53,7 @@ docker compose ps -a
 | Сервис | Состояние |
 |---|---|
 | `db`, `web` | `Up … (healthy)` |
-| `worker`, `corrections`, `tables` | `Up` |
+| `worker`, `corrections`, `tables`, `trainer` | `Up` |
 | `setup` | `Exited (0)` — штатное завершение одноразовой подготовки БД |
 
 Откройте **http://127.0.0.1:8000**. Дополнительная проверка доступности: **http://127.0.0.1:8000/health**, ответ содержит `"status":"ok"`.
@@ -62,7 +62,8 @@ docker compose ps -a
 
 1. Загрузите PNG, JPEG или скан-PDF через веб-интерфейс.
 2. Оставьте выбранный профиль **«CAD · целые объекты и рамка (эксперимент)»** (`native_cad_layers_draft`).
-3. Дождитесь завершения обработки, проверьте предпросмотр и скачайте DXF нужной страницы.
+3. Дождитесь завершения обработки. Для исправления откройте **«Редактировать чертёж»** на нужном листе.
+4. Внесите правки и нажмите **«Готово и скачать»**. Если скан и исправления можно использовать для обучения, отметьте это перед сохранением. [Как работать в редакторе](README.md#редактор-dxf).
 
 Обработка выполняется на CPU; длительность зависит от размера и содержания листа. Сложный чертёж может обрабатываться больше 15 минут, даже если PNG занимает меньше 1 МБ. Лимит Docker по умолчанию — **30 минут на задание**; ожидание очереди добавляется отдельно. Профиль `native_observations` выдаёт наблюдения без DXF, а `baseline` предназначен для уже существующих векторов PDF.
 
@@ -97,7 +98,7 @@ docker compose up --build -d --wait --wait-timeout 300
 
 ```bash
 docker compose ps -a
-docker compose logs --tail 100 db setup web worker corrections tables
+docker compose logs --tail 100 db setup web worker corrections tables trainer
 ```
 
 | Проблема | Что сделать |
@@ -126,7 +127,7 @@ CAD_HTTP_PORT=8001
 Наблюдать сообщения во время обработки:
 
 ```bash
-docker compose logs -f --tail 100 web worker corrections tables
+docker compose logs -f --tail 100 web worker corrections tables trainer
 ```
 
 **Ctrl+C здесь прекращает просмотр логов, сервис продолжает работать.**

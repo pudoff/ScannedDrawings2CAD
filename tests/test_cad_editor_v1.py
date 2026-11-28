@@ -1,0 +1,201 @@
+import io
+from types import SimpleNamespace
+
+import ezdxf
+import numpy as np
+from PIL import Image, ImageDraw
+import pytest
+
+from cad_recovery import cad_editor_geometry_v1 as cad
+from cad_recovery import cad_editor_learning_v1 as learning
+
+
+def op(kind, /, **props):
+    return dict(op='add', type=kind, props=props)
+
+
+def data_of(doc):
+    stream = io.StringIO()
+    doc.write(stream)
+    return stream.getvalue().encode()
+
+
+@pytest.mark.parametrize(('kind', 'props'), [
+    ('LINE', dict(start=[1, 2], end=[10, 20])),
+    ('ARC', dict(center=[5, 5], radius=4, start_angle=300, end_angle=45)),
+    ('ELLIPSE', dict(center=[4, 5], major_axis=[5, 2], ratio=.6, start_param=0, end_param=6.283185307179586)),
+    ('CIRCLE', dict(center=[4, 5], radius=2)),
+    ('TEXT', dict(insert=[1, 2], text='Контур ⌀20', height=2, width=.6, rotation=30)),
+    ('MTEXT', dict(insert=[1, 2], text='Лист ±2\n{A} \\P', char_height=2, width=30, rotation=5)),
+    ('POINT', dict(location=[3, 9])),
+    ('LWPOLYLINE', dict(vertices=[[1, 2, .3, .4, .5], [4, 4], [10, 3]], closed=True)),
+    ('SOLID', dict(vertices=[[1, 2], [1, 5], [5, 5], [7, 2]])),
+    ('LEADER', dict(vertices=[[1, 2], [2, 3], [3, 3]])),
+    ('HATCH', dict(vertices=[[1, 2], [2, 5], [6, 5]], scale=2)),
+    ('SPLINE', dict(vertices=[[1, 2], [2, 5], [4, 6], [6, 5]])),
+])
+def test_create_roundtrip_and_visualize(kind, props):
+    raw, [handle], removed, _ = cad.apply(ezdxf.new('R2007'), [op(kind, **props)])
+    doc = cad.read_dxf(raw)
+    [item] = cad.describe(doc)['entities']
+    assert removed == []
+    assert item['type'] == kind and item['id'] == handle
+    assert item['paths']
+    assert not doc.audit().errors
+    if 'text' in props:
+        assert item['props']['text'] == props['text']
+    if kind == 'HATCH':
+        raw, _, _, _ = cad.apply(doc, [dict(op='update', id=handle,
+                                        props=dict(vertices=[[2, 3], [4, 7], [7, 5]], scale=1.5))])
+        [saved] = cad.describe(cad.read_dxf(raw))['entities']
+        assert saved['props']['vertices'][0] == [2, 3]
+        assert saved['props']['scale'] == 1.5
+
+
+@pytest.mark.parametrize(('kind', 'measure'), [('linear', 20), ('aligned', 20), ('radius', 20),
+    ('diameter', 40), ('angular', 90), ('arc_length', np.pi * 10),
+    ('ordinate_x', None), ('ordinate_y', None)])
+def test_native_dimensions_rebuild_geometry(kind, measure):
+    props = dict(kind=kind, a=[10, 10], b=[30, 10], position=[25, 29], text='<>')
+    if kind in ('angular', 'arc_length'):
+        props['c'] = [10, 30]
+    doc = ezdxf.new('R2007', setup=True)
+    data, [handle], _, _ = cad.apply(doc, [op('DIMENSION', **props)])
+    parsed = cad.read_dxf(data)
+    [row] = cad.describe(parsed)['entities']
+    assert row['props']['kind'] == kind and row['paths']
+    entity = parsed.entitydb[handle]
+    assert entity.dxftype() == ('ARC_DIMENSION' if kind == 'arc_length' else 'DIMENSION')
+    if measure is not None and kind != 'arc_length':
+        assert entity.get_measurement() == pytest.approx(measure)
+    data, [new], removed, _ = cad.apply(parsed, [dict(op='update', id=handle, props={'text': 'Проверено <>'})])
+    [saved] = cad.describe(cad.read_dxf(data))['entities']
+    assert saved['id'] == new and removed == [handle]
+    assert saved['props']['a'] == pytest.approx(row['props']['a'])
+    assert saved['props']['b'] == pytest.approx(row['props']['b'])
+    assert 'Проверено' in saved['props']['text']
+    if kind in ('linear', 'aligned'):
+        assert any(p.get('text') == 'Проверено 20' for p in saved['paths'])
+
+
+def test_text_leader_is_one_editable_native_entity():
+    props = dict(vertices=[[5, 7], [18, 17]], insert=[27, 18], char_height=4,
+                 rotation=15, text='Отверстие\nМ12')
+    data, [handle], _, _ = cad.apply(ezdxf.new('R2007', setup=True), [op('MULTILEADER', **props)])
+    doc = cad.read_dxf(data)
+    [item] = cad.describe(doc)['entities']
+    assert item['type'] == 'MULTILEADER' and item['props']['text'] == props['text']
+    assert item['props']['rotation'] == pytest.approx(15)
+    assert item['props']['vertices'] == [[5, 7], [18, 17]]
+    assert any(path.get('text') == props['text'] for path in item['paths'])
+    assert any(path.get('points') for path in item['paths'])
+    data, [replacement], [removed], _ = cad.apply(doc, [
+        dict(op='update', id=handle, props={'text': 'М16', 'insert': [33, 22]})])
+    [item] = cad.describe(cad.read_dxf(data))['entities']
+    assert removed == handle and item['id'] == replacement
+    assert item['props']['text'] == 'М16' and item['props']['insert'] == [33, 22]
+    assert item['props']['vertices'] == [[5, 7], [18, 17]]
+
+
+@pytest.mark.parametrize(('kind', 'source', 'changes', 'before', 'after'), [
+    ('aligned', op('LINE', start=[5, 6], end=[25, 6]), {'end': [45, 6]}, 20, 40),
+    ('radius', op('CIRCLE', center=[5, 6], radius=20), {'radius': 40}, 20, 40),
+])
+def test_linked_measurement_follows_geometry_and_detaches_when_source_is_removed(kind, source, changes, before, after):
+    source['client_id'] = 'new-1'
+    sized = op('DIMENSION', kind=kind, a=[5,6], b=[25,6], position=[35,22], text='<>', source='new-1')
+    raw, _, _, _ = cad.apply(ezdxf.new('R2007', setup=True), [sized, source])
+    drawing = cad.read_dxf(raw)
+    target, = drawing.modelspace().query(source['type'])
+    [initial] = drawing.modelspace().query('DIMENSION')
+    assert initial.get_measurement() == pytest.approx(before)
+    assert cad.dimension_source(initial) == target.dxf.handle
+    raw, _, _, _ = cad.apply(drawing, [dict(op='update', id=target.dxf.handle, props=changes)])
+    drawing = cad.read_dxf(raw)
+    updated, = drawing.modelspace().query('DIMENSION')
+    target, = drawing.modelspace().query(source['type'])
+    assert updated.get_measurement() == pytest.approx(after)
+    assert cad.dimension_source(updated) == target.dxf.handle
+    raw, _, _, _ = cad.apply(drawing, [dict(op='delete', id=target.dxf.handle)])
+    final, = cad.read_dxf(raw).modelspace().query('DIMENSION')
+    assert cad.dimension_source(final) is None
+    assert final.get_measurement() == pytest.approx(after)
+
+
+def test_layer_style_delete_and_unmodified_native_data():
+    d = ezdxf.new('R2007')
+    m = d.modelspace()
+    line = m.add_line((10, 20), (30, 20))
+    other = m.add_lwpolyline([(3, 4, .25), (5, 6, 0)], format='xyb')
+    counter = m.add_circle((9, 7), 3)
+    d.layers.new('RESIDUAL')
+    d.layers.get('RESIDUAL').off()
+    residual = m.add_solid([(0,0), (1,0), (0,1)], dxfattribs={'layer': 'RESIDUAL'})
+    d.appids.new('TEST')
+    other.set_xdata('TEST', [(1000, 'original')])
+    handle, poly, old, solid = [x.dxf.handle for x in (line, other, counter, residual)]
+    before = data_of(d)
+    result, touched, deleted, role_touched = cad.apply(cad.read_dxf(before), [
+        dict(op='update', id=handle, attrs={'layer': 'AXES_CV', 'lineweight': 18}, props={'end': [24, 30]}),
+        dict(op='delete', id=old)])
+    parsed = cad.read_dxf(result)
+    assert touched == [handle] and deleted == [old] and role_touched == [handle]
+    assert parsed.entitydb[handle].dxf.end.xyz == (24, 30, 0)
+    assert parsed.layers.get('AXES_CV').dxf.linetype == 'CENTER'
+    assert parsed.entitydb[handle].dxf.lineweight == 18
+    assert parsed.entitydb[poly].get_points('b') == [(np.float64(.25),), (np.float64(0),)]
+    assert parsed.entitydb[poly].get_xdata('TEST')[0].value == 'original'
+    assert parsed.layers.get('RESIDUAL').is_off() and parsed.entitydb[solid].dxftype() == 'SOLID'
+    assert len(cad.read_dxf(before).modelspace()) == 4
+    with pytest.raises(ValueError):
+        cad.apply(cad.read_dxf(before), [dict(op='update', id=handle, props={'start': [float('nan'), 0]})])
+
+
+def test_linetype_presets_and_original_custom_pattern_are_exported():
+    document = ezdxf.new('R2007')
+    document.linetypes.new('PROJECT_PATTERN', dxfattribs={'pattern': [15, 9, -3, 0, -3]})
+    names = [*cad.LINE_TYPES, 'PROJECT_PATTERN', 'CONTINUOUS', 'BYLAYER']
+    edits = [dict(op('LINE', start=[0, row], end=[50, row]), attrs={'linetype': name})
+             for row, name in enumerate(names)]
+    raw, _, _, _ = cad.apply(document, edits)
+    result = cad.describe(cad.read_dxf(raw))
+    assert [e['linetype'] for e in result['entities']] == names
+    for name in [*cad.LINE_TYPES, 'PROJECT_PATTERN']:
+        assert sum(result['linetypes'][name]['pattern']) > 0
+
+
+def test_learning_corrects_thick_and_thin_without_label_in_features(tmp_path):
+    image = Image.new('L', (220, 80), 255)
+    draw = ImageDraw.Draw(image)
+    draw.line((10, 20, 190, 20), fill=0, width=5)
+    draw.line((10, 40, 190, 40), fill=0, width=1)
+    buffer = io.BytesIO()
+    image.save(buffer, format='PNG')
+    ink = learning.raster_ink(buffer.getvalue())
+    mapping = np.eye(3)
+    thick = learning.features([[15, 20], [185, 20]], mapping, ink)
+    thin = learning.features([[15, 40], [185, 40]], mapping, ink)
+    assert thick and thin and thick != thin
+    assert learning.features([[20, 65], [200, 65]], mapping, ink) is None
+    training = [(thick, 'PART_CV', 'CAD_THIN'), (thin, 'CAD_THIN', 'PART_CV')] * 20
+    model = learning.fit(training)
+    measured = learning.qualify(model, None, training)
+    assert measured['qualified'] and measured['candidate']['macro_f1'] == 1
+    assert not learning.qualify(model, model, training)['qualified']
+    assert learning.fit(training[:1]) is None
+    doc = ezdxf.new('R2007')
+    doc.layers.new('FRAME_CV')
+    doc.layers.new('PART_CV')
+    doc.modelspace().add_line((15,40), (185,40), dxfattribs={'layer': 'FRAME_CV'})
+    contour = doc.modelspace().add_line((15,40), (185,40), dxfattribs={'layer': 'PART_CV'})
+    source = tmp_path/'source.png'
+    raw = buffer.getvalue()
+    source.write_bytes(raw)
+    from cad_recovery.cad_editor_store_v1 import digest
+    found = learning.suggestions(doc, dict(dxf_to_source=mapping, raster=dict(
+        path='source.png', size_bytes=len(raw), sha256=digest(raw))), model,
+        SimpleNamespace(path=lambda name: tmp_path/name))
+    assert len(found) == 1 and found[0]['id'] == contour.dxf.handle and found[0]['layer'] == 'CAD_THIN'
+    groups = [str(n) for n in range(100)]
+    assert {learning.split(g) for g in groups} == {'train', 'validation', 'test'}
+    assert [learning.dpi_bucket(v) for v in (None, 120, 200, 300)] == ['unknown', '<150', '150–299', '300+']
