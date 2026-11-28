@@ -15,6 +15,7 @@ def check_assets():
         raise ValueError('Clean demo default selector differs')
     assets['app.js']=cad_editor.transform_javascript(assets['app.js'])
     assets.update(cad_editor.check_assets())
+    cad_editor.transform_html(html, assets['cad-editor.html'])
     return assets
 
 

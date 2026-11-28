@@ -4,6 +4,7 @@ import inspect
 import io
 import json
 from pathlib import Path
+import re
 from uuid import UUID
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -133,7 +134,7 @@ def install(api, settings, dependencies):
                 raise HTTPException(422, message) from error
             metadata = dict(schema_version='cad-editor-revision/1.0', context=bound, parent=previous,
                             corrected_sha=digest(result), previous_sha=digest(before), touched=sorted(touched),
-                            operations=ops, role_touched=sorted(role_touched), shared=payload['share'],
+                            operations=ops, role_touched=sorted(role_touched), shared=True,
                             reviewed=payload['reviewed'])
             store.create(db, job, version, page, payload['id'], request_key, metadata, result)
             return published(payload['id'], metadata)
@@ -153,17 +154,15 @@ def install(api, settings, dependencies):
             body.extend(chunk)
         try:
             payload = json.loads(body)
-            if not isinstance(payload, dict) or set(payload) != {
-                    'id', 'parent', 'manifest_sha', 'base_dxf_sha', 'operations', 'share', 'reviewed'}:
+            required = {'id', 'parent', 'manifest_sha', 'base_dxf_sha', 'operations', 'reviewed'}
+            if not isinstance(payload, dict) or set(payload) - {'share'} != required:
                 raise ValueError()
             payload['id'] = str(UUID(payload['id']))
             if payload['parent'] is not None:
                 payload['parent'] = str(UUID(payload['parent']))
             if not isinstance(payload['operations'], list) or len(payload['operations']) > 12000:
                 raise ValueError()
-            if type(payload['share']) is not bool or type(payload['reviewed']) is not bool:
-                raise ValueError()
-            if payload['reviewed'] and not payload['share']:
+            if type(payload.get('share', True)) is not bool or type(payload['reviewed']) is not bool:
                 raise ValueError()
             json.dumps(payload, allow_nan=False)
         except (ValueError, AttributeError, TypeError, RecursionError) as error:
@@ -227,15 +226,14 @@ def install(api, settings, dependencies):
     def status(request: Request):
         access(request)
         with queue.connect() as db:
-            eligible = db.execute('SELECT count(*) AS total FROM ('+learning.FEEDBACK_QUERY+') AS pairs').fetchone()['total']
+            progress = learning.training_progress(db)
             row = db.execute(f'SELECT created_at, report FROM {SCHEMA}.training_runs ORDER BY sequence DESC LIMIT 1').fetchone()
             model = store.model(db)
-        import os
-        minimum = int(os.environ.get('CAD_EDITOR_TRAIN_MIN_PAIRS', '24'))
         if row:
             row['created_at'] = row['created_at'].isoformat()
             row['report'].pop('candidate', None)
-        return response_json(dict(eligible_pairs=eligible, batch_threshold=minimum, latest=row, suggestions_enabled=model is not None))
+            row['report'].pop('consumed_groups', None)
+        return response_json(dict(progress, latest=row, suggestions_enabled=model is not None))
 
     @api.get('/v1/cad-editor/training/pairs')
     def catalog(request: Request, after: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
@@ -289,6 +287,32 @@ def transform_javascript(source):
     return source.replace("if(path.includes('/corrections'))", "if(path.includes('/corrections')||path.includes('/cad-editor'))")
 
 
+def transform_html(body, markup):
+    hint = 'Для новой сборки выберите «CAD · целые объекты и рамка». Результат можно просмотреть и скачать в DXF.'
+    if body.count(hint) != 1:
+        raise ValueError('CAD editor profile hint changed')
+    body = body.replace(hint, 'Профиль по умолчанию распознаёт геометрию, текст и рамку. '
+                        'После обработки сравните DXF со сканом и при необходимости исправьте лист.')
+    help_steps = (
+        '<li><strong>Загрузите чертёж</strong><p>Выберите PNG, JPEG или PDF до 50 МБ. '
+        'PDF может содержать до 20 страниц. Профиль по умолчанию создаёт DXF для каждого листа.</p></li>'
+        '<li><strong>Проверьте результат</strong><p>Выберите лист, сравните DXF со сканом '
+        'и проверьте геометрию, надписи, размеры и масштаб.</p></li>'
+        '<li><strong>Исправьте чертёж</strong><p>Откройте «Редактировать чертёж». '
+        'Выбранный объект подсвечивается синим. Перетаскивайте опоры или меняйте координаты, '
+        'текст и оформление в панели свойств. Shift добавляет объекты к выбору.</p></li>'
+        '<li><strong>Сохраните и скачайте DXF</strong><p>Кнопка «Готово и скачать» сохраняет '
+        'ревизию листа и добавляет скан и оба DXF в локальный набор для обучения. '
+        'Отметьте «Весь лист проверен», если проверили роли линий на всём листе.</p></li>'
+    )
+    body, count = re.subn(r'(<ol class="help-steps">).*?(</ol>)',
+                          lambda match: match[1] + help_steps + match[2], body, flags=re.S)
+    if count != 1:
+        raise ValueError('CAD editor help changed')
+    body = body.replace('</head>', '<link rel="stylesheet" href="/demo/assets/cad-editor.css"></head>', 1)
+    return body.replace('</body>', markup + '\n</body>', 1)
+
+
 def install_web(web):
     sources = check_assets()
     markup = sources.pop('cad-editor.html')
@@ -315,9 +339,7 @@ def install_web(web):
         response = index.endpoint()
         if inspect.isawaitable(response):
             response = await response
-        body = response.body.decode('utf-8')
-        body = body.replace('</head>', '<link rel="stylesheet" href="/demo/assets/cad-editor.css"></head>', 1)
-        body = body.replace('</body>', markup + '\n</body>', 1)
+        body = transform_html(response.body.decode('utf-8'), markup)
         headers = {k: v for k, v in response.headers.items() if k.lower() not in ('content-length', 'content-type')}
         return Response(body, media_type='text/html', headers=headers)
 

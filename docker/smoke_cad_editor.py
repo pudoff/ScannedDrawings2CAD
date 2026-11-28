@@ -57,7 +57,7 @@ def editor_smoke(url, job):
         extra,
     ]
     payload = dict(id=str(uuid4()), parent=page['revision_id'], manifest_sha=page['manifest_sha'],
-                   base_dxf_sha=page['base_dxf_sha'], operations=edits, share=True, reviewed=False)
+                   base_dxf_sha=page['base_dxf_sha'], operations=edits, reviewed=False)
     assert page['dxf_to_source'][1][1] < 0
     request(base, {**payload, 'operations': [dict(op='add', type='CIRCLE', props={'radius': -3})]}, status=422)
     assert get(base)['revision_id'] == page['revision_id']
@@ -89,16 +89,20 @@ def editor_smoke(url, job):
         assert metadata['split'] == learning.split(metadata['context']['group'])
         assert 'path' not in metadata['context']['raster']
 
-    unshared = {**payload, 'id': str(uuid4()), 'parent': a['revision_id'], 'share': False,
-                'operations': [{'op': 'delete', 'id': baseline['id']}]}
-    second = json.loads(request(base, unshared))
-    assert second['training_pair_url'] is None and not second['shared']
-    request(base + '/' + second['revision_id'] + '/training-pair', status=404)
+    legacy = {**payload, 'id': str(uuid4()), 'parent': a['revision_id'], 'share': False,
+              'operations': [{'op': 'delete', 'id': baseline['id']}]}
+    second = json.loads(request(base, legacy))
+    assert second['shared'] and second['training_pair_url']
+    with ZipFile(io.BytesIO(request(url + second['training_pair_url']))) as pair:
+        manifest = json.loads(pair.read('pair.json'))
+        assert manifest['parent'] == a['revision_id'] and baseline['id'] not in manifest['role_touched']
+    state = get(url + '/v1/cad-editor/training')
+    assert state['registered_pairs'] >= 1 and state['batch_unit'] == 'labeled_documents'
     latest = get(base)
     assert latest['revision_id'] == second['revision_id'] and not any(e['id'] == baseline['id'] for e in latest['entities'])
     assert request(url + a['download_url']) == revised
     WITNESS.write_text(json.dumps(dict(base=base.removeprefix(url), **second)), encoding='utf-8')
-    print('PASS: native CAD edits, atomic retries, stale parent, DXF audit, pair provenance, private revision.', flush=True)
+    print('PASS: native CAD edits, retries, stale parent, DXF audit and automatic registration.', flush=True)
 
 
 def add_training_fixtures(settings):
@@ -173,12 +177,17 @@ def training_smoke(url, device):
         raise AssertionError('The background trainer did not consume the synthetic feedback.')
     pairs = [p for p in row['pairs'] if p['id'] in fixtures]
     assert len({p['group'] for p in pairs}) == 5
-    assert len([p for p in pairs if p['split'] == 'test' and 'samples' not in p]) == 1
+    assert len([p for p in pairs if p['split'] == 'test' and p['samples'] == 12]) == 1
     assert row['report']['training_device'] == device
     assert row['report']['status'] == 'qualified' and row['model']
     assert row['report']['evaluation']['candidate']['macro_f1'] > row['report']['evaluation']['baseline']['macro_f1']
-    print('PASS: training worker, grouped holdout, baseline improvement and candidate activation.',
-          json.dumps(row['report']['evaluation']), 'device:', device, flush=True)
+    assert row['report']['test_evaluation']['candidate']['macro_f1'] == 1
+    assert row['report']['test_evaluation']['baseline']['macro_f1'] == 0
+    assert 'qualified' not in row['report']['test_evaluation']
+    assert any(s['field'] == 'dpi' for s in row['report']['evaluation_slices']['test'])
+    print('PASS: training worker, grouped validation, control metrics and candidate activation.',
+          json.dumps({k: row['report'][k] for k in ('evaluation', 'test_evaluation', 'labeled_documents')}),
+          'device:', device, flush=True)
     assert get(url + '/v1/cad-editor/training')['suggestions_enabled']
 
 

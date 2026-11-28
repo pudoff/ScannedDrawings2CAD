@@ -1,4 +1,4 @@
-import {add, sub, dimensionTools, dist, followDimension, fromPoints, snapPoints, withHandle} from './cad-editor-shapes.js';
+import {add, sub, curveHandles, dimensionTools, dist, followDimension, fromPoints, snapPoints, withHandle} from './cad-editor-shapes.js';
 
 export function createCanvas(canvas, controls) {
   const ctx = canvas.getContext('2d');
@@ -123,12 +123,15 @@ export function createCanvas(canvas, controls) {
       const lines = path.text.split('\n');
       const widest = Math.max(1, ...lines.map(line => ctx.measureText(line).width));
       const w = entity.type === 'TEXT' ? widest * (path.width || 1) : path.width ? Math.min(widest, path.width * scale) : widest;
-      const first = path.top ? 0 : -size;
-      lines.forEach((line, i) => ctx.fillText(line, 0, i * size * 1.18, w));
+      const attachment = Math.max(0, Math.min(8, (path.attachment || 1) - 1));
+      const blockHeight = size * 1.18 * lines.length;
+      const left = -w * (attachment % 3)/2, top = -blockHeight * Math.floor(attachment/3)/2;
+      const first = path.top ? top : -size;
+      lines.forEach((line, i) => ctx.fillText(line, left, top + i * size * 1.18, w));
       ctx.restore();
       const map = local => add(p, [local[0]*Math.cos(angle)-local[1]*Math.sin(angle),
         local[0]*Math.sin(angle)+local[1]*Math.cos(angle)]);
-      const corners = [[0, first], [w, first], [w, first + size*1.2*lines.length], [0, first + size*1.2*lines.length]].map(map);
+      const corners = [[left, first], [left+w, first], [left+w, first+blockHeight], [left, first+blockHeight]].map(map);
       outline.moveTo(...corners[0]);
       corners.slice(1).forEach(q => outline.lineTo(...q));
       outline.closePath();
@@ -312,14 +315,13 @@ export function createCanvas(canvas, controls) {
   }
 
   function handles(entity) {
-    if (entity.type === 'SOLID') return [];
     const handles = [];
     for (const [field, value] of Object.entries(entity.props)) {
       if (field === 'vertices' && value.length <= 64) {
         handles.push(...value.map((p, index) => ({field, index, point: p.slice(0, 2)})));
       } else if (field !== 'major_axis' && hasPoint(value)) handles.push({field, point: value});
     }
-    return handles;
+    return [...handles, ...curveHandles(entity)];
   }
 
   function adjusted(point, next) {

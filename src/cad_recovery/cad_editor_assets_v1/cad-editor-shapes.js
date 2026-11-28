@@ -13,7 +13,9 @@ export const propertyLabels = {
   location: 'Координаты', text: 'Текст', height: 'Высота', char_height: 'Высота строки', rotation: 'Поворот, °',
   width: 'Ширина', xscale: 'Масштаб X', yscale: 'Масштаб Y', vertices: 'Вершины', closed: 'Замкнута',
   a: 'Первая опора / центр', b: 'Вторая опора', c: 'Третья опора', position: 'Положение размерной линии',
-  angle: 'Угол оси, °', scale: 'Масштаб штриховки',
+  angle: 'Угол оси, °', scale: 'Масштаб штриховки', factor: 'Коэффициент измерения',
+  text_height: 'Высота числа', arrow_size: 'Длина стрелки', boundaries: 'Контуры штриховки',
+  solid_fill: 'Сплошная заливка', pattern_angle: 'Угол штриховки, °',
 };
 
 export const geometryTools = {
@@ -98,10 +100,10 @@ function polyline(p) {
 
 function dimension(p) {
   const {a, b, c, position} = p;
-  const height = Math.min(14, Math.max(.5, dist(a, b) * .08));
+  const height = p.text_height ?? Math.min(14, Math.max(.5, dist(a, b) * .08));
   let value, at, lines, arrows = [], rotation = 0;
   const arrow = (tip, back) => {
-    const size = Math.min(height*.75, dist(tip, back)*.2);
+    const size = Math.min(p.arrow_size ?? height*.75, dist(tip, back)*.45);
     if (!size) return null;
     const direction = polar(angle(tip, back));
     const base = add(tip, mul(direction, size));
@@ -133,7 +135,8 @@ function dimension(p) {
     const project = q => add(q, mul(normal, dot(sub(position, q), normal)));
     const x = project(a), y = project(b);
     at = add(mid(x, y), mul(normal, height * .35));
-    value = String(Number(dist(x, y).toFixed(2)));
+    const factor = p.factor ?? 1;
+    value = String(Number((dist(x, y)*factor).toFixed(2)));
     rotation = degrees(direction);
     lines = [{points: [a, x, y, b]}];
     arrows = [arrow(x, y), arrow(y, x)];
@@ -163,7 +166,10 @@ export function preview(entity) {
       {text: p.text, at: p.insert, height: p.char_height, angle: p.rotation, top: true}];
   }
   if (kind === 'LWPOLYLINE') return polyline(p);
-  if (kind === 'SOLID' || kind === 'HATCH') return [{points: p.vertices, closed: true, fill: kind === 'SOLID'}];
+  if (kind === 'HATCH' && p.boundaries) {
+    return p.boundaries.flatMap(loop => polyline({vertices: loop.map(([x,y,bulge]) => [x,y,0,0,bulge]), closed: true}));
+  }
+  if (kind === 'SOLID' || kind === 'HATCH' && p.vertices) return [{points: p.vertices, closed: true, fill: kind === 'SOLID'}];
   if (kind === 'LEADER' || kind === 'SPLINE') return [{points: p.vertices}];
   if ((kind === 'DIMENSION' || kind === 'ARC_DIMENSION') && p.kind) return dimension(p);
   return entity.paths;
@@ -208,10 +214,31 @@ export function followDimension(entity, source) {
 
 export function withHandle(entity, {field, index}, point) {
   const props = {...entity.props};
-  props[field] = index === undefined ? point : props[field].map((p, i) => i === index ? [...point, ...p.slice(2)] : p);
+  if (field === 'radius') {
+    props.radius = Math.max(1e-6, dist(props.center, point));
+  } else if (field === 'start_angle' || field === 'end_angle') {
+    const value = degrees(angle(props.center, point));
+    const other = field === 'start_angle' ? props.end_angle : props.start_angle;
+    const sweep = ccw(radians(other), radians(value));
+    if (dist(props.center, point) > 1e-6 && Math.min(sweep, tau-sweep) > 1e-8) props[field] = value;
+  } else if (field === 'major_axis') {
+    if (dist(props.center, point) > 1e-6) props.major_axis = sub(point, props.center);
+  } else {
+    props[field] = index === undefined ? point : props[field].map((p, i) => i === index ? [...point, ...p.slice(2)] : p);
+  }
   if (props.source && ['a', 'b', 'c'].includes(field)) props.source = null;
   const next = {...entity, props};
   return {...next, paths: preview(next)};
+}
+
+export function curveHandles({type, props: p}) {
+  if (type === 'CIRCLE') return [{field: 'radius', point: add(p.center, [p.radius, 0])}];
+  if (type === 'ELLIPSE') return [{field: 'major_axis', point: add(p.center, p.major_axis)}];
+  if (type !== 'ARC') return [];
+  const start = radians(p.start_angle);
+  const middle = degrees(start + ccw(start, radians(p.end_angle))/2);
+  return [['start_angle', p.start_angle], ['end_angle', p.end_angle], ['radius', middle]].map(([field, value]) =>
+    ({field, point: add(p.center, mul(polar(radians(value)), p.radius))}));
 }
 
 export function geometryMeasures(entity) {
@@ -251,6 +278,7 @@ export function translated(entity, delta) {
   const props = {...entity.props};
   for (const [name, value] of Object.entries(props)) {
     if (name === 'vertices') props[name] = value.map(p => [...add(p, delta), ...p.slice(2)]);
+    else if (name === 'boundaries') props[name] = value.map(loop => loop.map(p => [...add(p, delta), p[2] ?? 0]));
     else if (Array.isArray(value) && name !== 'major_axis') props[name] = add(value, delta);
   }
   const paths = entity.paths.map(path => path.points ? {...path, points: path.points.map(p => add(p, delta))}
@@ -262,6 +290,7 @@ export function snapPoints(entity) {
   const p = entity.props, result = [];
   for (const [name, value] of Object.entries(p)) {
     if (name === 'vertices') result.push(...value.map(v => v.slice(0, 2)));
+    else if (name === 'boundaries') result.push(...value.flat().map(v => v.slice(0, 2)));
     else if (Array.isArray(value) && name !== 'major_axis') result.push(value);
   }
   if (entity.type === 'LINE') result.push(mid(p.start, p.end));
@@ -442,7 +471,51 @@ function linearFromStrokes(strokes, note) {
   return best?.props;
 }
 
+function linearFromArrows(shaft, heads, note) {
+  const {start, end} = shaft.props;
+  const span = dist(start, end);
+  if (!span || heads.length !== 2) return null;
+  const axis = mul(sub(end, start), 1/span);
+  function match(head, endpoint) {
+    const points = head.props.vertices.filter((point, index, all) =>
+      !all.slice(0, index).some(other => dist(point, other) < 1e-8));
+    if (points.length !== 3) return null;
+    let best = null;
+    for (let i = 0; i < 3; i++) {
+      const tip = points[i], a = points[(i+1)%3], b = points[(i+2)%3];
+      const pointing = sub(tip, mid(a, b)), length = Math.hypot(...pointing), width = dist(a, b);
+      const gap = dist(tip, endpoint);
+      if (!length || !width || width > length*1.3 || gap > length*1.35) continue;
+      const direction = dot(axis, pointing)/length;
+      if (Math.abs(direction) < .94 || Math.abs(dot(axis, sub(a, b)))/width > .35) continue;
+      if (!best || gap < best.gap) best = {tip, gap, direction, length};
+    }
+    return best;
+  }
+  for (const order of [heads, [...heads].reverse()]) {
+    const a = match(order[0], start), b = match(order[1], end);
+    if (!a || !b || a.direction*b.direction >= 0) continue;
+    const length = dot(sub(b.tip, a.tip), axis);
+    if (length <= 1e-8 || Math.max(a.length, b.length) > length*.3) continue;
+    return {kind: 'linear', a: a.tip, b: b.tip, position: mid(start, end), angle: degrees(angle(start, end)),
+      text: note ? dimensionLabel(note.props.text, length) : '<>'};
+  }
+  return null;
+}
+
 export function annotationFromSelection(entities) {
+  if ([3, 4].includes(entities.length)) {
+    const lines = entities.filter(e => e.type === 'LINE');
+    const heads = entities.filter(e => e.type === 'SOLID' && e.props.vertices?.length >= 3);
+    const notes = entities.filter(e => ['TEXT', 'MTEXT'].includes(e.type) && e.props.text?.trim());
+    if (lines.length === 1 && lines.length + heads.length + notes.length === entities.length) {
+      const props = linearFromArrows(lines[0], heads, notes[0]);
+      if (props) {
+        return {entity: {type: 'DIMENSION', layer: 'DIMENSIONS_DRAFT', linetype: 'BYLAYER', lineweight: -1,
+          props, paths: []}, removed: entities.map(e => e.id)};
+      }
+    }
+  }
   if (![2, 4].includes(entities.length)) return null;
   const notes = entities.filter(e => ['TEXT', 'MTEXT'].includes(e.type));
   if (notes.length !== 1 || !notes[0].props.text?.trim()) return null;

@@ -14,6 +14,8 @@ from .cad_editor_geometry_v1 import DXF_LIMIT, fields, paths, read_dxf
 from .cad_editor_store_v1 import SCHEMA, revision_dxf, verified
 
 SCHEMA_VERSION = 'cad-stroke-role/1.0'
+PROTOCOL_VERSION = 'cad-stroke-role-training/2.0'
+DEFAULT_BATCH_DOCUMENTS = 64
 MAX_SAMPLES_PER_PAGE = 160
 SUGGESTION_CONFIDENCE = .85
 UNCONFIRMED_LAYERS = {'GEOMETRY_DRAFT', 'THIN_GEOMETRY_DRAFT'}
@@ -21,6 +23,13 @@ CURVES = {'LINE', 'LWPOLYLINE', 'ARC', 'CIRCLE', 'ELLIPSE', 'SPLINE', 'POLYLINE'
 ROLES = ('PART_CV', 'CAD_THIN', 'CAD_HIDDEN', 'AXES_CV', 'CAD_CHAIN_THICK', 'CAD_CHAIN_DOUBLE',
          'CAD_CUTTING', 'CAD_BREAK', 'CAD_BREAK_LONG', 'DIMENSION_LINES_CV', 'EXTENSION_LINES_CV', 'LEADERS_CV', 'FRAME_CV',
          'HATCH_STROKES_CV', 'TITLE_GRID_CV')
+
+
+def batch_threshold():
+    value = int(os.environ.get('CAD_EDITOR_TRAIN_MIN_PAIRS', DEFAULT_BATCH_DOCUMENTS))
+    if value < 1:
+        raise ValueError('CAD_EDITOR_TRAIN_MIN_PAIRS must be positive.')
+    return value
 
 
 def split(group):
@@ -84,7 +93,7 @@ def samples(dxf, meta, files, *, include_new):
     touched = set(meta.get('role_touched', ()))
     original_ref = context['original_dxf']
     before = read_dxf(verified(files, original_ref, limit=DXF_LIMIT))
-    baselines = {e.dxf.handle: e.dxf.layer for e in before.modelspace()}
+    baselines = {e.dxf.handle: e for e in before.modelspace()}
     ink = raster_ink(verified(files, context['raster'], limit=32*1024**2))
     mapping = np.asarray(context['dxf_to_source'])
     # Stratify each page by role and prioritize corrections, not entity order.
@@ -92,8 +101,6 @@ def samples(dxf, meta, files, *, include_new):
     for entity in doc.modelspace():
         d = entity.dxf
         if entity.dxftype() not in CURVES or d.layer not in ROLES:
-            continue
-        if not include_new and d.handle not in baselines:
             continue
         if d.handle not in touched and not meta['reviewed']:
             continue
@@ -105,16 +112,35 @@ def samples(dxf, meta, files, *, include_new):
     result = []
     for role, entities in sorted(candidates.items()):
         entities.sort(key=lambda e: (e.dxf.handle not in touched, sha256(e.dxf.handle.encode()).digest()))
-        for entity in entities[:per_role*2]:
+        accepted = 0
+        for entity in entities[:per_role*4]:
+            original = baselines.get(entity.dxf.handle)
             draw = paths(entity, fields(entity))
-            if len(draw) == 1:
-                row = features(draw[0].get('points', []), mapping, ink)
-                if row is not None:
-                    fallback = baselines.get(entity.dxf.handle)
-                    if fallback == 'THIN_GEOMETRY_DRAFT':
-                        fallback = 'CAD_THIN'
-                    result.append((row, role, fallback))
-                if sum(r[1] == role for r in result) >= per_role:
+            if len(draw) != 1 or 'points' not in draw[0]:
+                continue
+            stroke = draw[0]['points']
+            if not include_new:
+                if original is None or original.dxftype() not in CURVES:
+                    continue
+                layer = before.layers.get(original.dxf.layer)
+                if layer.is_off() or layer.is_frozen():
+                    continue
+                unedited = paths(original, fields(original))
+                if len(unedited) != 1 or 'points' not in unedited[0]:
+                    continue
+                original_stroke = unedited[0]['points']
+                if len(stroke) != len(original_stroke):
+                    continue
+                difference = (np.asarray(stroke) - original_stroke) @ mapping[:2, :2].T
+                if np.any(np.linalg.norm(difference, axis=1) > 2):
+                    continue
+                stroke = original_stroke
+            row = features(stroke, mapping, ink)
+            if row is not None:
+                fallback = original.dxf.layer if original is not None else None
+                result.append((row, role, fallback))
+                accepted += 1
+                if accepted == per_role:
                     break
     return result
 
@@ -166,36 +192,56 @@ def predictions(model, rows):
 
 
 def score(expected, predicted):
-    labels = sorted(set(expected))
+    support, inferred = Counter(expected), Counter(predicted)
+    correct = Counter(y for y, p in zip(expected, predicted, strict=True) if y == p)
     values = {}
-    for label in labels:
-        hits = sum(y == p == label for y, p in zip(expected, predicted, strict=True))
-        values[label] = round(2*hits/(expected.count(label)+predicted.count(label)), 6)
-    return dict(macro_f1=round(sum(values.values())/max(1, len(labels)), 6), by_role=values)
+    for label in sorted(support):
+        values[label] = round(2*correct[label]/(support[label]+inferred[label]), 6)
+    return dict(macro_f1=round(sum(values.values())/max(1, len(values)), 6), by_role=values, support=dict(support))
 
 
-def qualify(candidate, previous, rows):
+def evaluate(candidate, previous, rows):
     x = [r[0] for r in rows]
     expected = [r[1] for r in rows]
-    observed = [r[2] for r in rows]
+    fallbacks = [r[2] for r in rows]
+    observed = ['CAD_THIN' if layer == 'THIN_GEOMETRY_DRAFT' else layer for layer in fallbacks]
 
     def predicted(model):
         if model is None:
             return observed
-        eligible = set(model['classes']) | UNCONFIRMED_LAYERS | {None}
-        return [label if confidence >= SUGGESTION_CONFIDENCE and fallback in eligible else fallback
-                for (label, confidence), fallback in zip(predictions(model, x), observed, strict=True)]
+        eligible = set(model['classes']) | UNCONFIRMED_LAYERS
+        return [label if confidence >= SUGGESTION_CONFIDENCE and raw in eligible else fallback
+                for (label, confidence), raw, fallback in zip(predictions(model, x), fallbacks, observed, strict=True)]
 
     baseline = score(expected, observed)
     active = score(expected, predicted(previous))
-    measured = score(expected, predicted(candidate))
+    inferred = predicted(candidate)
+    measured = score(expected, inferred)
+    return dict(baseline=baseline, active=active, candidate=measured,
+                delta_macro_f1=round(measured['macro_f1'] - baseline['macro_f1'], 6),
+                changed=sum(a != b for a, b in zip(observed, inferred, strict=True)))
+
+
+def qualify(candidate, previous, rows):
+    evaluation = evaluate(candidate, previous, rows)
+    baseline, active, measured = (evaluation[k] for k in ('baseline', 'active', 'candidate'))
     # Require representation of both contour roles and no regression for either.
     critical = {'PART_CV', 'CAD_THIN'}
-    promotable = (critical <= set(expected) and critical <= set(candidate['classes'])
+    promotable = (critical <= measured['by_role'].keys() and critical <= set(candidate['classes'])
                   and measured['macro_f1'] > max(baseline['macro_f1'], active['macro_f1']) + .001
                   and all(measured['by_role'][role] >= max(baseline['by_role'][role], active['by_role'][role])
                           for role in critical))
-    return dict(baseline=baseline, active=active, candidate=measured, qualified=promotable)
+    return dict(evaluation, qualified=promotable)
+
+
+def evaluation_slices(candidate, active, pages):
+    groups = {}
+    for item, rows in pages:
+        for field in ('cohort', 'format', 'dpi'):
+            groups.setdefault((field, item[field]), []).append((item['group'], rows))
+    return [dict(field=field, value=value, documents=len({group for group, _ in members}),
+                 **evaluate(candidate, active, [row for _, rows in members for row in rows]))
+            for (field, value), members in sorted(groups.items())]
 
 
 FEEDBACK_QUERY = f"""
@@ -205,29 +251,69 @@ FEEDBACK_QUERY = f"""
             WHERE (metadata->>'shared')::boolean
             ORDER BY metadata#>>'{{context,group}}',page,sequence DESC
         )
-        SELECT DISTINCT ON (metadata#>>'{{context,raster,sha256}}') id, metadata - 'operations' - 'touched' AS metadata, sequence
-        FROM by_document ORDER BY metadata#>>'{{context,raster,sha256}}',sequence DESC
+        SELECT id, metadata - 'operations' - 'touched' AS metadata, sequence FROM by_document
     """
+
+
+LABEL_FILTER = """jsonb_typeof(metadata#>'{context,dxf_to_source}') = 'array'
+    AND ((metadata->>'reviewed')::boolean OR metadata->'role_touched' <> '[]'::jsonb)"""
+
+TRAINING_QUERY = f"""
+    WITH owners AS (
+        SELECT DISTINCT ON (metadata#>>'{{context,raster,sha256}}')
+            metadata#>>'{{context,raster,sha256}}' AS raster, metadata#>>'{{context,group}}' AS owner
+        FROM {SCHEMA}.revisions WHERE (metadata->>'shared')::boolean
+        ORDER BY metadata#>>'{{context,raster,sha256}}', sequence
+    )
+    SELECT DISTINCT ON (owners.raster) id, metadata, sequence
+    FROM ({FEEDBACK_QUERY}) AS pairs JOIN owners ON metadata#>>'{{context,raster,sha256}}' = owners.raster
+      AND metadata#>>'{{context,group}}' = owners.owner
+    WHERE {LABEL_FILTER}
+    ORDER BY owners.raster, sequence DESC
+    """
+
+CONSUMED_QUERY = f"""SELECT report->'consumed_groups' AS groups FROM {SCHEMA}.training_runs
+    WHERE report->>'protocol' = %s AND report ? 'consumed_groups' ORDER BY sequence DESC LIMIT 1"""
+
+
+def consumed_documents(db):
+    row = db.execute(CONSUMED_QUERY, (PROTOCOL_VERSION,)).fetchone()
+    return set(row['groups']) if row else set()
+
+
+def training_progress(db):
+    registered = db.execute(f'SELECT count(*) AS total FROM ({FEEDBACK_QUERY}) AS pairs').fetchone()['total']
+    documents = {row['group'] for row in db.execute(
+        f"SELECT DISTINCT metadata#>>'{{context,group}}' AS \"group\" FROM ({TRAINING_QUERY}) AS pairs")}
+    return dict(registered_pairs=registered, eligible_pairs=registered, label_candidate_documents=len(documents),
+                pending_label_candidate_documents=len(documents - consumed_documents(db)),
+                batch_threshold=batch_threshold(), batch_unit='labeled_documents')
 
 
 def process_once(store, files, minimum=None):
     from psycopg.types.json import Jsonb
-    minimum = minimum if minimum is not None else int(os.environ.get('CAD_EDITOR_TRAIN_MIN_PAIRS', '24'))
+    minimum = batch_threshold() if minimum is None else minimum
     if minimum < 1:
-        raise ValueError('CAD_EDITOR_TRAIN_MIN_PAIRS must be positive.')
+        raise ValueError('The training batch must contain at least one document.')
     with store.queue.connect() as db:
         if not db.execute('SELECT pg_try_advisory_xact_lock(23140720) AS locked').fetchone()['locked']:
             return False
-        previous = db.execute(f'SELECT pairs FROM {SCHEMA}.training_runs ORDER BY sequence DESC LIMIT 1').fetchone()
-        previous_ids = {p['id'] for p in previous['pairs']} if previous else set()
-        queue = db.execute(FEEDBACK_QUERY).fetchall()
-        ids = sorted(str(row['id']) for row in queue)
-        if len(set(ids)-previous_ids) < minimum:
+        consumed = consumed_documents(db)
+        queue = db.execute(TRAINING_QUERY).fetchall()
+        if len({r['metadata']['context']['group'] for r in queue} - consumed) < minimum:
             return False
-        first = db.execute(f'SELECT pairs FROM {SCHEMA}.training_runs ORDER BY sequence LIMIT 1').fetchone()
+        ids = sorted(str(row['id']) for row in queue)
+        fingerprint = sha256(json.dumps([PROTOCOL_VERSION, minimum, ids]).encode()).hexdigest()
+        if db.execute(f'SELECT 1 FROM {SCHEMA}.training_runs WHERE fingerprint=%s', (fingerprint,)).fetchone():
+            return False
+        first = db.execute(f"""SELECT pairs FROM {SCHEMA}.training_runs
+            WHERE report->>'protocol' = %s AND report ? 'consumed_groups' ORDER BY sequence LIMIT 1""",
+                           (PROTOCOL_VERSION,)).fetchone()
         initial_groups = {p['group'] for p in first['pairs']} if first else {r['metadata']['context']['group'] for r in queue}
-        pairs, sample_sets = [], {'train': [], 'validation': []}
-        validation_groups = set()
+        pairs, sample_sets = [], {name: [] for name in ('train', 'validation', 'test')}
+        evaluation_pages = {name: [] for name in ('validation', 'test')}
+        label_groups = {name: set() for name in sample_sets}
+        validation_role_groups = {role: set() for role in ('PART_CV', 'CAD_THIN')}
         for row in queue:
             identifier, meta = str(row['id']), row['metadata']
             context = meta['context']
@@ -236,22 +322,35 @@ def process_once(store, files, minimum=None):
             item = dict(id=identifier, group=group, split=bucket, format=context['format'],
                         dpi=dpi_bucket(context['dpi']), cohort='initial' if group in initial_groups else 'feedback')
             pairs.append(item)
-            if bucket == 'test':
-                continue  # Reserved pages do not participate in selection or training.
-            full = store.revision(db, context['job_id'], context['version'], context['page'], identifier, full=True)
             try:
+                full = store.revision(db, context['job_id'], context['version'], context['page'], identifier, full=True)
                 extracted = samples(revision_dxf(full), meta, files, include_new=bucket == 'train')
-            except (OSError, ValueError, OverflowError, DXFError):
+            except (OSError, ValueError, OverflowError, DXFError, KeyError):
                 item['error'] = 'artifact_integrity_or_limit'
                 continue
             item['samples'] = len(extracted)
             sample_sets[bucket].extend(extracted)
-            if bucket == 'validation' and extracted:
-                validation_groups.add(group)
+            if extracted:
+                label_groups[bucket].add(group)
+                if bucket in evaluation_pages:
+                    evaluation_pages[bucket].append((item, extracted))
+            if bucket == 'validation':
+                for role in {r[1] for r in extracted} & validation_role_groups.keys():
+                    validation_role_groups[role].add(group)
+        labeled = set.union(*label_groups.values())
+        new_groups = labeled - consumed
         device = os.environ.get('CAD_EDITOR_TRAIN_DEVICE', 'cpu')
-        candidate = fit(sample_sets['train'], device=device)
+        candidate = fit(sample_sets['train'], device=device) if len(new_groups) >= minimum else None
+        validation_minimum = max(2, min(8, minimum // 8))
+        enough_validation = (len(label_groups['validation']) >= validation_minimum
+                             and all(len(groups) >= 2 for groups in validation_role_groups.values()))
         report = dict(schema_version=SCHEMA_VERSION, pairs=len(pairs), split_counts=dict(Counter(p['split'] for p in pairs)),
-                      examples={k: len(v) for k, v in sample_sets.items()}, validation_groups=len(validation_groups),
+                      protocol=PROTOCOL_VERSION, examples={k: len(v) for k, v in sample_sets.items()},
+                      labeled_documents={k: len(v) for k, v in label_groups.items()},
+                      new_labeled_documents=len(new_groups),
+                      validation_role_documents={k: len(v) for k, v in validation_role_groups.items()},
+                      minimum_validation_documents=validation_minimum, sufficient_validation=enough_validation,
+                      evaluation=None, test_evaluation=None,
                       status='awaiting_labels', training_device=candidate['device'] if candidate else None)
         strata = Counter((p['split'], p['cohort'], p['format'], p['dpi']) for p in pairs)
         report['strata'] = [dict(split=s, cohort=c, format=f, dpi=d, pairs=n)
@@ -259,13 +358,20 @@ def process_once(store, files, minimum=None):
         selected = None
         if candidate:
             report['status'] = 'trained'
-            if len(validation_groups) >= 2 and len(sample_sets['validation']) >= 8:
-                report['evaluation'] = qualify(candidate, store.model(db), sample_sets['validation'])
+            active = store.model(db)
+            if sample_sets['validation']:
+                report['evaluation'] = qualify(candidate, active, sample_sets['validation'])
+                report['evaluation']['qualified'] &= enough_validation
                 if report['evaluation']['qualified']:
                     selected = candidate
                     report['status'] = 'qualified'
+            if sample_sets['test']:
+                report['test_evaluation'] = evaluate(candidate, active, sample_sets['test'])
+            report['evaluation_slices'] = {bucket: evaluation_slices(candidate, active, pages)
+                                           for bucket, pages in evaluation_pages.items()}
+            if enough_validation:
+                report['consumed_groups'] = sorted(consumed | labeled)
         report['candidate'] = candidate
-        fingerprint = sha256(json.dumps(ids).encode()).hexdigest()
         db.execute(f"""INSERT INTO {SCHEMA}.training_runs (fingerprint,pairs,report,model) VALUES (%s,%s,%s,%s)
             ON CONFLICT (fingerprint) DO NOTHING""", (fingerprint, Jsonb(pairs), Jsonb(report), Jsonb(selected) if selected else None))
         return True

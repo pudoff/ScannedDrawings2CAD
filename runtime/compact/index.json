@@ -54544,50 +54544,50 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_api_v1.py",
-      "sha256": "95f5e9fea04983bd0fd46e3d58357ac2a8a91251d986f569bfc923d36a7fdf4f",
-      "size_bytes": 17392
+      "sha256": "7055d8956a018c53039936ac97e61a7b41ada05bbd09595d54f7a9124edc12ca",
+      "size_bytes": 19467
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor-canvas.js",
-      "sha256": "abbf26b865901da4774cf76bdeff72ad8db10683da57f5247a3ad9631e4f1866",
-      "size_bytes": 15890
+      "sha256": "8356eee3fcbffa7d30ec76781772205291700d2955e835c9f15df5b568fda301",
+      "size_bytes": 16119
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor-shapes.js",
-      "sha256": "fe75c35cfa57586261fc3a7ca7cbdbdc5ddc4c6e19beb8285e4f950092788504",
-      "size_bytes": 25641
+      "sha256": "da933809f6873f341cede7cefb63b62467daeb8eb716d352367b05accf81de09",
+      "size_bytes": 29733
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor.css",
-      "sha256": "ea9bed66a4b1b80ad020756ee9d1a9fe3fde73cc736689d56ce0dc6617e7a2ee",
-      "size_bytes": 5991
+      "sha256": "f7ce1bd661982c74cf066ff3621977f6e4149fa7f401a6e285a85c7a33e296aa",
+      "size_bytes": 6052
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor.html",
-      "sha256": "6dff8626804479eb39230390927cd0153c6f5b66c5adb5d3ea7df796ee8c6aaa",
-      "size_bytes": 6441
+      "sha256": "c7c246c3100943629f9860f89d740ec7459314337ae7c0fcbcfc7b85bc677aeb",
+      "size_bytes": 6522
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor.js",
-      "sha256": "1e435974ce6ee221273bf05d8caa2c4464efd5bb256b793a343aa4b641e92fe1",
-      "size_bytes": 31128
+      "sha256": "a7e876af83c5da67160fdc359f4b3dca6047e0b7ea82604597ae712227a59070",
+      "size_bytes": 31658
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_geometry_v1.py",
-      "sha256": "4ff7c94b6be49a010d3a0dc62272cd76021d402078a2f4c1c347fb980a2e904c",
-      "size_bytes": 27643
+      "sha256": "74ff0252b2696411221b1996710922a77655b62af2d465179469b5013dd3e615",
+      "size_bytes": 31010
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_learning_v1.py",
-      "sha256": "b8144aea137ed5ad2b3a9b8e808e9a2367f6ba8f304a5a611e34399b2e33e684",
-      "size_bytes": 14248
+      "sha256": "6f77a6b7be7286d5accbe6f83b59aad3fae318252da316f8290cb3862e17a180",
+      "size_bytes": 19791
     },
     {
       "kind": "runtime",
@@ -55018,14 +55018,14 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/compact_web_api_v2.py",
-      "sha256": "717fe5423d7a615bb952ca7093d032d5e94b73f11c6b6f62ff1c53f335c837b5",
-      "size_bytes": 1573
+      "sha256": "68d47a842d04007d33d8d7e94a48abad3905590b8873a654c465c6c4b28fd1d4",
+      "size_bytes": 1636
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/compact_web_api_v3.py",
-      "sha256": "687cc3c2b67e5496048d715547ebe707b32d12859ff657e49b4fbf5f87183523",
-      "size_bytes": 1636
+      "sha256": "1aaea7e7fa6125a0661ed2a444324aadc47b4164e8f87e53ff5adb91ffeaaf2f",
+      "size_bytes": 1699
     },
     {
       "kind": "runtime",

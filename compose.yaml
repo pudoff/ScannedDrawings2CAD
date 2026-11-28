@@ -9,7 +9,7 @@ x-app: &app
   environment: &environment
     CAD_SERVICE_DSN: postgresql://cad_demo:cad_local@db:5432/cad_recovery
     CAD_SERVICE_TIMEOUT_SECONDS: ${CAD_SERVICE_TIMEOUT_SECONDS:-1800}
-    CAD_EDITOR_TRAIN_MIN_PAIRS: ${CAD_EDITOR_TRAIN_MIN_PAIRS:-24}
+    CAD_EDITOR_TRAIN_MIN_PAIRS: ${CAD_EDITOR_TRAIN_MIN_PAIRS:-64}
   volumes:
     - documents:/app/artifacts/profile-service-v1
   stop_grace_period: 30s

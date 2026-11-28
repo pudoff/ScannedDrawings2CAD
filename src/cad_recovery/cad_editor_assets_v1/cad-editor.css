@@ -91,6 +91,7 @@
 #cad-object-list, #cad-suggestion-list { display: grid; gap: 4px; }
 #cad-object-list button, #cad-suggestion-list button { text-align: left; overflow: hidden; text-overflow: ellipsis; }
 .cad-feedback { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; }
+.cad-feedback-note { color: var(--muted); font-size: 12px; }
 .cad-feedback p { flex-basis: 100%; min-height: 1.35em; }
 #cad-status[data-error=true] { color: var(--error); }
 @media (max-width: 700px) {

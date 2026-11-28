@@ -89,8 +89,11 @@ def dimension_source(entity):
 def dimension_fields(entity):
     d = entity.dxf
     if entity.dimtype in (0, 1):
+        style = entity.override()
         return dict(kind='aligned' if entity.dimtype == 1 else 'linear', a=xy(d.defpoint2), b=xy(d.defpoint3),
-                    position=xy(d.defpoint), angle=d.get('angle', 0), text=d.text)
+                    position=xy(d.defpoint), angle=d.get('angle', 0), text=d.text,
+                    factor=style.get('dimlfac', 1.), text_height=style.get('dimtxt', 2.5),
+                    arrow_size=style.get('dimasz', 2.5))
     if entity.dimtype in (3, 4):
         return dict(kind='radius' if entity.dimtype == 4 else 'diameter', a=xy(d.defpoint if entity.dimtype == 4
                     else (d.defpoint + d.defpoint4) / 2), b=xy(d.defpoint4 if entity.dimtype == 4 else d.defpoint),
@@ -136,13 +139,17 @@ def fields(entity):
                           text=plain_mtext(content.default_content))
     elif kind == 'SPLINE' and 3 <= len(entity.fit_points) <= VERTEX_LIMIT:
         result['vertices'] = [xy(p) for p in entity.fit_points]
-    elif kind == 'HATCH' and len(entity.paths) == 1:
-        boundary, = entity.paths.paths
-        vertices = getattr(boundary, 'vertices', ())
-        if 3 <= len(vertices) <= VERTEX_LIMIT and all(p[2] == 0 for p in vertices):
-            result['vertices'] = [xy(p) for p in vertices]
-            if not entity.dxf.solid_fill:
-                result['scale'] = entity.dxf.pattern_scale
+    elif kind == 'HATCH':
+        loops = [getattr(boundary, 'vertices', ()) for boundary in entity.paths]
+        if loops and all(len(loop) >= 3 for loop in loops) and sum(map(len, loops)) <= VERTEX_LIMIT:
+            if len(loops) == 1 and all(p[2] == 0 for p in loops[0]):
+                result['vertices'] = [xy(p) for p in loops[0]]
+            else:
+                result['boundaries'] = [[list(map(float, p)) for p in loop] for loop in loops]
+        result['solid_fill'] = bool(d.solid_fill)
+        if not d.solid_fill:
+            result['scale'] = d.pattern_scale
+            result['pattern_angle'] = d.pattern_angle
     return result
 
 
@@ -154,8 +161,11 @@ def paths(entity, props, *, depth=0):
     if kind == 'POINT':
         return [dict(points=[props['location']])]
     if kind in ('TEXT', 'MTEXT') and props:
-        return [dict(text=props['text'], at=props['insert'], height=props.get('height', props.get('char_height')),
-                     angle=props.get('rotation', 0), width=props.get('width', 0), top=kind == 'MTEXT')]
+        path = dict(text=props['text'], at=props['insert'], height=props.get('height', props.get('char_height')),
+                    angle=props.get('rotation', 0), width=props.get('width', 0), top=kind == 'MTEXT')
+        if kind == 'MTEXT':
+            path['attachment'] = entity.dxf.attachment_point
+        return [path]
     if kind == 'SOLID':
         return [dict(points=props['vertices'], closed=True, fill=True)]
     if kind in ('ARC', 'CIRCLE', 'ELLIPSE', 'LWPOLYLINE', 'POLYLINE', 'SPLINE', 'HATCH'):
@@ -284,6 +294,25 @@ def polyline_vertices(value):
     return result
 
 
+def hatch_boundaries(value):
+    if not isinstance(value, list) or not value:
+        raise ValueError('Добавьте хотя бы один контур штриховки.')
+    loops = []
+    for loop in value:
+        if not isinstance(loop, list) or len(loop) < 3:
+            raise ValueError('У контура штриховки должно быть не менее трёх вершин.')
+        vertices = []
+        for p in loop:
+            if isinstance(p, list) and len(p) == 3:
+                vertices.append(tuple(map(number, p)))
+            else:
+                vertices.append((*point(p), 0.))
+        loops.append(vertices)
+    if sum(map(len, loops)) > VERTEX_LIMIT:
+        raise ValueError('Превышен предел вершин штриховки.')
+    return loops
+
+
 def dimension(model, props, attrs, original=None):
     a, b = point(props['a']), point(props['b'])
     placement = point(props['position'])
@@ -296,7 +325,15 @@ def dimension(model, props, attrs, original=None):
     if original is not None:
         style.update(original.override().dimstyle_attribs)
         options['dimstyle'] = original.dxf.dimstyle
+    else:
+        style.update(dimblk='', dimtsz=0., dimsah=0)
     if geom in ('linear', 'aligned'):
+        if 'factor' in props:
+            style['dimlfac'] = number(props['factor'])
+        if 'text_height' in props:
+            style['dimtxt'] = positive(props['text_height'])
+        if 'arrow_size' in props:
+            style['dimasz'] = positive(props['arrow_size'])
         angle = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0])) if geom == 'aligned' else number(props.get('angle', 0))
         dim = model.add_linear_dim(base=placement, p1=a, p2=b, angle=angle, override=style, dxfattribs=attrs, **options)
         if geom == 'aligned':
@@ -309,8 +346,12 @@ def dimension(model, props, attrs, original=None):
     elif geom in ('angular', 'arc_length'):
         c = point(props['c'])
         u, v = Vec3(b)-Vec3(a), Vec3(c)-Vec3(a)
-        if abs(u.cross(v).z) < 1e-9 or math.dist(a, placement) < 1e-9:
-            raise ValueError('Угловой размер требует двух лучей и выноса от вершины.')
+        if v.magnitude < 1e-9 or math.dist(a, placement) < 1e-9:
+            raise ValueError('Укажите второй луч и положение размерной дуги.')
+        if u.normalize().isclose(v.normalize(), abs_tol=1e-9):
+            raise ValueError('Лучи размера должны иметь разные направления.')
+        if geom == 'arc_length':
+            c = xy(Vec3(a) + v.normalize(span))
         factory = model.add_arc_dim_3p if geom == 'arc_length' else model.add_angular_dim_3p
         dim = factory(base=placement, center=a, p1=b, p2=c, override=style, dxfattribs=attrs, **options)
     elif geom in ('ordinate_x', 'ordinate_y'):
@@ -454,10 +495,28 @@ def set_geometry(entity, props):
     if kind == 'SPLINE' and 'vertices' in props:
         entity.fit_points = points(props['vertices'], 3)
     if kind == 'HATCH':
-        if 'scale' in props:
+        if 'solid_fill' in props:
+            if type(props['solid_fill']) is not bool:
+                raise ValueError('Проверьте тип заполнения.')
+            if props['solid_fill'] and not d.solid_fill:
+                entity.set_solid_fill(color=d.color, style=d.hatch_style)
+            if not props['solid_fill'] and d.solid_fill:
+                entity.set_pattern_fill('ANSI31', color=d.color, style=d.hatch_style)
+        if 'scale' in props and not d.solid_fill:
             entity.set_pattern_scale(positive(props['scale']))
+        if 'pattern_angle' in props and not d.solid_fill:
+            entity.set_pattern_angle(number(props['pattern_angle']))
+        boundaries = props.get('boundaries')
         if 'vertices' in props:
-            entity.paths.paths[0].set_vertices(points(props['vertices'], 3), is_closed=True)
+            boundaries = [props['vertices']]
+        if boundaries is not None:
+            loops = hatch_boundaries(boundaries)
+            if len(loops) != len(entity.paths):
+                raise ValueError('При правке штриховки сохраните количество контуров.')
+            for boundary, vertices in zip(entity.paths, loops, strict=True):
+                boundary.set_vertices(vertices, is_closed=True)
+                boundary.source_boundary_objects.clear()
+            d.associative = 0
     if kind == 'LINE':
         positive(d.start.distance(d.end))
     if kind == 'ELLIPSE':
@@ -473,10 +532,15 @@ def create_entity(model, kind, props, attrs):
     if kind == 'MULTILEADER':
         return multileader(model, props, attrs)
     if kind == 'HATCH':
-        vertices = points(props['vertices'], 3)
+        loops = hatch_boundaries(props['boundaries'] if 'boundaries' in props else [props['vertices']])
         entity = model.add_hatch(dxfattribs=attrs)
-        entity.set_pattern_fill('ANSI31', scale=positive(props.get('scale', 1)))
-        entity.paths.add_polyline_path(vertices, is_closed=True)
+        if props.get('solid_fill') is True:
+            entity.set_solid_fill(color=entity.dxf.color)
+        else:
+            entity.set_pattern_fill('ANSI31', color=entity.dxf.color,
+                                    scale=positive(props.get('scale', 1)), angle=number(props.get('pattern_angle', 0)))
+        for index, vertices in enumerate(loops):
+            entity.paths.add_polyline_path(vertices, is_closed=True, flags=1 if index == 0 else 0)
         return entity
     if kind == 'SPLINE':
         return model.add_spline(fit_points=points(props['vertices'], 3), dxfattribs=attrs)

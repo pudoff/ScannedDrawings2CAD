@@ -2,35 +2,60 @@
 const { chromium } = require('playwright');
 
 async function main() {
-  const [base, job] = process.argv.slice(2);
-  assert(base && job, 'Usage: node tests/cad_editor_browser.cjs http://127.0.0.1:18182 JOB_ID');
+  const [base, jobOrUpload, input] = process.argv.slice(2);
+  assert(base && jobOrUpload && (jobOrUpload !== '--upload' || input),
+    'Usage: node tests/cad_editor_browser.cjs BASE_URL JOB_ID | BASE_URL --upload SMOKE_PNG');
   const browser = await chromium.launch({headless: true,
     executablePath: process.env.CAD_TEST_CHROME || undefined});
   try {
     const page = await browser.newPage({viewport: {width: 1440, height: 900}, deviceScaleFactor: 1.5});
     const errors = [];
     page.on('pageerror', error => errors.push(error.stack || error.message));
-    const path = '/v1/jobs/' + job + '/versions/1/pages/0/cad-editor';
     const open = async () => {
       await page.locator('#edit-cad').click();
       await page.locator('#cad-save:enabled').waitFor();
     };
-    await page.goto(base + '/#job=' + job + '&version=1');
+    let job = jobOrUpload;
+    if (jobOrUpload === '--upload') {
+      await page.goto(base + '/');
+      await page.getByRole('button', {name: 'Как это работает'}).click();
+      assert.match(await page.locator('#help-dialog').textContent(), /добавляет скан и оба DXF/);
+      await page.locator('#help-dialog [data-close-dialog]').first().click();
+      await page.locator('#file-input').setInputFiles(input);
+      await page.locator('#submit-upload').click();
+      await page.waitForURL(url => new URLSearchParams(url.hash.slice(1)).has('job'));
+      job = new URLSearchParams(new URL(page.url()).hash.slice(1)).get('job');
+      await page.locator('#edit-cad:enabled').waitFor({timeout: 180000});
+    } else {
+      await page.goto(base + '/#job=' + job + '&version=1');
+    }
+    const path = '/v1/jobs/' + job + '/versions/1/pages/0/cad-editor';
     await open();
     const commands = await page.evaluate(async () => {
-      const {frameFromSelection, fromPoints, joinLines, splitEntity} = await import('/demo/assets/cad-editor-shapes.js');
+      const {annotationFromSelection, curveHandles, frameFromSelection, fromPoints, joinLines, splitEntity, withHandle} =
+        await import('/demo/assets/cad-editor-shapes.js');
       const line = (start, end) => ({type: 'LINE', props: {start, end}, layer: 'PART_CV',
         linetype: 'BYLAYER', lineweight: -1});
       const joined = joinLines([line([0,0], [10,0]), line([20,0], [10,0])]);
       const edges = [line([.1,0], [99.9,0]), line([100,.1], [100,59.9]),
         line([99.9,60], [.1,60]), line([0,59.9], [0,.1])];
-      return {vertices: joined.props.vertices, split: splitEntity(joined).map(e => e.type),
+      const circle = fromPoints('CIRCLE', [[0,0], [5,0]], 1);
+      const [grip] = curveHandles(circle);
+      const shaft = line([23,0], [77,0]);
+      const arrow = (tip, x) => ({type: 'SOLID', props: {vertices: [tip, [x,-2], [x,2]]}});
+      const arrows = [arrow([0,0], 23), arrow([100,0], 77)];
+      return {resized: withHandle(circle, grip, [8,6]).props.radius,
+        dimension: annotationFromSelection([shaft, ...arrows]).entity.props,
+        unrelated: annotationFromSelection([shaft, arrows[0], arrow([100,30], 77)]),
+        vertices: joined.props.vertices, split: splitEntity(joined).map(e => e.type),
         curve: splitEntity({...joined, props: {vertices: [[0,0,0,0,.5], [10,0]], closed: false}})[0].type,
         frame: frameFromSelection(edges).props,
         disconnected: frameFromSelection([...edges.slice(0,3), line([-10,60], [-10,0])]),
         frameLayer: fromPoints('FRAME_RECT', [[0,0], [100,60]], 1).layer};
     });
-    assert.deepEqual(commands, {vertices: [[0,0], [10,0], [20,0]], split: ['LINE', 'LINE'], curve: 'ARC',
+    assert.deepEqual(commands, {resized: 10,
+      dimension: {kind: 'linear', a: [0,0], b: [100,0], position: [50,0], angle: 0, text: '<>'},
+      unrelated: null, vertices: [[0,0], [10,0], [20,0]], split: ['LINE', 'LINE'], curve: 'ARC',
       frame: {vertices: [[100,0], [100,60], [0,60], [0,0]], closed: true},
       disconnected: null, frameLayer: 'FRAME_CV'});
     assert.equal(await page.locator('#cad-editor').evaluate(e => getComputedStyle(e).colorScheme), 'dark');
@@ -176,7 +201,7 @@ async function main() {
     await page.locator('#cad-object-search').fill('new-20');
     await page.locator('#cad-object-list').getByRole('button', {name: /^Размер · new-20(?: · |$)/}).click();
     assert.match(await page.locator('#cad-measurement').textContent(), /50$/);
-    await page.locator('#cad-share').check();
+    assert.equal(await page.locator('#cad-share').count(), 0);
     const downloaded = page.waitForEvent('download');
     await page.locator('#cad-save').click();
     const file = await downloaded;
@@ -235,8 +260,38 @@ async function main() {
     const mobile = await page.locator('#cad-editor').boundingBox();
     assert(mobile.width <= 390 && mobile.height <= 844);
     if (process.env.CAD_TEST_SCREENSHOT) await page.screenshot({path: process.env.CAD_TEST_SCREENSHOT});
+
+    await page.setViewportSize({width: 1440, height: 900});
+    await create('#cad-geometry', 'TEXT', [[280,340]]);
+    await page.locator('#cad-prop-text').fill('⌀10');
+    await page.locator('#cad-prop-rotation').fill('35');
+    await page.locator('#cad-apply').click();
+    await create('#cad-geometry', 'LINE', [[280,337], [313,360]]);
+    await create('#cad-dimension', 'diameter', [[550,360], [555,360], [567,382]]);
+    const markedDownload = page.waitForEvent('download');
+    await page.locator('#cad-save').click();
+    assert.equal(await (await markedDownload).failure(), null);
+    const marked = await (await page.request.get(base + path)).json();
+    const extra = marked.entities.filter(e =>
+      e.type === 'TEXT' && e.props.text === '⌀10' && e.props.rotation === 35 ||
+      e.type === 'LINE' && e.props.start[0] === 280 && e.props.start[1] === 337 ||
+      e.type === 'DIMENSION' && e.props.kind === 'diameter' && e.props.a[0] === 550);
+    assert.equal(extra.length, 3);
+    for (const [index, entity] of extra.entries()) {
+      await page.locator('#cad-object-search').fill(entity.id);
+      await page.locator('#cad-object-list').getByRole('button', {name: new RegExp(' · ' + entity.id + '(?: · |$)')})
+        .click({modifiers: index ? ['Shift'] : []});
+    }
+    await page.locator('#cad-canvas').focus();
+    await page.keyboard.press('Delete');
+    const cleanedDownload = page.waitForEvent('download');
+    await page.locator('#cad-save').click();
+    assert.equal(await (await cleanedDownload).failure(), null);
+    const cleaned = await (await page.request.get(base + path)).json();
+    assert(!cleaned.entities.some(e => extra.some(item => e.id === item.id)));
+    assert.deepEqual(cleaned.entities.find(e => e.id === frame.id), frame);
     assert.deepEqual(errors, []);
-    console.log('PASS: browser canvas selection and grip movement, geometry, dimensions, text, undo/redo, download, pair and reopen.');
+    console.log('PASS: browser upload, geometry, dimensions, text, deletion, undo/redo, DXF, pair and reopen.');
   } finally {
     await browser.close();
   }

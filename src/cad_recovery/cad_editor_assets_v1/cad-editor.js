@@ -58,7 +58,7 @@ export function createCadEditor({request, current}) {
     busy = value;
     modal.querySelector('.cad-bar').inert = value;
     modal.querySelector('.cad-workarea').inert = value;
-    $('cad-share').disabled = $('cad-reviewed').disabled = value;
+    $('cad-reviewed').disabled = value;
     $('cad-close').disabled = value;
     update();
   }
@@ -97,6 +97,7 @@ export function createCadEditor({request, current}) {
     shape = null;
     points = [];
     offset = 0;
+    $('cad-suggestions').disabled = false;
     $('cad-suggestions').hidden = !result.has_suggestions || !result.dxf_to_source;
     $('cad-suggestion-list').replaceChildren();
     $('cad-source').disabled = !result.dxf_to_source;
@@ -120,8 +121,10 @@ export function createCadEditor({request, current}) {
     controller = new AbortController();
     const signal = controller.signal;
     drawing = pendingSave = downloadUrl = null;
-    $('cad-share').checked = $('cad-reviewed').checked = $('cad-hidden').checked = false;
-    $('cad-reviewed-wrap').hidden = $('cad-download').hidden = true;
+    localId = 0;
+    hand = false;
+    $('cad-reviewed').checked = $('cad-hidden').checked = false;
+    $('cad-download').hidden = true;
     $('cad-context').textContent = 'Подготавливаем лист…';
     $('cad-object-search').value = '';
     message('');
@@ -273,6 +276,10 @@ export function createCadEditor({request, current}) {
     const changes = items.map(next => {
       const id = 'new-' + ++localId;
       const entity = {...next, id};
+      if (['linear', 'aligned'].includes(entity.props.kind)) {
+        const height = Math.min(14, Math.max(.5, dist(entity.props.a, entity.props.b)*.08));
+        entity.props = {factor: 1, text_height: height, arrow_size: height*.8, ...entity.props};
+      }
       return [id, {...entity, paths: preview(entity)}];
     });
     const selection = changes.map(([id]) => id);
@@ -292,7 +299,9 @@ export function createCadEditor({request, current}) {
   }
 
   function handle(id, handle, point) {
-    record([[id, withHandle(entities.get(id), handle, point)]], [id]);
+    const previous = entities.get(id);
+    const next = withHandle(previous, handle, point);
+    if (later(previous.props, next.props)) record([[id, next]], [id]);
   }
 
   function selection() {
@@ -373,13 +382,16 @@ export function createCadEditor({request, current}) {
     const id = 'cad-prop-' + key, name = propertyLabels[key] || key, container = $('cad-fields');
     const label = element('label', name);
     let input, read;
-    if (key === 'vertices') {
+    if (key === 'vertices' || key === 'boundaries') {
       input = element('textarea');
       input.rows = 3;
       input.required = true;
-      input.value = value.map(row => row.map(p => Number(p.toFixed(10))).join(' ')).join('\n');
-      input.title = 'Одна вершина на строку: X Y. Для полилинии доступны также начальная ширина, конечная ширина и bulge.';
-      read = () => input.value.trim().split(/\n+/).map(line => line.trim().split(/[\s,;]+/).map(Number));
+      const write = loop => loop.map(row => row.map(p => Number(p.toFixed(10))).join(' ')).join('\n');
+      const parse = loop => loop.trim().split(/\n+/).map(line => line.trim().split(/[\s,;]+/).map(Number));
+      input.value = key === 'boundaries' ? value.map(write).join('\n\n') : write(value);
+      input.title = key === 'boundaries' ? 'Одна вершина на строку: X Y bulge. Разделите контуры пустой строкой.'
+        : 'Одна вершина на строку: X Y. Для полилинии доступны также начальная ширина, конечная ширина и bulge.';
+      read = () => key === 'boundaries' ? input.value.trim().split(/\n[ \t]*\n+/).map(parse) : parse(input.value);
     } else if (key === 'text') {
       input = element('textarea');
       input.rows = 2;
@@ -414,6 +426,7 @@ export function createCadEditor({request, current}) {
       read = () => input.checked;
     } else {
       input = numeric(value, id);
+      if (key === 'factor') input.title = 'Множитель для перевода расстояний DXF в единицы размера.';
       read = () => input.valueAsNumber;
     }
     const displayed = input.value;
@@ -448,7 +461,7 @@ export function createCadEditor({request, current}) {
       refreshLayers();
     }
     const input = Object.fromEntries([...fieldReaders].map(([key, read]) => [key, read()]));
-    if (Object.values(input).some(value => (Array.isArray(value) ? value.flat() : [value])
+    if (Object.values(input).some(value => (Array.isArray(value) ? value.flat(Infinity) : [value])
       .some(item => typeof item === 'number' && !Number.isFinite(item)))) {
       message('Проверьте координаты и числовые параметры.', true);
       return false;
@@ -535,15 +548,12 @@ export function createCadEditor({request, current}) {
   async function save() {
     if (propertiesDirty && (!$('cad-properties').reportValidity() || !applyProperties())) return;
     const ops = operations();
-    const share = $('cad-share').checked, reviewed = share && $('cad-reviewed').checked;
-    if (share && !ops.length && !reviewed && !drawing.revision_id) {
-      return message('Исправьте объект или отметьте, что проверили весь лист.', true);
-    }
+    const reviewed = $('cad-reviewed').checked;
     setBusy(true);
     try {
-      if (ops.length || !downloadUrl || share) {
+      if (ops.length || !downloadUrl || !drawing.shared || reviewed) {
         const payload = {manifest_sha: drawing.manifest_sha, base_dxf_sha: drawing.base_dxf_sha, parent: drawing.revision_id,
-          operations: ops, share, reviewed};
+          operations: ops, reviewed};
         const key = JSON.stringify(payload);
         if (pendingSave?.key !== key) pendingSave = {key, id: uuid()};
         message('Проверяем и сохраняем DXF…');
@@ -552,10 +562,9 @@ export function createCadEditor({request, current}) {
         pendingSave = null;
         downloadUrl = result.download_url;
         $('cad-download').hidden = false;
-        $('cad-share').checked = $('cad-reviewed').checked = false;
-        $('cad-reviewed-wrap').hidden = true;
+        $('cad-reviewed').checked = false;
         stack = []; redo = [];
-        message(result.shared ? 'DXF сохранён. Обучающая пара зарегистрирована.' : 'Исправленный DXF сохранён.');
+        message('DXF сохранён. Обучающая пара зарегистрирована.');
         try {
           configure(await request(route), null, {resetView: false});
         } catch (error) {
@@ -574,10 +583,11 @@ export function createCadEditor({request, current}) {
   }
 
   async function suggest() {
+    const epoch = serial;
     $('cad-suggestions').disabled = true;
     try {
       const result = await request(route + '/suggestions', {signal: controller.signal});
-      if (!modal.open || result.revision_id !== drawing.revision_id) return;
+      if (epoch !== serial || !drawing || result.revision_id !== drawing.revision_id) return;
       $('cad-suggestion-list').replaceChildren(...result.suggestions.map(item => {
         const button = element('button', item.id + ' → ' + drawing.layers[item.layer]?.label);
         button.type = 'button';
@@ -587,6 +597,7 @@ export function createCadEditor({request, current}) {
           pick(item.id, false);
           $('cad-layer').value = item.layer;
           setLayer();
+          propertiesDirty = true;
           const p = entities.get(item.id).paths[0];
           view.center(p?.points?.[0]);
           message('Проверьте предложенный слой и нажмите «Применить».');
@@ -595,9 +606,9 @@ export function createCadEditor({request, current}) {
       }));
       if (!result.suggestions.length) message('Уверенных предложений по слоям нет.');
     } catch (error) {
-      if (modal.open) message(error.message, true);
+      if (epoch === serial) message(error.message, true);
     } finally {
-      $('cad-suggestions').disabled = false;
+      if (epoch === serial) $('cad-suggestions').disabled = false;
     }
   }
 
@@ -651,7 +662,6 @@ export function createCadEditor({request, current}) {
   $('cad-next-list').onclick = () => { offset++; renderList(); };
   $('cad-objects').ontoggle = renderList;
   $('cad-object-search').oninput = () => { offset = 0; renderList(); };
-  $('cad-share').onchange = () => { $('cad-reviewed-wrap').hidden = !$('cad-share').checked; };
   $('cad-download').onclick = () => download().catch(error => message(error.message, true));
   $('cad-save').onclick = save;
   $('cad-suggestions').onclick = suggest;

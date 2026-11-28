@@ -78,6 +78,34 @@ def test_native_dimensions_rebuild_geometry(kind, measure):
         assert any(p.get('text') == 'Проверено 20' for p in saved['paths'])
 
 
+@pytest.mark.parametrize(('kind', 'label'), [('angular', '180°'), ('arc_length', '31.42')])
+def test_semicircle_annotation_is_one_native_editable_dimension(kind, label):
+    raw, _, _, _ = cad.apply(ezdxf.new('R2007', setup=True), [
+        op('DIMENSION', kind=kind, a=[0, 0], b=[10, 0], c=[-10, 0], position=[0, 15])])
+    doc = cad.read_dxf(raw)
+    [row] = cad.describe(doc)['entities']
+    assert row['type'] == ('ARC_DIMENSION' if kind == 'arc_length' else 'DIMENSION')
+    assert any(label in p.get('text', '') for p in row['paths'])
+    assert not doc.audit().errors
+
+
+def test_linear_dimension_keeps_two_arrows_and_updates_automatic_value():
+    props = dict(kind='linear', a=[10, 10], b=[35, 10], position=[10, 25], angle=0, text='<>',
+                 factor=.8, text_height=3, arrow_size=4)
+    raw, [handle], _, _ = cad.apply(ezdxf.new('R2007', setup=True), [op('DIMENSION', **props)])
+    for value, displayed in ((25, '20'), (30, '24')):
+        doc = cad.read_dxf(raw)
+        [dimension] = doc.modelspace().query('DIMENSION')
+        assert dimension.get_measurement() == pytest.approx(value)
+        assert dimension.dxf.text == '<>'
+        assert [e.dxf.name for e in dimension.virtual_entities() if e.dxftype() == 'INSERT'] == ['_CLOSEDFILLED'] * 2
+        [row] = cad.describe(doc)['entities']
+        assert row['props']['factor'] == .8
+        assert any(p.get('text') == displayed and p['height'] == 3 for p in row['paths'])
+        if value == 25:
+            raw, _, _, _ = cad.apply(doc, [dict(op='update', id=handle, props={'b': [40, 10]})])
+
+
 def test_text_leader_is_one_editable_native_entity():
     props = dict(vertices=[[5, 7], [18, 17]], insert=[27, 18], char_height=4,
                  rotation=15, text='Отверстие\nМ12')
@@ -164,6 +192,43 @@ def test_linetype_presets_and_original_custom_pattern_are_exported():
         assert sum(result['linetypes'][name]['pattern']) > 0
 
 
+def test_exported_hatch_with_hole_and_curved_boundary_can_be_edited():
+    doc = ezdxf.new('R2007')
+    hatch = doc.modelspace().add_hatch()
+    hatch.set_pattern_fill('ANSI31', scale=1, angle=15)
+    hatch.paths.add_polyline_path([(0, 0, .1), (20, 0), (20, 20), (0, 20)], is_closed=True, flags=1)
+    hatch.paths.add_polyline_path([(5, 5), (5, 8), (8, 8), (8, 5)], is_closed=True, flags=0)
+    [entity] = cad.describe(doc)['entities']
+    loops = entity['props']['boundaries']
+    loops[1][0][0] = 6.
+    raw, _, _, _ = cad.apply(doc, [dict(op='update', id=entity['id'], props={
+        'boundaries': loops, 'scale': 2, 'pattern_angle': 30})])
+    saved = cad.read_dxf(raw)
+    [hatch] = saved.modelspace().query('HATCH')
+    assert [loop.path_type_flags for loop in hatch.paths] == [3, 2]
+    assert hatch.paths.paths[0].vertices[0] == (0., 0., .1)
+    assert hatch.paths.paths[1].vertices[0] == (6., 5., 0.)
+    assert hatch.dxf.pattern_scale == 2 and hatch.dxf.pattern_angle == 30
+    assert not saved.audit().errors
+
+
+def test_angled_annotation_text_strokes_and_dimension_can_be_deleted():
+    doc = ezdxf.new('R2007')
+    raw, _, _, _ = cad.apply(doc, [
+        op('TEXT', insert=[5, 5], text='⌀10', height=4, rotation=35),
+        op('LINE', start=[5, 4], end=[15, 11]),
+        op('DIMENSION', kind='diameter', a=[12, 10], b=[17, 10], position=[22, 18], text='<>'),
+        op('CIRCLE', center=[12, 10], radius=5)])
+    doc = cad.read_dxf(raw)
+    ids = [e.dxf.handle for e in doc.modelspace() if e.dxftype() != 'CIRCLE']
+    raw, _, removed, _ = cad.apply(doc, [dict(op='delete', id=handle) for handle in ids])
+    saved = cad.read_dxf(raw)
+    assert sorted(ids) == removed
+    [remaining] = saved.modelspace()
+    assert remaining.dxftype() == 'CIRCLE' and remaining.dxf.radius == 5
+    assert not saved.audit().errors
+
+
 def test_learning_corrects_thick_and_thin_without_label_in_features(tmp_path):
     image = Image.new('L', (220, 80), 255)
     draw = ImageDraw.Draw(image)
@@ -199,3 +264,36 @@ def test_learning_corrects_thick_and_thin_without_label_in_features(tmp_path):
     groups = [str(n) for n in range(100)]
     assert {learning.split(g) for g in groups} == {'train', 'validation', 'test'}
     assert [learning.dpi_bucket(v) for v in (None, 120, 200, 300)] == ['unknown', '<150', '150–299', '300+']
+
+
+def test_holdout_measures_roles_on_original_geometry(tmp_path):
+    from cad_recovery.cad_editor_store_v1 import digest
+
+    doc = ezdxf.new('R2007')
+    doc.layers.new('GEOMETRY_DRAFT')
+    stable = doc.modelspace().add_line((10, 20), (110, 20), dxfattribs={'layer': 'GEOMETRY_DRAFT'})
+    moved = doc.modelspace().add_line((10, 40), (110, 40), dxfattribs={'layer': 'GEOMETRY_DRAFT'})
+    original = data_of(doc)
+    image = Image.new('L', (140, 100), 255)
+    pen = ImageDraw.Draw(image)
+    for y in (20, 40, 50, 70):
+        pen.line((10, y, 110, y), fill=0, width=3)
+    raster = io.BytesIO()
+    image.save(raster, format='PNG')
+
+    def put(name, data):
+        (tmp_path/name).write_bytes(data)
+        return dict(path=name, size_bytes=len(data), sha256=digest(data))
+
+    raw, _, _, labeled = cad.apply(doc, [
+        dict(op='update', id=stable.dxf.handle, attrs={'layer': 'PART_CV'}),
+        dict(op='update', id=moved.dxf.handle, attrs={'layer': 'CAD_THIN'}, props={'start': [10, 50], 'end': [110, 50]}),
+        dict(op('LINE', start=[10, 70], end=[110, 70]), attrs={'layer': 'CAD_THIN'})])
+    context = dict(dxf_to_source=np.eye(3), original_dxf=put('original.dxf', original),
+                   raster=put('source.png', raster.getvalue()))
+    meta = dict(context=context, reviewed=False, role_touched=labeled)
+    files = SimpleNamespace(path=lambda name: tmp_path/name)
+    train = learning.samples(raw, meta, files, include_new=True)
+    [holdout] = learning.samples(raw, meta, files, include_new=False)
+    assert len(train) == 3
+    assert holdout[1:] == ('PART_CV', 'GEOMETRY_DRAFT')
