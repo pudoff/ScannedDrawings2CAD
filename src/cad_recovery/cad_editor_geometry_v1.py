@@ -122,6 +122,9 @@ def fields(entity):
         result.update(dimension_fields(entity))
         if result:
             result['source'] = dimension_source(entity)
+            if 'text_height' not in result:
+                style = entity.override()
+                result.update(text_height=style.get('dimtxt', 2.5), arrow_size=style.get('dimasz', 2.5))
     elif kind == 'LWPOLYLINE':
         if len(entity) <= VERTEX_LIMIT:
             result.update(vertices=[list(map(float, p)) for p in entity.get_points('xyseb')], closed=entity.closed)
@@ -313,6 +316,35 @@ def hatch_boundaries(value):
     return loops
 
 
+def dimension_text(value, kind):
+    label = text_value(value).replace('\n', ' ')
+    if kind == 'radius':
+        label = re.sub(r'[RР]\s*(?=<>)', '', label, count=1, flags=re.IGNORECASE)
+        return re.sub(r'^\s*(?=\d)', 'R', label)
+    if kind == 'diameter':
+        label = re.sub(r'(?:[⌀Øø∅]|%%c)\s*(?=<>)', '', label, count=1, flags=re.IGNORECASE)
+        return re.sub(r'^\s*(?=\d)', '%%c', label)
+    if kind == 'angular':
+        label = re.sub(r'<>\s*°', '<>', label, count=1)
+        return re.sub(r'^(\s*\d+(?:[.,]\d+)?)\s*$', r'\1°', label)
+    if kind == 'arc_length':
+        return re.sub(r'^[⌒⏜]\s*', '', label, count=1)
+    return label
+
+
+def add_arc_length_mark(entity):
+    block = entity.get_geometry_block()
+    text = next(iter(block.query('MTEXT')), None)
+    if text is None or not text.plain_text().strip():
+        return
+    height = text.dxf.char_height
+    rotation = text.get_rotation()
+    offset = Vec2.from_deg_angle(rotation + 90, height * .6)
+    block.add_arc(Vec2(text.dxf.insert) + offset, height * .42, rotation + 35, rotation + 145,
+                  dxfattribs={'layer': text.dxf.layer, 'color': text.dxf.color,
+                              'lineweight': entity.override().get('dimlwd', -2)})
+
+
 def dimension(model, props, attrs, original=None):
     a, b = point(props['a']), point(props['b'])
     placement = point(props['position'])
@@ -327,13 +359,13 @@ def dimension(model, props, attrs, original=None):
         options['dimstyle'] = original.dxf.dimstyle
     else:
         style.update(dimblk='', dimtsz=0., dimsah=0)
+    if 'text_height' in props:
+        style['dimtxt'] = positive(props['text_height'])
+    if 'arrow_size' in props:
+        style['dimasz'] = positive(props['arrow_size'])
     if geom in ('linear', 'aligned'):
         if 'factor' in props:
             style['dimlfac'] = number(props['factor'])
-        if 'text_height' in props:
-            style['dimtxt'] = positive(props['text_height'])
-        if 'arrow_size' in props:
-            style['dimasz'] = positive(props['arrow_size'])
         angle = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0])) if geom == 'aligned' else number(props.get('angle', 0))
         dim = model.add_linear_dim(base=placement, p1=a, p2=b, angle=angle, override=style, dxfattribs=attrs, **options)
         if geom == 'aligned':
@@ -352,6 +384,7 @@ def dimension(model, props, attrs, original=None):
             raise ValueError('Лучи размера должны иметь разные направления.')
         if geom == 'arc_length':
             c = xy(Vec3(a) + v.normalize(span))
+            style['dimarcsym'] = 1
         factory = model.add_arc_dim_3p if geom == 'arc_length' else model.add_angular_dim_3p
         dim = factory(base=placement, center=a, p1=b, p2=c, override=style, dxfattribs=attrs, **options)
     elif geom in ('ordinate_x', 'ordinate_y'):
@@ -364,8 +397,12 @@ def dimension(model, props, attrs, original=None):
                       override=style, dxfattribs=attrs, **options)
     else:
         raise ValueError('Неизвестный вид размера.')
-    dim.dimension.dxf.text = text_value(props.get('text', '<>')).replace('\n', ' ')
+    dim.dimension.dxf.text = dimension_text(props.get('text', '<>'), geom)
     dim.render()
+    if geom == 'arc_length':
+        # ezdxf omits DIMARCSYM=1 from the rendered block. Keep the native style
+        # for CAD regeneration and draw the mark in the cached representation.
+        add_arc_length_mark(dim.dimension)
     return dim.dimension
 
 

@@ -101,7 +101,7 @@ function polyline(p) {
 function dimension(p) {
   const {a, b, c, position} = p;
   const height = p.text_height ?? Math.min(14, Math.max(.5, dist(a, b) * .08));
-  let value, at, lines, arrows = [], rotation = 0;
+  let value, at, lines, arrows = [], rotation = 0, text = p.text || '<>';
   const arrow = (tip, back) => {
     const size = Math.min(p.arrow_size ?? height*.75, dist(tip, back)*.45);
     if (!size) return null;
@@ -113,6 +113,8 @@ function dimension(p) {
   if (p.kind === 'radius' || p.kind === 'diameter') {
     const dia = p.kind === 'diameter';
     value = (dia ? '⌀' : 'R') + Number((dist(a, b) * (dia ? 2 : 1)).toFixed(2));
+    text = text.replace(dia ? /(?:[⌀Øø∅]|%%c)\s*(?=<>)/i : /[RР]\s*(?=<>)/i, '')
+      .replace(/^\s*(?=\d)/, dia ? '⌀' : 'R').replace(/%%c/ig, '⌀');
     const start = dia ? sub(mul(a, 2), b) : a;
     lines = [{points: [start, b, position]}];
     arrows = [arrow(b, start), dia && arrow(start, b)];
@@ -123,7 +125,13 @@ function dimension(p) {
     lines = [{points}, {points: [b, points[0]]}, {points: [c, points.at(-1)]}];
     arrows = [arrow(points[0], points[2]), arrow(points.at(-1), points.at(-3))];
     at = add(a, mul(polar(start + sweep/2), radius + height * .5));
-    value = p.kind === 'arc_length' ? String(Number((dist(a, b) * sweep).toFixed(2))) : degrees(sweep).toFixed(1) + '°';
+    if (p.kind === 'arc_length') {
+      value = String(Number((dist(a, b) * sweep).toFixed(2)));
+      text = text.replace(/^[⌒⏜]\s*/, '');
+    } else {
+      value = Number(degrees(sweep).toFixed(2)) + '°';
+      text = text.replace(/<>\s*°/, '<>').replace(/^(\s*\d+(?:[.,]\d+)?)\s*$/, '$1°');
+    }
   } else if (p.kind === 'ordinate_x' || p.kind === 'ordinate_y') {
     at = position;
     lines = [{points: [b, position]}];
@@ -141,8 +149,12 @@ function dimension(p) {
     lines = [{points: [a, x, y, b]}];
     arrows = [arrow(x, y), arrow(y, x)];
   }
-  return [...lines, ...arrows.filter(Boolean), {text: p.text && p.text !== '<>' ? p.text.replace('<>', value) : value,
-    at, height, angle: rotation, width: 0}];
+  text = text.replace('<>', value);
+  if (p.kind === 'arc_length' && text.trim()) {
+    const center = add(at, [text.length * height * .28, height * 1.08]);
+    lines.push({points: ellipse(center, [height * .42, 0], 1, radians(35), radians(110))});
+  }
+  return [...lines, ...arrows.filter(Boolean), {text, at, height, angle: rotation, width: 0}];
 }
 
 export function preview(entity) {

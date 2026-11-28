@@ -10,9 +10,9 @@
       <button type="button" data-cad-tool="move" aria-pressed="false" title="Перемещение (M)">Переместить</button>
       <label class="cad-tool-menu">Геометрия <select id="cad-geometry" aria-label="Создать геометрию"></select></label>
       <label class="cad-tool-menu">Размер <select id="cad-dimension" aria-label="Создать размер"></select></label>
-      <div class="cad-actions">
-        <button type="button" id="cad-undo" title="Отменить (Ctrl+Z)">↶ <span>Отменить</span></button>
-        <button type="button" id="cad-redo" title="Повторить (Ctrl+Y)">↷ <span>Повторить</span></button>
+      <div class="cad-actions" role="group" aria-label="История правок">
+        <button type="button" id="cad-undo" title="Отменить действие (Ctrl+Z)" aria-label="Отменить действие">↶ <span>Отменить</span></button>
+        <button type="button" id="cad-redo" title="Повторить действие (Ctrl+Y или Ctrl+Shift+Z)" aria-label="Повторить действие">↷ <span>Повторить</span></button>
       </div>
     </div>
     <div class="cad-workarea">

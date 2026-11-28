@@ -106,6 +106,45 @@ def test_linear_dimension_keeps_two_arrows_and_updates_automatic_value():
             raw, _, _, _ = cad.apply(doc, [dict(op='update', id=handle, props={'b': [40, 10]})])
 
 
+def test_angular_dimension_edits_text_and_arrow_size_as_one_object():
+    props = dict(kind='angular', a=[0, 0], b=[100, 0], c=[50, 86.6025403784], position=[160, 70],
+                 text='<>', text_height=16, arrow_size=14)
+    raw, [handle], _, _ = cad.apply(ezdxf.new('R2007', setup=True), [op('DIMENSION', **props)])
+    raw, _, _, _ = cad.apply(cad.read_dxf(raw), [
+        dict(op='update', id=handle, props={'text_height': 20, 'arrow_size': 18})])
+    drawing = cad.read_dxf(raw)
+    [dimension] = drawing.modelspace().query('DIMENSION')
+    [entity] = cad.describe(drawing)['entities']
+    assert dimension.get_measurement() == pytest.approx(60)
+    assert entity['props']['arrow_size'] == 18
+    assert sum(bool(path.get('fill')) for path in entity['paths']) == 2
+    assert any(path.get('height') == 20 and path.get('text') == '60°' for path in entity['paths'])
+
+
+@pytest.mark.parametrize(('kind', 'label', 'expected'), [
+    ('radius', 'R<>', 'R20'),
+    ('radius', '20', 'R20'),
+    ('diameter', '⌀<> H7', 'Ø40 H7'),
+    ('diameter', '40 H7', 'Ø40 H7'),
+    ('angular', '<>°', '60°'),
+    ('angular', '60', '60°'),
+    ('arc_length', '⌒<>', '20.94'),
+])
+def test_dimension_sign_is_preserved_in_native_dxf(kind, label, expected):
+    props = dict(kind=kind, a=[0, 0], b=[20, 0], c=[10, 17.3205080757],
+                 position=[60, 40], text=label)
+    raw, _, _, _ = cad.apply(ezdxf.new('R2007', setup=True), [op('DIMENSION', **props)])
+    drawing = cad.read_dxf(raw)
+    [dimension] = drawing.modelspace()
+    [entity] = cad.describe(drawing)['entities']
+    assert any(path.get('text') == expected for path in entity['paths'])
+    if kind == 'arc_length':
+        assert dimension.override().get('dimarcsym') == 1
+        label_arc = min(dimension.get_geometry_block().query('ARC'), key=lambda arc: arc.dxf.radius)
+        assert label_arc.dxf.radius == pytest.approx(entity['props']['text_height'] * .42)
+    assert not drawing.audit().errors
+
+
 def test_text_leader_is_one_editable_native_entity():
     props = dict(vertices=[[5, 7], [18, 17]], insert=[27, 18], char_height=4,
                  rotation=15, text='Отверстие\nМ12')

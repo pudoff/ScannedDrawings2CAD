@@ -1,10 +1,97 @@
 ﻿const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
+async function checkStar(page, base, path, errors) {
+  const drawing = await (await page.request.get(base + path)).json();
+  const types = [...new Set(drawing.entities.map(e => e.type))].sort();
+  assert.deepEqual(types, ['ARC', 'DIMENSION', 'LINE', 'LWPOLYLINE', 'SOLID', 'TEXT']);
+  assert(drawing.entities.every(e => Object.keys(e.props).length && e.paths.length));
+  await page.locator('#cad-objects summary').click();
+
+  const select = async id => {
+    await page.locator('#cad-object-search').fill(id);
+    await page.locator('#cad-object-list').getByRole('button', {
+      name: new RegExp(' · ' + id + '(?: · |$)'),
+    }).click();
+  };
+  const fieldByType = {ARC: 'radius', DIMENSION: 'b-x', LINE: 'end-x',
+    LWPOLYLINE: 'vertices', SOLID: 'vertices', TEXT: 'text'};
+  for (const type of types) {
+    const entity = drawing.entities.find(e => e.type === type && !drawing.layers[e.layer].off &&
+      (type !== 'SOLID' || e.layer === 'UNRESOLVED_INK'));
+    await select(entity.id);
+    const input = page.locator('#cad-prop-' + fieldByType[type]);
+    const original = await input.inputValue();
+    const edited = ['SOLID', 'LWPOLYLINE'].includes(type)
+      ? original.replace(/^[-+\d.e]+/i, value => String(Number((Number(value) + 0.5).toFixed(10))))
+      : type === 'TEXT' ? original + ' проверка' : String(Number((Number(original) + 2).toFixed(10)));
+    await input.fill(edited);
+    await page.locator('#cad-apply').click();
+    assert.equal(await input.inputValue(), edited);
+    await page.locator('#cad-undo').click();
+    assert.equal(await input.inputValue(), original);
+    await page.locator('#cad-redo').click();
+    assert.equal(await input.inputValue(), edited);
+    await page.locator('#cad-canvas').focus();
+    await page.keyboard.press('Control+z');
+    assert.equal(await input.inputValue(), original);
+  }
+  for (const [id, layer] of [['1CB', 'PART_CV'], ['3AB', 'TITLE_GRID_CV']]) {
+    const contour = drawing.entities.find(e => e.type === 'LINE' && e.id === id && e.layer === layer);
+    assert(contour, layer);
+    await select(contour.id);
+    const selector = page.locator('#cad-layer');
+    assert.equal(await selector.inputValue(), layer);
+    const end = page.locator('#cad-prop-end-y');
+    const prior = await end.inputValue();
+    const adjusted = String(Number((Number(prior) + 2).toFixed(10)));
+    await end.fill(adjusted);
+    await selector.selectOption('CAD_THIN');
+    await page.locator('#cad-apply').click();
+    assert.equal(await end.inputValue(), adjusted);
+    assert.equal(await selector.inputValue(), 'CAD_THIN');
+    await page.locator('#cad-undo').click();
+    assert.equal(await end.inputValue(), prior);
+    assert.equal(await selector.inputValue(), layer);
+  }
+  const dimension = drawing.entities.find(e => e.type === 'DIMENSION' && e.props.kind === 'linear' &&
+    e.paths.some(p => p.text === '20'));
+  assert(dimension.paths.filter(p => p.fill).length === 2 && dimension.paths.some(p => p.text === '20'));
+  await select(dimension.id);
+  await page.locator('#cad-delete').click();
+  assert.equal(await page.locator('#cad-redo').isDisabled(), true);
+  await page.locator('#cad-object-list button').getByText('Размер', {exact: false}).waitFor({state: 'hidden'});
+  await page.locator('#cad-undo').click();
+  await page.locator('#cad-canvas').focus();
+  await page.keyboard.press('Control+Shift+Z');
+  await page.locator('#cad-object-list button').getByText('Размер', {exact: false}).waitFor({state: 'hidden'});
+  await page.locator('#cad-undo').click();
+  assert.match(await page.locator('#cad-measurement').textContent(), /20$/);
+  const angles = drawing.entities.filter(e => e.type === 'DIMENSION' && e.props.kind === 'angular');
+  assert.equal(angles.length, 2);
+  for (const angle of angles) {
+    assert.equal(angle.paths.filter(p => p.fill).length, 2);
+    assert(angle.paths.some(p => /^60(?:\.0+)?°$/.test(p.text)));
+    await select(angle.id);
+    assert.match(await page.locator('#cad-measurement').textContent(), /60(?:\.0+)?°$/);
+    const offset = page.locator('#cad-prop-position-x');
+    const prior = await offset.inputValue();
+    const edited = String(Number((Number(prior) + 2).toFixed(10)));
+    await offset.fill(edited);
+    await page.locator('#cad-apply').click();
+    assert.equal(await offset.inputValue(), edited);
+    await page.locator('#cad-undo').click();
+    assert.equal(await offset.inputValue(), prior);
+  }
+  if (process.env.CAD_TEST_SCREENSHOT) await page.screenshot({path: process.env.CAD_TEST_SCREENSHOT});
+  assert.deepEqual(errors, []);
+  console.log(`PASS: Star, all six DXF types, contour and thin lines, 20 and ${angles.length} angular dimensions, undo/redo.`);
+}
+
 async function main() {
   const [base, jobOrUpload, input] = process.argv.slice(2);
   assert(base && jobOrUpload && (jobOrUpload !== '--upload' || input),
-    'Usage: node tests/cad_editor_browser.cjs BASE_URL JOB_ID | BASE_URL --upload SMOKE_PNG');
+    'Usage: node tests/cad_editor_browser.cjs BASE_URL JOB_ID | BASE_URL --upload SMOKE_PNG | BASE_URL JOB_ID --star');
   const browser = await chromium.launch({headless: true,
     executablePath: process.env.CAD_TEST_CHROME || undefined});
   try {
@@ -31,6 +118,7 @@ async function main() {
     }
     const path = '/v1/jobs/' + job + '/versions/1/pages/0/cad-editor';
     await open();
+    if (input === '--star') return await checkStar(page, base, path, errors);
     const commands = await page.evaluate(async () => {
       const {annotationFromSelection, curveHandles, frameFromSelection, fromPoints, joinLines, splitEntity, withHandle} =
         await import('/demo/assets/cad-editor-shapes.js');

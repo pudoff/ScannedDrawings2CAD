@@ -276,9 +276,10 @@ export function createCadEditor({request, current}) {
     const changes = items.map(next => {
       const id = 'new-' + ++localId;
       const entity = {...next, id};
-      if (['linear', 'aligned'].includes(entity.props.kind)) {
+      if (entity.props.kind) {
+        const factor = ['linear', 'aligned'].includes(entity.props.kind) ? {factor: 1} : {};
         const height = Math.min(14, Math.max(.5, dist(entity.props.a, entity.props.b)*.08));
-        entity.props = {factor: 1, text_height: height, arrow_size: height*.8, ...entity.props};
+        entity.props = {...factor, text_height: height, arrow_size: height*.8, ...entity.props};
       }
       return [id, {...entity, paths: preview(entity)}];
     });
