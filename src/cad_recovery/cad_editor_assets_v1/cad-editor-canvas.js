@@ -5,6 +5,7 @@ export function createCanvas(canvas, controls) {
   let scene, frame, image, mapping, drag = null, hover = null;
   let width = 0, height = 0, ratio = 1, scale = 1, x = 0, y = 0, scheduled = false;
   let drawn = [], snapIndex = new Map(), indexed = null;
+  document.fonts.load('12px "CAD Annotation"').then(paint, () => {});
   const hasPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
   const toScreen = p => [p[0] * scale + x, -p[1] * scale + y];
   const toWorld = p => [(p[0] - x) / scale, (y - p[1]) / scale];
@@ -118,7 +119,7 @@ export function createCanvas(canvas, controls) {
       ctx.translate(...p);
       ctx.rotate(angle);
       ctx.fillStyle = stroke;
-      ctx.font = size + 'px Arial, sans-serif';
+      ctx.font = size + 'px "CAD Annotation", Arial, sans-serif';
       ctx.textBaseline = path.top ? 'top' : 'alphabetic';
       const lines = path.text.split('\n');
       const widest = Math.max(1, ...lines.map(line => ctx.measureText(line).width));
@@ -180,7 +181,8 @@ export function createCanvas(canvas, controls) {
     const color = selected ? '#0069cb' : entity.type === 'SOLID' ? '#536477' : '#192b41';
     const style = entity.linetype === 'BYLAYER' ? layer?.linetype : entity.linetype;
     const pattern = scene.linetypes[style]?.pattern || [];
-    const dash = pattern.length > 1 ? pattern.map(v => Math.min(200, Math.max(1, Math.abs(v) * scale))) : [];
+    const dashScale = scale * (scene.linetypeScale ?? 1) * (entity.linetype_scale ?? 1);
+    const dash = pattern.length > 1 ? pattern.map(v => Math.min(200, Math.max(1, Math.abs(v) * dashScale))) : [];
     for (const path of entity.paths) {
       const result = drawPath(path, entity, selected, color, selected ? 2.1 : Math.max(.85, weight/23), dash);
       if (result && buffer) buffer.push({...result, id: entity.id, residual: entity.type === 'SOLID'});

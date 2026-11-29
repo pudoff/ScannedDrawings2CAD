@@ -316,10 +316,12 @@ def transform_html(body, markup):
 def install_web(web):
     sources = check_assets()
     markup = sources.pop('cad-editor.html')
+    sources[geometry.TEXT_FONT] = (ASSETS / geometry.TEXT_FONT).read_bytes()
+    media_types = {'.css': 'text/css', '.js': 'text/javascript', '.ttf': 'font/ttf'}
     for file, body in sources.items():
         def endpoint(file, body):
             def asset():
-                return Response(body, media_type='text/css' if file.endswith('.css') else 'text/javascript', headers=NO_CACHE)
+                return Response(body, media_type=media_types[Path(file).suffix], headers=NO_CACHE)
             return asset
         web.router.routes.insert(0, APIRoute('/demo/assets/'+file, endpoint(file, body), methods=['GET']))
 

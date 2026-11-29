@@ -4,7 +4,7 @@ import {add, annotationFromSelection, dimensionAnchors, dimensionTools, dist, fo
   splitEntity, tools, translated, withHandle} from './cad-editor-shapes.js';
 
 const $ = id => document.getElementById(id);
-const styleKeys = ['layer', 'linetype', 'lineweight'];
+const styleKeys = ['layer', 'linetype', 'lineweight', 'linetype_scale'];
 const later = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
 const subset = (obj, keys) => Object.fromEntries(keys.map(key => [key, obj[key]]));
 const typesToCopy = new Set([...Object.keys(geometryTools), 'DIMENSION', 'ARC_DIMENSION']);
@@ -79,7 +79,8 @@ export function createCadEditor({request, current}) {
       : (command ? command[0] + ' · ' + nextPoint + (command[2] ? ' ' + (points.length + 1) : '') : hints[tool]);
     $('cad-point-form').hidden = !drawing || !command || !!shape;
     $('cad-finish-shape').hidden = !command?.[2] || !!shape || points.length < command[2];
-    view.update(drawing ? {entities, selected, layers: drawing.layers, linetypes: drawing.linetypes, tool, points,
+    view.update(drawing ? {entities, selected, layers: drawing.layers, linetypes: drawing.linetypes,
+      linetypeScale: drawing.linetype_scale, tool, points,
       hidden: $('cad-hidden').checked, layer: $('cad-layer-filter').value, source: $('cad-source').checked,
       opacity: Number($('cad-opacity').value)/100, snap: $('cad-snap').checked, ortho: $('cad-ortho').checked,
       hand, busy, draft: !!shape} : null);
@@ -277,7 +278,7 @@ export function createCadEditor({request, current}) {
       const id = 'new-' + ++localId;
       const entity = {...next, id};
       if (entity.props.kind) {
-        const factor = ['linear', 'aligned'].includes(entity.props.kind) ? {factor: 1} : {};
+        const factor = ['linear', 'aligned', 'radius', 'diameter'].includes(entity.props.kind) ? {factor: 1} : {};
         const height = Math.min(14, Math.max(.5, dist(entity.props.a, entity.props.b)*.08));
         entity.props = {...factor, text_height: height, arrow_size: height*.8, ...entity.props};
       }
@@ -337,6 +338,10 @@ export function createCadEditor({request, current}) {
       if (!shape && rows.some(row => row[key] !== chosen[key])) select.add(new Option('Разные значения', '__mixed__'), 0);
       select.value = select.querySelector('option[value="__mixed__"]') ? '__mixed__' : String(chosen[key]);
     }
+    const scale = $('cad-linetype-scale');
+    const linetypeScale = chosen.linetype_scale ?? 1;
+    scale.value = rows.some(row => (row.linetype_scale ?? 1) !== linetypeScale) ? '' : linetypeScale;
+    scale.placeholder = scale.value ? '' : 'Разные значения';
     $('cad-fields').replaceChildren();
     if (!shape && rows.length !== 1) return;
     for (const [key, value] of Object.entries(chosen.props)) {
@@ -453,6 +458,14 @@ export function createCadEditor({request, current}) {
     const attrs = {layer, linetype: $('cad-linetype').value, lineweight: $('cad-weight').value};
     for (const key of styleKeys) if (attrs[key] === '__mixed__') delete attrs[key];
     if (attrs.lineweight !== undefined) attrs.lineweight = Number(attrs.lineweight);
+    const scale = $('cad-linetype-scale');
+    if (scale.value) {
+      if (!Number.isFinite(scale.valueAsNumber) || scale.valueAsNumber <= 0) {
+        message('Масштаб штрихов должен быть больше нуля.', true);
+        return false;
+      }
+      attrs.linetype_scale = scale.valueAsNumber;
+    }
     if (chosenLayer === '__new__') {
       if (!layer || /[<>/\\":;?*|=]/.test(layer)) {
         message('Введите допустимое имя слоя.', true);
@@ -479,7 +492,8 @@ export function createCadEditor({request, current}) {
       const props = {...row.props, ...input};
       if (props.source && ['a', 'b', 'c'].some(key => later(row.props[key], props[key]))) props.source = null;
       const geometryChanged = later(props, row.props);
-      const styled = Object.entries(attrs).some(([key, value]) => value !== row[key]);
+      const styled = Object.entries(attrs).some(([key, value]) =>
+        value !== (key === 'linetype_scale' ? row[key] ?? 1 : row[key]));
       if (!geometryChanged && !styled) return [row.id, row];
       const next = {...row, ...attrs, props};
       if (geometryChanged) next.paths = preview(next);

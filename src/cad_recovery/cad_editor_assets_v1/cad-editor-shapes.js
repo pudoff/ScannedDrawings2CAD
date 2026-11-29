@@ -112,7 +112,7 @@ function dimension(p) {
   };
   if (p.kind === 'radius' || p.kind === 'diameter') {
     const dia = p.kind === 'diameter';
-    value = (dia ? '⌀' : 'R') + Number((dist(a, b) * (dia ? 2 : 1)).toFixed(2));
+    value = (dia ? '⌀' : 'R') + Number((dist(a, b) * (dia ? 2 : 1) * (p.factor ?? 1)).toFixed(2));
     text = text.replace(dia ? /(?:[⌀Øø∅]|%%c)\s*(?=<>)/i : /[RР]\s*(?=<>)/i, '')
       .replace(/^\s*(?=\d)/, dia ? '⌀' : 'R').replace(/%%c/ig, '⌀');
     const start = dia ? sub(mul(a, 2), b) : a;

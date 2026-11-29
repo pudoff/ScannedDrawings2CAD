@@ -60,9 +60,24 @@ NUMBER_FIELDS = {
 }
 CREATE = {'LINE', 'CIRCLE', 'ARC', 'ELLIPSE', 'POINT', 'LWPOLYLINE', 'TEXT', 'MTEXT',
           'SOLID', 'LEADER', 'MULTILEADER', 'DIMENSION', 'HATCH', 'SPLINE'}
-COMMON = {'layer', 'linetype', 'lineweight'}
+DISPLAY_ATTRS = {'layer', 'linetype', 'lineweight'}
+COMMON = DISPLAY_ATTRS | {'linetype_scale'}
 DIMENSIONS = {'DIMENSION', 'ARC_DIMENSION'}
 DIM_SOURCE_APPID = 'CAD_EDITOR_DIM_SOURCE'
+TEXT_FONT = 'DejaVuSans.ttf'
+TEXT_STYLE = 'CAD_EDITOR_UNICODE'
+
+
+def annotation_style(doc):
+    if TEXT_STYLE not in doc.styles:
+        doc.styles.new(TEXT_STYLE, dxfattribs={'font': TEXT_FONT})
+    return TEXT_STYLE
+
+
+def supported_text_style(doc, name):
+    if name in doc.styles and doc.styles.get(name).dxf.font.lower() not in ('', 'txt', 'txt.shx'):
+        return name
+    return annotation_style(doc)
 
 
 def read_dxf(data):
@@ -97,7 +112,7 @@ def dimension_fields(entity):
     if entity.dimtype in (3, 4):
         return dict(kind='radius' if entity.dimtype == 4 else 'diameter', a=xy(d.defpoint if entity.dimtype == 4
                     else (d.defpoint + d.defpoint4) / 2), b=xy(d.defpoint4 if entity.dimtype == 4 else d.defpoint),
-                    position=xy(d.text_midpoint), text=d.text)
+                    position=xy(d.text_midpoint), text=d.text, factor=entity.override().get('dimlfac', 1.))
     if entity.dimtype in (5, 8):
         return dict(kind='arc_length' if entity.dxftype() == 'ARC_DIMENSION' else 'angular',
                     a=xy(d.defpoint4), b=xy(d.defpoint2), c=xy(d.defpoint3),
@@ -216,8 +231,11 @@ def describe(doc):
         if vertices > 500000:
             raise OverflowError('Превышен предел точек предпросмотра.')
         entities.append(dict(id=d.handle, type=entity.dxftype(), layer=d.layer, linetype=d.linetype.upper(),
+                             linetype_scale=d.ltscale if math.isfinite(d.ltscale) and d.ltscale > 0 else 1.,
                              lineweight=d.lineweight, props=props, paths=draw))
-    return dict(entities=entities, layers=layers, linetypes=line_types, lineweights=LINEWEIGHTS, units=doc.units)
+    scale = doc.header.get('$LTSCALE', 1.)
+    return dict(entities=entities, layers=layers, linetypes=line_types, lineweights=LINEWEIGHTS, units=doc.units,
+                linetype_scale=scale if math.isfinite(scale) and scale > 0 else 1.)
 
 
 def number(value):
@@ -279,7 +297,10 @@ def common(doc, attrs):
     weight = attrs.get('lineweight', -1)
     if type(weight) is not int or weight not in LINEWEIGHTS:
         raise ValueError('Неверная толщина линии.')
-    return {k: v for k, v in dict(layer=layer, linetype=linetype, lineweight=weight).items() if k in attrs}
+    result = {k: v for k, v in dict(layer=layer, linetype=linetype, lineweight=weight).items() if k in attrs}
+    if 'linetype_scale' in attrs:
+        result['ltscale'] = positive(attrs['linetype_scale'])
+    return result
 
 
 def polyline_vertices(value):
@@ -358,14 +379,14 @@ def dimension(model, props, attrs, original=None):
         style.update(original.override().dimstyle_attribs)
         options['dimstyle'] = original.dxf.dimstyle
     else:
-        style.update(dimblk='', dimtsz=0., dimsah=0)
+        style.update(dimblk='', dimtsz=0., dimsah=0, dimtxsty=annotation_style(model.doc))
     if 'text_height' in props:
         style['dimtxt'] = positive(props['text_height'])
     if 'arrow_size' in props:
         style['dimasz'] = positive(props['arrow_size'])
+    if geom in ('linear', 'aligned', 'radius', 'diameter') and 'factor' in props:
+        style['dimlfac'] = number(props['factor'])
     if geom in ('linear', 'aligned'):
-        if 'factor' in props:
-            style['dimlfac'] = number(props['factor'])
         angle = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0])) if geom == 'aligned' else number(props.get('angle', 0))
         dim = model.add_linear_dim(base=placement, p1=a, p2=b, angle=angle, override=style, dxfattribs=attrs, **options)
         if geom == 'aligned':
@@ -398,7 +419,18 @@ def dimension(model, props, attrs, original=None):
     else:
         raise ValueError('Неизвестный вид размера.')
     dim.dimension.dxf.text = dimension_text(props.get('text', '<>'), geom)
-    dim.render()
+    if dim.get('dimrnd') == 0:
+        # DXF uses zero to disable rounding. The ezdxf renderer rounds it to an integer.
+        dim['dimrnd'] = None
+        renderer = dim.get_renderer()
+        dim['dimrnd'] = 0.
+        block = model.doc.blocks.new_anonymous_block(type_char='D')
+        dim.dimension.dxf.geometry = block.name
+        renderer.render(block)
+        renderer.finalize()
+        dim.commit()
+    else:
+        dim.render()
     if geom == 'arc_length':
         # ezdxf omits DIMARCSYM=1 from the rendered block. Keep the native style
         # for CAD regeneration and draw the mark in the cached representation.
@@ -425,7 +457,7 @@ def measured_anchors(props, source):
 
 
 def display_attributes(entity):
-    return {key: entity.dxf.get(key, entity.dxf.get_default(key)) for key in COMMON | {'color', 'ltscale'}}
+    return {key: entity.dxf.get(key, entity.dxf.get_default(key)) for key in DISPLAY_ATTRS | {'color', 'ltscale'}}
 
 
 def update_dimension_sources(model, pending, client_handles, touched, removed):
@@ -475,12 +507,17 @@ def multileader(model, props, attrs, original=None):
     if not text.strip():
         raise ValueError('Введите надпись выноски.')
     style = 'Standard'
+    text_style = None
     if original is not None:
         record = model.doc.entitydb.get(original.dxf.style_handle)
         if record is not None:
             style = record.dxf.name
+        record = model.doc.entitydb.get(original.context.mtext.style_handle) if original.context.mtext else None
+        if record is not None and record.dxftype() == 'STYLE':
+            text_style = record.dxf.name
     leader = model.add_multileader_mtext(style=style, dxfattribs=attrs)
-    leader.set_content(text, char_height=height)
+    leader.set_content(text, char_height=height,
+                       style=supported_text_style(model.doc, text_style or 'Standard'))
     leader.set_arrow_properties(size=height*.65)
     leader.set_connection_properties(landing_gap=height*.35, dogleg_length=height)
     side = ConnectionSide.left if (insertion-vertices[-1]).rotate_deg(-rotation).x >= 0 else ConnectionSide.right
@@ -510,6 +547,8 @@ def set_geometry(entity, props):
             else:
                 setattr(d, key, value)
     if 'text' in props:
+        if kind in ('TEXT', 'MTEXT'):
+            d.style = supported_text_style(entity.doc, d.style)
         if kind == 'MTEXT':
             entity.text = mtext(props['text'])
         else:

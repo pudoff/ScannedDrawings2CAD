@@ -1,7 +1,9 @@
 import io
+from pathlib import Path
 from types import SimpleNamespace
 
 import ezdxf
+from fontTools.ttLib import TTFont
 import numpy as np
 from PIL import Image, ImageDraw
 import pytest
@@ -18,6 +20,56 @@ def data_of(doc):
     stream = io.StringIO()
     doc.write(stream)
     return stream.getvalue().encode()
+
+
+def test_annotation_font_and_linetype_scale_survive_export():
+    doc = ezdxf.new('R2010')
+    doc.header['$LTSCALE'] = 2.
+    doc.modelspace().add_line((0, 0), (40, 0), dxfattribs={'ltscale': .5})
+    label = 'Деталь №1 ⌀58 ±2°'
+    raw, _, _, _ = cad.apply(doc, [
+        op('TEXT', insert=[0, 10], height=3, text=label),
+        op('MTEXT', insert=[0, 20], char_height=3, text=label),
+        op('MULTILEADER', vertices=[[5, 5], [15, 20]], insert=[25, 20], char_height=3, text=label),
+        op('DIMENSION', kind='linear', a=[0, 0], b=[40, 0], position=[20, -10], text='Деталь <>'),
+    ])
+    exported = cad.read_dxf(raw)
+    drawing = cad.describe(exported)
+    assert drawing['linetype_scale'] == 2.
+    assert drawing['entities'][0]['linetype_scale'] == .5
+    for entity in drawing['entities'][1:4]:
+        assert entity['props']['text'] == label
+    space = exported.modelspace()
+    for entity in space.query('TEXT MTEXT'):
+        assert exported.styles.get(entity.dxf.style).dxf.font == cad.TEXT_FONT
+    leader, = space.query('MULTILEADER')
+    assert exported.entitydb[leader.context.mtext.style_handle].dxf.font == cad.TEXT_FONT
+    dimension, = space.query('DIMENSION')
+    assert dimension.override()['dimtxsty'] == cad.TEXT_STYLE
+    font_path = Path(cad.__file__).with_name('cad_editor_assets_v1') / cad.TEXT_FONT
+    with TTFont(font_path) as font:
+        assert set(map(ord, label)) <= font.getBestCmap().keys()
+    line, = space.query('LINE')
+    raw, _, _, _ = cad.apply(exported, [
+        dict(op='update', id=line.dxf.handle, attrs={'linetype_scale': 20}),
+    ])
+    assert cad.read_dxf(raw).modelspace().query('LINE')[0].dxf.ltscale == 20
+
+
+@pytest.mark.parametrize(('kind', 'expected'), [('radius', 'R0.55'), ('diameter', 'Ø1.1')])
+def test_radial_measurement_uses_calibrated_scale(kind, expected):
+    raw, _, _, _ = cad.apply(ezdxf.new('R2010'), [
+        op('DIMENSION', kind=kind, a=[0, 0], b=[10, 0], position=[22, 12], text='<>', factor=.055),
+    ])
+    reopened = cad.read_dxf(raw)
+    [dimension] = reopened.modelspace().query('DIMENSION')
+    reopened.dimstyles.get(dimension.dxf.dimstyle).dxf.dimrnd = 0.
+    raw, _, _, _ = cad.apply(reopened, [
+        dict(op='update', id=dimension.dxf.handle, props={'position': [25, 13]}),
+    ])
+    [entity] = cad.describe(cad.read_dxf(raw))['entities']
+    assert entity['props']['factor'] == .055
+    assert [path['text'] for path in entity['paths'] if 'text' in path] == [expected]
 
 
 @pytest.mark.parametrize(('kind', 'props'), [

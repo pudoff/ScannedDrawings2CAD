@@ -102,3 +102,7 @@
   .cad-header, .cad-footer, .cad-bar, .cad-command { padding: 5px 8px; }
   .cad-actions span { display: none; }
 }
+@font-face {
+  font-family: "CAD Annotation";
+  src: url("./DejaVuSans.ttf") format("truetype");
+}
