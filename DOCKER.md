@@ -31,18 +31,22 @@ docker compose ps -a
 docker compose logs --tail 100 db setup web worker corrections tables trainer
 ```
 
-Для проверки в отдельном Compose-проекте выполните по порядку:
+Для проверки поднимите отдельный Compose-проект. В Bash используйте команды ниже. В PowerShell первой строкой выполните `$env:CAD_HTTP_PORT = '18095'`.
 
 ```bash
-docker compose run --rm --no-deps web check
-docker compose exec -T web python /app/docker/smoke_test.py
-docker compose exec -T web python /app/docker/smoke_edits.py
-docker compose exec -T web python /app/docker/smoke_cad_editor.py
+export CAD_HTTP_PORT=18095
+docker compose -p cad-smoke up --build -d --wait --wait-timeout 300
+docker compose -p cad-smoke run --rm --no-deps web check
+docker compose -p cad-smoke exec -T web python /app/docker/smoke_test.py
+docker compose -p cad-smoke exec -T web python /app/docker/smoke_edits.py
+docker compose -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
 ```
 
 Тест создаёт синтетический чертёж с кириллицей, отправляет его через API в профиль по умолчанию, ждёт публикации, скачивает DXF, проверяет SHA и открывает его через ezdxf. Результат записывается в `/app/artifacts/profile-service-v1/docker-smoke-result.json`. Тестовый документ остаётся в списке документов.
 
 `smoke_edits.py` затем проверяет подготовку и публикацию размеченной области и правки названия через очереди `tables` и `corrections`, создавая новые версии тестового документа. Перед повторным запуском этого теста создайте новый тестовый документ командой `smoke_test.py`. В текущем Web V31 табличный редактор не принимает версии с `_manual_correction`: сначала выполняйте табличные правки, затем ручные правки метаданных. Это ограничение проверки исходного профиля приложения, независимо от Docker.
+
+`smoke_cad_editor.py` проверяет сохранение ревизии, повтор запроса, конфликт ревизий, ZIP со шрифтом, отдельный DXF для Windows и выгрузку обучающей пары. Интерфейс проверочного стека доступен на [127.0.0.1:18095](http://127.0.0.1:18095). Остановить его можно командой `docker compose -p cad-smoke down`.
 
 Для Docker Desktop выделите не менее 6 ГБ RAM. Каждый worker ограничен 4 ГБ; одновременная обработка документов и правок требует больше общей памяти.
 
