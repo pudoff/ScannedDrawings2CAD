@@ -56,6 +56,38 @@ def test_annotation_font_and_linetype_scale_survive_export():
     assert cad.read_dxf(raw).modelspace().query('LINE')[0].dxf.ltscale == 20
 
 
+def test_download_font_variants_preserve_native_annotations():
+    doc = ezdxf.new('R2010')
+    doc.styles.new('native-service', dxfattribs={'font': 'cambria.ttc'})
+    doc.styles.new('inclined', dxfattribs={'font': cad.OBLIQUE_TEXT_FONT})
+    doc.styles.new('custom', dxfattribs={'font': 'project.shx'})
+    model = doc.modelspace()
+    label = 'Деталь №1 ⌀58 ±2°'
+    text = model.add_text(label, dxfattribs={'style': 'inclined'})
+    custom = model.add_text(label, dxfattribs={'style': 'custom'})
+    multi = model.add_mtext(r'Диаметр \U+2300', dxfattribs={'style': 'native-service'})
+    raw, _, _, _ = cad.apply(doc, [
+        op('MULTILEADER', vertices=[[5, 5], [15, 20]], insert=[25, 20], char_height=3, text=label),
+        op('DIMENSION', kind='linear', a=[0, 0], b=[20, 0], position=[10, -10], text='<>'),
+    ])
+    packed, font_files = cad.dxf_with_bundled_fonts(raw)
+    assert set(font_files) == {cad.TEXT_FONT, cad.OBLIQUE_TEXT_FONT}
+    archive_doc = cad.read_dxf(packed)
+    assert archive_doc.styles.get('native-service').dxf.font == cad.TEXT_FONT
+    assert archive_doc.entitydb[text.dxf.handle].dxf.text == label
+    exported = cad.read_dxf(cad.windows_dxf(raw))
+    assert {s.dxf.font for s in exported.styles if s.dxf.name != 'Standard'} == {cad.WINDOWS_TEXT_FONT, 'project.shx'}
+    assert exported.entitydb[text.dxf.handle].dxf.text == label.replace('⌀', '∅')
+    assert exported.entitydb[text.dxf.handle].dxf.oblique == 15.
+    assert exported.entitydb[custom.dxf.handle].dxf.text == label
+    assert exported.entitydb[multi.dxf.handle].text == 'Диаметр ∅'
+    [leader] = exported.modelspace().query('MULTILEADER')
+    assert leader.context.mtext.default_content == label.replace('⌀', '∅')
+    [dim] = exported.modelspace().query('DIMENSION')
+    assert dim.dxf.text == '<>' and dim.get_measurement() == 20
+    assert not exported.audit().errors
+
+
 @pytest.mark.parametrize(('kind', 'expected'), [('radius', 'R0.55'), ('diameter', 'Ø1.1')])
 def test_radial_measurement_uses_calibrated_scale(kind, expected):
     raw, _, _, _ = cad.apply(ezdxf.new('R2010'), [

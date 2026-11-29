@@ -66,6 +66,7 @@ export function createCadEditor({request, current}) {
   function update({properties = false, list = false} = {}) {
     $('cad-save').disabled = busy || !drawing || !!shape || points.length > 0;
     $('cad-download').disabled = busy;
+    $('cad-download-windows').disabled = busy;
     $('cad-undo').disabled = busy || !stack.length;
     $('cad-redo').disabled = busy || !redo.length;
     $('cad-pointer').hidden = !drawing;
@@ -126,6 +127,7 @@ export function createCadEditor({request, current}) {
     hand = false;
     $('cad-reviewed').checked = $('cad-hidden').checked = false;
     $('cad-download').hidden = true;
+    $('cad-download-windows').hidden = true;
     $('cad-context').textContent = 'Подготавливаем лист…';
     $('cad-object-search').value = '';
     message('');
@@ -147,6 +149,7 @@ export function createCadEditor({request, current}) {
       if (result.revision_id) {
         downloadUrl = route + '/' + result.revision_id + '/download';
         $('cad-download').hidden = false;
+        $('cad-download-windows').hidden = false;
       }
     } catch (error) {
       if (epoch === serial) message(error.message, true);
@@ -548,12 +551,12 @@ export function createCadEditor({request, current}) {
     return result;
   }
 
-  async function download() {
-    const blob = await request(downloadUrl, {}, true);
+  async function download(format = 'zip') {
+    const blob = await request(downloadUrl + '?format=' + format, {}, true);
     const url = URL.createObjectURL(blob);
     const link = element('a');
     link.href = url;
-    link.download = 'лист-' + (context.page+1) + '-исправленный.dxf';
+    link.download = 'лист-' + (context.page+1) + '-исправленный.' + (format === 'zip' ? 'zip' : 'dxf');
     modal.append(link);
     link.click();
     link.remove();
@@ -577,6 +580,7 @@ export function createCadEditor({request, current}) {
         pendingSave = null;
         downloadUrl = result.download_url;
         $('cad-download').hidden = false;
+        $('cad-download-windows').hidden = false;
         $('cad-reviewed').checked = false;
         stack = []; redo = [];
         message('DXF сохранён. Обучающая пара зарегистрирована.');
@@ -678,6 +682,7 @@ export function createCadEditor({request, current}) {
   $('cad-objects').ontoggle = renderList;
   $('cad-object-search').oninput = () => { offset = 0; renderList(); };
   $('cad-download').onclick = () => download().catch(error => message(error.message, true));
+  $('cad-download-windows').onclick = () => download('windows').catch(error => message(error.message, true));
   $('cad-save').onclick = save;
   $('cad-suggestions').onclick = suggest;
   modal.addEventListener('keydown', event => {

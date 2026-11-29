@@ -293,11 +293,16 @@ async function main() {
     const downloaded = page.waitForEvent('download');
     await page.locator('#cad-save').click();
     const file = await downloaded;
-    assert.match(file.suggestedFilename(), /\.dxf$/);
+    assert.match(file.suggestedFilename(), /\.zip$/);
     assert.equal(await file.failure(), null);
     assert.match(await page.locator('#cad-status').textContent(), /пара зарегистрирована/);
     const final = await (await page.request.get(base + path)).json();
     assert(final.shared && final.revision_id && final.revision_id !== original.revision_id);
+    const separate = page.waitForEvent('download');
+    await page.locator('#cad-download-windows').click();
+    const windowsDxf = await separate;
+    assert.match(windowsDxf.suggestedFilename(), /\.dxf$/);
+    assert.equal(await windowsDxf.failure(), null);
     const fresh = final.entities.filter(e => !original.entities.some(old => e.id === old.id));
     const axis = fresh.find(e => e.type === 'LINE' && e.layer === 'AXES_CV' && e.linetype === 'CENTER');
     assert.deepEqual(axis.props.end, [130,65]);

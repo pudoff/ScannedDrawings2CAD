@@ -65,7 +65,11 @@ COMMON = DISPLAY_ATTRS | {'linetype_scale'}
 DIMENSIONS = {'DIMENSION', 'ARC_DIMENSION'}
 DIM_SOURCE_APPID = 'CAD_EDITOR_DIM_SOURCE'
 TEXT_FONT = 'DejaVuSans.ttf'
+OBLIQUE_TEXT_FONT = 'DejaVuSans-Oblique.ttf'
 TEXT_STYLE = 'CAD_EDITOR_UNICODE'
+WINDOWS_TEXT_FONT = 'l_10646.ttf'
+WINDOWS_TEXT_FACE = 'Lucida Sans Unicode'
+SERVICE_EXPORT_FONTS = (TEXT_FONT.casefold(), OBLIQUE_TEXT_FONT.casefold(), 'cambria.ttc')
 
 
 def annotation_style(doc):
@@ -87,6 +91,82 @@ def read_dxf(data):
     if len(doc.modelspace()) > ENTITY_LIMIT:
         raise OverflowError('Превышен предел объектов редактора.')
     return doc
+
+
+def write_dxf(doc):
+    stream = io.StringIO()
+    doc.write(stream)
+    data = stream.getvalue().encode('utf-8')
+    if len(data) > DXF_LIMIT:
+        raise OverflowError('Исправленный DXF слишком велик.')
+    return data
+
+
+def dxf_with_bundled_fonts(data):
+    doc = read_dxf(data)
+    fonts = {TEXT_FONT}
+    changed = False
+    for style in doc.styles:
+        if style.dxf.flags & 1:
+            continue
+        font = style.dxf.font.casefold()
+        if font == 'cambria.ttc':
+            style.dxf.font = TEXT_FONT
+            style.set_extended_font_data('DejaVu Sans')
+            changed = True
+        elif font == OBLIQUE_TEXT_FONT.casefold():
+            fonts.add(OBLIQUE_TEXT_FONT)
+    return write_dxf(doc) if changed else data, sorted(fonts)
+
+
+def windows_dxf(data):
+    """Use a Windows TrueType face in exported service annotations."""
+    doc = read_dxf(data)
+    names, handles, inclined = set(), set(), set()
+    for style in doc.styles:
+        font = style.dxf.font.casefold()
+        if font not in SERVICE_EXPORT_FONTS or style.dxf.flags & 1:
+            continue
+        name = style.dxf.name.casefold()
+        names.add(name)
+        handles.add(style.dxf.handle)
+        if font == OBLIQUE_TEXT_FONT.casefold():
+            style.dxf.oblique = style.dxf.oblique or 15.
+            inclined.add(name)
+        style.dxf.font = WINDOWS_TEXT_FONT
+        style.set_extended_font_data(WINDOWS_TEXT_FACE)
+    if not names:
+        return data
+
+    # AutoCAD defines U+2205 as the diameter sign. The Windows face has this glyph.
+    def diameter(value):
+        return re.sub(r'\\[uU]\+2300', '∅', value.replace('⌀', '∅'))
+
+    for entity in doc.entitydb.values():
+        kind = entity.dxftype()
+        if kind in ('TEXT', 'ATTRIB', 'ATTDEF', 'MTEXT'):
+            name = entity.dxf.style.casefold()
+            if name not in names:
+                continue
+            if kind == 'MTEXT':
+                entity.text = diameter(entity.text)
+            else:
+                entity.dxf.text = diameter(entity.dxf.text)
+                if name in inclined and not entity.dxf.oblique:
+                    entity.dxf.oblique = doc.styles.get(entity.dxf.style).dxf.oblique
+        elif kind in DIMENSIONS:
+            style = entity.override()
+            if (style.get('dimtxsty', '') or '').casefold() in names:
+                entity.dxf.text = diameter(entity.dxf.text)
+                post = style.get('dimpost', '')
+                if post and diameter(post) != post:
+                    style['dimpost'] = diameter(post)
+                    style.commit()
+        elif kind == 'MULTILEADER':
+            content = entity.context.mtext
+            if content and (content.style_handle in handles or entity.dxf.text_style_handle in handles):
+                content.default_content = diameter(content.default_content)
+    return write_dxf(doc)
 
 
 def xy(value):
@@ -689,9 +769,4 @@ def apply(doc, operations):
     audit = doc.audit()
     if audit.errors or audit.fixes:
         raise ValueError('Исправленный DXF не прошёл аудит.')
-    stream = io.StringIO()
-    doc.write(stream)
-    result = stream.getvalue().encode('utf-8')
-    if len(result) > DXF_LIMIT:
-        raise OverflowError('Исправленный DXF слишком велик.')
-    return result, sorted(touched), sorted(removed), sorted(role_touched)
+    return write_dxf(doc), sorted(touched), sorted(removed), sorted(role_touched)

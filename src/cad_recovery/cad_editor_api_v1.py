@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import re
+from typing import Literal
 from uuid import UUID
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -171,12 +172,30 @@ def install(api, settings, dependencies):
         return response_json(result)
 
     @api.get(BASE+'/{revision}/download')
-    def download(request: Request, job_id: UUID, version: int, page: int, revision: UUID):
+    def download(request: Request, job_id: UUID, version: int, page: int, revision: UUID,
+                 format: Literal['dxf', 'windows', 'zip'] = 'dxf'):
         access(request)
         with queue.connect() as db:
             row = store.revision(db, job_id, version, page, revision, full=True)
-        return attachment(revision_dxf(row), 'application/dxf', f'page-{page+1:03d}-edited.dxf',
-                          {'X-Content-SHA256': row['metadata']['corrected_sha']})
+        data = revision_dxf(row)
+        filename = f'page-{page+1:03d}-edited'
+        try:
+            if format == 'zip':
+                data, fonts = geometry.dxf_with_bundled_fonts(data)
+                stream = io.BytesIO()
+                with ZipFile(stream, 'w', ZIP_DEFLATED) as bundle:
+                    bundle.writestr(filename + '.dxf', data)
+                    for name in (*fonts, 'DejaVu-LICENSE.txt', 'README.txt'):
+                        bundle.writestr(name, (ASSETS / name).read_bytes())
+                data = stream.getvalue()
+                return attachment(data, 'application/zip', filename + '.zip',
+                                  {'X-Content-SHA256': digest(data)})
+            if format == 'windows':
+                data = geometry.windows_dxf(data)
+        except OverflowError as error:
+            raise HTTPException(413, str(error)) from error
+        return attachment(data, 'application/dxf', filename + '.dxf',
+                          {'X-Content-SHA256': digest(data)})
 
     @api.get(BASE+'/{revision}/training-pair')
     def training_pair(request: Request, job_id: UUID, version: int, page: int, revision: UUID):

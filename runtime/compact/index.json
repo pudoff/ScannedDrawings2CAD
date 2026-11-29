@@ -54544,8 +54544,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_api_v1.py",
-      "sha256": "ee0904502d960402c5d396fa74fa0201f750a1b3114fabb6f4dcc2b1493e6f9a",
-      "size_bytes": 19601
+      "sha256": "b7e38553b95b9e33729caaa94f10b5f2038ad1bbb1555f227a602429452322af",
+      "size_bytes": 20535
     },
     {
       "kind": "runtime",
@@ -54555,9 +54555,21 @@
     },
     {
       "kind": "runtime",
+      "path": "src/cad_recovery/cad_editor_assets_v1/DejaVuSans-Oblique.ttf",
+      "sha256": "2d7b524ce7d51db78591b4e19c8185b89f3af0aa6534c5e524cf0c6f4ea673de",
+      "size_bytes": 637648
+    },
+    {
+      "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/DejaVuSans.ttf",
       "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
       "size_bytes": 759720
+    },
+    {
+      "kind": "runtime",
+      "path": "src/cad_recovery/cad_editor_assets_v1/README.txt",
+      "sha256": "5922bd8ee79d1a1f95a388fae73c37238269a4e054c8de4bd99514c1688900c7",
+      "size_bytes": 859
     },
     {
       "kind": "runtime",
@@ -54580,20 +54592,20 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor.html",
-      "sha256": "c0054c610583e90ba3dc5a29fdf380723fcedbf79e4b70d6c2b36147b2591db8",
-      "size_bytes": 6870
+      "sha256": "d58c058e76069f227c7b7bc72af2e1aff8b8a8bc29a7367683a9516166d35826",
+      "size_bytes": 6955
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor.js",
-      "sha256": "94498355d526fb013314e163c363565debabeffa58d60e23f9998e2e0f78ff46",
-      "size_bytes": 32464
+      "sha256": "05e1372a199d83a10d9e549a0cb680747072f7db067dfc3a6ee9bc2c899341d5",
+      "size_bytes": 32836
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_geometry_v1.py",
-      "sha256": "12d2fb213d3f100bde6dbcd62d91e55d8dfd5b51770638b15f34c1903289360f",
-      "size_bytes": 34500
+      "sha256": "25b1c7c7ae7998da4c278454d51f8eff7df9289712d181637350a1a7eb1ddff4",
+      "size_bytes": 37411
     },
     {
       "kind": "runtime",

@@ -80,6 +80,17 @@ def editor_smoke(url, job):
     assert any(e.dimtype == 4 for e in corrected.modelspace().query('DIMENSION'))
     assert corrected.layers.get('SOURCE_INK').is_off()
 
+    with ZipFile(io.BytesIO(request(url + a['download_url'] + '?format=zip'))) as bundle:
+        assert bundle.testzip() is None
+        assert set(bundle.namelist()) == {'page-001-edited.dxf', geometry.TEXT_FONT, 'DejaVu-LICENSE.txt', 'README.txt'}
+        assert bundle.read('page-001-edited.dxf') == revised
+        assert len(bundle.read(geometry.TEXT_FONT)) > 1000
+    windows = geometry.read_dxf(request(url + a['download_url'] + '?format=windows'))
+    [windows_label] = [e for e in windows.modelspace().query('TEXT') if e.dxf.text == 'Проверено ∅20']
+    assert windows.styles.get(windows_label.dxf.style).dxf.font == geometry.WINDOWS_TEXT_FONT
+    assert len(windows.modelspace()) == len(corrected.modelspace())
+    assert not windows.audit().errors
+
     with ZipFile(io.BytesIO(request(url + a['training_pair_url']))) as pair:
         metadata = json.loads(pair.read('pair.json'))
         assert metadata['schema_version'] == 'cad-feedback-pair/1.0' and metadata['operations'] == edits
