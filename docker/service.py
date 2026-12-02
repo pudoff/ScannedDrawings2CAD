@@ -32,14 +32,16 @@ class LocalOperator:
 def check():
     verify_environment()
     from run_clean_demo_v1 import check_workers, check_uploads, check_phases
-    from cad_recovery.compact_web_api_v2 import check_assets
+    from cad_recovery.compact_web_api_v3 import check_assets
     from cad_recovery.ocr_engine import _preflight
     check_workers()
     check_uploads()
     check_phases()
-    check_assets()
+    assets = check_assets()
+    if "filter:none" not in assets["inspector.js"]:
+        raise RuntimeError("DXF viewer correction is missing from inspector.js")
     _preflight(ROOT / 'artifacts/models/ppocr-v5')
-    print('OK: Linux runtime, Web V31, workers, models and assets verified.', flush=True)
+    print('OK: Linux runtime, Web V32 (comparison-svg/2.0), workers, models and assets verified.', flush=True)
 
 
 def main(mode):
@@ -61,7 +63,7 @@ def main(mode):
         return
     if mode == 'web':
         import uvicorn
-        from cad_recovery.compact_web_api_v2 import create_web_app
+        from cad_recovery.compact_web_api_v3 import create_web_app
         app = create_web_app(settings)
         if os.environ.get('CAD_DOCKER_LOCAL_OPERATOR') == '1':
             app = LocalOperator(app)

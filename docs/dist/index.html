@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Как ScannedDrawings2CAD восстанавливает редактируемый чертёж: конвейер, компьютерное зрение, CAD-объекты и сравнение гипотез.">
+  <meta name="color-scheme" content="dark">
+  <title>ScannedDrawings2CAD · От скана к объектам</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="hypotheses.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#pipeline">К содержанию</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#pipeline" aria-label="ScannedDrawings2CAD — начало"><span class="brand-symbol" aria-hidden="true">S<span>2</span>C</span><span>SCANNED DRAWINGS<span class="brand-sub">TO CAD / PROJECT PRACTICE</span></span></a>
+    <nav aria-label="Разделы презентации">
+      <a href="#pipeline">Конвейер</a><a href="#components">Компоненты</a><a href="#pixels">Пиксели</a><a href="#objects">Объекты CAD</a><a href="#research">Гипотезы</a>
+    </nav>
+    <button class="print-button" id="print-page" type="button">Сохранить в PDF</button>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+  </header>
+
+  <main>
+    <section id="pipeline" class="section opening">
+      <div class="eyebrow">Проект для 44LABS <span>/</span> предварительная защита · 01.12.2026</div>
+      <div class="intro-grid">
+        <h1>От скана<br>к <em>объектам CAD.</em></h1>
+        <div class="intro-copy"><p>Восстанавливаем геометрию, читаем надписи и определяем назначение линий. Результат — редактируемый DXF с разделением на слои.</p><div class="profile-tag">Текущий профиль <strong>CAD · целые объекты и рамка</strong><span>Экспериментальный режим</span></div></div>
+      </div>
+      <div class="panel pipeline-panel">
+        <div class="panel-heading"><div><span class="eyebrow">Как устроена обработка</span><h2>Один лист. Две ветки анализа.</h2></div><p>Наведите на этап или нажмите,<br>чтобы узнать подробности.</p></div>
+        <div class="pipeline" id="pipeline-graph" aria-label="Интерактивная схема обработки чертежа">
+          <svg id="connections" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><g></g></svg>
+          <div class="flow-row flow-pair" id="flow-input"></div>
+          <div class="flow-caption">Изображение читается двумя способами</div>
+          <div class="flow-row flow-pair" id="flow-branches"></div>
+          <div class="flow-caption">Наблюдения объединяются и проверяются</div>
+          <div class="flow-row flow-triple" id="flow-assembly"></div>
+          <div class="flow-caption">Принятые объекты сохраняются вместе с неразобранными штрихами</div>
+          <div class="flow-row flow-triple" id="flow-output"></div>
+        </div>
+        <div class="pipeline-legend"><span><i class="swatch blue"></i>Библиотеки и инфраструктура</span><span><i class="swatch violet"></i>Наши геометрические алгоритмы</span><span><i class="swatch mint"></i>Нейросетевое распознавание текста</span></div>
+      </div>
+      <p class="section-footnote">Схема показывает автоматический путь выбранного профиля. Проверка инженером завершает работу с результатом; ошибки распознавания пока остаются.</p>
+    </section>
+
+    <section id="components" class="section">
+      <div class="section-heading"><div><span class="eyebrow">Технологическая основа</span><h2>За каждой задачей —<br>свой инструмент.</h2></div><p>Готовые библиотеки дают операции над изображением, текстом и DXF. Предметная логика связывает их в конвейер чертежа.</p></div>
+      <div class="panel library-panel"><div class="library-head"><span>Компонент</span><span>Этап</span><span>За что отвечает</span></div><div id="libraries"></div></div>
+      <div class="callout"><span class="callout-symbol">+</span><p><strong>Собственная алгоритмическая часть</strong> строит граф штрихов, сравнивает геометрические модели, проверяет продолжения на пересечениях и связывает объекты с ролями. Это предметная логика поверх OpenCV и NumPy.</p></div>
+    </section>
+
+    <section id="pixels" class="section">
+      <div class="section-heading"><div><span class="eyebrow">Компьютерное зрение</span><h2>Как пиксели<br>становятся путями.</h2></div><p>Сначала нужно отделить краску от бумаги и понять, где проходят штрихи. Их назначение определяется позже.</p></div>
+      <div class="panel visual-strip" aria-label="Условный пример: растр, маска, скелет, граф">
+        <figure><svg viewBox="0 0 200 130" aria-hidden="true"><defs><filter id="soft"><feGaussianBlur stdDeviation="1.3"/></filter></defs><path d="M30 100V58Q30 24 65 24H171M106 12V114" stroke="#b6c7d9" stroke-width="10" fill="none" filter="url(#soft)"/><path d="M30 100V58Q30 24 65 24H171M106 12V114" stroke="#eef6ff" stroke-width="5" fill="none"/></svg><figcaption><strong>Серый растр</strong><span>Яркость и неровности скана</span></figcaption></figure>
+        <figure><svg viewBox="0 0 200 130" aria-hidden="true"><path d="M30 100V58Q30 24 65 24H171M106 12V114" stroke="#e9f4ff" stroke-width="9" fill="none"/></svg><figcaption><strong>Бинарная маска</strong><span>Штрих отделён от фона</span></figcaption></figure>
+        <figure><svg viewBox="0 0 200 130" aria-hidden="true"><path d="M30 100V58Q30 24 65 24H171M106 12V114" stroke="#72bfff" stroke-width="2" fill="none"/></svg><figcaption><strong>Скелет</strong><span>Тонкая дорожка штриха</span></figcaption></figure>
+        <figure><svg viewBox="0 0 200 130" aria-hidden="true"><path d="M30 100V58Q30 24 65 24H171M106 12V114" stroke="#aa9aff" stroke-width="2" fill="none"/><g fill="#d5cbff"><circle cx="30" cy="100" r="5"/><circle cx="171" cy="24" r="5"/><circle cx="106" cy="24" r="7"/><circle cx="106" cy="12" r="4"/><circle cx="106" cy="114" r="5"/></g></svg><figcaption><strong>Граф путей</strong><span>Концы, узлы и соединения</span></figcaption></figure>
+      </div>
+      <p class="caption">Условная иллюстрация метода, не результат распознавания конкретного листа.</p>
+      <div id="pixel-algorithm"></div>
+    </section>
+
+    <section id="objects" class="section">
+      <div class="section-heading"><div><span class="eyebrow">Геометрия и смысл</span><h2>Форма. Назначение.<br>Объект в CAD.</h2></div><p>Прямая контура и размерная прямая могут иметь один тип LINE, но разные роли и слои.</p></div>
+      <div class="concept-grid">
+        <div class="concept"><span class="eyebrow">Геометрический тип</span><strong>Что за форма?</strong><p>LINE · ARC · CIRCLE</p></div>
+        <div class="concept"><span class="eyebrow">Смысловая роль</span><strong>Зачем она здесь?</strong><p>Контур · ось · размер · рамка</p></div>
+        <div class="concept"><span class="eyebrow">CAD-слой</span><strong>Как с ней работать?</strong><p>Выбор · видимость · оформление</p></div>
+      </div>
+      <div class="primitive-demo panel">
+        <svg viewBox="0 0 600 180" role="img" aria-label="Путь прямая, дуга, прямая разбивается на три объекта; целая окружность остаётся одним объектом">
+          <path d="M30 145V85" fill="none" stroke="#66b8ff" stroke-width="4"/><path d="M30 85A65 65 0 0 1 160 85" fill="none" stroke="#b09bff" stroke-width="4"/><path d="M160 85V145" fill="none" stroke="#66b8ff" stroke-width="4"/>
+          <text x="45" y="132" fill="#93ccff">LINE</text><text x="72" y="65" fill="#c7b9ff">ARC</text><text x="174" y="132" fill="#93ccff">LINE</text>
+          <circle cx="443" cy="88" r="65" fill="none" stroke="#90ddc6" stroke-width="4"/><text x="405" y="94" fill="#a8ead7">CIRCLE</text>
+          <path d="M286 20V158" stroke="#43506d" stroke-dasharray="3 6"/>
+        </svg><div><h3>Связность не равна одному объекту</h3><p>Смена формы задаёт границу примитива. Прямая, дуга и ещё одна прямая — три объекта. Подтверждённая замкнутая окружность — один.</p></div>
+      </div>
+      <div id="object-algorithms" class="algorithms"></div>
+    </section>
+
+    <section id="research" class="section">
+      <div class="section-heading"><div><span class="eyebrow">Проверка решений</span><h2>Гипотезы проходят<br>через измерение.</h2></div><p>Красивое превью не доказывает правильность CAD. Проверяем форму, полноту объекта, роль и сохранность исходного чертежа.</p></div>
+      <div class="metric-grid">
+        <article class="panel"><h3>Текст</h3><p><strong>CER</strong> — доля символьных ошибок. <strong>Exact match</strong> — полностью верные строки. Для размеров отдельно важны знаки ⌀, R и ±.</p></article>
+        <article class="panel"><h3>Роли</h3><p><strong>Precision</strong> — доля правильных назначений среди предложенных, <strong>recall</strong> — доля найденных целей. <strong>Macro-F1</strong> одинаково учитывает классы.</p></article>
+        <article class="panel"><h3>Геометрия</h3><p>Целый объект, правильный тип и слой; отклонение от штриха, сохранение пересечений и отверстий. Структурный аудит DXF — отдельная проверка.</p></article>
+      </div>
+      <div class="research-toolbar"><div class="filters" role="group" aria-label="Фильтр гипотез"><button data-filter="all" aria-pressed="true">Все решения</button><button data-filter="current" aria-pressed="false">В конвейере</button><button data-filter="rejected" aria-pressed="false">Не допущены</button><button data-filter="research" aria-pressed="false">Исследуются</button></div><span id="hypothesis-count" role="status" aria-live="polite"></span></div>
+      <div class="table-scroll panel" role="region" aria-label="Сравнение гипотез" tabindex="0"><table><thead><tr><th scope="col">Подход</th><th scope="col">Что проверяли</th><th scope="col">Результат и решение</th></tr></thead><tbody id="hypotheses"></tbody></table></div>
+      <div class="research-notes" id="research-notes"></div>
+      <div class="closing panel"><span class="eyebrow">Следующий шаг</span><h2>Подтверждать целый объект<br>вместе с его ролью.</h2><p>Продолжать линии и дуги через пересечения, собирать оси и связывать размер с надписью и опорами. Измерять эффект на разнообразных листах, сохраняя прежние удачные результаты.</p><div class="closing-tags"><span>Полнота геометрии</span><span>Правильный слой</span><span>Читаемый текст</span><span>Проверка в CAD</span></div></div>
+    </section>
+  </main>
+  <footer><span>ScannedDrawings2CAD <span class="footer-divider">/</span> Материал к предварительной защите</span><a href="#pipeline">К началу</a><p>На основе руководства по конвейеру и отчётов экспериментов. Состояние на 1 декабря 2026 года.</p></footer>
+  <aside id="step-preview" class="step-preview" role="tooltip" hidden></aside>
+  <dialog id="step-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="close-dialog" aria-label="Закрыть подробности">×</button><div id="dialog-content"></div></dialog>
+  <noscript><p class="noscript">Для интерактивной схемы и описаний включите JavaScript в браузере.</p></noscript>
+</body>
+</html>

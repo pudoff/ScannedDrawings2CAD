@@ -21,6 +21,10 @@ def main(base, timeout):
         return json.loads(request(path))
 
     assert get('/health')['status'] == 'ok'
+    runtime = get('/v1/runtime')
+    assert runtime.get('web_version') == '32', runtime
+    assert runtime.get('dxf_renderer_version') == 'comparison-svg/2.0', runtime
+    assert b'filter:none' in request('/demo/assets/inspector.js')
     assert get('/v1/profiles')['default'] == 'native_cad_layers_draft'
     assert b'<html' in request('/').lower()
     image = Image.new('RGB', (640, 480), 'white')
