@@ -6,7 +6,7 @@ from unittest.mock import patch
 from . import profile_pipeline_v9 as previous
 from .dataset_layout_v1 import digest, read
 from .pipeline import write_json
-from .profile_contract_v10 import resolve_profile, validate_binding, SCHEMA
+from .profile_contract_v10 import resolve_profile, validate_binding, SCHEMA, SCHEMAS
 
 
 def execute(request, progress):
@@ -21,11 +21,14 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
     options = previous.ProcessingOptions.model_validate(options)
     binding = (validate_binding(options.profile, expected_binding) if expected_binding is not None
                else resolve_profile(options.profile))
-    if binding['schema_version'] != SCHEMA:
+    if binding['schema_version'] not in SCHEMAS:
         return previous.run_profile(source, output, options.model_dump(), models=models, expected_binding=binding)
 
     from . import native_cad_layers_candidate_v2 as stage
     from .native_dimension_recovery_v1 import export_recovered
+    if binding['schema_version'] == SCHEMA:
+        from .native_dimension_recovery_v2 import recovery_pass
+        export_recovered = recovery_pass(models)
     baseline = stage.export_candidate
 
     def export(packet, annotations, target, *, protected=None, render=True):
@@ -37,8 +40,9 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
                                       expected_binding=binding['core_binding'])
     output = Path(output)
     report['processing_profile'] = binding
-    report['processing_execution']['interface_contract'] = 'CLI_and_worker_share_run_profile/10.0'
-    report['parameters']['profile_version'] = '10.0'
+    version = binding['schema_version'].split('/')[1]
+    report['processing_execution']['interface_contract'] = f'CLI_and_worker_share_run_profile/{version}'
+    report['parameters']['profile_version'] = version
     for page in report['pages']:
         prefix = f"page-{page['page_index']+1:03d}"
         annotation = read(output/f'{prefix}-native-annotations.json')
@@ -58,7 +62,7 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
     write_json(output/'profile-contract.json', binding)
     write_json(output/'report.json', report)
     write_json(output/'profile-artifacts.json', dict(
-        schema_version='profile-artifacts/10.0', profile_sha256=binding['sha256'], source_sha256=report['source_sha256'],
+        schema_version=f'profile-artifacts/{version}', profile_sha256=binding['sha256'], source_sha256=report['source_sha256'],
         files=[dict(name=p.name, sha256=digest(p), size_bytes=p.stat().st_size)
                for p in sorted(output.iterdir()) if p.is_file() and p.name != 'profile-artifacts.json'
                and p.suffix in ('.json', '.png', '.dxf')]))

@@ -149,7 +149,7 @@ def activate():
                     return bind(core)
                 return core
             def validator(name,value,version=i):
-                if version==9 and value and value.get('schema_version')=='processing-profile/10.0':
+                if version==9 and value and value.get('schema_version') in ('processing-profile/10.0','processing-profile/11.0'):
                     from .profile_contract_v10 import validate_binding
                     return validate_binding(name,value)
                 return validate(version,name,value)

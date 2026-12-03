@@ -53368,8 +53368,8 @@
     {
       "kind": "runtime",
       "path": "scripts/compact_child_v1.py",
-      "sha256": "21655476bddd3d8982721827ea90ba70c1507a03c0b6c73d4e870d6ccda6ea81",
-      "size_bytes": 1800
+      "sha256": "d89cd308f7e70ab5535e96848731d21f495beef162b722b2de545b46cdb60128",
+      "size_bytes": 1838
     },
     {
       "kind": "runtime",
@@ -54580,8 +54580,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor-shapes.js",
-      "sha256": "7941ec409e96053fb9e8611d6f15ee9274cc7766dc5f343cb33c2e691c80d376",
-      "size_bytes": 30708
+      "sha256": "60a6b3e55d56aebae5df56be73c9934bc1939e50568832726b78da4ee049fb2a",
+      "size_bytes": 30771
     },
     {
       "kind": "runtime",
@@ -54604,8 +54604,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_geometry_v1.py",
-      "sha256": "9ba494c1c525e207bd0c12c4430020eff0138dac530078cb606421d2e629b298",
-      "size_bytes": 40127
+      "sha256": "6f20268beccafa42bca40438a3b558175fd12bb91ea05cb7203f0d970c41120b",
+      "size_bytes": 40263
     },
     {
       "kind": "runtime",
@@ -55030,8 +55030,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/compact_runtime_v1.py",
-      "sha256": "a86e40c8002e5dbc783fd07cf30c39be129c16d157c9318d814bba3d2f8e70e3",
-      "size_bytes": 8077
+      "sha256": "b73f044cda7d1930562fa7eeba50f0efff1b751859f237e6291ed2c9f658bc8a",
+      "size_bytes": 8107
     },
     {
       "kind": "runtime",
@@ -56572,8 +56572,14 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/native_dimension_recovery_v1.py",
-      "sha256": "fc51e7b578d7856b4fe3444f4b57298fe487a17b82eefc210f47ac8b8412c681",
-      "size_bytes": 28211
+      "sha256": "189c7066dcbd560f0c0c2c13faa49d8477452af28944f46be6734e7af8b1b9a2",
+      "size_bytes": 28963
+    },
+    {
+      "kind": "runtime",
+      "path": "src/cad_recovery/native_dimension_recovery_v2.py",
+      "sha256": "8dbf8744ae241cf184b572ec5cbff0f44a1d3d075e1132676ea71d36959493fe",
+      "size_bytes": 15840
     },
     {
       "kind": "runtime",
@@ -57766,8 +57772,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/profile_contract_v10.py",
-      "sha256": "04fa9098a249a9e8af605f9088302d08a4dea3ac18847ae9b770f068471fee23",
-      "size_bytes": 2508
+      "sha256": "f0076d19268870d06e377aaadbdd001efd3e12df49b811ecf8d4279a12fee0db",
+      "size_bytes": 3912
     },
     {
       "kind": "runtime",
@@ -57826,8 +57832,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/profile_pipeline_v10.py",
-      "sha256": "23c3e3b8cf2218ae9d1c8f1a9145a9dfa809eea0e9272ff29a2e3dea267b908b",
-      "size_bytes": 3618
+      "sha256": "e8180672016e93f61aeb566bd9b27c82ea6dd7e8fd23ccd6d006df91743b409b",
+      "size_bytes": 3856
     },
     {
       "kind": "runtime",
@@ -58240,8 +58246,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/sealed_child_v4.py",
-      "sha256": "d5dea2db6932a11e53d1173984d5642a5f38554b4106e63cba741b467071e2be",
-      "size_bytes": 1109
+      "sha256": "6c5c69173d3ff43c3766c5c515baf6b74685e3ef6a0f8a7a3ae409fd48a9a16d",
+      "size_bytes": 1137
     },
     {
       "kind": "runtime",

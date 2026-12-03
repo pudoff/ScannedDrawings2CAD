@@ -92,7 +92,7 @@ def text_observations(lines):
                    height=min(norm(a), norm(b)))
 
 
-def arrow_observations(heads, ink):
+def arrow_observations(heads, ink, *, minimum_fill=.7):
     for row in heads[:128]:
         tip = np.asarray(row['tip_px'], float)
         polygon = np.asarray(row['polygon_px'], float)
@@ -111,7 +111,7 @@ def arrow_observations(heads, ink):
             continue
         region = np.zeros((h, w), np.uint8)
         cv2.fillConvexPoly(region, np.rint(inner-[x, y]).astype(np.int32), 1)
-        if ink[y:y+h, x:x+w][region > 0].mean() < .7:
+        if ink[y:y+h, x:x+w][region > 0].mean() < minimum_fill:
             continue
         yield dict(id=row['id'], tip=tip, direction=direction, polygon=polygon, length=length)
 
@@ -299,7 +299,7 @@ def nonoverlapping(proposals, used_heads, used_labels):
         yield proposal
 
 
-def candidates(ink, annotations, doc):
+def candidates(ink, annotations, doc, *, radius_search=radius_candidates, radius_fill=.7):
     heads = list(arrow_observations(annotations['heads'], ink))
     consumed = set(annotations.get('consumed_ocr_line_ids', ()))
     labels = [label for label in text_observations(annotations['lines']) if label['id'] not in consumed]
@@ -335,7 +335,9 @@ def candidates(ink, annotations, doc):
         if result:
             radial.append(dict(result, heads=[a, b]))
     accepted.extend(nonoverlapping(radial, used_heads, used_labels))
-    accepted.extend(nonoverlapping(radius_candidates(ink, heads, labels, curves, scale), used_heads, used_labels))
+    radius_heads = heads if radius_fill == .7 else list(arrow_observations(
+        annotations['heads'], ink, minimum_fill=radius_fill))
+    accepted.extend(nonoverlapping(radius_search(ink, radius_heads, labels, curves, scale), used_heads, used_labels))
     return accepted
 
 
@@ -359,7 +361,8 @@ def write_dimension(doc, proposal, height, binding):
         props['angle'] = proposal['angle']
     if extra:
         props['c'] = point(extra[0])
-    entity = dimension(doc.modelspace(), props, {'layer': 'DIMENSIONS_DRAFT', 'lineweight': 13})
+    entity = dimension(doc.modelspace(), props, {'layer': 'DIMENSIONS_DRAFT', 'lineweight': 13},
+                       extension_overhang=proposal.get('extension_overhang'))
     if proposal.get('anchor_handle'):
         if DIM_SOURCE_APPID not in doc.appids:
             doc.appids.new(DIM_SOURCE_APPID)
@@ -370,6 +373,11 @@ def write_dimension(doc, proposal, height, binding):
                   points_px=[p.tolist() for p in proposal['anchors']], placement_px=proposal['position'].tolist(),
                   native_measurement=float(entity.get_measurement()), visible=True, binding=binding,
                   physical_scale_confirmed=False, anchor_handle=proposal.get('anchor_handle'))
+    if 'local_ocr' in label:
+        record.update(evidence_mode='automatic_arrow_local_ocr_draft', ocr_line_ids=[],
+                      local_ocr=label['local_ocr'])
+    if 'extension_overhang' in proposal:
+        record['extension_overhang_px'] = proposal['extension_overhang']
     attach(entity, record)
     return record
 
@@ -526,21 +534,22 @@ def move_residual(doc, mask):
     return moved
 
 
-def export_recovered(target, packet, annotations, report, *, render=True):
+def export_recovered(target, packet, annotations, report, *, render=True, recover=None, source_mask=annotation_mask):
     target = Path(target)
     gray = packet['gray']
     doc = ezdxf.readfile(target)
     _, raw = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
     ink = (raw > 0) | (gray < 205)
     repairs = repair_arc_gaps(doc, raw > 0, gray)
-    proposals = candidates(ink, {**annotations, 'consumed_ocr_line_ids': report['consumed_ocr_line_ids']}, doc)
+    observations = {**annotations, 'consumed_ocr_line_ids': report['consumed_ocr_line_ids']}
+    proposals = candidates(ink, observations, doc) if recover is None else recover(gray, ink, observations, doc)
     if not proposals and not repairs:
         report['arrow_dimension_recovery'] = dict(recovered=0, arc_gap_repairs=[], annotation_pixels=0)
         if render:
             render_review_dxf(target, target.with_suffix('.png'))
         target.with_suffix('.json').write_bytes(encoded(report))
         return report
-    source_ids = {row['label']['id'] for row in proposals}
+    source_ids = {row['label']['id'] for row in proposals if 'local_ocr' not in row['label']}
     hidden_texts = set()
     for entity in doc.modelspace().query('TEXT MTEXT'):
         if entity.dxf.layer != 'TEXT_DRAFT':
@@ -552,7 +561,7 @@ def export_recovered(target, packet, annotations, report, *, render=True):
     removed = 0
     moved_curves = []
     if proposals:
-        mask, moved_curves = annotation_mask(doc, proposals, raw)
+        mask, moved_curves = source_mask(doc, proposals, raw)
         moved = move_residual(doc, mask)
         removed = int(moved.sum())
         if removed:

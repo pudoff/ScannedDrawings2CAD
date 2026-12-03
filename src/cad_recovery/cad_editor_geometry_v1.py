@@ -252,10 +252,10 @@ def fields(entity):
             else:
                 result['boundaries'] = [[list(map(float, p)) for p in loop] for loop in loops]
         result['solid_fill'] = bool(d.solid_fill)
+        result['scale'] = d.get('pattern_scale', 1.)
+        result['pattern_angle'] = d.get('pattern_angle', 0.)
         result['hatch_layout'] = dict(style=d.hatch_style, flags=[p.path_type_flags for p in entity.paths])
         if not d.solid_fill:
-            result['scale'] = d.pattern_scale
-            result['pattern_angle'] = d.pattern_angle
             result['hatch_layout'].update(scale=d.pattern_scale, angle=d.pattern_angle,
                 pattern=[[line.angle, xy(line.base_point), xy(line.offset), list(line.dash_length_items)]
                          for line in entity.pattern.lines[:64]] if entity.pattern else [])
@@ -481,7 +481,7 @@ def render_outside_diameter(renderer):
             renderer.dim_line_vec = -renderer.dim_line_vec
 
 
-def dimension(model, props, attrs, original=None):
+def dimension(model, props, attrs, original=None, *, extension_overhang=None):
     a, b = point(props['a']), point(props['b'])
     placement = point(props['position'])
     geom = props['kind']
@@ -501,6 +501,8 @@ def dimension(model, props, attrs, original=None):
         style['dimtxt'] = positive(props['text_height'])
     if 'arrow_size' in props:
         style['dimasz'] = positive(props['arrow_size'])
+    if extension_overhang is not None:
+        style['dimexe'] = positive(extension_overhang)
     if geom in ('linear', 'aligned', 'radius', 'diameter') and 'factor' in props:
         style['dimlfac'] = number(props['factor'])
     if geom in ('linear', 'aligned'):

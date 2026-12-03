@@ -371,6 +371,8 @@ export function fromPoints(tool, points, scale) {
     if (tool === 'HATCH') {
       layer = 'HATCH_STROKES_CV';
       props.scale = height / 4;
+      props.pattern_angle = 0;
+      props.solid_fill = false;
     }
   }
   const entity = {type, props, layer, linetype: 'BYLAYER', lineweight: -1, paths: []};

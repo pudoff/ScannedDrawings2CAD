@@ -57,6 +57,15 @@ async function checkStar(page, base, path, errors, automatic = false) {
   const dimension = drawing.entities.find(e => e.type === 'DIMENSION' && e.props.kind === 'linear' &&
     e.paths.some(p => p.text === '20'));
   assert(dimension.paths.filter(p => p.fill).length === 2 && dimension.paths.some(p => p.text === '20'));
+  if (automatic) {
+    const level = dimension.props.position[1];
+    for (const [x, y] of [dimension.props.a, dimension.props.b]) {
+      assert(dimension.paths.some(p => !p.fill && p.points?.length === 2 &&
+        p.points.every(q => Math.abs(q[0] - x) < .02) && Math.min(...p.points.map(q => q[1])) < level - 5));
+      assert(!drawing.entities.some(e => e.type === 'LINE' && !drawing.layers[e.layer].off &&
+        [e.props.start, e.props.end].every(p => Math.abs(p[0] - x) < 1.75 && p[1] >= level - 17 && p[1] <= y + 2)));
+    }
+  }
   await select(dimension.id);
   await page.locator('#cad-delete').click();
   assert.equal(await page.locator('#cad-redo').isDisabled(), true);
@@ -84,6 +93,9 @@ async function checkStar(page, base, path, errors, automatic = false) {
     assert.equal(await offset.inputValue(), prior);
   }
   if (automatic) {
+    const local = drawing.entities.filter(e => e.type === 'DIMENSION' && e.props.text === '31');
+    assert.equal(local.length, 2);
+    assert(local.every(e => e.props.kind === 'linear' && e.paths.filter(p => p.fill).length === 2));
     const radial = drawing.entities.filter(e => e.type === 'DIMENSION' && e.props.kind === 'diameter');
     assert.deepEqual(radial.map(e => e.props.text).sort(), ['%%c118', '%%c58']);
     for (const item of radial) {
@@ -110,6 +122,57 @@ async function checkStar(page, base, path, errors, automatic = false) {
       await page.locator('#cad-undo').click();
       assert.equal(await radius.inputValue(), prior);
     }
+    const linked = radial.find(e => e.props.text === '%%c58');
+    const contour = drawing.entities.find(e => e.id === linked.props.source);
+    await page.locator('#cad-fit').click();
+    const canvas = await page.locator('#cad-canvas').boundingBox();
+    const [left, bottom, right, top] = drawing.render_box;
+    const scale = Math.min(canvas.width / (right - left + 16), canvas.height / (top - bottom + 16)) * .96;
+    const contact = linked.props.b;
+    const contactPixel = [canvas.x + canvas.width / 2 + (contact[0] - (left + right) / 2) * scale,
+      canvas.y + canvas.height / 2 - (contact[1] - (bottom + top) / 2) * scale];
+    await page.mouse.move(...contactPixel);
+    await page.mouse.wheel(0, -900);
+    const arrow = linked.paths.find(p => p.fill && p.points.some(([x, y]) => Math.hypot(x-contact[0], y-contact[1]) < .02));
+    assert(arrow);
+    const center = arrow.points.reduce(([x, y], p) => [x + p[0] / arrow.points.length,
+      y + p[1] / arrow.points.length], [0, 0]);
+    const zoom = Math.exp(900 * .0016);
+    await page.mouse.click(contactPixel[0] + (center[0] - contact[0]) * scale * zoom,
+      contactPixel[1] - (center[1] - contact[1]) * scale * zoom);
+    assert.equal(await page.locator('#cad-prop-text').inputValue(), '%%c58');
+    await page.keyboard.down('Alt');
+    const info = page.locator('#cad-selection-info');
+    for (let i = 0; i < 10; i++) {
+      await page.mouse.click(...contactPixel);
+      if ((await info.textContent()).includes(contour.id)) break;
+    }
+    await page.keyboard.up('Alt');
+    assert((await info.textContent()).includes(contour.id));
+    assert(Math.abs(Number(await page.locator('#cad-prop-radius').inputValue()) - contour.props.radius) < 1e-8);
+    await select(contour.id);
+    const radius = page.locator('#cad-prop-radius');
+    await radius.fill(String(contour.props.radius + 2));
+    await page.locator('#cad-apply').click();
+    const download = page.waitForEvent('download');
+    await page.locator('#cad-save').click();
+    const zip = await download;
+    assert.match(zip.suggestedFilename(), /\.zip$/);
+    if (process.env.CAD_TEST_EXPORT) await zip.saveAs(process.env.CAD_TEST_EXPORT);
+    await page.locator('#cad-save:enabled').waitFor();
+    await page.locator('#cad-close').click();
+    await page.locator('#edit-cad').click();
+    await page.locator('#cad-save:enabled').waitFor();
+    const revised = await (await page.request.get(base + path)).json();
+    assert.notEqual(revised.revision_id, drawing.revision_id);
+    const edited = revised.entities.find(e => e.type === 'DIMENSION' && e.props.text === linked.props.text &&
+      e.props.source === contour.id);
+    assert(edited);
+    const anchor = revised.entities.find(e => e.id === edited.props.source);
+    assert.equal(anchor.id, contour.id);
+    assert(Math.abs(anchor.props.radius - contour.props.radius - 2) < 1e-8);
+    const [x, y] = edited.props.b;
+    assert(Math.abs(Math.hypot(x - anchor.props.center[0], y - anchor.props.center[1]) - anchor.props.radius) < .02);
   }
   if (process.env.CAD_TEST_SCREENSHOT) await page.screenshot({path: process.env.CAD_TEST_SCREENSHOT});
   assert.deepEqual(errors, []);
@@ -142,7 +205,9 @@ async function checkLid(page, base, path, errors) {
   await page.locator('#cad-confirm-role').click();
   const download = page.waitForEvent('download');
   await page.locator('#cad-save').click();
-  assert.match((await download).suggestedFilename(), /\.zip$/);
+  const zip = await download;
+  assert.match(zip.suggestedFilename(), /\.zip$/);
+  if (process.env.CAD_TEST_EXPORT) await zip.saveAs(process.env.CAD_TEST_EXPORT);
   await page.locator('#cad-save:enabled').waitFor();
   await page.locator('#cad-close').click();
   await page.locator('#edit-cad').click();
@@ -358,6 +423,19 @@ async function main() {
     await page.locator('#cad-object-search').fill('new-20');
     await page.locator('#cad-object-list').getByRole('button', {name: /^Размер · new-20(?: · |$)/}).click();
     assert.match(await page.locator('#cad-measurement').textContent(), /50$/);
+    await create('#cad-geometry', 'HATCH', [[155,105], [199,105], [199,151], [155,151]]);
+    await page.locator('#cad-finish-shape').click();
+    await page.locator('#cad-prop-pattern_angle').fill('37');
+    await page.locator('#cad-apply').click();
+    const solid = page.locator('#cad-prop-solid_fill');
+    await solid.check();
+    await page.locator('#cad-apply').click();
+    await page.locator('#cad-undo').click();
+    assert.equal(await solid.isChecked(), false);
+    assert.equal(await page.locator('#cad-prop-pattern_angle').inputValue(), '37');
+    await page.locator('#cad-redo').click();
+    assert.equal(await solid.isChecked(), true);
+    await page.locator('#cad-undo').click();
     assert.equal(await page.locator('#cad-share').count(), 0);
     const downloaded = page.waitForEvent('download');
     await page.locator('#cad-save').click();
@@ -389,6 +467,8 @@ async function main() {
       e.paths.some(p => p.text === 'Резьба\nМ12')));
     assert(!fresh.some(e => e.type === 'TEXT' && e.props.text === '90°'));
     assert(fresh.some(e => e.type === 'ARC_DIMENSION'));
+    const hatch = fresh.find(e => e.type === 'HATCH');
+    assert(hatch && !hatch.props.solid_fill && hatch.props.pattern_angle === 37);
     assert.deepEqual(fresh.filter(e => e.type === 'CIRCLE').map(e => e.props.center), [[500, 65]]);
     const [frame] = fresh.filter(e => e.type === 'LWPOLYLINE' && e.layer === 'FRAME_CV');
     assert(frame.props.closed && frame.props.vertices.length === 4);
