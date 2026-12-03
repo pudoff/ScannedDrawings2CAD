@@ -2,7 +2,7 @@
   "schema": "runtime-distribution/1.0",
   "platform": "Windows x64 CPython 3.14",
   "service": "clean-demo-v1 / Web V32",
-  "index_sha256": "9e7892d46675d0eba721adc63df015a47a31c381f373c2a4146e4749afdd2446",
+  "index_sha256": "59d249ee44b2ff27a6d94a0a90efd11936e6b04ab64b394ec4449453c4c6fe06",
   "archive": {
     "filename": "runtime-win-cp314-v31-20261125.zip",
     "sha256": "7e9e1027a3698986f67117714a6960f7bc81d78dcf7a8e48fde1f9cee9adb938",

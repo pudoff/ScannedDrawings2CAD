@@ -87,8 +87,15 @@ def install(api, settings, dependencies):
             content = geometry.describe(doc)
         except OverflowError as error:
             raise HTTPException(413, str(error)) from error
+        confirmed = learning.confirmations(doc, latest['metadata']) if latest else {}
+        for entity in content['entities']:
+            entity['role_eligible'] = entity['type'] in learning.CURVES
+            entity['role_confirmed'] = entity['id'] in confirmed
         return response_json(dict(content, revision_id=str(revision) if revision else None,
                                   shared=bool(latest and latest['metadata']['shared']), has_suggestions=model is not None,
+                                  role_layers=learning.ROLES,
+                                  role_types=sorted(learning.CURVES),
+                                  role_raster_mode=learning.feature_raster(bound)['mode'],
                                   manifest_sha=bound['manifest_sha'], base_dxf_sha=bound['original_dxf']['sha256'],
                                   render_box=bound['render_box'], dxf_to_source=bound['dxf_to_source'],
                                   raster_size=bound['raster_size'], source_id=bound['raster']['id']))
@@ -117,17 +124,23 @@ def install(api, settings, dependencies):
             touched = set(old.get('touched', []))
             role_touched = set(old.get('role_touched', []))
             try:
+                document = geometry.read_dxf(before)
+                confirmed = learning.confirmations(document, old)
+                explicit = set()
                 if ops:
-                    result, changes, removed, roles = geometry.apply(geometry.read_dxf(before), ops)
+                    result, changes, removed, roles = geometry.apply(document, ops)
                     touched.difference_update(removed)
                     touched.update(changes)
-                    role_touched.difference_update(removed)
-                    role_touched.update(roles)
+                    explicit.update(roles)
+                    document = geometry.read_dxf(result)
+                    geometry.describe(document)
                 else:
                     result = before
-                # Ensure a saved revision can actually be reopened by the editor.
-                if ops:
-                    geometry.describe(geometry.read_dxf(result))
+                confirmed = learning.confirmations(document, dict(role_confirmations=confirmed))
+                for handle, fingerprint in learning.confirmations(
+                        document, dict(reviewed=payload['reviewed'], role_touched=explicit)).items():
+                    confirmed[handle] = fingerprint
+                role_touched = (role_touched | explicit) & confirmed.keys()
             except OverflowError as error:
                 raise HTTPException(413, str(error)) from error
             except (ValueError, TypeError, DXFError, AttributeError, KeyError, ArithmeticError) as error:
@@ -135,7 +148,7 @@ def install(api, settings, dependencies):
                 raise HTTPException(422, message) from error
             metadata = dict(schema_version='cad-editor-revision/1.0', context=bound, parent=previous,
                             corrected_sha=digest(result), previous_sha=digest(before), touched=sorted(touched),
-                            operations=ops, role_touched=sorted(role_touched), shared=True,
+                            operations=ops, role_touched=sorted(role_touched), role_confirmations=confirmed, shared=True,
                             reviewed=payload['reviewed'])
             store.create(db, job, version, page, payload['id'], request_key, metadata, result)
             return published(payload['id'], metadata)
@@ -206,22 +219,32 @@ def install(api, settings, dependencies):
             if not meta['shared']:
                 raise KeyError(revision)
             context = meta['context']
+            group = learning.pair_group(db, context['group'])
             lineage, parent = [], meta['parent']
             while parent is not None:
                 item = store.revision(db, job_id, version, page, parent)
                 ancestor = item['metadata']
                 lineage.append(dict(id=parent, corrected_sha=ancestor['corrected_sha'], operations=ancestor['operations']))
                 parent = ancestor['parent']
-        raster = verified(files, context['raster'], limit=32*1024**2)
+        raster = verified(files, context['raster'], limit=50*1024**2)
         base = verified(files, context['original_dxf'], limit=geometry.DXF_LIMIT)
         target = revision_dxf(row)
         public_context = {**context, **{key: {k: v for k, v in context[key].items() if k != 'path'}
                                       for key in ('raster', 'original_dxf')}}
-        manifest = dict(meta, context=public_context, revision_id=str(revision), split=learning.split(context['group']),
+        feature_raster = learning.feature_raster(context)
+        feature_ref = feature_raster['reference']
+        feature_source = (verified(files, feature_ref, limit=50*1024**2)
+                          if feature_ref['sha256'] != context['raster']['sha256'] else None)
+        public_context['feature_raster'] = {**feature_raster, 'reference': {
+            **{k: v for k, v in feature_ref.items() if k != 'path'},
+            'filename': 'source-native.png' if feature_source is not None else 'source.png'}}
+        manifest = dict(meta, context=public_context, revision_id=str(revision), group=group, split=learning.split(group),
                         lineage=list(reversed(lineage)), schema_version='cad-feedback-pair/1.0')
         stream = io.BytesIO()
         with ZipFile(stream, 'w', ZIP_DEFLATED) as bundle:
             bundle.writestr('source.png', raster)
+            if feature_source is not None:
+                bundle.writestr('source-native.png', feature_source)
             bundle.writestr('original.dxf', base)
             bundle.writestr('corrected.dxf', target)
             bundle.writestr('pair.json', json.dumps(manifest, ensure_ascii=False, indent=2).encode())
@@ -238,21 +261,38 @@ def install(api, settings, dependencies):
             latest = store.latest(db, job_id, version, page)
             revision = latest['id'] if latest else None
             doc = load(db, bound, revision)
-        return response_json(dict(revision_id=str(revision) if revision else None,
-                                  suggestions=learning.suggestions(doc, bound, model, files)))
+        revision_id = str(revision) if revision else None
+        try:
+            suggestions = learning.suggestions(doc, bound, model, files)
+        except learning.RasterUnavailable as error:
+            return response_json(dict(revision_id=revision_id, suggestions=[], status='raster_unavailable',
+                                      detail=str(error)))
+        return response_json(dict(revision_id=revision_id, suggestions=suggestions, status='available'))
 
     @api.get('/v1/cad-editor/training')
     def status(request: Request):
         access(request)
         with queue.connect() as db:
             progress = learning.training_progress(db)
-            row = db.execute(f'SELECT created_at, report FROM {SCHEMA}.training_runs ORDER BY sequence DESC LIMIT 1').fetchone()
+            row = db.execute(f"SELECT sequence, created_at, report - 'candidate' - 'predictions' - 'consumed_groups' AS report "
+                             f'FROM {SCHEMA}.training_runs ORDER BY sequence DESC LIMIT 1').fetchone()
             model = store.model(db)
         if row:
             row['created_at'] = row['created_at'].isoformat()
-            row['report'].pop('candidate', None)
-            row['report'].pop('consumed_groups', None)
+            row['download_url'] = f"/v1/cad-editor/training/runs/{row['sequence']}"
         return response_json(dict(progress, latest=row, suggestions_enabled=model is not None))
+
+    @api.get('/v1/cad-editor/training/runs/{sequence}')
+    def training_run(request: Request, sequence: int):
+        access(request)
+        with queue.connect() as db:
+            row = db.execute(f'SELECT created_at, pairs, report FROM {SCHEMA}.training_runs WHERE sequence=%s',
+                             (sequence,)).fetchone()
+        if row is None:
+            raise HTTPException(404, 'Прогон обучения не найден.')
+        row['created_at'] = row['created_at'].isoformat()
+        return attachment(json.dumps(row, ensure_ascii=False, allow_nan=False).encode(),
+                          'application/json', f'cad-training-{sequence}.json')
 
     @api.get('/v1/cad-editor/training/pairs')
     def catalog(request: Request, after: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
@@ -260,11 +300,13 @@ def install(api, settings, dependencies):
         with queue.connect() as db:
             rows = db.execute('SELECT * FROM (' + learning.FEEDBACK_QUERY +
                               ') AS pairs WHERE sequence>%s ORDER BY sequence LIMIT %s', (after, limit+1)).fetchall()
+            groups = learning.canonical_groups(db.execute(learning.GROUP_QUERY))
         pairs = []
         for row in rows[:limit]:
             ctx = row['metadata']['context']
+            group = groups[ctx['group']]
             pairs.append(dict(id=str(row['id']), job_id=ctx['job_id'], version=ctx['version'], page=ctx['page'],
-                              group=ctx['group'], split=learning.split(ctx['group']), format=ctx['format'], dpi=ctx['dpi'],
+                              group=group, split=learning.split(group), format=ctx['format'], dpi=ctx['dpi'],
                               url=published(row['id'], row['metadata'])['training_pair_url']))
         return response_json(dict(pairs=pairs, next_after=rows[limit-1]['sequence'] if len(rows) > limit else None))
 

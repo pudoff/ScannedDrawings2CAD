@@ -205,12 +205,19 @@ def dimension_fields(entity):
 
 def fields(entity):
     kind, d = entity.dxftype(), entity.dxf
-    result = {key: xy(d.get(key)) for key in POINT_FIELDS.get(kind, ())}
+    result = {key: xy(d.get(key, d.get_default(key))) for key in POINT_FIELDS.get(kind, ())}
     for key in NUMBER_FIELDS.get(kind, ()):
         value = d.get(key, d.get_default(key))
         result[key] = float(0 if value is None else value)
     if kind == 'MTEXT':
         result['rotation'] = entity.get_rotation()
+        result['text_layout'] = dict(attachment=d.attachment_point, spacing=d.line_spacing_factor)
+    if kind == 'TEXT':
+        alignment, anchor, end = entity.get_placement()
+        layout = dict(alignment=alignment.name, offset=xy(anchor - d.insert))
+        if end is not None:
+            layout['baseline'] = xy(end - anchor)
+        result['text_layout'] = layout
     if kind in ('TEXT', 'MTEXT'):
         result['text'] = entity.plain_text() if kind == 'MTEXT' else d.text
     elif kind in DIMENSIONS:
@@ -245,9 +252,13 @@ def fields(entity):
             else:
                 result['boundaries'] = [[list(map(float, p)) for p in loop] for loop in loops]
         result['solid_fill'] = bool(d.solid_fill)
+        result['hatch_layout'] = dict(style=d.hatch_style, flags=[p.path_type_flags for p in entity.paths])
         if not d.solid_fill:
             result['scale'] = d.pattern_scale
             result['pattern_angle'] = d.pattern_angle
+            result['hatch_layout'].update(scale=d.pattern_scale, angle=d.pattern_angle,
+                pattern=[[line.angle, xy(line.base_point), xy(line.offset), list(line.dash_length_items)]
+                         for line in entity.pattern.lines[:64]] if entity.pattern else [])
     return result
 
 
@@ -260,18 +271,24 @@ def paths(entity, props, *, depth=0):
         return [dict(points=[props['location']])]
     if kind in ('TEXT', 'MTEXT') and props:
         path = dict(text=props['text'], at=props['insert'], height=props.get('height', props.get('char_height')),
-                    angle=props.get('rotation', 0), width=props.get('width', 0), top=kind == 'MTEXT')
-        if kind == 'MTEXT':
-            path['attachment'] = entity.dxf.attachment_point
+                    angle=props.get('rotation', 0), width=props.get('width', 0), top=kind == 'MTEXT',
+                    **props['text_layout'])
+        if kind == 'TEXT':
+            path['at'] = xy(Vec2(props['insert']) + Vec2(path.pop('offset')))
         return [path]
     if kind == 'SOLID':
         return [dict(points=props['vertices'], closed=True, fill=True)]
     if kind in ('ARC', 'CIRCLE', 'ELLIPSE', 'LWPOLYLINE', 'POLYLINE', 'SPLINE', 'HATCH'):
         try:
             if kind == 'HATCH':
-                from ezdxf.path import from_hatch
-                return [dict(points=[xy(p) for p in path.flattening(.25, segments=8)], closed=True)
-                        for path in from_hatch(entity)]
+                from ezdxf.path import from_hatch_boundary_path
+                draw = []
+                for boundary in entity.paths:
+                    outline = from_hatch_boundary_path(boundary, entity.ocs(), entity.dxf.elevation.z)
+                    for path in outline.sub_paths() if outline.has_sub_paths else (outline,):
+                        draw.append(dict(points=[xy(p) for p in path.flattening(.25, segments=8)],
+                                         closed=True, flags=boundary.path_type_flags))
+                return draw
             return [dict(points=[xy(p) for p in make_path(entity).flattening(.25, segments=8)],
                          closed=bool(kind == 'CIRCLE' or props.get('closed')))]
         except (TypeError, ValueError, ZeroDivisionError, NotImplementedError):
@@ -446,6 +463,24 @@ def add_arc_length_mark(entity):
                               'lineweight': entity.override().get('dimlwd', -2)})
 
 
+def render_outside_diameter(renderer):
+    """Keep both arrows and the complete diameter with an outside label."""
+    first = renderer._add_arrow_1(rotate=True)
+    second = renderer._add_arrow_2(rotate=False)
+    renderer.add_diameter_dim_line(first, second)
+    placement = renderer.measurement.user_location
+    near_first = (placement - renderer.center).dot(renderer.dim_line_vec) >= 0
+    near = first if near_first else second
+    if renderer.measurement.text_outside_horizontal:
+        renderer.add_horiz_ext_line_user(near)
+    else:
+        if not near_first:
+            renderer.dim_line_vec = -renderer.dim_line_vec
+        renderer.add_radial_ext_line_user(near)
+        if not near_first:
+            renderer.dim_line_vec = -renderer.dim_line_vec
+
+
 def dimension(model, props, attrs, original=None):
     a, b = point(props['a']), point(props['b'])
     placement = point(props['position'])
@@ -460,6 +495,8 @@ def dimension(model, props, attrs, original=None):
         options['dimstyle'] = original.dxf.dimstyle
     else:
         style.update(dimblk='', dimtsz=0., dimsah=0, dimtxsty=annotation_style(model.doc))
+        if geom == 'diameter':
+            style['dimtofl'] = 1
     if 'text_height' in props:
         style['dimtxt'] = positive(props['text_height'])
     if 'arrow_size' in props:
@@ -499,11 +536,17 @@ def dimension(model, props, attrs, original=None):
     else:
         raise ValueError('Неизвестный вид размера.')
     dim.dimension.dxf.text = dimension_text(props.get('text', '<>'), geom)
-    if dim.get('dimrnd') == 0:
+    preserve_no_rounding = dim.get('dimrnd') == 0
+    if preserve_no_rounding or geom == 'diameter':
         # DXF uses zero to disable rounding. The ezdxf renderer rounds it to an integer.
-        dim['dimrnd'] = None
+        if preserve_no_rounding:
+            dim['dimrnd'] = None
         renderer = dim.get_renderer()
-        dim['dimrnd'] = 0.
+        if preserve_no_rounding:
+            dim['dimrnd'] = 0.
+        if (geom == 'diameter' and renderer.outside_text_force_dimline and renderer.measurement.text_is_outside
+                and renderer.measurement.user_location is not None):
+            renderer.render_user_location = lambda: render_outside_diameter(renderer)
         block = model.doc.blocks.new_anonymous_block(type_char='D')
         dim.dimension.dxf.geometry = block.name
         renderer.render(block)
@@ -719,6 +762,9 @@ def apply(doc, operations):
             raise ValueError('Некорректная операция.')
         action, handle = op.get('op'), op.get('id')
         attrs, props = op.get('attrs', {}), op.get('props', {})
+        confirm = op.get('confirm_role', False)
+        if type(confirm) is not bool or confirm and action not in ('add', 'update'):
+            raise ValueError('Некорректное подтверждение роли.')
         if set(attrs) - COMMON:
             raise ValueError('Неизвестное свойство объекта.')
         if action == 'add':
@@ -744,7 +790,7 @@ def apply(doc, operations):
             if action != 'update':
                 raise ValueError('Неизвестное действие.')
             prior = fields(entity)
-            if set(props) - prior.keys():
+            if set(props) - prior.keys() or {'text_layout', 'hatch_layout'} & props.keys():
                 raise ValueError('Геометрия этого объекта недоступна для изменения.')
             attrs = common(doc, attrs)
             if props and entity.dxftype() in DIMENSIONS | {'MULTILEADER'}:
@@ -761,7 +807,7 @@ def apply(doc, operations):
                     set_geometry(entity, props)
                 entity.update_dxf_attribs(attrs)
         touched.add(entity.dxf.handle)
-        if 'layer' in attrs:
+        if 'layer' in attrs or confirm:
             role_touched.add(entity.dxf.handle)
     update_dimension_sources(model, pending_sources, client_handles, touched, removed)
     if len(model) > ENTITY_LIMIT:

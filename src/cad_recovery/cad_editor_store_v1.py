@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 import io
 import json
+import struct
 
 import numpy as np
 from PIL import Image
@@ -10,6 +11,7 @@ from PIL import Image
 from .cad_editor_geometry_v1 import DXF_LIMIT
 from .comparison_frame_v1 import frame
 from .native_comparison_v1 import native_frame
+from .raster_stream_v2 import dimensions, RasterInputError
 
 SCHEMA = 'cad_editor_v1'
 DDL = """
@@ -85,8 +87,17 @@ def source_context(queue, files, job, version, page):
     exported = current.get('demo_export', {})
     if exported.get('dxf_sha256', dxf['sha256']) != dxf['sha256']:
         raise ValueError('Контрольная сумма DXF не совпадает.')
-    with Image.open(io.BytesIO(verified(files, raster, limit=32*1024**2))) as image:
-        size = list(image.size)
+    raster_data = verified(files, raster, limit=50*1024**2)
+    header = raster_data[:24]
+    if header.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR') and len(header) == 24:
+        size = list(struct.unpack('>II', header[16:]))
+    else:
+        with Image.open(io.BytesIO(raster_data)) as image:
+            size = list(image.size)
+    try:
+        dimensions(*size)
+    except RasterInputError as error:
+        raise OverflowError('Размер растра выходит за пределы редактора.') from error
     box, dxf_to_source = None, None
     try:
         graph_ref = entry(prefix+'-graph.json', required=False)
@@ -101,10 +112,23 @@ def source_context(queue, files, job, version, page):
         pass  # Draw and edit in DXF coordinates if no overlay is established.
     kind = Path(document['original_name']).suffix.lower().lstrip('.')
     dpi = run['options'].get('render_dpi' if kind == 'pdf' else 'image_dpi')
+    common = report.get('common_input', {})
+    original_size = common.get('original_size_px')
+    feature_raster = dict(reference=raster, size=size, mapping=dxf_to_source,
+                          mode='native' if original_size == size and kind != 'pdf' and not common.get('resized')
+                          else 'overview')
+    if (kind == 'png' and dxf_to_source is not None and common.get('native_windows_available')
+            and not common.get('compatibility_normalization') and original_size and
+            original_size[0] * original_size[1] > 16_000_000 and common.get('analysis_size_px') == size):
+        chain = np.asarray(common.get('source_pixel_to_analysis_px'), dtype=float)
+        if chain.shape == (3, 3) and np.isfinite(chain).all() and abs(np.linalg.det(chain)) > 1e-12:
+            feature_raster = dict(reference=dict(path=document['input_path'], sha256=original_sha,
+                                  size_bytes=document['size_bytes']), size=original_size,
+                                  mapping=np.linalg.solve(chain, dxf_to_source).tolist(), mode='native')
     return dict(job_id=str(job), version=version, page=page, manifest_sha=run['manifest']['sha256'],
                 group=original_sha, profile=run['options']['profile'], format=kind, dpi=dpi,
                 raster=raster, raster_size=size, original_dxf=dxf, render_box=box, dxf_to_source=dxf_to_source,
-                export_mode=exported.get('mode'))
+                export_mode=exported.get('mode'), feature_raster=feature_raster)
 
 
 class EditorStore:

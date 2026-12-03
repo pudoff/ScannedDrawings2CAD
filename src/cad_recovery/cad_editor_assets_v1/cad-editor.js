@@ -216,7 +216,13 @@ export function createCadEditor({request, current}) {
       const linked = followDimension(row, adjusted.get(row.props.source));
       if (later(linked.props, row.props)) adjusted.set(row.id, linked);
     }
-    changes = [...adjusted].filter(([id, next]) => entities.get(id) !== next);
+    changes = [...adjusted].filter(([id, next]) => entities.get(id) !== next).map(([id, next]) => {
+      const current = entities.get(id);
+      if (current && next && (current.layer !== next.layer || later(current.props, next.props))) {
+        return [id, {...next, role_confirmed: false, confirm_role: false}];
+      }
+      return [id, next];
+    });
     if (!changes.length) return;
     const previous = changes.map(([id]) => [id, entities.get(id)]);
     stack.push({previous, changes, selected: [...selected], selection});
@@ -279,7 +285,8 @@ export function createCadEditor({request, current}) {
   function insertMany(items, deletions = []) {
     const changes = items.map(next => {
       const id = 'new-' + ++localId;
-      const entity = {...next, id};
+      const entity = {...next, id, role_eligible: drawing.role_types.includes(next.type),
+        role_confirmed: false, confirm_role: false};
       if (entity.props.kind) {
         const factor = ['linear', 'aligned', 'radius', 'diameter'].includes(entity.props.kind) ? {factor: 1} : {};
         const height = Math.min(14, Math.max(.5, dist(entity.props.a, entity.props.b)*.08));
@@ -321,6 +328,11 @@ export function createCadEditor({request, current}) {
     $('cad-split').disabled = rows.length !== 1 || !['LINE', 'LWPOLYLINE'].includes(chosen.type) || !Object.keys(chosen.props).length;
     $('cad-join').disabled = rows.length < 2 || rows.some(e => e.type !== 'LINE');
     $('cad-make-frame').hidden = !frameFromSelection(rows);
+    const confirmRole = $('cad-confirm-role');
+    const confirmable = rows.filter(e => e.role_eligible && drawing.role_layers.includes(e.layer));
+    confirmRole.hidden = !confirmable.length;
+    confirmRole.disabled = confirmable.every(e => e.role_confirmed || e.confirm_role);
+    confirmRole.textContent = confirmRole.disabled ? 'Роль подтверждена' : 'Подтвердить роль';
     const annotation = annotationFromSelection(rows);
     $('cad-combine-dimension').hidden = !annotation;
     const names = {angular: 'Собрать угловой размер', linear: 'Собрать линейный размер',
@@ -348,7 +360,9 @@ export function createCadEditor({request, current}) {
     $('cad-fields').replaceChildren();
     if (!shape && rows.length !== 1) return;
     for (const [key, value] of Object.entries(chosen.props)) {
-      if (key !== 'kind' && key !== 'source') renderField(key, value, !!chosen.props.kind);
+      if (key !== 'kind' && key !== 'source' && key !== 'text_layout' && key !== 'hatch_layout') {
+        renderField(key, value, !!chosen.props.kind);
+      }
     }
     if (chosen.props.kind) {
       const automatic = element('button', 'Подставлять измерение');
@@ -538,14 +552,18 @@ export function createCadEditor({request, current}) {
     for (const [id, next] of entities) {
       const original = base.get(id);
       if (next === original) continue;
+      const confirmation = next.confirm_role ? {confirm_role: true} : {};
       if (!original) {
         result.push({op: 'add', type: next.type === 'ARC_DIMENSION' ? 'DIMENSION' : next.type, client_id: id,
-          attrs: subset(next, styleKeys), props: next.props});
+          attrs: subset(next, styleKeys), props: subset(next.props, Object.keys(next.props).filter(key =>
+            key !== 'text_layout' && key !== 'hatch_layout')), ...confirmation});
       } else {
         const attrs = subset(next, styleKeys.filter(key => original[key] !== next[key]));
         const props = subset(next.props, Object.keys(next.props).filter(key =>
           !(next.props.source && ['a', 'b', 'c'].includes(key)) && later(original.props[key], next.props[key])));
-        if (Object.keys(attrs).length || Object.keys(props).length) result.push({op: 'update', id, attrs, props});
+        if (Object.keys(attrs).length || Object.keys(props).length || next.confirm_role) {
+          result.push({op: 'update', id, attrs, props, ...confirmation});
+        }
       }
     }
     return result;
@@ -607,6 +625,10 @@ export function createCadEditor({request, current}) {
     try {
       const result = await request(route + '/suggestions', {signal: controller.signal});
       if (epoch !== serial || !drawing || result.revision_id !== drawing.revision_id) return;
+      if (result.status === 'raster_unavailable') {
+        message(result.detail, true);
+        return;
+      }
       $('cad-suggestion-list').replaceChildren(...result.suggestions.map(item => {
         const button = element('button', item.id + ' → ' + drawing.layers[item.layer]?.label);
         button.type = 'button';
@@ -666,6 +688,13 @@ export function createCadEditor({request, current}) {
   $('cad-combine-dimension').onclick = () => {
     const annotation = annotationFromSelection(selection());
     if (annotation) insertMany([annotation.entity], annotation.removed);
+  };
+  $('cad-confirm-role').onclick = () => {
+    if (propertiesDirty && (!$('cad-properties').reportValidity() || !applyProperties())) return;
+    const changes = selection().filter(e => e.role_eligible && drawing.role_layers.includes(e.layer) &&
+      !e.role_confirmed && !e.confirm_role).map(e => [e.id, {...e, confirm_role: true}]);
+    record(changes, [...selected]);
+    if (changes.length) message('Подтверждение вступит в силу после сохранения.');
   };
   $('cad-layer').onchange = setLayer;
   $('cad-properties').oninput = () => { propertiesDirty = true; };

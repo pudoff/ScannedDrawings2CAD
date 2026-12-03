@@ -1,7 +1,7 @@
 ﻿const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
-async function checkStar(page, base, path, errors) {
+async function checkStar(page, base, path, errors, automatic = false) {
   const drawing = await (await page.request.get(base + path)).json();
   const types = [...new Set(drawing.entities.map(e => e.type))].sort();
   assert.deepEqual(types, ['ARC', 'DIMENSION', 'LINE', 'LWPOLYLINE', 'SOLID', 'TEXT']);
@@ -37,7 +37,7 @@ async function checkStar(page, base, path, errors) {
     assert.equal(await input.inputValue(), original);
   }
   for (const [id, layer] of [['1CB', 'PART_CV'], ['3AB', 'TITLE_GRID_CV']]) {
-    const contour = drawing.entities.find(e => e.type === 'LINE' && e.id === id && e.layer === layer);
+    const contour = drawing.entities.find(e => e.type === 'LINE' && (automatic || e.id === id) && e.layer === layer);
     assert(contour, layer);
     await select(contour.id);
     const selector = page.locator('#cad-layer');
@@ -66,7 +66,7 @@ async function checkStar(page, base, path, errors) {
   await page.keyboard.press('Control+Shift+Z');
   await page.locator('#cad-object-list button').getByText('Размер', {exact: false}).waitFor({state: 'hidden'});
   await page.locator('#cad-undo').click();
-  assert.match(await page.locator('#cad-measurement').textContent(), /20$/);
+  assert.match(await page.locator('#cad-measurement').textContent(), automatic ? /134$/ : /20$/);
   const angles = drawing.entities.filter(e => e.type === 'DIMENSION' && e.props.kind === 'angular');
   assert.equal(angles.length, 2);
   for (const angle of angles) {
@@ -83,15 +83,82 @@ async function checkStar(page, base, path, errors) {
     await page.locator('#cad-undo').click();
     assert.equal(await offset.inputValue(), prior);
   }
+  if (automatic) {
+    const radial = drawing.entities.filter(e => e.type === 'DIMENSION' && e.props.kind === 'diameter');
+    assert.deepEqual(radial.map(e => e.props.text).sort(), ['%%c118', '%%c58']);
+    for (const item of radial) {
+      const arc = drawing.entities.find(e => e.id === item.props.source);
+      assert.equal(arc.type, 'ARC');
+      assert.equal(item.paths.filter(p => p.fill).length, 2);
+      const {center, radius: arcRadius, start_angle: start, end_angle: end} = arc.props;
+      const [x, y] = item.props.b;
+      const direction = Math.atan2(y-center[1], x-center[0])*180/Math.PI;
+      const slack = 2.5/arcRadius*180/Math.PI;
+      const positive = n => ((n % 360) + 360) % 360;
+      assert(positive(direction-start+slack) <= positive(end-start)+2*slack);
+      await select(item.id);
+      const readMeasurement = async () => Number((await page.locator('#cad-measurement').textContent()).match(/[\d.]+$/)[0]);
+      const initial = await readMeasurement();
+      await select(arc.id);
+      const radius = page.locator('#cad-prop-radius');
+      const prior = await radius.inputValue();
+      await radius.fill(String(Number(prior)+2));
+      await page.locator('#cad-apply').click();
+      await select(item.id);
+      assert.equal(await page.locator('#cad-dimension-link').isVisible(), true);
+      assert(Math.abs(await readMeasurement()-initial-4) < .02);
+      await page.locator('#cad-undo').click();
+      assert.equal(await radius.inputValue(), prior);
+    }
+  }
   if (process.env.CAD_TEST_SCREENSHOT) await page.screenshot({path: process.env.CAD_TEST_SCREENSHOT});
   assert.deepEqual(errors, []);
   console.log(`PASS: Star, all six DXF types, contour and thin lines, 20 and ${angles.length} angular dimensions, undo/redo.`);
 }
 
+async function checkLid(page, base, path, errors) {
+  const drawing = await (await page.request.get(base + path)).json();
+  const dimensions = drawing.entities.filter(e => e.type === 'DIMENSION');
+  assert.deepEqual(dimensions.map(e => e.props.text).sort(), ['10', '20', '42', '47']);
+  const item = dimensions.find(e => e.props.text === '47');
+  assert.equal(item.paths.filter(p => p.fill).length, 2);
+  await page.locator('#cad-objects summary').click();
+  await page.locator('#cad-object-search').fill(item.id);
+  await page.locator('#cad-object-list').getByRole('button', {name: new RegExp(' · ' + item.id + ' · 47')}).click();
+  const input = page.locator('#cad-prop-text');
+  await input.fill('47*');
+  await page.locator('#cad-apply').click();
+  await page.locator('#cad-undo').click();
+  assert.equal(await input.inputValue(), '47');
+  await page.locator('#cad-redo').click();
+  assert.equal(await input.inputValue(), '47*');
+  const reviewedLine = drawing.entities.find(e => e.type === 'LINE' && drawing.role_layers.includes(e.layer) &&
+    !drawing.layers[e.layer].off && !e.role_confirmed);
+  assert(reviewedLine);
+  await page.locator('#cad-object-search').fill(reviewedLine.id);
+  await page.locator('#cad-object-list').getByRole('button', {
+    name: new RegExp(' · ' + reviewedLine.id + '(?: · |$)'),
+  }).click();
+  await page.locator('#cad-confirm-role').click();
+  const download = page.waitForEvent('download');
+  await page.locator('#cad-save').click();
+  assert.match((await download).suggestedFilename(), /\.zip$/);
+  await page.locator('#cad-save:enabled').waitFor();
+  await page.locator('#cad-close').click();
+  await page.locator('#edit-cad').click();
+  await page.locator('#cad-save:enabled').waitFor();
+  const revised = await (await page.request.get(base + path)).json();
+  assert.notEqual(revised.revision_id, drawing.revision_id);
+  assert(revised.entities.some(e => e.type === 'DIMENSION' && e.props.text === '47*'));
+  assert(revised.entities.some(e => e.id === reviewedLine.id && e.layer === reviewedLine.layer && e.role_confirmed));
+  assert.deepEqual(errors, []);
+  console.log('PASS: Lid dimensions, edit, undo/redo, ZIP and saved revision reopened.');
+}
+
 async function main() {
   const [base, jobOrUpload, input] = process.argv.slice(2);
   assert(base && jobOrUpload && (jobOrUpload !== '--upload' || input),
-    'Usage: node tests/cad_editor_browser.cjs BASE_URL JOB_ID | BASE_URL --upload SMOKE_PNG | BASE_URL JOB_ID --star');
+    'Usage: node tests/cad_editor_browser.cjs BASE_URL JOB_ID [--star | --recognized-star | --recognized-lid] | BASE_URL --upload SMOKE_PNG');
   const browser = await chromium.launch({headless: true,
     executablePath: process.env.CAD_TEST_CHROME || undefined});
   try {
@@ -119,6 +186,8 @@ async function main() {
     const path = '/v1/jobs/' + job + '/versions/1/pages/0/cad-editor';
     await open();
     if (input === '--star') return await checkStar(page, base, path, errors);
+    if (input === '--recognized-star') return await checkStar(page, base, path, errors, true);
+    if (input === '--recognized-lid') return await checkLid(page, base, path, errors);
     const commands = await page.evaluate(async () => {
       const {annotationFromSelection, curveHandles, frameFromSelection, fromPoints, joinLines, splitEntity, withHandle} =
         await import('/demo/assets/cad-editor-shapes.js');

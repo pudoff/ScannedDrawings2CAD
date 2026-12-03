@@ -420,3 +420,94 @@ def test_holdout_measures_roles_on_original_geometry(tmp_path):
     [holdout] = learning.samples(raw, meta, files, include_new=False)
     assert len(train) == 3
     assert holdout[1:] == ('PART_CV', 'GEOMETRY_DRAFT')
+
+
+def test_role_confirmation_requires_matching_geometry_and_layer():
+    doc = ezdxf.new('R2010')
+    doc.layers.new('PART_CV')
+    line = doc.modelspace().add_line((0, 0), (40, 0), dxfattribs={'layer': 'PART_CV'})
+    label = doc.modelspace().add_text('old')
+    handle = line.dxf.handle
+    raw, _, _, roles = cad.apply(doc, [dict(op='update', id=handle, confirm_role=True)])
+    assert roles == [handle]
+    saved = learning.confirmations(cad.read_dxf(raw), dict(reviewed=True))
+    assert set(saved) == {handle}
+    meta = dict(role_confirmations=saved)
+    edited, _, _, _ = cad.apply(cad.read_dxf(raw), [
+        dict(op='update', id=label.dxf.handle, props={'text': 'new'}),
+        dict(op='update', id=handle, attrs={'lineweight': 35}),
+    ])
+    assert learning.confirmations(cad.read_dxf(edited), meta) == saved
+    moved, _, _, _ = cad.apply(cad.read_dxf(edited), [dict(op='update', id=handle, props={'end': [41, 0]})])
+    assert learning.confirmations(cad.read_dxf(moved), meta) == {}
+
+
+def test_duplicate_candidates_share_partition_and_exclude_conflicting_strokes():
+    groups = learning.canonical_groups([
+        dict(source='first', raster='one', first_sequence=1),
+        dict(source='second', raster='two', first_sequence=2),
+        dict(source='second', raster='one', first_sequence=3),
+        dict(source='third', raster='two', first_sequence=4),
+    ])
+    assert groups == dict(first='first', second='first', third='first')
+    empty, complete, partial = [dict(id=i, raster_sha256='one') for i in ('empty', 'complete', 'partial')]
+    first = ([0], 'PART_CV', 'CAD_THIN', 'stroke-1', 'A')
+    second = ([1], 'PART_CV', 'CAD_THIN', 'stroke-2', 'B')
+    conflict = ([1], 'AXES_CV', 'CAD_THIN', 'stroke-2', 'C')
+    [(picked, rows)] = learning.select_raster_revisions([(empty, []), (complete, [first, second]),
+                                                         (partial, [conflict])])
+    assert picked['id'] == 'complete' and rows == [first]
+    assert complete['conflicting_labels'] == partial['conflicting_labels'] == 1
+
+
+def test_native_raster_above_100_megapixels_is_sampled_in_source_coordinates(tmp_path):
+    from cad_recovery.cad_editor_store_v1 import digest
+    from cad_recovery.png_stream import SIGNATURE, _chunk
+    import struct
+    import zlib
+
+    width, height, y = 10_001, 10_001, 8200
+    white = b'\x00' + b'\xff'*width
+    black_stroke = b'\x00' + b'\xff'*8000 + b'\x00'*800 + b'\xff'*(width-8800)
+    compressor = zlib.compressobj(1)
+    payload = b''.join(compressor.compress(black_stroke if row == y else white) for row in range(height))
+    payload += compressor.flush()
+    data = SIGNATURE + _chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 0, 0, 0, 0))
+    data += _chunk(b'IDAT', payload) + _chunk(b'IEND', b'')
+    source = tmp_path/'native.png'
+    source.write_bytes(data)
+    ref = dict(path=source.name, size_bytes=len(data), sha256=digest(data))
+    files = SimpleNamespace(path=lambda name: tmp_path/name)
+    with learning.page_ink(files, ref, (width, height)) as ink:
+        feature = learning.features([[8005, y], [8795, y]], np.eye(3), ink)
+        assert feature[5] == feature[14] == 1
+        assert learning.features([[8005, y-30], [8795, y-30]], np.eye(3), ink) is None
+
+
+def test_preview_preserves_text_placement_and_hatch_style_after_edit():
+    from ezdxf.enums import TextEntityAlignment
+
+    doc = ezdxf.new('R2010')
+    model = doc.modelspace()
+    fit = model.add_text('Table', dxfattribs={'height': 5}).set_placement((0, 0), (40, 15),
+                                                                       align=TextEntityAlignment.FIT)
+    centered = model.add_text('Title').set_placement((8, 10), align=TextEntityAlignment.MIDDLE_CENTER)
+    multi = model.add_mtext('Two\\Plines', dxfattribs={'attachment_point': 9})
+    hatch = model.add_hatch()
+    hatch.set_pattern_fill('ANSI31', angle=35, scale=2)
+    hatch.paths.add_polyline_path([(0, 0), (30, 0), (30, 30), (0, 30)], flags=1)
+    hatch.paths.add_polyline_path([(10, 10), (20, 10), (20, 20), (10, 20)], flags=0)
+    ids = [e.dxf.handle for e in (fit, centered, multi, hatch)]
+    raw, _, _, _ = cad.apply(doc, [
+        dict(op='update', id=ids[0], props={'insert': [5, 6], 'text': 'Table 2'}),
+        dict(op='update', id=ids[2], props={'text': 'Three\nlines'}),
+        dict(op='update', id=ids[3], props={'pattern_angle': 55}),
+    ])
+    described = {e['id']: e for e in cad.describe(cad.read_dxf(raw))['entities']}
+    path = described[ids[0]]['paths'][0]
+    assert path['alignment'] == 'FIT' and path['at'] == [5, 6] and path['baseline'] == [40, 15]
+    assert described[ids[1]]['paths'][0]['alignment'] == 'MIDDLE_CENTER'
+    assert described[ids[2]]['paths'][0]['attachment'] == 9
+    item = described[ids[3]]
+    assert item['props']['hatch_layout']['pattern'][0][0] == pytest.approx(100)
+    assert [p['flags'] & 17 for p in item['paths']] == [1, 0]

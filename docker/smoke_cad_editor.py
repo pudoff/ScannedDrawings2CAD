@@ -112,8 +112,26 @@ def editor_smoke(url, job):
     latest = get(base)
     assert latest['revision_id'] == second['revision_id'] and not any(e['id'] == baseline['id'] for e in latest['entities'])
     assert request(url + a['download_url']) == revised
-    WITNESS.write_text(json.dumps(dict(base=base.removeprefix(url), **second)), encoding='utf-8')
+    def save(parent, operations, *, reviewed=False):
+        return json.loads(request(base, {**payload, 'id': str(uuid4()), 'parent': parent,
+                                        'operations': operations, 'reviewed': reviewed}))
+
+    review = save(second['revision_id'], [], reviewed=True)
+    after_review = get(base)
+    confirmed = {e['id'] for e in after_review['entities'] if e['role_confirmed']}
+    arc = next(e for e in after_review['entities'] if e['type'] == 'ARC' and e['layer'] == 'CAD_HIDDEN')
+    note = next(e for e in after_review['entities'] if e['type'] == 'TEXT' and e['props']['text'] == 'Проверено ⌀20')
+    assert arc['id'] in confirmed
+    text_edit = save(review['revision_id'], [{'op': 'update', 'id': note['id'], 'props': {'text': 'Уточнено ⌀20'}}])
+    assert {e['id'] for e in get(base)['entities'] if e['role_confirmed']} == confirmed
+    moved = save(text_edit['revision_id'], [
+        {'op': 'update', 'id': arc['id'], 'props': {'radius': arc['props']['radius'] + 1}}])
+    assert {e['id'] for e in get(base)['entities'] if e['role_confirmed']} == confirmed - {arc['id']}
+    restored = save(moved['revision_id'], [{'op': 'update', 'id': arc['id'], 'confirm_role': True}])
+    assert {e['id'] for e in get(base)['entities'] if e['role_confirmed']} == confirmed
+    WITNESS.write_text(json.dumps(dict(base=base.removeprefix(url), **restored)), encoding='utf-8')
     print('PASS: native CAD edits, retries, stale parent, DXF audit and automatic registration.', flush=True)
+    print('PASS: role confirmation survives text edits and is invalidated by changed geometry.', flush=True)
 
 
 def add_training_fixtures(settings):
@@ -166,6 +184,17 @@ def add_training_fixtures(settings):
                            raster=put('source.png', raster), original_dxf=put('original.dxf', original))
             metadata = dict(context=context, shared=True, reviewed=True, touched=touched, role_touched=role_touched,
                             operations=ops, corrected_sha=sha256(dest).hexdigest(), parent=None)
+            if split == 'test':
+                # The older document owns the split and has no labels. The
+                # same raster from another input supplies the usable revision.
+                owner_id, owner_job = str(uuid4()), str(uuid4())
+                original_sha = sha256(original).hexdigest()
+                store.create(db, owner_job, 1, 0, owner_id, original_sha,
+                             dict(metadata, context=dict(context, job_id=owner_job), reviewed=False,
+                                  touched=[], role_touched=[], operations=[], corrected_sha=original_sha), original)
+                replacement = next(sha256(f'{group}/duplicate/{i}'.encode()).hexdigest() for i in range(100)
+                                   if learning.split(sha256(f'{group}/duplicate/{i}'.encode()).hexdigest()) != split)
+                metadata['context'] = dict(context, group=replacement)
             store.create(db, job, 1, 0, revision, sha256(dest).hexdigest(), metadata, dest)
             if not any(groups.values()):
                 break
@@ -188,7 +217,8 @@ def training_smoke(url, device):
         raise AssertionError('The background trainer did not consume the synthetic feedback.')
     pairs = [p for p in row['pairs'] if p['id'] in fixtures]
     assert len({p['group'] for p in pairs}) == 5
-    assert len([p for p in pairs if p['split'] == 'test' and p['samples'] == 12]) == 1
+    [duplicate] = [p for p in pairs if p['split'] == 'test' and p['samples'] == 12]
+    assert duplicate['source_group'] != duplicate['group']
     assert row['report']['training_device'] == device
     assert row['report']['status'] == 'qualified' and row['model']
     assert row['report']['evaluation']['candidate']['macro_f1'] > row['report']['evaluation']['baseline']['macro_f1']
@@ -199,7 +229,11 @@ def training_smoke(url, device):
     print('PASS: training worker, grouped validation, control metrics and candidate activation.',
           json.dumps({k: row['report'][k] for k in ('evaluation', 'test_evaluation', 'labeled_documents')}),
           'device:', device, flush=True)
-    assert get(url + '/v1/cad-editor/training')['suggestions_enabled']
+    status = get(url + '/v1/cad-editor/training')
+    assert status['suggestions_enabled']
+    evidence = get(url + status['latest']['download_url'])
+    assert evidence['report']['candidate']['device'] == device
+    assert len(evidence['report']['predictions']['test'][0]['strokes']) == 12
 
 
 def persistence_smoke(url):

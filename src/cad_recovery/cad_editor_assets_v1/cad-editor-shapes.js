@@ -165,8 +165,11 @@ export function preview(entity) {
   if (kind === 'CIRCLE') return [{points: ellipse(p.center, [p.radius, 0], 1, 0, tau), closed: true}];
   if (kind === 'ELLIPSE') return [{points: ellipse(p.center, p.major_axis, p.ratio, p.start_param,
     ccw(p.start_param, p.end_param) || tau)}];
-  if (kind === 'TEXT' || kind === 'MTEXT') return [{text: p.text, at: p.insert, height: p.height || p.char_height,
-    angle: p.rotation, width: p.width, top: kind === 'MTEXT'}];
+  if (kind === 'TEXT' || kind === 'MTEXT') {
+    const {offset = [0, 0], ...layout} = p.text_layout || {};
+    return [{text: p.text, at: add(p.insert, offset), height: p.height || p.char_height,
+      angle: p.rotation, width: p.width, top: kind === 'MTEXT', ...layout}];
+  }
   if (kind === 'MULTILEADER' && p.vertices) {
     const [tip, bend = p.insert] = p.vertices;
     const direction = polar(angle(tip, bend));
@@ -179,9 +182,12 @@ export function preview(entity) {
   }
   if (kind === 'LWPOLYLINE') return polyline(p);
   if (kind === 'HATCH' && p.boundaries) {
-    return p.boundaries.flatMap(loop => polyline({vertices: loop.map(([x,y,bulge]) => [x,y,0,0,bulge]), closed: true}));
+    return p.boundaries.flatMap((loop, index) => polyline({
+      vertices: loop.map(([x,y,bulge]) => [x,y,0,0,bulge]), closed: true
+    }).map(path => ({...path, flags: p.hatch_layout?.flags[index] ?? (index === 0 ? 1 : 0)})));
   }
-  if (kind === 'SOLID' || kind === 'HATCH' && p.vertices) return [{points: p.vertices, closed: true, fill: kind === 'SOLID'}];
+  if (kind === 'HATCH' && p.vertices) return [{points: p.vertices, closed: true, flags: p.hatch_layout?.flags[0] ?? 1}];
+  if (kind === 'SOLID') return [{points: p.vertices, closed: true, fill: true}];
   if (kind === 'LEADER' || kind === 'SPLINE') return [{points: p.vertices}];
   if ((kind === 'DIMENSION' || kind === 'ARC_DIMENSION') && p.kind) return dimension(p);
   return entity.paths;
@@ -235,6 +241,8 @@ export function withHandle(entity, {field, index}, point) {
     if (dist(props.center, point) > 1e-6 && Math.min(sweep, tau-sweep) > 1e-8) props[field] = value;
   } else if (field === 'major_axis') {
     if (dist(props.center, point) > 1e-6) props.major_axis = sub(point, props.center);
+  } else if (field === 'insert' && props.text_layout?.offset) {
+    props.insert = sub(point, props.text_layout.offset);
   } else {
     props[field] = index === undefined ? point : props[field].map((p, i) => i === index ? [...point, ...p.slice(2)] : p);
   }
