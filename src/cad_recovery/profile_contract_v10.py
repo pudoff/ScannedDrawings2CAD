@@ -5,8 +5,9 @@ from . import profile_contract_v9 as previous
 from .dataset_layout_v1 import digest, encoded
 
 HISTORICAL = 'processing-profile/10.0'
-SCHEMA = 'processing-profile/11.0'
-SCHEMAS = (HISTORICAL, SCHEMA)
+LOCAL_OCR = 'processing-profile/11.0'
+SCHEMA = 'processing-profile/12.0'
+SCHEMAS = (HISTORICAL, LOCAL_OCR, SCHEMA)
 RECOVERY_FILES = (
     'src/cad_recovery/profile_contract_v10.py',
     'src/cad_recovery/profile_pipeline_v10.py',
@@ -25,18 +26,27 @@ V10_HASHES = {
     'src/cad_recovery/sealed_child_v4.py': 'd5dea2db6932a11e53d1173984d5642a5f38554b4106e63cba741b467071e2be',
     'scripts/compact_child_v1.py': '21655476bddd3d8982721827ea90ba70c1507a03c0b6c73d4e870d6ccda6ea81',
 }
+V11_HASHES = {
+    'src/cad_recovery/cad_editor_geometry_v1.py': '6f20268beccafa42bca40438a3b558175fd12bb91ea05cb7203f0d970c41120b',
+    'src/cad_recovery/native_dimension_recovery_v1.py': '189c7066dcbd560f0c0c2c13faa49d8477452af28944f46be6734e7af8b1b9a2',
+    'src/cad_recovery/native_dimension_recovery_v2.py': '8dbf8744ae241cf184b572ec5cbff0f44a1d3d075e1132676ea71d36959493fe',
+    'src/cad_recovery/profile_contract_v10.py': 'f0076d19268870d06e377aaadbdd001efd3e12df49b811ecf8d4279a12fee0db',
+    'src/cad_recovery/profile_pipeline_v10.py': 'e8180672016e93f61aeb566bd9b27c82ea6dd7e8fd23ccd6d006df91743b409b',
+}
 
 
 def bind(core, schema=SCHEMA):
-    if schema == HISTORICAL:
-        code = {name: V10_HASHES[name] if name in V10_HASHES else digest(previous.ROOT/name)
-                for name in RECOVERY_FILES}
-    else:
-        files = (*RECOVERY_FILES, 'src/cad_recovery/native_dimension_recovery_v2.py')
-        code = {name: digest(previous.ROOT/name) for name in files}
+    files = RECOVERY_FILES
+    if schema in (LOCAL_OCR, SCHEMA):
+        files = (*files, 'src/cad_recovery/native_dimension_recovery_v2.py')
+    if schema == SCHEMA:
+        files = (*files, 'src/cad_recovery/diameter_shelf_recovery_v1.py')
+    hashes = {HISTORICAL: V10_HASHES, LOCAL_OCR: V11_HASHES}.get(schema, {})
+    code = {name: hashes[name] if name in hashes else digest(previous.ROOT/name) for name in files}
     body = {**core, 'schema_version': schema, 'core_binding': core,
             'code': {**core['code'], **code}, 'arrow_dimension_recovery': {
-                'version': '1.0' if schema == HISTORICAL else '2.0', 'physical_scale_confirmed': False}}
+                'version': {HISTORICAL: '1.0', LOCAL_OCR: '2.0', SCHEMA: '3.0'}[schema],
+                'physical_scale_confirmed': False}}
     body.pop('sha256', None)
     return {**body, 'sha256': sha256(encoded(body)).hexdigest()}
 
@@ -51,8 +61,8 @@ def resolve_profile(name):
 def validate_binding(name, value):
     if value and value.get('schema_version') in SCHEMAS:
         expected = resolve_profile(name)
-        if expected['schema_version'] == SCHEMA and value['schema_version'] == HISTORICAL:
-            expected = bind(expected['core_binding'], HISTORICAL)
+        if expected['schema_version'] == SCHEMA and value['schema_version'] != SCHEMA:
+            expected = bind(expected['core_binding'], value['schema_version'])
         if value == expected:
             return expected
         raise previous.ProfileError('profile_contract_changed', 'Stored arrow recovery binding differs')

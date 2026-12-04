@@ -16,6 +16,7 @@ export const propertyLabels = {
   angle: 'Угол оси, °', scale: 'Масштаб штриховки', factor: 'Коэффициент измерения',
   text_height: 'Высота числа', arrow_size: 'Длина стрелки', boundaries: 'Контуры штриховки',
   solid_fill: 'Сплошная заливка', pattern_angle: 'Угол штриховки, °',
+  shelf_length: 'Длина полки размера',
 };
 
 export const geometryTools = {
@@ -119,6 +120,13 @@ function dimension(p) {
     lines = [{points: [start, b, position]}];
     arrows = [arrow(b, start), dia && arrow(start, b)];
     at = position;
+    if (dia && p.shelf_length && dist(a, position) > dist(a, b)) {
+      const direction = position[0] <= b[0] ? -1 : 1;
+      const end = add(position, [direction * p.shelf_length, 0]);
+      const near = dot(sub(position, a), sub(b, a)) >= 0 ? b : start;
+      lines = [{points: [start, b]}, {points: [near, position, end]}];
+      at = add(mid(position, end), [0, height * .5]);
+    }
   } else if (p.kind === 'angular' || p.kind === 'arc_length') {
     const start = angle(a, b), sweep = ccw(start, angle(a, c)), radius = dist(a, position);
     const points = ellipse(a, [radius, 0], 1, start, sweep);

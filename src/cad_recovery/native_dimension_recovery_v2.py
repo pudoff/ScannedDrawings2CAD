@@ -303,7 +303,7 @@ def source_mask(doc, proposals, raw):
     return mask, archived + moved
 
 
-def recovery_pass(model_dir):
+def recovery_pass(model_dir, *, decorate=None):
     engine = None
 
     def recognize(gray):
@@ -318,5 +318,8 @@ def recovery_pass(model_dir):
                                                           return_word_box=False))
         return (output.txts[0], float(output.scores[0])) if output.txts else ('', 0.)
 
-    return partial(previous.export_recovered, recover=partial(recover, recognize=recognize if model_dir else None),
-                   source_mask=source_mask)
+    def proposals(gray, ink, annotations, doc):
+        result = recover(gray, ink, annotations, doc, recognize=recognize if model_dir else None)
+        return result if decorate is None else decorate(ink, result)
+
+    return partial(previous.export_recovered, recover=proposals, source_mask=source_mask)

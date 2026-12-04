@@ -2,8 +2,9 @@ import cv2
 import ezdxf
 import numpy as np
 
-from cad_recovery.cad_editor_geometry_v1 import apply, dimension_source, read_dxf
+from cad_recovery.cad_editor_geometry_v1 import apply, dimension_fields, dimension_source, read_dxf
 from cad_recovery.cad_object_export_v2 import APPID, _provenance, read_provenance
+from cad_recovery.diameter_shelf_recovery_v1 import observed_shelf, recover_shelves
 from cad_recovery.native_dimension_recovery_v1 import annotation_mask, candidates, repair_arc_gaps, write_dimension
 from cad_recovery.native_dimension_recovery_v2 import extend_dimensions, local_dimensions, recover, source_mask
 
@@ -161,3 +162,58 @@ def test_extension_fragments_are_archived_without_hiding_the_main_contour():
     assert contour.dxf.layer == 'THIN_GEOMETRY_DRAFT'
     record = write_dimension(doc, proposal, raw.shape[0], {})
     assert doc.entitydb[record['handle']].override().get('dimexe') == 12
+
+
+def test_diameter_shelf_owns_the_stem_and_keeps_both_arrows_on_reload():
+    raw = np.zeros((170, 270), np.uint8)
+    cv2.line(raw, (60, 40), (180, 130), 255, 1)
+    cv2.line(raw, (180, 130), (236, 130), 255, 1)
+    cv2.line(raw, (131, 112), (149, 88), 255, 1)
+    label = dict(id='diameter', text='100', height=30, center=np.array([207., 115.]),
+                 polygon=np.array([[184, 100], [230, 100], [230, 130], [184, 130]]))
+    center, tip = np.array([100., 70.]), np.array([140., 100.])
+    heads = [dict(tip=tip, direction=np.array([-.8, -.6]), polygon=np.array([[140, 100], [149, 108], [151, 105]]),
+                  length=16, id='arrow')]
+    proposal = dict(kind='diameter', anchors=[center, tip], position=tip, paths=[np.linspace([60., 40.], tip, 101)],
+                    label=label, text='100', heads=heads)
+    disconnected = raw.copy()
+    disconnected[:, 152:172] = 0
+    assert observed_shelf(disconnected > 0, proposal) is None
+    [result] = recover_shelves(raw > 0, [proposal])
+    np.testing.assert_allclose(result['position'], [180, 130])
+    assert result['shelf_length'] == 56
+
+    doc = ezdxf.new('R2010', setup=True)
+    doc.layers.new('THIN_GEOMETRY_DRAFT')
+    doc.layers.new('DIMENSIONS_DRAFT')
+    doc.appids.new('CADRECOVERY_ANNOTATION')
+    model = doc.modelspace()
+    stem = model.add_line((144, 66), (176, 42), dxfattribs={'layer': 'THIN_GEOMETRY_DRAFT'})
+    crossing = model.add_line((131, 57), (149, 81), dxfattribs={'layer': 'THIN_GEOMETRY_DRAFT'})
+    _, archived = source_mask(doc, [result], raw)
+    assert archived == [stem.dxf.handle]
+    assert crossing.dxf.layer == 'THIN_GEOMETRY_DRAFT'
+    record = write_dimension(doc, result, len(raw), {})
+    raw_dxf, _, _, _ = apply(doc, [dict(op='update', id=record['handle'], props={'text': '100*'})])
+    reopened = read_dxf(raw_dxf)
+    [dimension] = reopened.modelspace().query('DIMENSION')
+    assert dimension_fields(dimension)['shelf_length'] == 56
+    assert dimension.override().get('dimtoh') == 1
+    assert dimension.get_measurement() == 100
+    virtual = list(dimension.virtual_entities())
+    assert sum(e.dxftype() == 'INSERT' for e in virtual) == 2
+    [text] = [e for e in virtual if e.dxftype() == 'MTEXT']
+    assert text.get_rotation() == 0 and text.text == '%%c100*'
+
+
+def test_shelf_can_lie_above_the_circle_center():
+    raw = np.zeros((170, 270), np.uint8)
+    cv2.line(raw, (140, 90), (180, 60), 255, 1)
+    cv2.line(raw, (180, 60), (236, 60), 255, 1)
+    label = dict(height=30, center=np.array([207., 45.]),
+                 polygon=np.array([[184, 30], [230, 30], [230, 60], [184, 60]]))
+    proposal = dict(anchors=[np.array([100., 120.]), np.array([140., 90.])], label=label,
+                    heads=[dict(length=16)])
+    elbow, end = observed_shelf(raw > 0, proposal)
+    np.testing.assert_allclose(elbow, [180, 60])
+    np.testing.assert_allclose(end, [236, 60])

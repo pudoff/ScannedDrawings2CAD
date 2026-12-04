@@ -54580,8 +54580,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_assets_v1/cad-editor-shapes.js",
-      "sha256": "60a6b3e55d56aebae5df56be73c9934bc1939e50568832726b78da4ee049fb2a",
-      "size_bytes": 30771
+      "sha256": "5568fd1459fa891aee940597b8b79dd8c085a9b711c06fe7722fff8035d8a8ad",
+      "size_bytes": 31215
     },
     {
       "kind": "runtime",
@@ -54604,8 +54604,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/cad_editor_geometry_v1.py",
-      "sha256": "6f20268beccafa42bca40438a3b558175fd12bb91ea05cb7203f0d970c41120b",
-      "size_bytes": 40263
+      "sha256": "a14e2c0db559c633bd7ec5a9177bcb34d85d3e88c34189cc3d978552dbaebe08",
+      "size_bytes": 41292
     },
     {
       "kind": "runtime",
@@ -55030,8 +55030,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/compact_runtime_v1.py",
-      "sha256": "b73f044cda7d1930562fa7eeba50f0efff1b751859f237e6291ed2c9f658bc8a",
-      "size_bytes": 8107
+      "sha256": "f3b84c6107fbe08d7c36ee90fe0320b81a1c59cf0b24e854aac7e456e1d0c234",
+      "size_bytes": 8094
     },
     {
       "kind": "runtime",
@@ -55440,6 +55440,12 @@
       "path": "src/cad_recovery/development_object_qa_v1.py",
       "sha256": "0a848e08a2008f99f3bfa59505aaebdc5905b2fdb777805ddbfaad8a054c8af4",
       "size_bytes": 4005
+    },
+    {
+      "kind": "runtime",
+      "path": "src/cad_recovery/diameter_shelf_recovery_v1.py",
+      "sha256": "39901b0069d76d12883426b42f9438c4da914c84b368c9f70bff006f216aff6a",
+      "size_bytes": 2588
     },
     {
       "kind": "runtime",
@@ -56572,14 +56578,14 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/native_dimension_recovery_v1.py",
-      "sha256": "189c7066dcbd560f0c0c2c13faa49d8477452af28944f46be6734e7af8b1b9a2",
-      "size_bytes": 28963
+      "sha256": "fe317b2e63f1207b0ff199985be041b24c873bba93acfc2ed2bd563bb596fd5c",
+      "size_bytes": 29214
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/native_dimension_recovery_v2.py",
-      "sha256": "8dbf8744ae241cf184b572ec5cbff0f44a1d3d075e1132676ea71d36959493fe",
-      "size_bytes": 15840
+      "sha256": "f1e556070b0720386959f36d5a64f4033e65bd3c253f00942ae27a6927ad7d2f",
+      "size_bytes": 16004
     },
     {
       "kind": "runtime",
@@ -57772,8 +57778,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/profile_contract_v10.py",
-      "sha256": "f0076d19268870d06e377aaadbdd001efd3e12df49b811ecf8d4279a12fee0db",
-      "size_bytes": 3912
+      "sha256": "2059d6b52cf61770360693af97896a95de7826dacd8f8f7ff35107f73d5b2af8",
+      "size_bytes": 4710
     },
     {
       "kind": "runtime",
@@ -57832,8 +57838,8 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/profile_pipeline_v10.py",
-      "sha256": "e8180672016e93f61aeb566bd9b27c82ea6dd7e8fd23ccd6d006df91743b409b",
-      "size_bytes": 3856
+      "sha256": "c134e6d36da7be02025dff535a9b852e021abe45113df29607df1c4616bc5b3f",
+      "size_bytes": 4070
     },
     {
       "kind": "runtime",

@@ -99,6 +99,8 @@ async function checkStar(page, base, path, errors, automatic = false) {
     const radial = drawing.entities.filter(e => e.type === 'DIMENSION' && e.props.kind === 'diameter');
     assert.deepEqual(radial.map(e => e.props.text).sort(), ['%%c118', '%%c58']);
     for (const item of radial) {
+      assert(item.props.shelf_length > 50);
+      assert(item.paths.some(p => p.text && p.angle === 0));
       const arc = drawing.entities.find(e => e.id === item.props.source);
       assert.equal(arc.type, 'ARC');
       assert.equal(item.paths.filter(p => p.fill).length, 2);
@@ -168,6 +170,8 @@ async function checkStar(page, base, path, errors, automatic = false) {
     const edited = revised.entities.find(e => e.type === 'DIMENSION' && e.props.text === linked.props.text &&
       e.props.source === contour.id);
     assert(edited);
+    assert(Math.abs(edited.props.shelf_length - linked.props.shelf_length) < .02);
+    assert(edited.paths.some(p => p.text && p.angle === 0));
     const anchor = revised.entities.find(e => e.id === edited.props.source);
     assert.equal(anchor.id, contour.id);
     assert(Math.abs(anchor.props.radius - contour.props.radius - 2) < 1e-8);

@@ -190,9 +190,21 @@ def dimension_fields(entity):
                     factor=style.get('dimlfac', 1.), text_height=style.get('dimtxt', 2.5),
                     arrow_size=style.get('dimasz', 2.5))
     if entity.dimtype in (3, 4):
-        return dict(kind='radius' if entity.dimtype == 4 else 'diameter', a=xy(d.defpoint if entity.dimtype == 4
+        style = entity.override()
+        result = dict(kind='radius' if entity.dimtype == 4 else 'diameter', a=xy(d.defpoint if entity.dimtype == 4
                     else (d.defpoint + d.defpoint4) / 2), b=xy(d.defpoint4 if entity.dimtype == 4 else d.defpoint),
-                    position=xy(d.text_midpoint), text=d.text, factor=entity.override().get('dimlfac', 1.))
+                    position=xy(d.text_midpoint), text=d.text, factor=style.get('dimlfac', 1.))
+        if entity.dimtype == 3 and style.dimstyle_attribs.get('dimtoh'):
+            elbow = Vec2(d.text_midpoint)
+            for line in entity.virtual_entities():
+                if line.dxftype() != 'LINE':
+                    continue
+                start, end = Vec2(line.dxf.start), Vec2(line.dxf.end)
+                if abs(start.y - end.y) < 1e-6 and (start.isclose(elbow) or end.isclose(elbow)):
+                    if start.distance(end) > 1e-6:
+                        result['shelf_length'] = start.distance(end)
+                        break
+        return result
     if entity.dimtype in (5, 8):
         return dict(kind='arc_length' if entity.dxftype() == 'ARC_DIMENSION' else 'angular',
                     a=xy(d.defpoint4), b=xy(d.defpoint2), c=xy(d.defpoint3),
@@ -503,6 +515,9 @@ def dimension(model, props, attrs, original=None, *, extension_overhang=None):
         style['dimasz'] = positive(props['arrow_size'])
     if extension_overhang is not None:
         style['dimexe'] = positive(extension_overhang)
+    shelf_length = positive(props['shelf_length']) if geom == 'diameter' and 'shelf_length' in props else None
+    if shelf_length is not None:
+        style['dimtoh'] = 1
     if geom in ('linear', 'aligned', 'radius', 'diameter') and 'factor' in props:
         style['dimlfac'] = number(props['factor'])
     if geom in ('linear', 'aligned'):
@@ -548,6 +563,10 @@ def dimension(model, props, attrs, original=None, *, extension_overhang=None):
             dim['dimrnd'] = 0.
         if (geom == 'diameter' and renderer.outside_text_force_dimline and renderer.measurement.text_is_outside
                 and renderer.measurement.user_location is not None):
+            if shelf_length is not None:
+                renderer._total_text_width = shelf_length
+                renderer.measurement.text_location = renderer.get_text_location()
+                renderer.geometry.set_text_box(renderer.init_text_box())
             renderer.render_user_location = lambda: render_outside_diameter(renderer)
         block = model.doc.blocks.new_anonymous_block(type_char='D')
         dim.dimension.dxf.geometry = block.name

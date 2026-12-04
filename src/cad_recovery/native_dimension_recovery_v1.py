@@ -361,6 +361,8 @@ def write_dimension(doc, proposal, height, binding):
         props['angle'] = proposal['angle']
     if extra:
         props['c'] = point(extra[0])
+    if 'shelf_length' in proposal:
+        props.update(shelf_length=proposal['shelf_length'], text_height=min(props['text_height'], label['height']*.55))
     entity = dimension(doc.modelspace(), props, {'layer': 'DIMENSIONS_DRAFT', 'lineweight': 13},
                        extension_overhang=proposal.get('extension_overhang'))
     if proposal.get('anchor_handle'):
@@ -378,6 +380,8 @@ def write_dimension(doc, proposal, height, binding):
                       local_ocr=label['local_ocr'])
     if 'extension_overhang' in proposal:
         record['extension_overhang_px'] = proposal['extension_overhang']
+    if 'shelf_length' in proposal:
+        record['shelf_length_px'] = proposal['shelf_length']
     attach(entity, record)
     return record
 

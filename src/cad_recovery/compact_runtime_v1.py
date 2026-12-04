@@ -149,9 +149,10 @@ def activate():
                     return bind(core)
                 return core
             def validator(name,value,version=i):
-                if version==9 and value and value.get('schema_version') in ('processing-profile/10.0','processing-profile/11.0'):
-                    from .profile_contract_v10 import validate_binding
-                    return validate_binding(name,value)
+                if version==9 and value:
+                    from .profile_contract_v10 import SCHEMAS, validate_binding
+                    if value.get('schema_version') in SCHEMAS:
+                        return validate_binding(name,value)
                 return validate(version,name,value)
             module.resolve_profile=resolver;module.validate_binding=validator
             if hasattr(module,'verify_cv_runtime'):module.verify_cv_runtime=verify_environment

@@ -6,7 +6,7 @@ from unittest.mock import patch
 from . import profile_pipeline_v9 as previous
 from .dataset_layout_v1 import digest, read
 from .pipeline import write_json
-from .profile_contract_v10 import resolve_profile, validate_binding, SCHEMA, SCHEMAS
+from .profile_contract_v10 import HISTORICAL, resolve_profile, validate_binding, SCHEMA, SCHEMAS
 
 
 def execute(request, progress):
@@ -26,9 +26,13 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
 
     from . import native_cad_layers_candidate_v2 as stage
     from .native_dimension_recovery_v1 import export_recovered
-    if binding['schema_version'] == SCHEMA:
+    if binding['schema_version'] != HISTORICAL:
         from .native_dimension_recovery_v2 import recovery_pass
-        export_recovered = recovery_pass(models)
+        decorate = None
+        if binding['schema_version'] == SCHEMA:
+            from .diameter_shelf_recovery_v1 import recover_shelves
+            decorate = recover_shelves
+        export_recovered = recovery_pass(models, decorate=decorate)
     baseline = stage.export_candidate
 
     def export(packet, annotations, target, *, protected=None, render=True):
