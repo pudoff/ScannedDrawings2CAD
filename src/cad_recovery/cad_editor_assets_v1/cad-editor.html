@@ -1,0 +1,99 @@
+<dialog id="cad-editor" aria-labelledby="cad-title">
+  <div class="cad-shell">
+    <header class="cad-header">
+      <div><h2 id="cad-title">Редактор чертежа</h2><p id="cad-context"></p></div>
+      <button type="button" id="cad-close" aria-label="Закрыть редактор">Закрыть</button>
+    </header>
+    <div class="cad-bar" role="toolbar" aria-label="Инструменты чертежа">
+      <button type="button" data-cad-tool="select" aria-pressed="true" title="Выбор (V)">Выбор</button>
+      <button type="button" data-cad-tool="pan" aria-pressed="false" title="Панорама (H)">Рука</button>
+      <button type="button" data-cad-tool="move" aria-pressed="false" title="Перемещение (M)">Переместить</button>
+      <label class="cad-tool-menu">Геометрия <select id="cad-geometry" aria-label="Создать геометрию"></select></label>
+      <label class="cad-tool-menu">Размер <select id="cad-dimension" aria-label="Создать размер"></select></label>
+      <div class="cad-actions" role="group" aria-label="История правок">
+        <button type="button" id="cad-undo" title="Отменить действие (Ctrl+Z)" aria-label="Отменить действие">↶ <span>Отменить</span></button>
+        <button type="button" id="cad-redo" title="Повторить действие (Ctrl+Y или Ctrl+Shift+Z)" aria-label="Повторить действие">↷ <span>Повторить</span></button>
+      </div>
+    </div>
+    <div class="cad-workarea">
+      <section class="cad-sheet" aria-label="Поле чертежа">
+        <div class="cad-sheet-tools">
+          <button type="button" id="cad-zoom-out" aria-label="Уменьшить">−</button>
+          <button type="button" id="cad-fit">Весь лист</button>
+          <button type="button" id="cad-zoom-in" aria-label="Увеличить">+</button>
+          <label><input type="checkbox" id="cad-source" checked> Скан</label>
+          <input type="range" id="cad-opacity" min="0" max="100" value="45" aria-label="Прозрачность скана">
+          <label title="Привязка к концу, центру и середине"> <input type="checkbox" id="cad-snap" checked> Привязка</label>
+          <label title="Ограничить направление по горизонтали и вертикали"><input type="checkbox" id="cad-ortho"> Орто</label>
+        </div>
+        <canvas id="cad-canvas" tabindex="0" aria-label="Лист CAD. Колесо меняет масштаб, средняя кнопка перемещает лист."></canvas>
+        <div class="cad-command">
+          <span id="cad-tool-hint" aria-live="polite"></span>
+          <form id="cad-point-form" hidden>
+            <label>X <input type="number" step="any" id="cad-x" required></label>
+            <label>Y <input type="number" step="any" id="cad-y" required></label>
+            <button type="submit">Точка</button>
+          </form>
+          <button type="button" id="cad-finish-shape" hidden>Завершить фигуру</button>
+          <output id="cad-pointer"></output>
+        </div>
+      </section>
+      <aside class="cad-sidebar" aria-label="Свойства и объекты">
+        <section class="cad-sidebar-section">
+          <h3>Видимость</h3>
+          <label>Слой на чертеже <select id="cad-layer-filter" aria-label="Показать слой"></select></label>
+          <label><input type="checkbox" id="cad-hidden"> Показать выключенные слои</label>
+          <button type="button" id="cad-suggestions" hidden>Проверить роли линий</button>
+          <div id="cad-suggestion-list"></div>
+        </section>
+        <section class="cad-sidebar-section">
+          <h3 id="cad-selection-title">Свойства</h3>
+          <p id="cad-selection-info">Выберите объект на чертеже.</p>
+          <div class="cad-selection-actions" id="cad-selection-actions" hidden>
+            <button type="button" id="cad-copy">Копия</button>
+            <button type="button" id="cad-split">Разбить</button>
+            <button type="button" id="cad-join">Соединить</button>
+            <button type="button" id="cad-make-frame" hidden>Собрать рамку</button>
+            <button type="button" id="cad-combine-dimension" hidden>Собрать размер</button>
+            <button type="button" id="cad-confirm-role" hidden>Подтвердить роль</button>
+            <button type="button" id="cad-delete">Удалить</button>
+          </div>
+          <form id="cad-properties" hidden>
+            <fieldset>
+              <legend>Оформление</legend>
+              <label>Слой <select id="cad-layer"></select></label>
+              <label id="cad-custom-wrap" hidden>Имя слоя <input id="cad-custom" maxlength="64"></label>
+              <label>Тип линии <select id="cad-linetype"></select></label>
+              <label>Толщина <select id="cad-weight"></select></label>
+              <label>Масштаб штрихов <input id="cad-linetype-scale" type="number" step="any" min="0" inputmode="decimal"></label>
+            </fieldset>
+            <div id="cad-fields"></div>
+            <button id="cad-apply" type="submit">Применить</button>
+          </form>
+        </section>
+        <details class="cad-sidebar-section" id="cad-objects">
+          <summary>Список объектов</summary>
+          <label>Поиск <input type="search" id="cad-object-search" placeholder="Слой, текст или ID"></label>
+          <div id="cad-object-list"></div>
+          <div class="cad-list-nav">
+            <button type="button" id="cad-prev-list" aria-label="Предыдущие объекты">‹</button>
+            <span id="cad-list-count"></span>
+            <button type="button" id="cad-next-list" aria-label="Следующие объекты">›</button>
+          </div>
+        </details>
+      </aside>
+    </div>
+    <footer class="cad-footer">
+      <div class="cad-feedback">
+        <label title="Отметьте, если проверили роли линий на всём листе"><input type="checkbox" id="cad-reviewed"> Весь лист проверен</label>
+        <span class="cad-feedback-note">Скан и оба DXF сохраняются в локальном наборе для обучения.</span>
+        <p id="cad-status" role="status"></p>
+      </div>
+      <div class="cad-footer-actions">
+        <button type="button" id="cad-download" hidden>Скачать ZIP</button>
+        <button type="button" id="cad-download-windows" hidden>Только DXF для Windows</button>
+        <button type="button" id="cad-save" class="cad-primary">Готово и скачать ZIP</button>
+      </div>
+    </footer>
+  </div>
+</dialog>

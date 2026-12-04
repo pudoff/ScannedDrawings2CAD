@@ -12,6 +12,7 @@
 | `worker` | Последовательная обработка чертежей |
 | `corrections` | Текстовые/инженерные правки |
 | `tables` | Табличные правки |
+| `trainer` | Пакетное обучение модели ролей штрихов |
 
 Том `documents` смонтирован в `/app/artifacts/profile-service-v1`, оригиналы и результаты — в его подкаталоге `storage`. Этот путь находится под корнем приложения: алгоритмы проверяют принадлежность промежуточных файлов рабочему каталогу. Том `database` смонтирован в `/var/lib/postgresql` (расположение данных PostgreSQL 18). Имена томов имеют префикс Compose-проекта `scanned-drawings-to-cad`. Windows-файлы из `artifacts/profile-service-v1/storage` и локальная БД не используются контейнерами.
 
@@ -27,22 +28,60 @@
 
 ```bash
 docker compose ps -a
-docker compose logs --tail 100 db setup web worker corrections tables
+docker compose logs --tail 100 db setup web worker corrections tables trainer
 ```
 
-Необязательные проверки после запуска; два теста выполняйте по порядку:
+Для проверки поднимите отдельный Compose-проект. В Bash используйте команды ниже. В PowerShell первой строкой выполните `$env:CAD_HTTP_PORT = '18095'`.
 
 ```bash
-docker compose run --rm --no-deps web check
-docker compose exec -T web python /app/docker/smoke_test.py
-docker compose exec -T web python /app/docker/smoke_edits.py
+export CAD_HTTP_PORT=18095
+docker compose -p cad-smoke up --build -d --wait --wait-timeout 300
+docker compose -p cad-smoke run --rm --no-deps web check
+docker compose -p cad-smoke exec -T web python /app/docker/smoke_test.py
+docker compose -p cad-smoke exec -T web python /app/docker/smoke_edits.py
+docker compose -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
 ```
 
 Тест создаёт синтетический чертёж с кириллицей, отправляет его через API в профиль по умолчанию, ждёт публикации, скачивает DXF, проверяет SHA и открывает его через ezdxf. Результат записывается в `/app/artifacts/profile-service-v1/docker-smoke-result.json`. Тестовый документ остаётся в списке документов.
 
 `smoke_edits.py` затем проверяет подготовку и публикацию размеченной области и правки названия через очереди `tables` и `corrections`, создавая новые версии тестового документа. Перед повторным запуском этого теста создайте новый тестовый документ командой `smoke_test.py`. В текущем Web V32 табличный редактор не принимает версии с `_manual_correction`: сначала выполняйте табличные правки, затем ручные правки метаданных. Это ограничение проверки исходного профиля приложения, независимо от Docker.
 
+`smoke_cad_editor.py` проверяет сохранение ревизии, повтор запроса, конфликт ревизий, ZIP со шрифтом, отдельный DXF для Windows и выгрузку обучающей пары. Интерфейс проверочного стека доступен на [127.0.0.1:18095](http://127.0.0.1:18095). Остановить его можно командой `docker compose -p cad-smoke down`.
+
 Для Docker Desktop выделите не менее 6 ГБ RAM. Каждый worker ограничен 4 ГБ; одновременная обработка документов и правок требует больше общей памяти.
+
+## Редактор и пары
+
+Ревизия и пара фиксируются в PostgreSQL одной транзакцией вместе с исправленным DXF, SHA-256, цепочкой правок и ссылками на опубликованные исходники. При повторном запросе с тем же идентификатором сервис возвращает уже сохранённую ревизию. Контроль родительской ревизии защищает от перезаписи правок из другой вкладки. Для восстановления пар нужна согласованная копия обоих томов.
+
+- `GET /v1/cad-editor/training` показывает число зарегистрированных пар, число документов с потенциальными метками, порог, статус последней попытки и раздельные метрики валидации и контрольной выборки. Пригодность меток проверяется при сопоставлении штриха с растром.
+- `GET /v1/cad-editor/training/pairs?limit=50` выдаёт каталог. Для следующей страницы передайте значение `next_after` как `after`.
+- Ссылка из каталога скачивает ZIP с `source.png`, `original.dxf`, `corrected.dxf` и `pair.json`. Если признаки извлекаются из крупного оригинального PNG, архив включает `source-native.png` с отдельным преобразованием в его координаты. В манифест входят формат, DPI, группа, разбиение, операции и отпечатки.
+- Ссылка `latest.download_url` из статуса обучения скачивает отчёт прогона с параметрами кандидата и поштучными метками и прогнозами валидации и контроля.
+
+Для крупных поддерживаемых PNG признаки извлекаются из полос оригинала. Декодер работает с PNG до 600 Мп, 32768 пикселей на сторону и 50 МиБ на файл. Для большого листа временно требуется до одного байта диска на пиксель плюс буфер полосы. Отчёт разделяет признаки исходного и обзорного растра. Предельный или неподдерживаемый растр получает статус `raster_unavailable` в запросе подсказок.
+
+Настройка `CAD_EDITOR_TRAIN_MIN_PAIRS` задаёт порог в новых уникальных документах с извлечённой разметкой. По умолчанию порог равен 64. Статус `awaiting_labels` означает нехватку пригодных документов или классов для обучения. `trained` означает, что кандидат рассчитан и ожидает прохождения критериев отбора. `qualified` включает его предложения в редакторе. База хранит метрики каждого прогона и последнюю прошедшую отбор модель.
+
+Для проверки фонового обучения в изолированном проекте запустите стек с `CAD_EDITOR_TRAIN_MIN_PAIRS=4`, выполните `smoke_test.py`, затем `smoke_cad_editor.py --exercise-training cpu`. Тест добавляет синтетические пары в хранилище проекта. После пересоздания стека `smoke_cad_editor.py --persistence` проверяет сохранность ревизии и DXF.
+
+Браузерная проверка `tests/cad_editor_browser.cjs` использует Playwright. Запускайте её с адресом проверочного стека и ID документа из `smoke_test.py`. `NODE_PATH` должен указывать на каталог с пакетом `playwright`. Для установленного Chrome задайте `CAD_TEST_CHROME` с путём к исполняемому файлу.
+
+Для сверенной ревизии «Звёздочки» с размером 20 и двумя угловыми размерами 60° добавьте `--star` после ID документа. Сценарий меняет свойства представителя каждого типа, проверяет основной контур, тонкую линию таблицы, отмену, повтор и удаление размера в браузере. Тестовые правки остаются в сессии редактора.
+
+Для автоматически обработанной «Звёздочки» из `dataset/clear_sum_dataset/vse_png` используйте `--recognized-star`. Сценарий проверяет размеры 31 и горизонтальные полки диаметров, правит дугу, сохраняет связанный диаметр и сверяет связь после повторного открытия. Для «Крышки» используйте `--recognized-lid`, который сохраняет размерную правку вместе с подтверждением роли и открывает ревизию заново. Запускайте оба сценария на отдельных тестовых документах. Переменная `CAD_TEST_EXPORT` задаёт путь для сохранения скачанного ZIP, чтобы затем открыть DXF в настольной CAD.
+
+## Обучение на NVIDIA GPU
+
+Конфигурация CUDA выделяет видеокарту только тренеру. Используйте драйвер и Docker с доступом к NVIDIA GPU, совместимым с CUDA 13.5. Построение модели выполняется в CuPy. [Требования CuPy](https://docs.cupy.dev/en/stable/install.html).
+
+```bash
+docker compose -f compose.yaml -f compose.gpu.yaml build web trainer
+docker compose -f compose.yaml -f compose.gpu.yaml up -d --wait --wait-timeout 300
+docker compose -f compose.yaml -f compose.gpu.yaml exec -T trainer nvidia-smi
+```
+
+Используйте оба Compose-файла при управлении GPU-стеком. В изолированном тестовом проекте передайте `--exercise-training cuda`, чтобы проверка потребовала GPU в отчёте обучения.
 
 ## Лимит обработки
 
@@ -75,6 +114,8 @@ git pull --ff-only
 docker compose up --build -d --wait --wait-timeout 300
 ```
 
+Для GPU-установки выполните `docker compose -f compose.yaml -f compose.gpu.yaml build web trainer`, затем `docker compose -f compose.yaml -f compose.gpu.yaml up -d --wait --wait-timeout 300`. Чтобы восстановить полки диаметров профилем `processing-profile/12.0` на уже загруженном документе, нажмите **«Новая версия»** и запустите профиль по умолчанию. Существующую версию и её правки можно открыть из истории. Распознавание полок и текста выполняется внутри worker на CPU. CUDA используется фоновым тренером ролей.
+
 `docker compose down` сохраняет данные. `docker compose down -v` удаляет тома вместе с документами и БД; эта команда для обычной остановки не нужна.
 
 ## Резервная копия
@@ -82,14 +123,14 @@ docker compose up --build -d --wait --wait-timeout 300
 Остановите приём/обработку, затем создайте согласованную копию базы и хранилища. Бинарные файлы копируются командами Docker, без перенаправления бинарного вывода PowerShell:
 
 ```bash
-docker compose stop web worker corrections tables
+docker compose stop web worker corrections tables trainer
 docker compose exec db pg_dump -U cad_demo -d cad_recovery -Fc -f /tmp/cad-db.dump
 docker compose cp db:/tmp/cad-db.dump ./cad-db.dump
 docker compose run --rm --no-deps --entrypoint tar web -czf /app/artifacts/profile-service-v1/cad-storage.tar.gz -C /app/artifacts/profile-service-v1 storage
 docker compose run --name cad-backup-copy --no-deps --entrypoint true web
 docker cp cad-backup-copy:/app/artifacts/profile-service-v1/cad-storage.tar.gz ./cad-storage.tar.gz
 docker rm cad-backup-copy
-docker compose start web worker corrections tables
+docker compose start web worker corrections tables trainer
 ```
 
 Храните обе копии вместе: база привязана к идентификатору файлового хранилища. Для восстановления остановите приложение, восстановите дамп в БД и `storage` в томе `documents` с владельцем UID/GID 10001, затем запустите приложение. Не подменяйте работающие тома частичной копией.

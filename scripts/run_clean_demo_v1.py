@@ -40,6 +40,16 @@ def component(mode, port):
         runner=ROOT/'scripts/compact_child_v1.py'
         run(settings,process=lambda configured:process_once(configured,runner=runner),
             label='Runtime-safe demo',sleep=lambda s:time.sleep(max(2.,s)))
+    elif mode == 'trainer':
+        from cad_recovery.cad_editor_learning_v1 import process_once
+        from cad_recovery.cad_editor_store_v1 import EditorStore
+        from cad_recovery.correction_loop_v1 import run
+        from cad_recovery.service_profiles_v10.storage import Storage
+        from cad_recovery.service_profiles_v21.queue import Queue
+        store, files = EditorStore(Queue(settings)), Storage(settings)
+        store.initialize()
+        run(settings, process=lambda configured: process_once(store, files),
+            label='CAD stroke role training', sleep=lambda s: time.sleep(max(15., s)))
     elif mode == 'corrections':
         from cad_recovery.correction_loop_v1 import run
         from cad_recovery.service_profiles_v21.queue import Queue
@@ -123,7 +133,7 @@ def run(args):
                 pg = start_database(args.db_port, pglog, timeout=args.db_startup_timeout, cancelled=lambda: stop_requested(identifier))
                 if stop_requested(identifier): return
                 previous.initialize_database(args.db_port)
-                for mode in ('web', 'worker', 'corrections', 'tables'):
+                for mode in ('web', 'worker', 'corrections', 'tables', 'trainer'):
                     log = stack.enter_context((logs/(mode+'.log')).open('xb'))
                     process = subprocess.Popen([sys.executable, str(ROOT/'scripts/run_clean_demo_v1.py'),
                         '--port', str(args.port), '--component', mode], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, creationflags=FLAGS)
@@ -163,7 +173,7 @@ if __name__ == '__main__':
     actions = p.add_mutually_exclusive_group(); actions.add_argument('--check', action='store_true'); actions.add_argument('--stop', action='store_true')
     p.add_argument('--port', type=int, default=8000); p.add_argument('--db-port', type=int, default=55445)
     p.add_argument('--db-startup-timeout', type=int, default=300); p.add_argument('--open', action='store_true')
-    p.add_argument('--component', choices=('web', 'worker', 'corrections', 'tables'), help=argparse.SUPPRESS)
+    p.add_argument('--component', choices=('web', 'worker', 'corrections', 'tables', 'trainer'), help=argparse.SUPPRESS)
     a = p.parse_args(); os.chdir(ROOT)
     if not 1 <= a.port <= 65535 or not 1 <= a.db_port <= 65535: p.error('Ports must be in1..65535')
     if not 10 <= a.db_startup_timeout <= 1800: p.error('Startup timeout must be10..1800 seconds')

@@ -142,11 +142,23 @@ def activate():
             raise CompactContractError('Activate compact runtime before pipeline imports')
         _active=dict(index=index,data=data,sha=INDEX_SHA256)
         for i,module in enumerate(profiles,1):
-            def resolver(name,version=i):return resolve(version,name)
-            def validator(name,value,version=i):return validate(version,name,value)
+            def resolver(name,version=i):
+                core=resolve(version,name)
+                if version==9 and name==profiles[-1].CANDIDATE:
+                    from .profile_contract_v10 import bind
+                    return bind(core)
+                return core
+            def validator(name,value,version=i):
+                if version==9 and value:
+                    from .profile_contract_v10 import SCHEMAS, validate_binding
+                    if value.get('schema_version') in SCHEMAS:
+                        return validate_binding(name,value)
+                return validate(version,name,value)
             module.resolve_profile=resolver;module.validate_binding=validator
             if hasattr(module,'verify_cv_runtime'):module.verify_cv_runtime=verify_environment
         for i,module in enumerate(tables,1):
             def factory(version=i):return table_binding(version)
             module.binding=factory
+        from .profile_contract_v10 import install_table_compatibility
+        install_table_compatibility()
         return binding()

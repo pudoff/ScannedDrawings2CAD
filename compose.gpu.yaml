@@ -1,0 +1,15 @@
+services:
+  trainer:
+    image: scanned-drawings-to-cad:trainer-gpu
+    build:
+      context: .
+      target: training-gpu
+    environment:
+      CAD_EDITOR_TRAIN_DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
