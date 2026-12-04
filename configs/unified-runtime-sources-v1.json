@@ -1333,18 +1333,18 @@
     {
       "path": "UNIFIED_RUNTIME.md",
       "reasons": [
-        "explicit_M4_release_component_or_check"
+        "M7_preparation_documentation_or_installer_message"
       ],
-      "sha256": "b0a21db1ef2e75c1f56dd904829154595517de9873a0118a6d8accf6d3642c48",
-      "size_bytes": 6042
+      "sha256": "b0c0fe18f3107fffc1089e0699f1745fe1fb69f0d286f92d6faa0e7d4683917c",
+      "size_bytes": 8751
     },
     {
       "path": "UNIFIED_WEB.md",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_preparation_documentation_or_installer_message"
       ],
-      "sha256": "852ba5c53b36ecb4e8f2796bf51083a3c990698b19200efde0d242187347c115",
-      "size_bytes": 5445
+      "sha256": "a405c22095d9fdc54911bd0b4d88f1063f6b241b0fcd5ba0391eee1bca9eed39",
+      "size_bytes": 9781
     },
     {
       "path": "artifacts/c12-runtime-controls-v1/qualification.json",
@@ -1626,6 +1626,30 @@
       ],
       "sha256": "f4cfcca8ffeeed0be753be840bbc07ef58b248165561b80006007731866bcf74",
       "size_bytes": 4394
+    },
+    {
+      "path": "docs/M7_ACCEPTANCE.md",
+      "reasons": [
+        "M7_preparation_documentation_or_installer_message"
+      ],
+      "sha256": "9c5d8ef002b848a9d6939da912e1cdf8a6a23a31eb1043e860e0e5d220446d3f",
+      "size_bytes": 31322
+    },
+    {
+      "path": "docs/M7_DOCKER_AND_ROLLBACK.md",
+      "reasons": [
+        "M7_preparation_documentation_or_installer_message"
+      ],
+      "sha256": "d72d431704b115058bfb596a3651df62d75109a8d80171eba9fd1c28893e989a",
+      "size_bytes": 28010
+    },
+    {
+      "path": "docs/M7_WINDOWS_INSTALL.md",
+      "reasons": [
+        "M7_preparation_documentation_or_installer_message"
+      ],
+      "sha256": "e785a5eae82d5e7f08b957b08d3c7bacf7d990156d1e14db4a4f29f95b312f86",
+      "size_bytes": 28827
     },
     {
       "path": "runtime/compact/bindings.json.gz",
@@ -3318,10 +3342,10 @@
     {
       "path": "setup_unified_runtime.py",
       "reasons": [
-        "explicit_M4_release_component_or_check"
+        "M7_preparation_documentation_or_installer_message"
       ],
-      "sha256": "8abc4973b44bbc4b055356d0f9d567bc36e3a8283ddee11690f481b156e9c6e3",
-      "size_bytes": 13502
+      "sha256": "315ed033965551c332bd3164d6ce8e8df8689868d6236eba7eae8c410002f10e",
+      "size_bytes": 13664
     },
     {
       "path": "src/cad_recovery/__init__.py",
@@ -15982,6 +16006,14 @@
       "size_bytes": 55
     },
     {
+      "path": "start_unified.txt",
+      "reasons": [
+        "M7_preparation_documentation_or_installer_message"
+      ],
+      "sha256": "28e52f51ed1044fa436c547ebce75c539a6e98db352e8531dca9be14bdf432ba",
+      "size_bytes": 3755
+    },
+    {
       "path": "tests/test_boundary_role_overlay_v1.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness"
@@ -16334,5 +16366,5 @@
   "legacy_source_index_sha256": "e2d47a3d9e69194fe4048d2c50ecc1ba6cb70f2a32394d1fd7bbe57c1c9b2a78",
   "numerical_profile_sha256": "56626f64f776a2c06e4948adb673e6882525e92e8313ac577cea0e04c1c0a5ef",
   "schema_version": "unified-source-selection/1.0",
-  "service_stage": "M5"
+  "service_stage": "M7_PREPARATION_PENDING_M6"
 }

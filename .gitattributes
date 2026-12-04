@@ -8,6 +8,8 @@ tests/test_unified_*.py -text
 setup_unified_runtime.py -text
 UNIFIED_RUNTIME.md -text
 UNIFIED_WEB.md -text
+docs/M7_*.md -text
+start_unified.txt -text
 tests/test_cad_editor_service_geometry_v1.py -text
 Dockerfile text eol=lf
 compose.yaml text eol=lf

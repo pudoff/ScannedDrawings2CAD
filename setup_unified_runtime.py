@@ -279,7 +279,9 @@ def main():
     parser.add_argument('--runtime-archive', type=Path)
     args = parser.parse_args()
     result = install(ROOT, args.runtime_archive)
-    print('M4 READY: '+json.dumps(result)+'. Web integration is a separate M5 step.', flush=True)
+    print('RUNTIME READY: '+json.dumps(result)+'. No services started. '
+          'For the V36 Web candidate, run scripts/start_profiles_v36.py --check, then --open. '
+          'Installation does not grant M6/M7 quality or delivery acceptance.', flush=True)
 
 
 if __name__ == '__main__':
