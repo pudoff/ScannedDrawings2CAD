@@ -60,3 +60,16 @@ tests/test_source_region_roles_v1.py -text
 tests/test_streamed_head_profiles_v1.py -text
 tests/test_stroke_ownership_v1.py -text
 tests/test_supported_role_overlay_v1.py -text
+
+# Preserve additional M4 release witnesses and regression inputs byte-for-byte.
+artifacts/cad-object-assembly-release-v1.json -text
+artifacts/cv-skeleton-runtime-v1/installed-files.json -text
+artifacts/native-annotations-release-v1.json -text
+artifacts/native-annotations-v1/star-review.json -text
+artifacts/native-cad-layers-candidate-v1/assignments-review.json -text
+artifacts/native-cad-layers-candidate-v1/comparison.json -text
+artifacts/native-cad-layers-candidate-v1/protocol.json -text
+artifacts/native-cad-layers-candidate-v1/verification.json -text
+artifacts/native-frame-profile-v3/plan.json -text
+tests/test_local_axis_heads_v2.py -text
+tests/test_local_head_context_v2.py -text
