@@ -604,7 +604,7 @@ def display_attributes(entity):
     return {key: entity.dxf.get(key, entity.dxf.get_default(key)) for key in DISPLAY_ATTRS | {'color', 'ltscale'}}
 
 
-def update_dimension_sources(model, pending, client_handles, touched, removed):
+def update_dimension_sources(model, pending, client_handles, touched, removed, handle_map=None):
     drawings = {e.dxf.handle: e for e in model}
     for handle, entity in drawings.items():
         if entity.dxftype() not in DIMENSIONS:
@@ -637,6 +637,10 @@ def update_dimension_sources(model, pending, client_handles, touched, removed):
             touched.add(updated.dxf.handle)
             removed.add(handle)
             entity = updated
+            if handle_map is not None:
+                for key, value in list(handle_map.items()):
+                    if value == handle:
+                        handle_map[key] = entity.dxf.handle
         if DIM_SOURCE_APPID not in model.doc.appids:
             model.doc.appids.new(DIM_SOURCE_APPID)
         entity.set_xdata(DIM_SOURCE_APPID, [(1005, target)])
@@ -773,9 +777,12 @@ def create_entity(model, kind, props, attrs):
     return set_geometry(entity, props)
 
 
-def apply(doc, operations):
+def apply(doc, operations, *, handle_map=None):
+    """Apply edits; an optional map preserves client identity for read-only previews."""
     model = doc.modelspace()
     existing = {e.dxf.handle: e for e in model}
+    if handle_map is not None:
+        handle_map.update({handle: handle for handle in existing})
     touched, removed, role_touched = set(), set(), set()
     pending_sources, client_handles = {}, {}
     for op in operations:
@@ -798,6 +805,8 @@ def apply(doc, operations):
                 if not isinstance(client_id, str) or not re.fullmatch(r'new-[1-9][0-9]{0,9}', client_id) or client_id in client_handles:
                     raise ValueError('Недопустимый идентификатор нового объекта.')
                 client_handles[client_id] = entity.dxf.handle
+                if handle_map is not None:
+                    handle_map[client_id] = entity.dxf.handle
             if kind == 'DIMENSION' and props.get('source') is not None:
                 pending_sources[entity.dxf.handle] = props['source']
         else:
@@ -821,6 +830,8 @@ def apply(doc, operations):
                 model.delete_entity(entity)
                 entity = replacement
                 removed.add(handle)
+                if handle_map is not None:
+                    handle_map[handle] = entity.dxf.handle
                 if entity.dxftype() in DIMENSIONS and updated.get('source') is not None:
                     pending_sources[entity.dxf.handle] = updated['source']
             else:
@@ -830,10 +841,25 @@ def apply(doc, operations):
         touched.add(entity.dxf.handle)
         if 'layer' in attrs or confirm:
             role_touched.add(entity.dxf.handle)
-    update_dimension_sources(model, pending_sources, client_handles, touched, removed)
+    update_dimension_sources(model, pending_sources, client_handles, touched, removed, handle_map)
     if len(model) > ENTITY_LIMIT:
         raise OverflowError('Превышен предел объектов редактора.')
     audit = doc.audit()
     if audit.errors or audit.fixes:
         raise ValueError('Исправленный DXF не прошёл аудит.')
     return write_dxf(doc), sorted(touched), sorted(removed), sorted(role_touched)
+
+
+def preview_operations(doc, operations):
+    """Render complex edits with exactly the native save/reopen path, in memory only.
+
+    DIMENSION recreation changes DXF handles. Return the original browser ids so
+    previewing does not disturb selection, undo history, or later save operations.
+    """
+    handles = {}
+    raw, _, _, _ = apply(doc, operations, handle_map=handles)
+    original_ids = {current: original for original, current in handles.items()}
+    drawing = describe(read_dxf(raw))
+    return [dict(id=original_ids[row['id']], paths=row['paths'])
+            for row in drawing['entities']
+            if row['type'] in DIMENSIONS | {'SPLINE'} and row['id'] in original_ids]

@@ -1,6 +1,6 @@
 import {createCanvas} from './cad-editor-canvas.js';
 import {add, annotationFromSelection, dimensionAnchors, dimensionTools, dist, followDimension, frameFromSelection,
-  fromPoints, geometryMeasures, geometryTools, joinLines, labels, measurement, preview, propertyLabels,
+  fromPoints, geometryMeasures, geometryTools, joinLines, labels, measurement, nativePreviewRequired, preview, propertyLabels,
   splitEntity, tools, translated, withHandle} from './cad-editor-shapes.js';
 
 const $ = id => document.getElementById(id);
@@ -42,6 +42,7 @@ export function createCadEditor({request, current}) {
   let entities = new Map(), base = new Map(), selected = new Set(), stack = [], redo = [];
   let shape, points = [], anchorSource, tool = 'select', serial = 0, localId = 0, offset = 0, hand = false, busy = false;
   let fieldReaders = new Map(), propertiesDirty = false;
+  let previewTimer, previewController, previewPromise, previewGeneration = 0, previewPending = false, previewError = false;
   const view = createCanvas($('cad-canvas'), {point: addPoint, pick, box, move, handle,
     coords: p => { $('cad-pointer').textContent = 'X ' + p[0].toFixed(2) + '   Y ' + p[1].toFixed(2); }});
 
@@ -64,7 +65,7 @@ export function createCadEditor({request, current}) {
   }
 
   function update({properties = false, list = false} = {}) {
-    $('cad-save').disabled = busy || !drawing || !!shape || points.length > 0;
+    $('cad-save').disabled = busy || !drawing || !!shape || points.length > 0 || previewPending || previewError;
     $('cad-download').disabled = busy;
     $('cad-download-windows').disabled = busy;
     $('cad-undo').disabled = busy || !stack.length;
@@ -90,6 +91,7 @@ export function createCadEditor({request, current}) {
   }
 
   function configure(result, raster, {resetView = true} = {}) {
+    cancelNativePreview();
     drawing = result;
     base = new Map(result.entities.map(e => [e.id, e]));
     entities = new Map(base);
@@ -164,6 +166,7 @@ export function createCadEditor({request, current}) {
     if ((stack.length || shape || points.length || propertiesDirty) &&
         !window.confirm('Закрыть редактор и удалить несохранённые правки?')) return;
     serial++;
+    cancelNativePreview();
     controller?.abort();
     if (rasterUrl) URL.revokeObjectURL(rasterUrl);
     rasterUrl = null;
@@ -227,8 +230,8 @@ export function createCadEditor({request, current}) {
     const previous = changes.map(([id]) => [id, entities.get(id)]);
     stack.push({previous, changes, selected: [...selected], selection});
     redo = [];
-    apply(changes, selection);
     message('');
+    apply(changes, selection);
   }
 
   function apply(changes, selection) {
@@ -238,7 +241,72 @@ export function createCadEditor({request, current}) {
       else entities.delete(id);
     }
     selected = new Set(selection);
+    queueNativePreview();
     update({properties: true, list: true});
+  }
+
+  function cancelNativePreview() {
+    previewGeneration++;
+    clearTimeout(previewTimer);
+    previewTimer = previewPromise = null;
+    previewController?.abort();
+    previewController = null;
+    previewPending = previewError = false;
+    modal.dataset.preview = 'ready';
+  }
+
+  function queueNativePreview() {
+    cancelNativePreview();
+    if (!drawing || !operations().length || ![...entities.values()].some(nativePreviewRequired)) {
+      message('');
+      return;
+    }
+    previewPending = true;
+    modal.dataset.preview = 'pending';
+    message('Уточняем предпросмотр размеров и кривых…');
+    previewTimer = setTimeout(() => { previewTimer = null; previewPromise = renderNativePreview(); }, 120);
+  }
+
+  async function renderNativePreview() {
+    const generation = previewGeneration, epoch = serial, parent = drawing.revision_id;
+    const payload = {parent, manifest_sha: drawing.manifest_sha, base_dxf_sha: drawing.base_dxf_sha,
+      operations: operations()};
+    previewController = new AbortController();
+    const valid = () => generation === previewGeneration && epoch === serial && !!drawing;
+    try {
+      const result = await request(route + '/preview', {method: 'POST', signal: previewController.signal,
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+      if (!valid()) return false;
+      if (result.parent !== parent) throw new Error('Лист уже изменён. Откройте редактор заново.');
+      const paths = new Map(result.entities.map(row => [row.id, row.paths]));
+      if ([...entities.values()].some(row => nativePreviewRequired(row) && !paths.has(row.id))) {
+        throw new Error('Предпросмотр размеров и кривых неполон. Повторите правку или отмените её.');
+      }
+      entities = new Map([...entities].map(([id, row]) => [id, paths.has(id) ? {...row, paths: paths.get(id)} : row]));
+      previewPending = previewError = false;
+      modal.dataset.preview = 'ready';
+      message('');
+      update();
+      return true;
+    } catch (error) {
+      if (valid()) {
+        previewPending = false;
+        previewError = true;
+        modal.dataset.preview = 'error';
+        message(error.message, true);
+        update();
+      }
+      return false;
+    }
+  }
+
+  async function finishNativePreview() {
+    if (previewTimer) {
+      clearTimeout(previewTimer);
+      previewTimer = null;
+      previewPromise = renderNativePreview();
+    }
+    return previewPending ? await previewPromise : !previewError;
   }
 
   function traverseHistory(isRedo) {
@@ -583,10 +651,11 @@ export function createCadEditor({request, current}) {
 
   async function save() {
     if (propertiesDirty && (!$('cad-properties').reportValidity() || !applyProperties())) return;
-    const ops = operations();
-    const reviewed = $('cad-reviewed').checked;
     setBusy(true);
     try {
+      if (!await finishNativePreview()) return;
+      const ops = operations();
+      const reviewed = $('cad-reviewed').checked;
       if (ops.length || !downloadUrl || !drawing.shared || reviewed) {
         const payload = {manifest_sha: drawing.manifest_sha, base_dxf_sha: drawing.base_dxf_sha, parent: drawing.revision_id,
           operations: ops, reviewed};

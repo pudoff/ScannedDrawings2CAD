@@ -196,9 +196,16 @@ export function preview(entity) {
   }
   if (kind === 'HATCH' && p.vertices) return [{points: p.vertices, closed: true, flags: p.hatch_layout?.flags[0] ?? 1}];
   if (kind === 'SOLID') return [{points: p.vertices, closed: true, fill: true}];
-  if (kind === 'LEADER' || kind === 'SPLINE') return [{points: p.vertices}];
-  if ((kind === 'DIMENSION' || kind === 'ARC_DIMENSION') && p.kind) return dimension(p);
+  if (kind === 'LEADER') return [{points: p.vertices}];
+  // Complex objects retain their last verified path until /preview returns the
+  // native layout. Fit points are not a spline, and DIMSTYLE cannot be reproduced
+  // by a generic client-side arrow/text approximation.
+  if (nativePreviewRequired(entity)) return entity.paths || [];
   return entity.paths;
+}
+
+export function nativePreviewRequired(entity) {
+  return ['DIMENSION', 'ARC_DIMENSION', 'SPLINE'].includes(entity.type);
 }
 
 export function measurement(entity) {

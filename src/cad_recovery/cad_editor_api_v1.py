@@ -153,8 +153,7 @@ def install(api, settings, dependencies):
             store.create(db, job, version, page, payload['id'], request_key, metadata, result)
             return published(payload['id'], metadata)
 
-    @api.put(BASE)
-    async def commit(request: Request, job_id: UUID, version: int, page: int):
+    async def operation_payload(request, *, saving):
         access(request)
         if request.headers.get('content-type', '').split(';')[0] != 'application/json':
             raise HTTPException(415, 'Ожидается JSON с правками.')
@@ -168,19 +167,51 @@ def install(api, settings, dependencies):
             body.extend(chunk)
         try:
             payload = json.loads(body)
-            required = {'id', 'parent', 'manifest_sha', 'base_dxf_sha', 'operations', 'reviewed'}
-            if not isinstance(payload, dict) or set(payload) - {'share'} != required:
+            required = {'parent', 'manifest_sha', 'base_dxf_sha', 'operations'}
+            if saving:
+                required |= {'id', 'reviewed'}
+            if not isinstance(payload, dict) or set(payload) - ({'share'} if saving else set()) != required:
                 raise ValueError()
-            payload['id'] = str(UUID(payload['id']))
+            if saving:
+                payload['id'] = str(UUID(payload['id']))
             if payload['parent'] is not None:
                 payload['parent'] = str(UUID(payload['parent']))
             if not isinstance(payload['operations'], list) or len(payload['operations']) > 12000:
                 raise ValueError()
-            if type(payload.get('share', True)) is not bool or type(payload['reviewed']) is not bool:
+            if saving and (type(payload.get('share', True)) is not bool or type(payload['reviewed']) is not bool):
                 raise ValueError()
             json.dumps(payload, allow_nan=False)
         except (ValueError, AttributeError, TypeError, RecursionError) as error:
             raise HTTPException(422, 'Некорректный запрос сохранения.') from error
+        return payload
+
+    def render_preview(payload, job_id, version, page):
+        context = context_for(job_id, version, page)
+        with queue.connect() as db:
+            latest = store.latest(db, job_id, version, page)
+            parent = str(latest['id']) if latest else None
+            if parent != payload['parent']:
+                raise HTTPException(409, 'Лист уже изменён. Откройте редактор заново.')
+            if (context['manifest_sha'] != payload['manifest_sha'] or
+                    context['original_dxf']['sha256'] != payload['base_dxf_sha']):
+                raise HTTPException(409, 'Исходный результат изменён. Откройте редактор заново.')
+            doc = load(db, context, parent)
+        try:
+            entities = geometry.preview_operations(doc, payload['operations'])
+        except OverflowError as error:
+            raise HTTPException(413, str(error)) from error
+        except (ValueError, KeyError, TypeError, DXFError, AttributeError, ArithmeticError) as error:
+            raise HTTPException(422, 'Не удалось построить предпросмотр: ' + str(error)) from error
+        return dict(parent=parent, entities=entities)
+
+    @api.post(BASE+'/preview')
+    async def preview(request: Request, job_id: UUID, version: int, page: int):
+        payload = await operation_payload(request, saving=False)
+        return response_json(await run_in_threadpool(render_preview, payload, job_id, version, page))
+
+    @api.put(BASE)
+    async def commit(request: Request, job_id: UUID, version: int, page: int):
+        payload = await operation_payload(request, saving=True)
         result = await run_in_threadpool(publish, payload, job_id, version, page)
         return response_json(result)
 
