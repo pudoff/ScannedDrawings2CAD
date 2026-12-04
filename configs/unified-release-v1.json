@@ -37,11 +37,22 @@
     },
     "main": "27c825108221a59bc7261621db134c8e882e2525"
   },
-  "runtime_version": "unified-runtime/1.0",
+  "runtime_version": "unified-runtime/1.1",
   "schema_version": "unified-release/1.0",
   "service": {
-    "Web_connected": false,
-    "integration_state": "pending_M5",
+    "Web_connected": true,
+    "components": [
+      "web",
+      "worker",
+      "trainer"
+    ],
+    "editor_DXF_newlines": "explicit_service_adapter/1.0",
+    "entrypoint": "scripts/start_profiles_v36.py",
+    "evidence_output_budget_bytes": 2147483648,
+    "evidence_output_max_files": 8000,
+    "integration_state": "wired_M5_pending_M6",
+    "legacy_recompute_jobs": "retained_history_no_new_submissions",
+    "numerical_execution": "isolated_unmodified_M3",
     "version": "V36"
   }
 }

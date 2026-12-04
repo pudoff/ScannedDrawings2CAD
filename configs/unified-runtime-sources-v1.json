@@ -1339,6 +1339,14 @@
       "size_bytes": 6042
     },
     {
+      "path": "UNIFIED_WEB.md",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "852ba5c53b36ecb4e8f2796bf51083a3c990698b19200efde0d242187347c115",
+      "size_bytes": 5445
+    },
+    {
       "path": "artifacts/c12-runtime-controls-v1/qualification.json",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness",
@@ -1587,10 +1595,10 @@
     {
       "path": "configs/unified-release-v1.json",
       "reasons": [
-        "explicit_M4_release_component_or_check"
+        "explicit_M5_service_or_regression"
       ],
-      "sha256": "50767ec84553c7be260c30e5b2d41670fce28aef8e4d6fe5ad3cb1cf602b8478",
-      "size_bytes": 1595
+      "sha256": "f342c6fed02d77f885f6d1cc6a8c29d62b87c7d59ba81f6dfa3969cb9dd54283",
+      "size_bytes": 1993
     },
     {
       "path": "configs/web-c12-runtime-v1.json",
@@ -1665,6 +1673,14 @@
       ],
       "sha256": "f1402e02dfdf1300a97db1cc54c832cc2c00e7f6a3b0e835e0ebc2c89dcb3047",
       "size_bytes": 6847
+    },
+    {
+      "path": "scripts/build_unified_service_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "cfef9ac7369af31c86c1907274073cf3da08f96c987515c5ae980fdb1c25465b",
+      "size_bytes": 2231
     },
     {
       "path": "scripts/build_web_correction_v2.py",
@@ -2284,6 +2300,14 @@
       "size_bytes": 4860
     },
     {
+      "path": "scripts/render_unified_comparison_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "55363e66013a6c75a6c6b34d71a973794911fde848c17995551208875e2b7259",
+      "size_bytes": 2453
+    },
+    {
       "path": "scripts/resume_centerline_comparison_v2.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness",
@@ -2777,6 +2801,14 @@
       "size_bytes": 7318
     },
     {
+      "path": "scripts/run_profiles_v36.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "fd3ea77100134c804fc21098bf4e590888efe7b991bf8b866c5972ef2a1fe14a",
+      "size_bytes": 1345
+    },
+    {
       "path": "scripts/run_profiles_v8.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness",
@@ -3148,6 +3180,14 @@
       "size_bytes": 1969
     },
     {
+      "path": "scripts/service_unified_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "fffcfbb3898986fa8664071df18acc117d1f9fc515598ddce4b130041ae2a44e",
+      "size_bytes": 1236
+    },
+    {
       "path": "scripts/source_chain_inputs_v1.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness",
@@ -3245,6 +3285,14 @@
       ],
       "sha256": "76403dc963e78c6ebcfbc708da8105b8262ef2a93bfc16a2cf259f0b40afec2a",
       "size_bytes": 793
+    },
+    {
+      "path": "scripts/start_profiles_v36.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "8604a39473e5b277e07eb91aa410dd567aa44c4f00d0ee88a6e8374d68445fed",
+      "size_bytes": 628
     },
     {
       "path": "scripts/unified_runtime_probe_v1.py",
@@ -4173,6 +4221,14 @@
       ],
       "sha256": "67faf1dd260bd2e948fe74d4e5dcbe1242e665dfd8d6b3f53e9d2011800d2f58",
       "size_bytes": 29290
+    },
+    {
+      "path": "src/cad_recovery/cad_editor_service_geometry_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "4228a30d8ec28e25771c62a991e6ef65226656082cb57f64fe1800a4417c2e85",
+      "size_bytes": 1342
     },
     {
       "path": "src/cad_recovery/cad_editor_store_v1.py",
@@ -13351,6 +13407,54 @@
       "size_bytes": 6054
     },
     {
+      "path": "src/cad_recovery/service_unified_v1/__init__.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "40196b92d02256e297cf70cae9b25c7818751bb9f581f9e02ef8a395ced7aece",
+      "size_bytes": 1420
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/api.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "637de45a8f43b3a751d92aeed4e9f43b23913e39c2bda137534ec7fc093423ee",
+      "size_bytes": 12948
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/assets.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "bb9dde1a4ec0029daa3d0ccb622f0d4836124b2c77edfb3b1d14bd5224feb2b0",
+      "size_bytes": 8206
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/comparison.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "f130881854f5f575ee15f5e4792dd9764f509ee95c3a9ff2a532ef5cdf7984a9",
+      "size_bytes": 6133
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/queue.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "06b2ce077029a8466316b45999fbb1c7c5e868ec2e104bb6fd273ee0bf91c3cb",
+      "size_bytes": 6106
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/worker.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "4b16868a1b300508228d3a7f5eae5010e80688c68680169bc50558c1bc339ec9",
+      "size_bytes": 4188
+    },
+    {
       "path": "src/cad_recovery/service_v1/__init__.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness",
@@ -14497,6 +14601,38 @@
       ],
       "sha256": "60597b62c37f5dffb5c1cbd9457c4b779c0f2b09b22ffcb22ae6a1224c3ba34c",
       "size_bytes": 9476
+    },
+    {
+      "path": "src/cad_recovery/unified_service_entry_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "c3773d70784d54d15101a4c2b5289c41e1ab30acf9c3c2f5ea34489af061c456",
+      "size_bytes": 19769
+    },
+    {
+      "path": "src/cad_recovery/unified_service_pipeline_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "4e2dbd3bdf954d88119f6f71c26e88a5e01785101eb072f08ad9f68fbfb94a86",
+      "size_bytes": 7534
+    },
+    {
+      "path": "src/cad_recovery/unified_service_profile_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "d233e48a9a5a9a4aa4e9327f265a943c55ab28618613c3b2a546a6b06dfdb3a7",
+      "size_bytes": 1132
+    },
+    {
+      "path": "src/cad_recovery/unified_service_runtime_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "f515dc4d645afd60c44a389553555641224d2a2fe2a5437bcf16a2e48a15a6f7",
+      "size_bytes": 1543
     },
     {
       "path": "src/cad_recovery/updated_raster_batch.py",
@@ -15862,6 +15998,14 @@
       "size_bytes": 2857
     },
     {
+      "path": "tests/test_cad_editor_service_geometry_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "24355fe721db72422e0a7c62880f50fc5c3123ba78c4fcf87a56bff189213470",
+      "size_bytes": 2994
+    },
+    {
       "path": "tests/test_contact_role_overlay_v2.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness"
@@ -16132,6 +16276,54 @@
       ],
       "sha256": "8dab4041d699e8561eeb3239f788f4c7fb0c81a61070ad84e1071a39a5ef06f5",
       "size_bytes": 17827
+    },
+    {
+      "path": "tests/test_unified_service_api_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "00082527d06dd3c3f67f3eaf6d7482f9621f13514a551fc30156d562ea92fc9e",
+      "size_bytes": 18558
+    },
+    {
+      "path": "tests/test_unified_service_build_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "953f396bc8850c550dd1d0b5add697e4e67fe0e9ed0cd9ed867eb9a05b8a2536",
+      "size_bytes": 4334
+    },
+    {
+      "path": "tests/test_unified_service_launcher_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "494a664fc12d671f51aac8da2a998385994246cba07355d18085e07cff2b1cdb",
+      "size_bytes": 26001
+    },
+    {
+      "path": "tests/test_unified_service_lease_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "39f310549ec65c4810072aa69d76249d501d3fb5256c8abfbc8fc5e5a462bd42",
+      "size_bytes": 8333
+    },
+    {
+      "path": "tests/test_unified_service_postgres_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "ea05309b1d27a796821496344efb837e0c921081a5d2f905bc2d5f32223cfba0",
+      "size_bytes": 32783
+    },
+    {
+      "path": "tests/test_unified_service_worker_v1.py",
+      "reasons": [
+        "explicit_M5_service_or_regression"
+      ],
+      "sha256": "896533786df6555db4d1d7f6e025c441029141d291dcac622d531db2f68717ad",
+      "size_bytes": 10513
     }
   ],
   "generated_metadata": [
@@ -16141,5 +16333,6 @@
   ],
   "legacy_source_index_sha256": "e2d47a3d9e69194fe4048d2c50ecc1ba6cb70f2a32394d1fd7bbe57c1c9b2a78",
   "numerical_profile_sha256": "56626f64f776a2c06e4948adb673e6882525e92e8313ac577cea0e04c1c0a5ef",
-  "schema_version": "unified-source-selection/1.0"
+  "schema_version": "unified-source-selection/1.0",
+  "service_stage": "M5"
 }
