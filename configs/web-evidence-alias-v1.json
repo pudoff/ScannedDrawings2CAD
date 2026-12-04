@@ -1,0 +1,13 @@
+{
+  "schema_version": "web-evidence-alias/1.0",
+  "original": {
+    "path": "scripts/prepare_contact_role_controls_v1.py",
+    "sha256": "46bd466418bbd0b7221565b292c4483c1e7767711ea58f3f898cf57dec52043d"
+  },
+  "archive": {
+    "path": "artifacts/web-evidence-alias-v1/prepare_contact_role_controls_v1.py",
+    "sha256": "46bd466418bbd0b7221565b292c4483c1e7767711ea58f3f898cf57dec52043d"
+  },
+  "purpose": "historical qualification script, not imported by the compute pipeline",
+  "CV_OCR_CAD_changed": false
+}
