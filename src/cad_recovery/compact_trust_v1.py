@@ -1,2 +1,2 @@
 """Distribution trust anchor; verify against the external release record."""
-INDEX_SHA256 = '2679faaddd98d23740b2aa73b7beaa9b9744d6df7bfbe8bcc8e69ff4c0d94f89'
+INDEX_SHA256 = 'a105db192a6f4a34595891992fe448ef8dbd0b5333b14df48845865a0e54c2d8'

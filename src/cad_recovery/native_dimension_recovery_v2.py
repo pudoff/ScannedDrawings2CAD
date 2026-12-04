@@ -145,7 +145,7 @@ def snap_foot(foot, head, direction, contours, ink):
     return points[scores.argmin()]
 
 
-def local_dimensions(gray, ink, heads, scale, recognize, contours):
+def local_dimensions(gray, ink, heads, scale, recognize, contours, *, used_polygons=()):
     attempts = 0
     for a, b in combinations(heads, 2):
         p, q = a['tip'], b['tip']
@@ -165,10 +165,12 @@ def local_dimensions(gray, ink, heads, scale, recognize, contours):
             crop = isolated_label(gray, middle, axis, length, head_length)
             if crop is None:
                 continue
+            pixels, polygon = crop
+            if previous.overlaps_owned_label(polygon, used_polygons):
+                continue
             if attempts >= 24:
                 return
             attempts += 1
-            pixels, polygon = crop
             raw, confidence = recognize(pixels)
             parsed = LINEAR_LABEL.fullmatch(raw.strip())
             if not parsed or confidence < .92:
@@ -204,13 +206,18 @@ def recover(gray, ink, annotations, doc, *, recognize):
                 scales.append(2 * norm(row['anchors'][1] - row['anchors'][0]) / value)
     if not scales or max(scales) > 1.08 * min(scales):
         return extend_dimensions(ink, proposals)
-    used = {h['id'] for p in proposals for h in p['heads']}
+    used, used_labels, used_polygons = previous.owned_observations(doc, annotations)
+    used.update(h['id'] for p in proposals for h in p['heads'])
+    used_labels.update(p['label']['id'] for p in proposals)
+    used_polygons.extend(np.asarray(p['label']['polygon'], dtype=np.float32) for p in proposals)
     heads = [h for h in arrow_observations(annotations['heads'], ink) if h['id'] not in used]
     if len(heads) < 2:
         return extend_dimensions(ink, proposals)
     contours = np.asarray(list(contour_segments(doc, gray.shape[0])), dtype=float)
-    extra = local_dimensions(gray, ink, heads, np.median(scales), recognize, contours)
-    return extend_dimensions(ink, proposals + list(previous.nonoverlapping(extra, used, set())))
+    extra = local_dimensions(gray, ink, heads, np.median(scales), recognize, contours,
+                             used_polygons=used_polygons)
+    return extend_dimensions(ink, proposals + list(previous.nonoverlapping(
+        extra, used, used_labels, used_polygons)))
 
 
 def extend_dimensions(ink, proposals):

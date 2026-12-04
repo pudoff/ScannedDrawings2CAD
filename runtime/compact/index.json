@@ -56578,14 +56578,14 @@
     {
       "kind": "runtime",
       "path": "src/cad_recovery/native_dimension_recovery_v1.py",
-      "sha256": "fe317b2e63f1207b0ff199985be041b24c873bba93acfc2ed2bd563bb596fd5c",
-      "size_bytes": 29214
+      "sha256": "b7a722600815e8e7116ec551fc6a54159f9e91954014756314e9c85aec39685c",
+      "size_bytes": 31853
     },
     {
       "kind": "runtime",
       "path": "src/cad_recovery/native_dimension_recovery_v2.py",
-      "sha256": "f1e556070b0720386959f36d5a64f4033e65bd3c253f00942ae27a6927ad7d2f",
-      "size_bytes": 16004
+      "sha256": "52e74b6833d11006f38de974823f38d1411740d9c79a36d5008f76daf98536a9",
+      "size_bytes": 16454
     },
     {
       "kind": "runtime",
@@ -59948,10 +59948,10 @@
   "producer": "13.1.2.3",
   "schema_version": "compact-runtime/1.0",
   "viewer_update": {
-    "web_version": "32",
-    "renderer": "comparison-svg/2.0",
+    "date": "2026-11-26",
     "previous_index_sha256": "497c3fd275cbf1eca3966c6c14ef77baea277ad754e62e57158d7119ecebce9c",
     "processing_changed": false,
-    "date": "2026-11-26"
+    "renderer": "comparison-svg/2.0",
+    "web_version": "32"
   }
 }

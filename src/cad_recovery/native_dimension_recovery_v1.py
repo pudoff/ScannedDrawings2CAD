@@ -15,7 +15,7 @@ from .cad_line_export_v3 import _record
 from .cad_object_export_v2 import APPID as OBJECT_APPID, read_provenance
 from .dataset_layout_v1 import digest, encoded
 from .experimental_export_v1 import _solids
-from .native_annotation_export_v1 import attach, provenance
+from .native_annotation_export_v1 import APPID as ANNOTATION_APPID, attach, provenance
 from .native_annotation_plan_v1 import polygon_mask
 
 
@@ -288,21 +288,67 @@ def radius_candidates(ink, heads, labels, curves, scale):
                            paths=[shaft], error=distance/max(radius, 1), anchor_handle=handle, heads=[head])
 
 
-def nonoverlapping(proposals, used_heads, used_labels):
+def owned_observations(doc, annotations):
+    """Reserve source evidence already represented by a native annotation.
+
+    Read checked provenance from the actual DXF, not only the preceding pass's
+    OCR list: a local OCR crop has no global OCR ID, and a leader can already
+    own a head without owning any text. Layer visibility does not relinquish
+    that ownership. Unannotated CAD entities do not claim unrelated source IDs.
+    """
+    used_heads = set(annotations.get('consumed_head_ids', ()))
+    used_labels = set(annotations.get('consumed_ocr_line_ids', ()))
+    polygons = []
+    for entity in doc.modelspace().query('DIMENSION ARC_DIMENSION LEADER MULTILEADER'):
+        if not entity.has_xdata(ANNOTATION_APPID):
+            continue
+        record = provenance(entity)
+        if ('binding' in annotations and 'binding' in record
+                and annotations['binding'] != record['binding']):
+            raise ValueError('Existing annotation ownership differs from source binding')
+        used_heads.update(record.get('head_ids', ()))
+        used_labels.update(record.get('ocr_line_ids', ()))
+        polygon = record.get('label_polygon_px')
+        if polygon is None:
+            polygon = record.get('local_ocr', {}).get('polygon_px')
+        if polygon is not None:
+            polygons.append(np.asarray(polygon, dtype=np.float32))
+    polygons.extend(np.asarray(row['polygon_px'], dtype=np.float32)
+                    for row in annotations['lines'] if row['id'] in used_labels)
+    return used_heads, used_labels, polygons
+
+
+def overlaps_owned_label(polygon, owned):
+    """Reject reuse of an already represented text region, including new IDs.
+
+    Positive area overlap is ambiguous ownership; merely touching OCR box
+    boundaries is not. Convex source OCR boxes avoid full-page mask allocation.
+    """
+    polygon = np.asarray(polygon, dtype=np.float32)
+    return any(cv2.intersectConvexConvex(polygon, other)[0] > 0 for other in owned)
+
+
+def nonoverlapping(proposals, used_heads, used_labels, used_polygons=None):
     for proposal in sorted(proposals, key=lambda row: row['error']):
         ids = {head['id'] for head in proposal['heads']}
         label = proposal['label']['id']
-        if ids & used_heads or label in used_labels:
+        polygon = proposal['label']['polygon']
+        if (ids & used_heads or label in used_labels
+                or (used_polygons is not None and overlaps_owned_label(polygon, used_polygons))):
             continue
         used_heads.update(ids)
         used_labels.add(label)
+        if used_polygons is not None:
+            used_polygons.append(np.asarray(polygon, dtype=np.float32))
         yield proposal
 
 
 def candidates(ink, annotations, doc, *, radius_search=radius_candidates, radius_fill=.7):
-    heads = list(arrow_observations(annotations['heads'], ink))
-    consumed = set(annotations.get('consumed_ocr_line_ids', ()))
-    labels = [label for label in text_observations(annotations['lines']) if label['id'] not in consumed]
+    used_heads, used_labels, used_polygons = owned_observations(doc, annotations)
+    heads = [head for head in arrow_observations(annotations['heads'], ink)
+             if head['id'] not in used_heads]
+    labels = [label for label in text_observations(annotations['lines'])
+              if label['id'] not in used_labels and not overlaps_owned_label(label['polygon'], used_polygons)]
     if len(labels) > 500:
         return []
     height = ink.shape[0]
@@ -325,8 +371,7 @@ def candidates(ink, annotations, doc, *, radius_search=radius_candidates, radius
             initial = [p for p in initial if abs(p.get('px_per_label', scale)-scale) <= .12*scale]
         elif len(scales) == 1:
             scale = scales[0]
-    used_heads, used_labels = set(), set()
-    accepted = list(nonoverlapping(initial, used_heads, used_labels))
+    accepted = list(nonoverlapping(initial, used_heads, used_labels, used_polygons))
     radial = []
     for a, b in pairs:
         if {a['id'], b['id']} & used_heads:
@@ -334,10 +379,12 @@ def candidates(ink, annotations, doc, *, radius_search=radius_candidates, radius
         result = radial_candidate(ink, a, b, labels, curves, scale)
         if result:
             radial.append(dict(result, heads=[a, b]))
-    accepted.extend(nonoverlapping(radial, used_heads, used_labels))
+    accepted.extend(nonoverlapping(radial, used_heads, used_labels, used_polygons))
     radius_heads = heads if radius_fill == .7 else list(arrow_observations(
         annotations['heads'], ink, minimum_fill=radius_fill))
-    accepted.extend(nonoverlapping(radius_search(ink, radius_heads, labels, curves, scale), used_heads, used_labels))
+    radius_heads = [head for head in radius_heads if head['id'] not in used_heads]
+    accepted.extend(nonoverlapping(radius_search(ink, radius_heads, labels, curves, scale),
+                                   used_heads, used_labels, used_polygons))
     return accepted
 
 
@@ -372,6 +419,7 @@ def write_dimension(doc, proposal, height, binding):
     record = dict(id='recovered/'+label['id'], kind=kind, type='DIMENSION', handle=entity.dxf.handle,
                   evidence_mode='automatic_arrow_ocr_draft', head_ids=[h['id'] for h in proposal['heads']],
                   ocr_line_ids=[label['id']], observed_text=label['text'], displayed_text=text,
+                  label_polygon_px=np.asarray(label['polygon'], dtype=float).tolist(),
                   points_px=[p.tolist() for p in proposal['anchors']], placement_px=proposal['position'].tolist(),
                   native_measurement=float(entity.get_measurement()), visible=True, binding=binding,
                   physical_scale_confirmed=False, anchor_handle=proposal.get('anchor_handle'))
