@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1
+ARG DEPENDENCY_IMAGE=scanned-drawings-to-cad:local
+FROM ${DEPENDENCY_IMAGE} AS pinned-dependencies
+FROM python:3.14.6-slim-bookworm@sha256:4c92ffcde4dd6f1ff72a24518f49fd4990b27134987dfa31a733badde66df9f8
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY payload/ /app/
+COPY --from=pinned-dependencies /app/runtime/algorithm-deps /app/runtime/algorithm-deps
+RUN python -c "import importlib.metadata,pathlib; p='/app/runtime/algorithm-deps'; rows=[line.strip().split('==') for line in pathlib.Path('/app/requirements.runtime.lock').read_text().splitlines() if line.strip() and not line.startswith('#')]; actual={d.metadata['Name'].lower().replace('_','-'):d.version for d in importlib.metadata.distributions(path=[p])}; assert all(actual[name.lower().replace('_','-')]==version for name,version in rows), 'Dependency cache does not match exact lock'"
+RUN PYTHONPATH=/app/runtime/algorithm-deps python -m pip check
+RUN python -I -S -B /app/docker/linux_prepare_v1.py
+RUN groupadd --gid 10001 cad && useradd --uid 10001 --gid cad --no-create-home cad && mkdir -p /app/artifacts/profile-service-v1/storage /app/artifacts/profile-service-v1/cache /app/artifacts/.cache /app/artifacts/service-runtime-v1/deps /app/artifacts/cv-skeleton-runtime-v1/deps && chown -R cad:cad /app/artifacts/profile-service-v1 /app/artifacts/.cache
+ENV CAD_SERVICE_STORAGE=/app/artifacts/profile-service-v1/storage CAD_DEMO_OCR_MODELS=/app/artifacts/models/ppocr-v5 CAD_SERVICE_TIMEOUT_SECONDS=1800 WINDIR=/font XDG_CACHE_HOME=/app/artifacts/profile-service-v1/cache
+USER cad
+EXPOSE 8000
+ENTRYPOINT ["python","-I","-S","-B","/app/docker/unified_linux_service_v1.py"]
+CMD ["web"]

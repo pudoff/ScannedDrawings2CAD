@@ -19,3 +19,6 @@ py -3.14 run_unified.py --open
 Установленный сервис и документы находятся в `.unified-service/v36-c12`. При другой версии исходников установщик требует новый `--package`, чтобы сохранить старые данные. Не удаляйте каталог PostgreSQL или `postmaster.pid`. Если архив или Cambria не совпадает, сохраните диагностику; инструкции: [Windows](docs/M7_WINDOWS_INSTALL.md), [возврат и данные](docs/M7_DOCKER_AND_ROLLBACK.md).
 
 `run_service.py` и прежний Compose относятся к исторической поставке. Старые результаты не пересчитываются автоматически.
+
+
+Linux V36: отдельная [инструкция](docs/M7_LINUX_INSTALL.md) и `compose.unified-v36.yaml`. Обычный Compose запускает прежний профиль. Проверка NanoCAD выполнена; TrueView требует работающей сборки — [протокол](docs/M7_NATIVE_CAD_RESULTS.md).

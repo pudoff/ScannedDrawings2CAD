@@ -22,3 +22,5 @@ cad-db.dump
 cad-storage.tar.gz
 
 .unified-service/
+
+.unified-linux-build/

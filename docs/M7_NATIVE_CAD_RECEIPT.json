@@ -1,0 +1,59 @@
+{
+  "schema_version": "M7-native-CAD-receipt/1.0",
+  "NanoCAD_technical": "PASS",
+  "TrueView": "PENDING_EXPIRED_PRE_RELEASE",
+  "full_quality_admitted": false,
+  "evidence": [
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-acceptance-v2/result.json",
+      "sha256": "6185c5932205e6283c65bf34c3e6d0436da974f7611df7f82d5ca7cb01aa8cfe",
+      "bytes": 84527
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-roundtrip-audit.json",
+      "sha256": "87c37ac6bd388db12258c603eafe0c95bc2acd0171234b3ae38038b7c9cfc992",
+      "bytes": 3282
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-native-visual-v2/all.png",
+      "sha256": "9a17c8c2d4e45112e44cf5aa782f95095a36df2a10767210633eaabd520ff386",
+      "bytes": 82419
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-native-visual-v2/main-contour-off.png",
+      "sha256": "8c393e6287a8751fd908115ffe87ed34ebd0466a9547948c9e39354f6c54cade",
+      "bytes": 69204
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-native-visual-v2/result.json",
+      "sha256": "6d14ee3144d809eb06e27caa1e0076d296e465f533c1ca054a31ce663f23689f",
+      "bytes": 3732
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-acceptance-v2/save-warning-confirmations.json",
+      "sha256": "5b6059c0d19d2cc57b0d0d9fac6aa39e5c912ff47fe2a6af93441fd427c33871",
+      "bytes": 1627
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/trueview-native-v1/result.json",
+      "sha256": "517dc1071cdffbe9f5f8f7a48e25e4e0159f748779f581fd421b72a06e909ac8",
+      "bytes": 609
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-native-targets-v1/result.json",
+      "sha256": "79631df4c8fe04be94d189f7e796c09475f9f14c50dddac2a72425990e171e69",
+      "bytes": 5947
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/D03-reuse-eligibility.json",
+      "sha256": "69829367671191853db302c98a6f50e859574c0e74ed5ec1e5e3b61891df97ab",
+      "bytes": 781
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/trueview-native-v2/result.json",
+      "sha256": "9dead9b300861181fac5d0f4a84b72b5fb86fab3f81a045bdba65becf5463b77",
+      "bytes": 820
+    }
+  ],
+  "final_TrueView_evidence": "artifacts/unified-integration-v1/m7-final/trueview-native-v2/result.json"
+}

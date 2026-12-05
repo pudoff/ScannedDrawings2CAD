@@ -1,0 +1,5 @@
+FROM python:3.14.6-slim-bookworm@sha256:4c92ffcde4dd6f1ff72a24518f49fd4990b27134987dfa31a733badde66df9f8
+ENV PYTHONDONTWRITEBYTECODE=1
+COPY payload/requirements.runtime.lock /tmp/requirements.runtime.lock
+RUN python -m pip install --no-cache-dir --no-compile --no-deps --target=/app/runtime/algorithm-deps -r /tmp/requirements.runtime.lock
+RUN PYTHONPATH=/app/runtime/algorithm-deps python -m pip check

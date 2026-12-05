@@ -1,0 +1,256 @@
+{
+  "schema_version": "M7-Linux-C12-qualification/1.0",
+  "status": "PASS_TECHNICAL_PLATFORM",
+  "service": "V36",
+  "runtime": "unified-runtime/2.0-linux.1",
+  "numerical_profile_sha256": "f09a0169c4707dcce8df61ab27db7b5e70b7c88b19ba0cf6afa4da736f502c79",
+  "runtime_index_sha256": "bfc7ba45c9f3a5454de1ba91b4e5ae0713a8871da82223472dd134cbd999d4da",
+  "files_verified": 8303,
+  "external_checkout_imports": 0,
+  "cases": [
+    {
+      "status": "PASS",
+      "case": "D02",
+      "source_sha256": "30fb4c7ec23d654e70feebea783faddd6c6a8c3b9923b9fdfdb1ec45be808def",
+      "profile_sha256": "f09a0169c4707dcce8df61ab27db7b5e70b7c88b19ba0cf6afa4da736f502c79",
+      "pages": [
+        {
+          "page_index": 0,
+          "sha256": "9f4663ce907d1fe984299f6a7ac34f8261bf9054ef188a56cfa9cf71e640a283",
+          "counts": {
+            "LINE": 163,
+            "LWPOLYLINE": 93,
+            "ARC": 22,
+            "SOLID": 15632,
+            "TEXT": 53,
+            "DIMENSION": 1
+          },
+          "layers": 27,
+          "audit_errors": 0,
+          "audit_fixes": 0,
+          "numerical_public_download_equal": true,
+          "own_Linux_C12_payload_unchanged": true
+        }
+      ],
+      "base_conversions": 1,
+      "additions_enabled": false,
+      "quality_assessment": false
+    },
+    {
+      "status": "PASS",
+      "case": "D09",
+      "source_sha256": "d3baaca90795c9ccb85e3bcfa71245bb2182996c74132bc410e3ce2653e4ca14",
+      "profile_sha256": "f09a0169c4707dcce8df61ab27db7b5e70b7c88b19ba0cf6afa4da736f502c79",
+      "pages": [
+        {
+          "page_index": 0,
+          "sha256": "48b7bc801737093407249bf5a48dafbc896d3f29008e4d00b6102cd1935eecce",
+          "counts": {
+            "POINT": 3,
+            "LINE": 176,
+            "LWPOLYLINE": 558,
+            "ARC": 25,
+            "SOLID": 5717,
+            "TEXT": 18
+          },
+          "layers": 24,
+          "audit_errors": 0,
+          "audit_fixes": 0,
+          "numerical_public_download_equal": true,
+          "own_Linux_C12_payload_unchanged": true
+        }
+      ],
+      "base_conversions": 1,
+      "additions_enabled": false,
+      "quality_assessment": false
+    },
+    {
+      "status": "PASS",
+      "case": "D01",
+      "source_sha256": "c5c10a6a7d976eeef4c1671e55a0fc7c1978fe8fe57da8761a3f82faa3d7925c",
+      "profile_sha256": "f09a0169c4707dcce8df61ab27db7b5e70b7c88b19ba0cf6afa4da736f502c79",
+      "pages": [
+        {
+          "page_index": 0,
+          "sha256": "91997d1dd3b42671a6d9eda9917295cc99645b1a1807ea7da3b48a9edee24c83",
+          "counts": {
+            "LINE": 590,
+            "LWPOLYLINE": 1216,
+            "ARC": 89,
+            "CIRCLE": 2,
+            "SOLID": 36666,
+            "TEXT": 233,
+            "DIMENSION": 1
+          },
+          "layers": 27,
+          "audit_errors": 0,
+          "audit_fixes": 0,
+          "numerical_public_download_equal": true,
+          "own_Linux_C12_payload_unchanged": true
+        }
+      ],
+      "base_conversions": 1,
+      "additions_enabled": false,
+      "quality_assessment": false
+    },
+    {
+      "status": "PASS",
+      "case": "D11",
+      "source_sha256": "45882a31a32635230a0d2073d401c02c5d53c80718d6d3893e8c88f3d0633c2a",
+      "profile_sha256": "f09a0169c4707dcce8df61ab27db7b5e70b7c88b19ba0cf6afa4da736f502c79",
+      "pages": [
+        {
+          "page_index": 0,
+          "sha256": "5126d82b049261d311eb6bb72a0925da21ca9d9b0808d20db8fea8336340a4eb",
+          "counts": {
+            "LINE": 189,
+            "LWPOLYLINE": 83,
+            "ARC": 3,
+            "CIRCLE": 1,
+            "SOLID": 17011,
+            "TEXT": 82
+          },
+          "layers": 24,
+          "audit_errors": 0,
+          "audit_fixes": 0,
+          "numerical_public_download_equal": true,
+          "own_Linux_C12_payload_unchanged": true
+        },
+        {
+          "page_index": 1,
+          "sha256": "2a04816f6d5b8f14594d93ae2d6631d2b54267da8f3bdfd562a2f5114298abfd",
+          "counts": {
+            "LINE": 120,
+            "LWPOLYLINE": 67,
+            "ARC": 19,
+            "SOLID": 17350,
+            "TEXT": 66
+          },
+          "layers": 27,
+          "audit_errors": 0,
+          "audit_fixes": 0,
+          "numerical_public_download_equal": true,
+          "own_Linux_C12_payload_unchanged": true
+        }
+      ],
+      "base_conversions": 1,
+      "additions_enabled": false,
+      "quality_assessment": false
+    }
+  ],
+  "browser": "PASS",
+  "backup_restore_restart": "PASS",
+  "native_NanoCAD_automatic_and_Web_ZIP": "PASS",
+  "quality_admitted": false,
+  "TrueView": "PENDING_EXPIRED_PRE_RELEASE",
+  "evidence": [
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-preflight-v4.stdout.json",
+      "sha256": "212b85187107d43ca4a9d1d5a698d3c1684914b1830e7ca8dc8bff45cfb2a0c9"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-preflight-v4-status.json",
+      "sha256": "c365161d39236fe0f1d32937fbc549796b8487d8faf65ed3879b96897c78ea5d"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-roundtrip-regression-v1.json",
+      "sha256": "8c0052ca3a5d73e1f9f6289c03b8346ceb4449754ee0b054dd76cff5e7312fe6"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-browser-final/result.json",
+      "sha256": "e25f4b0bb69637dd100f1965179c52493704a5492ae0b3f79e9ca9f0cf30704b"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-data-v1/result.json",
+      "sha256": "30f6aec1a812063856d75abb5fc3b0622db6716fce814ae877d2ca7497a4b530"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-delivery-compose-check.json",
+      "sha256": "135c1c6b30976500401c39425904bad99346e33bd09e8e7285898338efb6a7bb"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-dependency-lock-coverage.json",
+      "sha256": "3792cb1016599d86311a45ce2f4334035ecc2d0aa1b908222ad46e7236195741"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/nanocad-linux-native-targets-v1/result.json",
+      "sha256": "32dba53dd22aa47211d382f062fadcd8b16b652c84b1e061da1eb74b43123437"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-readback-linux-final-D02.json",
+      "sha256": "dc515f87ce4551fe762b36bb4bde9e436a92eca051c9ce30c40754db6104e8bc"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-readback-linux-final-D09.json",
+      "sha256": "717c7c7c0b2223933bc596326f63e4dc09f999b11df5d79c243036d6a54c6984"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-readback-linux-final-D01.json",
+      "sha256": "b03bac2b65467c42947d0ca61499fdc27d92404f92218313bd7b87078aaa2b49"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-readback-linux-final-D11.json",
+      "sha256": "5f979c4773d9ad475095e51dab4efe1ce046aa2440340495c2c402025e62e289"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-Git-source-reproducibility-final.json",
+      "sha256": "d9f5151b47a6bcf313ac1063ac233c44ad9d48e40c5798da56a8a28f1f35b19f"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-negative-guards-final.json",
+      "sha256": "4a0ea8ebdde8480b6f0dcaf5e4d2e908838f2bf5607db6887419aff4b70c705a"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-final-image.json",
+      "sha256": "43c2511a62260864d3d06a35044f21bfee40a6e2a683963b76ca1a300acb269e"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-postgres-image.json",
+      "sha256": "f1a79f35c87bb5c10495458e96d7a5d41a4d476d0fbdca4e558952fa6961e610"
+    },
+    {
+      "path": "artifacts/unified-integration-v1/m7-final/linux-image-load.log",
+      "sha256": "ad84763ab5cc2e9d632b906c18d701313150065537f7fa6823bf7045b1edd3da"
+    }
+  ],
+  "prior_failures_retained": [
+    "linux-preflight-v1.log",
+    "linux-preflight-v2-status.json",
+    "http-conversion-vlinux-v1-D02.json",
+    "http-conversion-vlinux-v2-D02.json",
+    "http-conversion-vlinux-v3-D01.json",
+    "linux-browser-v1/result.json",
+    "linux-D01-roundtrip-exact-v2.json"
+  ],
+  "image": {
+    "image_id": "sha256:7d91b4d732020ef6297d720bef8e8012dce7beb8aba86e1555f8bb2c7b7d6b35",
+    "repo_digests": [
+      "cad-v36-m7-linux@sha256:7d91b4d732020ef6297d720bef8e8012dce7beb8aba86e1555f8bb2c7b7d6b35"
+    ],
+    "OS": "linux",
+    "architecture": "amd64",
+    "size_bytes": 1568737563,
+    "image_built_at": "2026-12-05T19:24:56.499080206Z",
+    "source_windows_base_commit": "f1c3c77699e951ec35108cc742422ae01608ca85",
+    "dependency_cache_image": "sha256:b9b02adf4b0d8575e03febdd51a7a83e1d3ce29b715218916bb384d326bd389d",
+    "archive_sha256": "0745b704a2420567dcba3dac1ef10112bcfc5da71c011ef57084005263056cfe",
+    "archive_size_bytes": 416392704
+  },
+  "postgres_image": {
+    "id": "sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5",
+    "digests": [
+      "postgres@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5"
+    ],
+    "version": "18.6",
+    "archive_sha256": "ff547ae3146aaf923a9e872e84fbd96342368883aae1949a0fda7ba958def6ea",
+    "archive_size_bytes": 163520000
+  },
+  "data_summary": {
+    "paired_backup_restore": "PASS",
+    "restart": "PASS",
+    "new_conversions": 0,
+    "new_revisions": 0,
+    "new_training": 0,
+    "older_profile_identity_retained": true
+  }
+}
