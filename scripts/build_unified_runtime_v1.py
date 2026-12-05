@@ -13,8 +13,8 @@ from cad_recovery.compact_runtime_v1 import MANAGED, inside
 
 RECIPE = 'configs/unified-runtime-sources-v1.json'
 ENVIRONMENT = 'configs/unified-environment-v1.json'
-CONTRACT = 'configs/unified-release-v1.json'
-NUMERICAL = 'configs/unified-numerical-v1.json'
+CONTRACT = 'configs/unified-release-v2.json'
+NUMERICAL = 'configs/unified-numerical-v2.json'
 INDEX = 'runtime/compact/index.json'
 TRUST = 'src/cad_recovery/compact_trust_v1.py'
 

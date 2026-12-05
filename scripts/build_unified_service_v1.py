@@ -15,7 +15,7 @@ def build_service(root, output):
     contract = read(inside(root, CONTRACT))
     service = contract.get('service', {})
     if (service.get('version') != 'V36'
-            or service.get('integration_state') != 'wired_M5_pending_M6'
+            or service.get('integration_state') != 'M6_selected_C12'
             or service.get('Web_connected') is not True):
         raise ValueError('A pinned V36 Web integration contract is required before building.')
     build(root, output)

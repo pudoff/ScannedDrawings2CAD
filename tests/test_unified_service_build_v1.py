@@ -25,7 +25,7 @@ def service_builder(monkeypatch):
 
 def activate_contract(state, **overrides):
     value = base.builder.read(state.root/base.builder.CONTRACT)
-    value['service'] = dict(version='V36', integration_state='wired_M5_pending_M6', Web_connected=True) | overrides
+    value['service'] = dict(version='V36', integration_state='M6_selected_C12', Web_connected=True) | overrides
     base.write(state.root/base.builder.CONTRACT, value)
     base.recipe(state)
 

@@ -19,7 +19,7 @@ BOOTSTRAP = (
     "import json,sys;from pathlib import Path;root=Path(sys.argv[1]).resolve();"
     "sys.path[:0]=[str(root/p) for p in ('artifacts/cv-skeleton-runtime-v1/deps',"
     "'artifacts/service-runtime-v1/deps','runtime/algorithm-deps','src','scripts')];"
-    "from cad_recovery.unified_pipeline_v1 import run_profile;"
+    "from cad_recovery.unified_pipeline_v2 import run_profile;"
     "r=json.loads(Path(sys.argv[2]).read_text('utf8'));"
     "run_profile(r['source'],r['output'],r['options'],expected_binding=r['profile_binding'])"
 )

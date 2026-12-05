@@ -195,3 +195,14 @@ def test_ambiguous_or_nonfinite_report_json_is_rejected(tmp_path,extra):
     run['manifest'] = files.seal(attempt,manifest['summary'])
     with pytest.raises(ValueError):
         load_result(files,run)
+
+
+def test_selected_v2_records_direct_numerical_and_c12_ancestor():
+    report, manifest, run = records(schema='unified-cad/2.0', name='native_cad_unified_draft')
+    report['processing_profile']['numerical_base_profile_sha256'] = 'e'*64
+    manifest['summary']['processing_profile'] = report['processing_profile']
+    run['options']['_profile_binding'] = report['processing_profile']
+    run['summary'] = deepcopy(manifest['summary'])
+    view = describe_report(report, manifest, run)
+    assert view['versions']['numerical_profile_sha256'] == report['processing_profile']['sha256']
+    assert view['versions']['numerical_ancestor_sha256'] == 'e'*64

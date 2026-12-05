@@ -11,7 +11,7 @@ def verify(root=None):
         raise ValueError('Service imports must belong to the requested runtime root')
     _, index, contract = load_distribution(root)
     if (contract['service']['version'] != 'V36'
-            or contract['service']['integration_state'] != 'wired_M5_pending_M6'
+            or contract['service']['integration_state'] != 'M6_selected_C12'
             or not contract['service'].get('Web_connected')):
         raise ValueError('This package has no pinned V36 Web integration')
     verification = check(root)

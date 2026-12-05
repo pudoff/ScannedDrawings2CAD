@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEP_PATHS = ('artifacts/cv-skeleton-runtime-v1/deps',
              'artifacts/service-runtime-v1/deps', 'runtime/algorithm-deps')
 sys.path[:0] = [str(ROOT/name) for name in DEP_PATHS]+[str(ROOT/'src'), str(ROOT/'scripts')]
-from cad_recovery.unified_contract_v1 import resolve_profile
+from cad_recovery.unified_contract_v2 import resolve_profile
 from cad_recovery.candidate_runtime_binding_v1 import environment
 
 
@@ -36,7 +36,7 @@ def imported_files():
 
 
 def main():
-    expected = json.loads((ROOT/'configs/unified-numerical-v1.json').read_text('utf8'))
+    expected = json.loads((ROOT/'configs/unified-numerical-v2.json').read_text('utf8'))
     actual = resolve_profile()
     if actual != expected:
         raise ValueError('Frozen numerical binding changed in installed runtime')

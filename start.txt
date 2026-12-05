@@ -1,0 +1,10 @@
+Актуальный Web V36 / C12. PowerShell, из корня репозитория:
+
+py -3.14 run_unified.py --install --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip"
+py -3.14 run_unified.py --check
+py -3.14 run_unified.py --open
+
+Остановка: py -3.14 run_unified.py --stop
+Сайт: http://127.0.0.1:8000
+Профиль: CAD · актуальный объединённый
+Подробности: QUICKSTART.md

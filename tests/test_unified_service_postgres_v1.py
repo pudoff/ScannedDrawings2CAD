@@ -56,7 +56,7 @@ def system(monkeypatch):
     work = Path(__file__).resolve().parents[1]
     # This database suite tests SQL scope, not the distribution hash admission.
     # The separately staged HTTP/worker proof performs full release verification.
-    numerical = json.loads((work/'configs/unified-numerical-v1.json').read_text('utf-8'))
+    numerical = json.loads((work/'configs/unified-numerical-v2.json').read_text('utf-8'))
     from cad_recovery.service_unified_v1 import queue as unified_queue
     def numerical_binding(name):
         assert name == numerical['name']

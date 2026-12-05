@@ -1,7 +1,7 @@
 """One executable numerical identity; service identity is recorded separately."""
 from copy import deepcopy
 from pathlib import Path
-from .unified_contract_v1 import NAME, ProcessingOptions
+from .unified_contract_v2 import NAME, ProcessingOptions
 from .profile_contract_v9 import ProfileError
 from .unified_release_runtime_v1 import load_distribution, read, NUMERICAL
 

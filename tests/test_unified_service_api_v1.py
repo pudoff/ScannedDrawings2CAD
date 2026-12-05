@@ -176,7 +176,7 @@ def test_only_unified_can_be_submitted_old_history_is_not_relabelled(service):
 
 def test_service_runtime_reports_contract_identity_without_full_runtime_scan(service, monkeypatch):
     calls = []
-    contract = dict(service=dict(version='V36', Web_connected=True, integration_state='wired_M5_pending_M6'),
+    contract = dict(service=dict(version='V36', Web_connected=True, integration_state='M6_selected_C12'),
                     numerical=dict(profile_sha256=CURRENT['sha256']), runtime_version='test-installed-runtime')
 
     def catalogs(root):

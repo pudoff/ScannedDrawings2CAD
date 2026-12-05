@@ -20,3 +20,5 @@ runtime/algorithm-deps/
 .docker-checkout/
 cad-db.dump
 cad-storage.tar.gz
+
+.unified-service/

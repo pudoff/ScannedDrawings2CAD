@@ -1335,16 +1335,16 @@
       "reasons": [
         "M7_preparation_documentation_or_installer_message"
       ],
-      "sha256": "b0c0fe18f3107fffc1089e0699f1745fe1fb69f0d286f92d6faa0e7d4683917c",
-      "size_bytes": 8751
+      "sha256": "dfd7dd88861847044a2d91341617c00bcebd4c33c9f741abfe8faf27cd1239b1",
+      "size_bytes": 8969
     },
     {
       "path": "UNIFIED_WEB.md",
       "reasons": [
         "M7_preparation_documentation_or_installer_message"
       ],
-      "sha256": "a405c22095d9fdc54911bd0b4d88f1063f6b241b0fcd5ba0391eee1bca9eed39",
-      "size_bytes": 9781
+      "sha256": "8b84ff7a5b45ca6368a83d222f62de8841c1f6e9c3182a7b01ba38010e0ea88c",
+      "size_bytes": 3683
     },
     {
       "path": "artifacts/c12-runtime-controls-v1/qualification.json",
@@ -1593,12 +1593,28 @@
       "size_bytes": 757787
     },
     {
+      "path": "configs/unified-numerical-v2.json",
+      "reasons": [
+        "M7_selected_C12_service"
+      ],
+      "sha256": "8d609c234d6f2b6ca3a86df12a71e5b0ac417e0fe77436712caf2fb3fb234349",
+      "size_bytes": 757322
+    },
+    {
       "path": "configs/unified-release-v1.json",
       "reasons": [
         "explicit_M5_service_or_regression"
       ],
       "sha256": "f342c6fed02d77f885f6d1cc6a8c29d62b87c7d59ba81f6dfa3969cb9dd54283",
       "size_bytes": 1993
+    },
+    {
+      "path": "configs/unified-release-v2.json",
+      "reasons": [
+        "M7_selected_C12_service"
+      ],
+      "sha256": "d4f3786062bc9ab854824b44ca57c5bae691c8bcfcb1f65abfd5f4562c7a304a",
+      "size_bytes": 2046
     },
     {
       "path": "configs/web-c12-runtime-v1.json",
@@ -1648,8 +1664,8 @@
       "reasons": [
         "M7_preparation_documentation_or_installer_message"
       ],
-      "sha256": "e785a5eae82d5e7f08b957b08d3c7bacf7d990156d1e14db4a4f29f95b312f86",
-      "size_bytes": 28827
+      "sha256": "16ada7b0a955d64bb7c3b8f14f2fe9af0f2f2a8e8ed054dee1938501c3eb295f",
+      "size_bytes": 29048
     },
     {
       "path": "runtime/compact/bindings.json.gz",
@@ -1693,18 +1709,18 @@
     {
       "path": "scripts/build_unified_runtime_v1.py",
       "reasons": [
-        "explicit_M4_release_component_or_check"
+        "M7_selected_C12_service"
       ],
-      "sha256": "f1402e02dfdf1300a97db1cc54c832cc2c00e7f6a3b0e835e0ebc2c89dcb3047",
+      "sha256": "7898689aee500a481ba7f9252912c2fd6a26a035b2f78141fc4a0eeb194d008f",
       "size_bytes": 6847
     },
     {
       "path": "scripts/build_unified_service_v1.py",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_selected_C12_service"
       ],
-      "sha256": "cfef9ac7369af31c86c1907274073cf3da08f96c987515c5ae980fdb1c25465b",
-      "size_bytes": 2231
+      "sha256": "7e5019cf3e5a8317c8c9dfe7a8505ff714a0a9a0c45b5b4094281c4cb66decac",
+      "size_bytes": 2227
     },
     {
       "path": "scripts/build_web_correction_v2.py",
@@ -1942,6 +1958,14 @@
       ],
       "sha256": "e73756e662e4a23d15191d4b3c82cd8da48851b8f1706806cf6f9b1fd584d2bc",
       "size_bytes": 871
+    },
+    {
+      "path": "scripts/m7_database_rollback_v1.py",
+      "reasons": [
+        "M7_backup_restore_rehearsal"
+      ],
+      "sha256": "dfb9a9a08d3a8a9f47306e14c9d0e0924f69e39eddeaeaed1235510dc09a4c47",
+      "size_bytes": 23770
     },
     {
       "path": "scripts/open_reference_inputs_v1.py",
@@ -2972,6 +2996,14 @@
       "size_bytes": 1781
     },
     {
+      "path": "scripts/run_unified_candidate_v2.py",
+      "reasons": [
+        "M7_selected_C12_service"
+      ],
+      "sha256": "abe65c2ef6563dd0ac21861e13c7608c23b9c02efef47f79198c6ee25c8a907a",
+      "size_bytes": 1781
+    },
+    {
       "path": "scripts/service_dch_candidate_v1.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness",
@@ -3321,9 +3353,9 @@
     {
       "path": "scripts/unified_runtime_probe_v1.py",
       "reasons": [
-        "explicit_M4_release_component_or_check"
+        "M7_selected_C12_service"
       ],
-      "sha256": "ba27e83ab5b726f0fa5e4fe7c62ae1355edc97be0e594d2a4794be439db63476",
+      "sha256": "b3b33c41d61075b17a8b69b6c205f1c3f27950961e8cf931bb5cb5cb5651f989",
       "size_bytes": 3122
     },
     {
@@ -13443,8 +13475,8 @@
       "reasons": [
         "explicit_M5_service_or_regression"
       ],
-      "sha256": "637de45a8f43b3a751d92aeed4e9f43b23913e39c2bda137534ec7fc093423ee",
-      "size_bytes": 12948
+      "sha256": "e846aa969f4cb838ee29edd9999a857bd02a7693f02398046096586aea8aa292",
+      "size_bytes": 12944
     },
     {
       "path": "src/cad_recovery/service_unified_v1/assets.py",
@@ -14595,6 +14627,14 @@
       "size_bytes": 2331
     },
     {
+      "path": "src/cad_recovery/unified_contract_v2.py",
+      "reasons": [
+        "M7_selected_C12_service"
+      ],
+      "sha256": "9f4043437cdfe2b4de567852ab5e9876eedacb70bfd51f112fe05dd32575ed9f",
+      "size_bytes": 2932
+    },
+    {
       "path": "src/cad_recovery/unified_page_finalizer_v1.py",
       "reasons": [
         "exact_M3_numerical_contract"
@@ -14611,20 +14651,28 @@
       "size_bytes": 14403
     },
     {
+      "path": "src/cad_recovery/unified_pipeline_v2.py",
+      "reasons": [
+        "M7_selected_C12_service"
+      ],
+      "sha256": "7241118248bbe79ac8a20f7a02f10aeec36c7147a4a19d7897d77ca8f470c473",
+      "size_bytes": 15014
+    },
+    {
       "path": "src/cad_recovery/unified_release_runtime_v1.py",
       "reasons": [
-        "explicit_M4_release_component_or_check"
+        "M7_selected_C12_service"
       ],
-      "sha256": "82c44288012b5bd1470e41e2ed2d2b06a1660d2e69fb5cbe4a2c892d7c59f954",
+      "sha256": "f0f9dc51fc28c5d7573d0f4c8697b8e1943ae6748357c6a0f1e85153e08d95ec",
       "size_bytes": 11327
     },
     {
       "path": "src/cad_recovery/unified_result_compat_v1.py",
       "reasons": [
-        "explicit_M4_release_component_or_check"
+        "M7_selected_C12_service"
       ],
-      "sha256": "60597b62c37f5dffb5c1cbd9457c4b779c0f2b09b22ffcb22ae6a1224c3ba34c",
-      "size_bytes": 9476
+      "sha256": "ddc99099399a348883a1b3852fb3ddc6659919d4552cfea18da990730d2ac1ad",
+      "size_bytes": 9497
     },
     {
       "path": "src/cad_recovery/unified_service_entry_v1.py",
@@ -14637,26 +14685,26 @@
     {
       "path": "src/cad_recovery/unified_service_pipeline_v1.py",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_selected_C12_service"
       ],
-      "sha256": "4e2dbd3bdf954d88119f6f71c26e88a5e01785101eb072f08ad9f68fbfb94a86",
+      "sha256": "40c8466347a916679d2f0e6960826c81c866a9ce7dfc94724fba61448459b509",
       "size_bytes": 7534
     },
     {
       "path": "src/cad_recovery/unified_service_profile_v1.py",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_selected_C12_service"
       ],
-      "sha256": "d233e48a9a5a9a4aa4e9327f265a943c55ab28618613c3b2a546a6b06dfdb3a7",
+      "sha256": "d8b9ec650451938f687c6dbd83887899097102da237f0a1cca1e1674e3482476",
       "size_bytes": 1132
     },
     {
       "path": "src/cad_recovery/unified_service_runtime_v1.py",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_selected_C12_service"
       ],
-      "sha256": "f515dc4d645afd60c44a389553555641224d2a2fe2a5437bcf16a2e48a15a6f7",
-      "size_bytes": 1543
+      "sha256": "b83831db4c13d6d2435bf1bc1f3b3523fae86317a343db4c87d44135314c93e1",
+      "size_bytes": 1539
     },
     {
       "path": "src/cad_recovery/updated_raster_batch.py",
@@ -16010,8 +16058,8 @@
       "reasons": [
         "M7_preparation_documentation_or_installer_message"
       ],
-      "sha256": "28e52f51ed1044fa436c547ebce75c539a6e98db352e8531dca9be14bdf432ba",
-      "size_bytes": 3755
+      "sha256": "da67a7d5edf67d45a1c635454fc72bd51e20a3253d6742b0c87671439bcd9674",
+      "size_bytes": 556
     },
     {
       "path": "tests/test_boundary_role_overlay_v1.py",
@@ -16278,6 +16326,14 @@
       "size_bytes": 4952
     },
     {
+      "path": "tests/test_unified_pipeline_v2.py",
+      "reasons": [
+        "M7_selected_C12_service"
+      ],
+      "sha256": "445658cb31386f78009e10845e862208582270ed0d02b47b2942d4623169f02e",
+      "size_bytes": 8263
+    },
+    {
       "path": "tests/test_unified_release_runtime_v1.py",
       "reasons": [
         "explicit_M4_release_component_or_check"
@@ -16290,8 +16346,8 @@
       "reasons": [
         "explicit_M4_release_component_or_check"
       ],
-      "sha256": "667429a2834bec6f00d11899a031c7d9c76dcb33d21e666da4976892cbb10558",
-      "size_bytes": 10359
+      "sha256": "766c91bfbbb8f7d752683e549f6e47f1821574ed03f64fadd57f20f00c8b415c",
+      "size_bytes": 11010
     },
     {
       "path": "tests/test_unified_runtime_build_v1.py",
@@ -16312,18 +16368,18 @@
     {
       "path": "tests/test_unified_service_api_v1.py",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_selected_C12_service"
       ],
-      "sha256": "00082527d06dd3c3f67f3eaf6d7482f9621f13514a551fc30156d562ea92fc9e",
-      "size_bytes": 18558
+      "sha256": "9caae9cd5878bf1bddf214ab0d89d367635c697e384ef96c72b76e2c9d10343c",
+      "size_bytes": 18554
     },
     {
       "path": "tests/test_unified_service_build_v1.py",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_selected_C12_service"
       ],
-      "sha256": "953f396bc8850c550dd1d0b5add697e4e67fe0e9ed0cd9ed867eb9a05b8a2536",
-      "size_bytes": 4334
+      "sha256": "9fcb015ddad52faff981d9a08ce14041b6e75666f84ad02596bdfca3de48a890",
+      "size_bytes": 4330
     },
     {
       "path": "tests/test_unified_service_launcher_v1.py",
@@ -16344,9 +16400,9 @@
     {
       "path": "tests/test_unified_service_postgres_v1.py",
       "reasons": [
-        "explicit_M5_service_or_regression"
+        "M7_selected_C12_service"
       ],
-      "sha256": "ea05309b1d27a796821496344efb837e0c921081a5d2f905bc2d5f32223cfba0",
+      "sha256": "38a76071ff8f333458115fdf019f241e85841efefa14db62bb3d970ec3b0a234",
       "size_bytes": 32783
     },
     {
@@ -16364,7 +16420,7 @@
     "unified-runtime-distribution.json"
   ],
   "legacy_source_index_sha256": "e2d47a3d9e69194fe4048d2c50ecc1ba6cb70f2a32394d1fd7bbe57c1c9b2a78",
-  "numerical_profile_sha256": "56626f64f776a2c06e4948adb673e6882525e92e8313ac577cea0e04c1c0a5ef",
+  "numerical_profile_sha256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
   "schema_version": "unified-source-selection/1.0",
-  "service_stage": "M7_PREPARATION_PENDING_M6"
+  "service_stage": "M7_SELECTED_C12"
 }

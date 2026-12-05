@@ -14,8 +14,8 @@ SCHEMA = 'unified-runtime-distribution/1.0'
 DISTRIBUTION = 'unified-runtime-distribution.json'
 INDEX = 'runtime/compact/index.json'
 TRUST = 'src/cad_recovery/compact_trust_v1.py'
-CONTRACT = 'configs/unified-release-v1.json'
-NUMERICAL = 'configs/unified-numerical-v1.json'
+CONTRACT = 'configs/unified-release-v2.json'
+NUMERICAL = 'configs/unified-numerical-v2.json'
 ENVIRONMENT = 'configs/unified-environment-v1.json'
 PYTHON_VERSION = '3.14.6'
 DEP_PATHS = ('artifacts/cv-skeleton-runtime-v1/deps',
@@ -169,7 +169,7 @@ def run_numerical(root, source, output):
     source = Path(source).resolve()
     source_sha = digest(source)
     before = verify_release(root)
-    subprocess.run([sys.executable, '-I', '-S', '-B', str(root/'scripts/run_unified_candidate_v1.py'),
+    subprocess.run([sys.executable, '-I', '-S', '-B', str(root/'scripts/run_unified_candidate_v2.py'),
                     '--source', str(source), '--output', str(output)],
                    cwd=root, env=child_environment(), check=True)
     if verify_release(root) != before:

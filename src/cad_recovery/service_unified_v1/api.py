@@ -103,7 +103,7 @@ def add_routes(api, settings, values):
         distribution, _, contract = load_distribution(ROOT)
         if (contract['service']['version'] != 'V36'
                 or not contract['service'].get('Web_connected')
-                or contract['service']['integration_state'] != 'wired_M5_pending_M6'):
+                or contract['service']['integration_state'] != 'M6_selected_C12'):
             raise ValueError('This API requires the installed V36 service contract')
         # Startup verifies installed file bytes. This read only revalidates the
         # small release catalogs and reports identity; it never rehashes models.

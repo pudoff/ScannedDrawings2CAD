@@ -1,0 +1,59 @@
+{
+  "acceptance": {
+    "Web_integration_verified": false,
+    "manual_CAD_verified": false,
+    "quality_admitted": false,
+    "selection_decision": "M6_retain_C12_disable_additions"
+  },
+  "host_prerequisites": {
+    "OS_and_CPython_stdlib_not_bundled": true,
+    "Windows_font": {
+      "file": "cambria.ttc",
+      "glyph_coverage_verified": true,
+      "sha256": "84e70ccc1664482f4a960442c7a166c91a1b2cf98ff88c33cb73f79403f66d7b"
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "platform": "win32",
+    "python": "3.14.6"
+  },
+  "metadata": {
+    "historical_reader_schema": "unified-result-view/1.0",
+    "result_manifest_schema": "service-result/2.0",
+    "runtime_receipt_schema": "unified-runtime-execution/1.0"
+  },
+  "numerical": {
+    "path": "configs/unified-numerical-v2.json",
+    "profile_name": "native_cad_unified_draft",
+    "profile_sha256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
+    "schema_version": "unified-cad/2.0"
+  },
+  "rollback": {
+    "C12_profile_sha256": "64ca4253c42ebcac4231ea08d3ecec35306c0b493a98a9a3d459fdb1355201a2",
+    "V35_source_package_sha256": "c00b49e6558e3b114dd65b269e100631ec7eec66d76d6a68a14c55186672554a",
+    "archive": {
+      "filename": "runtime-win-cp314-v31-20261125.zip",
+      "sha256": "7e9e1027a3698986f67117714a6960f7bc81d78dcf7a8e48fde1f9cee9adb938",
+      "size_bytes": 342361833
+    },
+    "main": "27c825108221a59bc7261621db134c8e882e2525"
+  },
+  "runtime_version": "unified-runtime/2.0",
+  "schema_version": "unified-release/1.0",
+  "service": {
+    "Web_connected": true,
+    "components": [
+      "web",
+      "worker",
+      "trainer"
+    ],
+    "editor_DXF_newlines": "explicit_service_adapter/1.0",
+    "entrypoint": "scripts/start_profiles_v36.py",
+    "evidence_output_budget_bytes": 2147483648,
+    "evidence_output_max_files": 8000,
+    "integration_state": "M6_selected_C12",
+    "legacy_recompute_jobs": "retained_history_no_new_submissions",
+    "numerical_execution": "isolated_exact_C12",
+    "version": "V36"
+  }
+}
