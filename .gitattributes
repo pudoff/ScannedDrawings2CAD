@@ -1,3 +1,5 @@
+# Preserve exact release blobs on every platform; specific Docker LF rules follow.
+* -text
 # Runtime contracts hash file bytes; do not let Git rewrite their line endings.
 src/** -text
 scripts/** -text

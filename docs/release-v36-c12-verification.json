@@ -1,0 +1,110 @@
+{
+  "schema_version": "M7-M8-selected-Windows-release/1.0",
+  "recorded_at": "2026-12-05T22:17:25.378367+05:00",
+  "Windows_automated_acceptance": "PASS",
+  "M7_overall": "PARTIAL_LINUX_AND_MANUAL_CAD_PENDING",
+  "M8_local_merge": "PASS",
+  "service": "V36",
+  "runtime": "unified-runtime/2.0",
+  "profile_schema": "unified-cad/2.0",
+  "numerical_sha256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
+  "C12_ancestor": "64ca4253c42ebcac4231ea08d3ecec35306c0b493a98a9a3d459fdb1355201a2",
+  "runtime_index_sha256": "b02842ff61f2d28c155159c89fc998ebb71bd905213fe0ff4ab51b89a4055767",
+  "unique_regression_tests_passed": 255,
+  "fresh_documents": 4,
+  "fresh_pages": 5,
+  "manual_CAD_verified": false,
+  "Linux_verified": false,
+  "quality_admitted": false,
+  "source_commit": "bf03735f43b326580bacdab16e7b5eb2c2fc8015",
+  "research_plan_stage3": "deferred_by_user",
+  "existing_production_history_migrated": false,
+  "existing_production_data_preserved": true,
+  "github_pushed": false,
+  "cases": [
+    {
+      "case": "D02",
+      "input_sha256": "30fb4c7ec23d654e70feebea783faddd6c6a8c3b9923b9fdfdb1ec45be808def",
+      "pages": [
+        {
+          "page_index": 0,
+          "dxf_sha256": "03e6bf9d0fb70372ed443f9a073f991f3090f67fa1b3dc83c378bdf7503b35b0",
+          "counts": {
+            "LINE": 163,
+            "LWPOLYLINE": 93,
+            "ARC": 22,
+            "SOLID": 15632,
+            "TEXT": 53,
+            "DIMENSION": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "D09",
+      "input_sha256": "d3baaca90795c9ccb85e3bcfa71245bb2182996c74132bc410e3ce2653e4ca14",
+      "pages": [
+        {
+          "page_index": 0,
+          "dxf_sha256": "cfe6d37c35bf1d26bb0623e81704fcdb61d38a8a8df92f31a390102710f359d3",
+          "counts": {
+            "POINT": 3,
+            "LINE": 176,
+            "LWPOLYLINE": 558,
+            "ARC": 25,
+            "SOLID": 5717,
+            "TEXT": 18
+          }
+        }
+      ]
+    },
+    {
+      "case": "D01",
+      "input_sha256": "c5c10a6a7d976eeef4c1671e55a0fc7c1978fe8fe57da8761a3f82faa3d7925c",
+      "pages": [
+        {
+          "page_index": 0,
+          "dxf_sha256": "a1f5c5deadccaf1c953d80339e2924ff3a181284ca574e5f37a1820537b1784a",
+          "counts": {
+            "LINE": 590,
+            "LWPOLYLINE": 1216,
+            "ARC": 89,
+            "CIRCLE": 2,
+            "SOLID": 36666,
+            "TEXT": 233,
+            "DIMENSION": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "D11",
+      "input_sha256": "45882a31a32635230a0d2073d401c02c5d53c80718d6d3893e8c88f3d0633c2a",
+      "pages": [
+        {
+          "page_index": 0,
+          "dxf_sha256": "58908851eba7aa9ce46c7ed7a69cb5f80fc0016bcf67e2285e17150909915745",
+          "counts": {
+            "LINE": 189,
+            "LWPOLYLINE": 83,
+            "ARC": 3,
+            "CIRCLE": 1,
+            "SOLID": 17011,
+            "TEXT": 82
+          }
+        },
+        {
+          "page_index": 1,
+          "dxf_sha256": "fb359252c17af87ad95657e560ef6c1da063eddf88e361e12c2ec2c47307b76d",
+          "counts": {
+            "LINE": 120,
+            "LWPOLYLINE": 67,
+            "ARC": 19,
+            "SOLID": 17350,
+            "TEXT": 66
+          }
+        }
+      ]
+    }
+  ]
+}
