@@ -1,0 +1,115 @@
+{
+  "schema_version": "M7-TrueView-native-result/1.0",
+  "checked_at": "2026-12-06T02:48:19.880686+05:00",
+  "M7_passed": 18,
+  "M7_required": 19,
+  "CAD03": "PENDING_INTERACTIVE_LAYER_CHECK",
+  "open_render_cases": [
+    {
+      "id": "D02-page-1",
+      "DXF_sha256": "03e6bf9d0fb70372ed443f9a073f991f3090f67fa1b3dc83c378bdf7503b35b0",
+      "opened_and_rendered_in_TrueView": true,
+      "visual_inspection": "Codex inspected the actual native window screenshot",
+      "repair_dialog_observed": false,
+      "source_unchanged": true,
+      "screenshot": "docs/m7-trueview-20261206/D02-page-1.png",
+      "screenshot_sha256": "c33d0952887b2f15f119ffac20231031da3355ec95ff3b2fa52f767dde288d25"
+    },
+    {
+      "id": "D09-page-1",
+      "DXF_sha256": "cfe6d37c35bf1d26bb0623e81704fcdb61d38a8a8df92f31a390102710f359d3",
+      "opened_and_rendered_in_TrueView": true,
+      "visual_inspection": "Codex inspected the actual native window screenshot",
+      "repair_dialog_observed": false,
+      "source_unchanged": true,
+      "screenshot": "docs/m7-trueview-20261206/D09-page-1.png",
+      "screenshot_sha256": "e48cb2bdf7842e077fd7e41110efd17f32a8497b75e0cc17417b9325a2ca8157"
+    },
+    {
+      "id": "D01-page-1",
+      "DXF_sha256": "a1f5c5deadccaf1c953d80339e2924ff3a181284ca574e5f37a1820537b1784a",
+      "opened_and_rendered_in_TrueView": true,
+      "visual_inspection": "Codex inspected the actual native window screenshot",
+      "repair_dialog_observed": false,
+      "source_unchanged": true,
+      "screenshot": "docs/m7-trueview-20261206/D01-page-1.png",
+      "screenshot_sha256": "3f82f79dbb47b146c97bf4e925abb0959e3e3107a942fca3944c713a460e12f3"
+    },
+    {
+      "id": "D11-page-1",
+      "DXF_sha256": "58908851eba7aa9ce46c7ed7a69cb5f80fc0016bcf67e2285e17150909915745",
+      "opened_and_rendered_in_TrueView": true,
+      "visual_inspection": "Codex inspected the actual native window screenshot",
+      "repair_dialog_observed": false,
+      "source_unchanged": true,
+      "screenshot": "docs/m7-trueview-20261206/D11-page-1.png",
+      "screenshot_sha256": "63af2cd8e0f7eb25faf7b927fb968c207b7aa50a366cdae9742a8cd221d9f8c6"
+    },
+    {
+      "id": "D11-page-2",
+      "DXF_sha256": "fb359252c17af87ad95657e560ef6c1da063eddf88e361e12c2ec2c47307b76d",
+      "opened_and_rendered_in_TrueView": true,
+      "visual_inspection": "Codex inspected the actual native window screenshot",
+      "repair_dialog_observed": false,
+      "source_unchanged": true,
+      "screenshot": "docs/m7-trueview-20261206/D11-page-2.png",
+      "screenshot_sha256": "2a497fea5d1181e4bcf857f69b98ca4d7feb904f0ce0bb9307326b37c0fe1255"
+    },
+    {
+      "id": "D03-page-1",
+      "DXF_sha256": "29c3484eb2498e31472d08b9ddffa8ab075c7e0624d4194c6e228eb969db007c",
+      "opened_and_rendered_in_TrueView": true,
+      "visual_inspection": "Codex inspected the actual native window screenshot",
+      "repair_dialog_observed": false,
+      "source_unchanged": true,
+      "screenshot": "docs/m7-trueview-20261206/D03-page-1.png",
+      "screenshot_sha256": "382d777dd62af52fad0b2e770ae359fe4f739ea6f35ab4a28bc6cc88aa39f754"
+    }
+  ],
+  "TrueView": {
+    "version": "R26.0.60.0.0",
+    "publisher": "Autodesk, Inc.",
+    "Authenticode": "Valid",
+    "executable_sha256": "6601bdeec8e76deb05402acbe707b21074ab0e1038bda611bb0d4b47f5b032c4",
+    "distribution_URL": "https://efulfillment.autodesk.com/NetSWDLD/ODIS/prd/2027/PLC0000037/045D668C-3014-35D6-A2BE-4C82327A8A3E/SFX/TrueView_2027_english_us_db_002_002.7z",
+    "distribution_sha256": "2ac71e81f70beb185c33df580edf5a7dd28e0e0c7a954d02ec0db5eecc2faa0a",
+    "selected_component_sha256": "51416763302e3bc0f6e4cd28d508b13c3dcfa44d9ec0738cb411ce41a8ba5e1f",
+    "AppxBlockMap_verified_files": 1891,
+    "AppxBlockMap_verified_blocks": 18274,
+    "program_files_installation_modified": false,
+    "usual_current_user_settings_initialized": true,
+    "p_switch_isolation_confirmed": false
+  },
+  "remaining": [
+    "Actual in-viewer THIN_GEOMETRY_DRAFT OFF/ON observation and lineweight state."
+  ],
+  "automation_limit": {
+    "SetForegroundWindow": false,
+    "UIAutomation_SetFocus": "target could not receive focus",
+    "AttachThreadInput_link_was_removed": true,
+    "Ribbon_Toggle_does_not_prove_command_execution": true,
+    "startup_script_layer_OFF_not_confirmed": true,
+    "About_dialog_not_confirmed": true
+  },
+  "fonts": {
+    "substitution_messages_observed": true,
+    "examples": [
+      "OpenSans-Light.ttf -> simplex.shx",
+      "LiberationSerif-Regular.ttf -> simplex.shx"
+    ],
+    "native_visible_text_inspected": [
+      "D02 designation 1021.04.03.003",
+      "D02 title",
+      "D02 native dimension text 20"
+    ],
+    "exact_font_fidelity_admitted": false
+  },
+  "release_unchanged": {
+    "Windows_numerical_SHA256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
+    "Windows_runtime_index_SHA256": "b02842ff61f2d28c155159c89fc998ebb71bd905213fe0ff4ab51b89a4055767",
+    "quality_admitted": false
+  },
+  "M8_local_merge_already_done": true,
+  "remote_push": false,
+  "night_comparison_modified": false
+}
