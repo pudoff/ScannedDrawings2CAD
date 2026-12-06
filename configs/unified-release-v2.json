@@ -5,6 +5,14 @@
     "quality_admitted": false,
     "selection_decision": "M6_retain_C12_disable_additions"
   },
+  "additional_numerical_profiles": [
+    {
+      "path": "configs/unified-numerical-v3.json",
+      "profile_name": "native_cad_compact_draft",
+      "profile_sha256": "460a7c5a0d39c7638a05d002c772e1dc9e00bf3ce4130eb1b1851342c72e3f9b",
+      "schema_version": "unified-cad/3.0"
+    }
+  ],
   "host_prerequisites": {
     "OS_and_CPython_stdlib_not_bundled": true,
     "Windows_font": {
@@ -38,10 +46,11 @@
     },
     "main": "27c825108221a59bc7261621db134c8e882e2525"
   },
-  "runtime_version": "unified-runtime/2.0",
+  "runtime_version": "unified-runtime/3.0-compact",
   "schema_version": "unified-release/1.0",
   "service": {
     "Web_connected": true,
+    "additional_numerical_execution": "isolated_C12_exact_compact_residual",
     "components": [
       "web",
       "worker",

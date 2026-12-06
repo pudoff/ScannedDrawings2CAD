@@ -74,10 +74,21 @@ def build(root, output):
         records[row['path'].casefold()] = {**row, 'kind':'environment'}
     if len({r['path'].casefold() for r in environment['files']}) != len(environment['files']):
         raise ValueError('Repeated environment path')
-    for path, digest in numerical['code'].items():
-        row = records.get(path.casefold())
-        if row is None or row['sha256'] != digest:
-            raise ValueError('Numerical dependency omitted or changed: '+path)
+    bindings = [numerical]
+    additional = {}
+    for entry in contract.get('additional_numerical_profiles', []):
+        value = read(inside(root, entry['path']))
+        if (value['name'] != entry['profile_name'] or value['sha256'] != entry['profile_sha256']
+                or value['schema_version'] != entry['schema_version'] or value['name'] == numerical['name']
+                or value['name'] in additional or value['selected_default_profile_sha256'] != numerical['sha256']):
+            raise ValueError('Additional numerical contract differs')
+        bindings.append(value)
+        additional[value['name']] = value['sha256']
+    for binding in bindings:
+        for path, digest in binding['code'].items():
+            row = records.get(path.casefold())
+            if row is None or row['sha256'] != digest:
+                raise ValueError('Numerical dependency omitted or changed: '+path)
     output.mkdir(parents=True, exist_ok=False)
     for row in records.values():
         if row['kind'] == 'environment':
@@ -94,6 +105,8 @@ def build(root, output):
             numerical_profile_sha256=numerical['sha256'], service_version=contract['service']['version']),
         policy=dict(strict_no_extra_managed_files=True, compact_adapters_must_remain_inactive=True,
             numerical_profile_unchanged=True, Web_connected=False, quality_admitted=False))
+    if additional:
+        index['unified_release']['additional_numerical_profiles'] = additional
     (output/INDEX).parent.mkdir(parents=True, exist_ok=True)
     (output/INDEX).write_bytes(encoded(index))
     index_sha = sha(output/INDEX)
@@ -105,6 +118,8 @@ def build(root, output):
         trust_sha256=sha(output/TRUST), release_contract_sha256=sha(output/CONTRACT),
         archive=environment['archive'], archive_files=len(environment['files']),
         publication_status='local_only', Web_connected=False, quality_admitted=False)
+    if additional:
+        distribution['additional_numerical_profiles'] = additional
     (output/'unified-runtime-distribution.json').write_bytes(encoded(distribution))
     # index/trust intentionally do not hash themselves. The external release
     # receipt pins both plus this distribution; no SHA is silently substituted.

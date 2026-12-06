@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
 from cad_recovery.publication_queue_v1 import Queue as Previous, POLICY
-from cad_recovery.unified_service_profile_v1 import NAME, ProcessingOptions, resolve_profile
+from cad_recovery.unified_service_profile_v1 import NAME, NAMES, ProcessingOptions, resolve_profile
 
 
 class Queue(Previous):
@@ -15,19 +15,19 @@ class Queue(Previous):
     def claim(self):
         # Older queued/running profiles belong to their exact retained worker.
         # Neither reclaim nor exhaustion marking touches them here.
-        profile_sha = resolve_profile(NAME)['sha256']
+        bindings = self.json({name: resolve_profile(name)['sha256'] for name in NAMES})
         with self.connect_worker() as connection:
             connection.execute("""UPDATE cad_service_v1.runs SET status='failed',owner=NULL,
                 lease_until=NULL,finished_at=clock_timestamp(),error=%s
                 WHERE status='running' AND lease_until<=clock_timestamp() AND attempts>=%s
-                AND options->>'profile'=%s AND options->'_profile_binding'->>'sha256'=%s""",
+                AND (%s::jsonb ->> (options->>'profile'))=options->'_profile_binding'->>'sha256'""",
                 (self.json(dict(code='attempts_exhausted', message='Worker lease expired too many times')),
-                 self.settings.max_attempts, NAME, profile_sha))
+                 self.settings.max_attempts, bindings))
             row = connection.execute("""SELECT id FROM cad_service_v1.runs
                 WHERE (status='queued' OR (status='running' AND lease_until<=clock_timestamp()))
-                AND attempts<%s AND options->>'profile'=%s AND options->'_profile_binding'->>'sha256'=%s
+                AND attempts<%s AND (%s::jsonb ->> (options->>'profile'))=options->'_profile_binding'->>'sha256'
                 ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1""",
-                (self.settings.max_attempts, NAME, profile_sha)).fetchone()
+                (self.settings.max_attempts, bindings)).fetchone()
             if row is None:
                 return None
             run = connection.execute("""UPDATE cad_service_v1.runs SET status='running',owner=%s,
@@ -55,7 +55,7 @@ class Queue(Previous):
     def finish(self, run, *, manifest=None, summary=None, error=None, deadline=None):
         if error is not None:
             return super().finish(run, error=error)
-        if run.get('options', {}).get('profile') != NAME:
+        if run.get('options', {}).get('profile') not in NAMES:
             raise ValueError('This worker cannot publish an historical profile')
         if not isinstance(manifest, dict) or not isinstance(summary, dict) or not isinstance(deadline, datetime):
             raise ValueError('Completion requires manifest, summary and deadline')

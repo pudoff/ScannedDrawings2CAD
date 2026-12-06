@@ -57,10 +57,10 @@ def system(monkeypatch):
     # This database suite tests SQL scope, not the distribution hash admission.
     # The separately staged HTTP/worker proof performs full release verification.
     numerical = json.loads((work/'configs/unified-numerical-v2.json').read_text('utf-8'))
+    compact = json.loads((work/'configs/unified-numerical-v3.json').read_text('utf-8'))
     from cad_recovery.service_unified_v1 import queue as unified_queue
     def numerical_binding(name):
-        assert name == numerical['name']
-        return numerical
+        return {numerical['name']:numerical,compact['name']:compact}[name]
     monkeypatch.setattr(unified_queue, 'resolve_profile', numerical_binding)
     settings = Settings(work / 'artifacts/m5-service-tests' / name, make_conninfo(**params), lease_seconds=300)
     queue = initialize(settings)
@@ -398,6 +398,26 @@ def test_unified_claim_leaves_legacy_jobs_and_expired_owners_untouched(system):
     assert system.queue.last_publication['readbacks'] == 1
     system.evidence.append(dict(check='unified_claim_scope_and_cancel_fence', old_versions_preserved=5, same_name_wrong_sha_preserved=2,
                                 cancelled_worker_cannot_publish=True))
+
+
+def test_compact_claim_requires_exact_pair_and_preserves_old_default(system):
+    from cad_recovery.service_v1.queue import Queue as BaseQueue
+    from cad_recovery.unified_service_profile_v1 import NAME,COMPACT_NAME
+    work=Path(__file__).resolve().parents[1]
+    compact=json.loads((work/'configs/unified-numerical-v3.json').read_text('utf-8'))
+    page=make_page(system)
+    bad=BaseQueue.new_version(system.queue,page.job,dict(profile=COMPACT_NAME,_profile_binding=system.numerical))
+    good=system.queue.new_version(page.job,dict(profile=COMPACT_NAME))
+    run=system.queue.claim()
+    assert run['id']==good['id'] and run['options']['_profile_binding']==compact
+    assert system.queue.run(page.job,bad['version'])['status']=='queued'
+    assert system.queue.cancel(page.job,run['version'])['error']['code']=='user_cancelled'
+    old=system.queue.new_version(page.job,{})
+    default=system.queue.claim()
+    assert default['id']==old['id'] and default['options']['profile']==NAME
+    assert default['options']['_profile_binding']==system.numerical
+    system.queue.cancel(page.job,default['version'])
+    system.evidence.append(dict(check='both_profiles_exact_binding_and_default',wrong_pair_unclaimed=True,default_preserved=True))
 
 
 def test_real_publication_retries_only_acknowledged_update_timeout_rollback(system, monkeypatch):
