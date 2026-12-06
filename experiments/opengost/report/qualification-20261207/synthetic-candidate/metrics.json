@@ -1,0 +1,7514 @@
+{
+  "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+  "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+  "model_sha256": "6ae9ba0c3ea142b0800657e1d7d2d59149f96b67125bd58d58badb4facd633ef",
+  "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+  "rapidocr_version": "3.9.2",
+  "onnxruntime_version": "1.31.0",
+  "cases": 500,
+  "exact": 442,
+  "cer": 0.013422818791946308,
+  "seconds": 3.00430879999999,
+  "records": [
+    {
+      "id": "val/000000.png",
+      "expected": "988",
+      "source_sha256": "ea8ef80b462fd5824647504a895e1fb379a47f74dc7515aba4435a4132d21a3e",
+      "actual": "988",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "988",
+          "confidence": 0.99984
+        }
+      ]
+    },
+    {
+      "id": "val/000001.png",
+      "expected": "ГОСТ 469-87",
+      "source_sha256": "171e2d53505d9dded6fdcacd7ae841a889ac48205e0bb444b93fbc2e0d9c0d3a",
+      "actual": "ГОСТ 469-87",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 469-87",
+          "confidence": 0.98857
+        }
+      ]
+    },
+    {
+      "id": "val/000002.png",
+      "expected": "Ø245,7",
+      "source_sha256": "8c0568abccfc7a347a84548bbbeb556a0872e6439a02cefb6574ba0917620899",
+      "actual": "Ø245,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø245,7",
+          "confidence": 0.97684
+        }
+      ]
+    },
+    {
+      "id": "val/000003.png",
+      "expected": "⌀551",
+      "source_sha256": "23f1694507ba1bed8727359a7441e6e493bd200afea60c9cc94f80e5283cf554",
+      "actual": "Ø551",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø551",
+          "confidence": 0.86329
+        }
+      ]
+    },
+    {
+      "id": "val/000004.png",
+      "expected": "218,6h14",
+      "source_sha256": "04fe6ef21407e9ba7e0be95ba1bf3c1fbc8d346de92291be42ab73edb9191ccf",
+      "actual": "218,6h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "218,6h14",
+          "confidence": 0.99943
+        }
+      ]
+    },
+    {
+      "id": "val/000005.png",
+      "expected": "819,3*",
+      "source_sha256": "092f90e75983d9308c6fe4b708d1baa26be710425b6f038c0750ffee04342812",
+      "actual": "819,3*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "819,3*",
+          "confidence": 0.98433
+        }
+      ]
+    },
+    {
+      "id": "val/000006.png",
+      "expected": "ГОСТ 3771-80",
+      "source_sha256": "cf16909ae3781c25594db48054f8fe5906e5a04ae3e618de15b8148ca1d087f6",
+      "actual": "ГОСТ 3771-80",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3771-80",
+          "confidence": 0.93248
+        }
+      ]
+    },
+    {
+      "id": "val/000007.png",
+      "expected": "⌀264",
+      "source_sha256": "8aabcba761f467c026e466eb34de5dbcb2e33dcab70449c34296eb9b410d1a07",
+      "actual": "Ø264",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø264",
+          "confidence": 0.84226
+        }
+      ]
+    },
+    {
+      "id": "val/000008.png",
+      "expected": "M385",
+      "source_sha256": "c8084ba035c8ef8048cef8352f7a9fa41b2b29ac2b692fbba38694ef078acd58",
+      "actual": "M385",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M385",
+          "confidence": 0.90957
+        }
+      ]
+    },
+    {
+      "id": "val/000009.png",
+      "expected": "Лист №583",
+      "source_sha256": "52338b5c74821d1d0dd7f99c655f8a0c611d361b16c6877421d0cf66ad6751c7",
+      "actual": "Лист №583",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №583",
+          "confidence": 0.99559
+        }
+      ]
+    },
+    {
+      "id": "val/000010.png",
+      "expected": "6 отв. Ø146",
+      "source_sha256": "34d093953e09a5d47aadff438bd807102d4af54994057a1dfb0f6d20f1719505",
+      "actual": "6 отв. Ø146",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø146",
+          "confidence": 0.93822
+        }
+      ]
+    },
+    {
+      "id": "val/000011.png",
+      "expected": "Лист 899",
+      "source_sha256": "e8b18edeeeae8fdf563033bc448e2e4f3ca7027ca3d4fcd89ea47480b2427366",
+      "actual": "Лист 899",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист 899",
+          "confidence": 0.97023
+        }
+      ]
+    },
+    {
+      "id": "val/000012.png",
+      "expected": "3 отв. Ø374",
+      "source_sha256": "2a190fbaba4af9752bd723859a29258b9ce4568d5df32d0c24f4ef9fb39f9824",
+      "actual": "3 отв. Ø374",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø374",
+          "confidence": 0.87723
+        }
+      ]
+    },
+    {
+      "id": "val/000013.png",
+      "expected": "⌀740,8",
+      "source_sha256": "b3601bbcc659a46cfd43cb2ff3e28d5beba9dfadf803a074df80e34a24373d9a",
+      "actual": "Ø740,8",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø740,8",
+          "confidence": 0.9261
+        }
+      ]
+    },
+    {
+      "id": "val/000014.png",
+      "expected": "M142,4",
+      "source_sha256": "59af6830fb5031b0894464539cff079dd0e606d1010e607546b51a14f1238070",
+      "actual": "M142,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M142,4",
+          "confidence": 0.98673
+        }
+      ]
+    },
+    {
+      "id": "val/000015.png",
+      "expected": "⌀543",
+      "source_sha256": "cec945fb7c8e6c2a0d5abb0895ea95453bea1a4f0f13e400af1beeb04f6d59e8",
+      "actual": "Ø543",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø543",
+          "confidence": 0.87062
+        }
+      ]
+    },
+    {
+      "id": "val/000016.png",
+      "expected": "ГОСТ 3398-79",
+      "source_sha256": "e411ae11cfd1a89c374473742582a86117b7481467a733937065254b49ffa6fc",
+      "actual": "ГОСТ 3398-79",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3398-79",
+          "confidence": 0.99758
+        }
+      ]
+    },
+    {
+      "id": "val/000017.png",
+      "expected": "ГОСТ 4359-98",
+      "source_sha256": "39428e3bb63717b1923299b07c1a9a1d3660771c6e0d0df7bb8cc51e9ec67e81",
+      "actual": "ГОСТ 4359-98",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4359-98",
+          "confidence": 0.96436
+        }
+      ]
+    },
+    {
+      "id": "val/000018.png",
+      "expected": "113°",
+      "source_sha256": "ae9b120d9762881e393db765d59177f1ecb007038b08f09bb49af80b9081ffdd",
+      "actual": "113°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "113°",
+          "confidence": 0.94834
+        }
+      ]
+    },
+    {
+      "id": "val/000019.png",
+      "expected": "Гайка 893",
+      "source_sha256": "4a9b032e5678779d0be16504f14c1192f59161c1171515ca76e1dff6c27367f3",
+      "actual": "Гайка 893",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Гайка 893",
+          "confidence": 0.9839
+        }
+      ]
+    },
+    {
+      "id": "val/000020.png",
+      "expected": "Ra639",
+      "source_sha256": "a4d47abf4477130790ebc72c6f32d8a90b7f0133b3fd84a807cb1d5f2395c558",
+      "actual": "Ra639",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra639",
+          "confidence": 0.98352
+        }
+      ]
+    },
+    {
+      "id": "val/000021.png",
+      "expected": "ГОСТ 4671-85",
+      "source_sha256": "55eb2ae8521b12afa887126888d80eba39a57d5fafd24d26b15a42f752491376",
+      "actual": "ГОСТ 4671-85",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4671-85",
+          "confidence": 0.99292
+        }
+      ]
+    },
+    {
+      "id": "val/000022.png",
+      "expected": "ГОСТ 3456-96",
+      "source_sha256": "251789ffec40139a7c773a1f92d102c732bb4ada44a1a8376a370b2ac681dd38",
+      "actual": "ГОСТ 3456-96",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3456-96",
+          "confidence": 0.98911
+        }
+      ]
+    },
+    {
+      "id": "val/000023.png",
+      "expected": "Масса 455",
+      "source_sha256": "b749e327b2474cc24327850f423358211c4913c4dc3294ce067c8bd836ecbe09",
+      "actual": "Масса 455",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 455",
+          "confidence": 0.92884
+        }
+      ]
+    },
+    {
+      "id": "val/000024.png",
+      "expected": "10 отв. Ø157",
+      "source_sha256": "43e192227c01af9bb713891e5a12de4e1fbe959cb128e685ce69636c54349f5c",
+      "actual": "10 отв. Ø157",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø157",
+          "confidence": 0.87988
+        }
+      ]
+    },
+    {
+      "id": "val/000025.png",
+      "expected": "450,6*",
+      "source_sha256": "024ba9e572ec1dc3abc5a552834456a27dab2d7f0c0f87d75c73d4299de0a6c0",
+      "actual": "450,6*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "450,6*",
+          "confidence": 0.99343
+        }
+      ]
+    },
+    {
+      "id": "val/000026.png",
+      "expected": "ГОСТ 6753-82",
+      "source_sha256": "0e991250d5f6db1e8dc6a44c34a98d761db2a5c9be385cb54db5435ab88512b8",
+      "actual": "ГОСТ 6753-82",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6753-82",
+          "confidence": 0.99404
+        }
+      ]
+    },
+    {
+      "id": "val/000027.png",
+      "expected": "925,9±0,1",
+      "source_sha256": "44d326156339228b676c76c7ab83e39a90858b57b0ea4551c3323705b5a936b5",
+      "actual": "925, ±Ø0,1",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "925, ±Ø0,1",
+          "confidence": 0.84963
+        }
+      ]
+    },
+    {
+      "id": "val/000028.png",
+      "expected": "Лист №99,7",
+      "source_sha256": "d23682d0d7864aa4d262023222f2b01aa302cfad34addbf1aa811303a5e065f5",
+      "actual": "Лист №99,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №99,7",
+          "confidence": 0.99135
+        }
+      ]
+    },
+    {
+      "id": "val/000029.png",
+      "expected": "⌀572,6",
+      "source_sha256": "d9bab77458aa329398bf8df8bcbc55add1aeb387281db321097f6c0754093d40",
+      "actual": "Ø572,6",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø572,6",
+          "confidence": 0.96052
+        }
+      ]
+    },
+    {
+      "id": "val/000030.png",
+      "expected": "Гайка 92,2",
+      "source_sha256": "bd8ea1fae38ffa7f4531b8f2dcaec6210b73a42d060fa6ebd6d79f07eeaaf184",
+      "actual": "Гайка 92,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Гайка 92,2",
+          "confidence": 0.996
+        }
+      ]
+    },
+    {
+      "id": "val/000031.png",
+      "expected": "159,1H7",
+      "source_sha256": "6caa3ba6a85e49dfc7477d0427d82e507f985547f9257bb7eeedaa9673699a40",
+      "actual": "159,1H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "159,1H7",
+          "confidence": 0.96825
+        }
+      ]
+    },
+    {
+      "id": "val/000032.png",
+      "expected": "Корпус 560,3",
+      "source_sha256": "c0ee6c37afbd4764243382ea8f0555052f6eeded7d374c2a73a8af1019d45b8d",
+      "actual": "Корпус 560,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Корпус 560,3",
+          "confidence": 0.97514
+        }
+      ]
+    },
+    {
+      "id": "val/000033.png",
+      "expected": "Подпись 361,8",
+      "source_sha256": "5dfb852103db8f79eb0590c935b05dc03e60bb848ee63411a3f5c6e96517e871",
+      "actual": "Подпись 361,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подпись 361,8",
+          "confidence": 0.98031
+        }
+      ]
+    },
+    {
+      "id": "val/000034.png",
+      "expected": "497,9+0,05",
+      "source_sha256": "594804c2768ca588846cf01ec44ae9c465eda363a645e15b2c949a8acdc310d2",
+      "actual": "497,9+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "497,9+0,05",
+          "confidence": 0.99828
+        }
+      ]
+    },
+    {
+      "id": "val/000035.png",
+      "expected": "10 отв. Ø844,2",
+      "source_sha256": "c8119df6ccfcb22cdf753746b65eca46813f472dcd4e933e1d536f3bd05047e6",
+      "actual": "1Ø отв. Ø844,2",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "1Ø отв. Ø844,2",
+          "confidence": 0.92512
+        }
+      ]
+    },
+    {
+      "id": "val/000036.png",
+      "expected": "⌀337,1",
+      "source_sha256": "75ad9fd23e8e4b8cdc60d6b2a0cd95dde2f012f1607bd443c6ec0deaf2b4de59",
+      "actual": "Ø337,1",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø337,1",
+          "confidence": 0.9957
+        }
+      ]
+    },
+    {
+      "id": "val/000037.png",
+      "expected": "ГОСТ 3438-69",
+      "source_sha256": "385e26db58cc0f6a965aac6e6ea7e82c594f06a68e33ec672241755cdceca6b2",
+      "actual": "ГОСТ 3438-69",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3438-69",
+          "confidence": 0.9974
+        }
+      ]
+    },
+    {
+      "id": "val/000038.png",
+      "expected": "Лист №249",
+      "source_sha256": "54bd1670068395b1c1f4c2018a885c6eb9e985c4c33608ff2a7902b1a4ae2373",
+      "actual": "Лист №249",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №249",
+          "confidence": 0.98596
+        }
+      ]
+    },
+    {
+      "id": "val/000039.png",
+      "expected": "ГОСТ 8251-91",
+      "source_sha256": "58ec180051b0d2a8dcba02f0ea17759fd2dfc697360a4233a07b5b128efbd400",
+      "actual": "ГОСТ 8251-91",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8251-91",
+          "confidence": 0.98728
+        }
+      ]
+    },
+    {
+      "id": "val/000040.png",
+      "expected": "9 отв. Ø913",
+      "source_sha256": "ce2c43bd7df620a43b169902fddb92d5fa668575fcbd72c94f4d7862dcd3e3c2",
+      "actual": "9 отв. Ø913",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø913",
+          "confidence": 0.95009
+        }
+      ]
+    },
+    {
+      "id": "val/000041.png",
+      "expected": "149,2H7",
+      "source_sha256": "efc1e1260f3fa75628bfd3f41c444afa73f587d10b4ac725d81d498af2d1d4c5",
+      "actual": "149,2H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "149,2H7",
+          "confidence": 0.98228
+        }
+      ]
+    },
+    {
+      "id": "val/000042.png",
+      "expected": "3 отв. Ø36,9",
+      "source_sha256": "1bf298a5cf216f9320af891e70ff4bdbc3cc43c6ddf7f3126298e46dcd7a6d85",
+      "actual": "3 отв. 036,9",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. 036,9",
+          "confidence": 0.94165
+        }
+      ]
+    },
+    {
+      "id": "val/000043.png",
+      "expected": "ГОСТ 7853-82",
+      "source_sha256": "3e0cc2b8177a991fc9b370250022fcd561683bc3d71b34c66020bdc0616b6f66",
+      "actual": "ГОСТ 7853-82",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7853-82",
+          "confidence": 0.98614
+        }
+      ]
+    },
+    {
+      "id": "val/000044.png",
+      "expected": "101,4*",
+      "source_sha256": "11094ed0c6c9326f3ac1d19cfb2cedeab2a78ffb78977013e7eec57657c1f1f4",
+      "actual": "101,4*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "101,4*",
+          "confidence": 0.95309
+        }
+      ]
+    },
+    {
+      "id": "val/000045.png",
+      "expected": "5 отв. Ø592,6",
+      "source_sha256": "108d58a1c3c3da0e0d6966874d0282fd9cedd1c3cc0113f85c568ab73a7ba336",
+      "actual": "5 отв. Ø592,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø592,6",
+          "confidence": 0.92039
+        }
+      ]
+    },
+    {
+      "id": "val/000046.png",
+      "expected": "349,3*",
+      "source_sha256": "dcd1e32a1f0b7d564c456e0df923f8fd8eb24c80769bdd263420a81031b0dc97",
+      "actual": "349,3*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "349,3*",
+          "confidence": 0.99219
+        }
+      ]
+    },
+    {
+      "id": "val/000047.png",
+      "expected": "357*",
+      "source_sha256": "e81fe0613a47d3abf9bc88bacefdbe61bd29b650bc3a77a6fb39565a37d12ab3",
+      "actual": "357*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "357*",
+          "confidence": 0.99949
+        }
+      ]
+    },
+    {
+      "id": "val/000048.png",
+      "expected": "ГОСТ 4202-68",
+      "source_sha256": "4f6511adc7f48cf0351640d9f92289d581ccfddd95f4093d99cca15e2e160d22",
+      "actual": "ГОСТ 4202-68",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4202-68",
+          "confidence": 0.97453
+        }
+      ]
+    },
+    {
+      "id": "val/000049.png",
+      "expected": "Ra395,1",
+      "source_sha256": "bb092690bcff050cd767aa6fc7c9e73daded1115255745180a61ec852bed2114",
+      "actual": "Ra395,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra395,1",
+          "confidence": 0.9904
+        }
+      ]
+    },
+    {
+      "id": "val/000050.png",
+      "expected": "Масса 833,9",
+      "source_sha256": "6f16a03fc730b6af0fc7c87da654d5e903a92256e6b22254bd69bc2e37d52716",
+      "actual": "Масса 833,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 833,9",
+          "confidence": 0.92768
+        }
+      ]
+    },
+    {
+      "id": "val/000051.png",
+      "expected": "M407,3",
+      "source_sha256": "477f0a22248f64a602e45bb65c70f4b35f966a4d71d215418e4a3b0f514ec164",
+      "actual": "M407,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M407,3",
+          "confidence": 0.98394
+        }
+      ]
+    },
+    {
+      "id": "val/000052.png",
+      "expected": "9 отв. Ø911",
+      "source_sha256": "a2c774841542f21ff89f899187c06d9c79b0ec4cc047b46141bbb81c531036aa",
+      "actual": "9 отв. 0911",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. 0911",
+          "confidence": 0.8965
+        }
+      ]
+    },
+    {
+      "id": "val/000053.png",
+      "expected": "2 отв. Ø741",
+      "source_sha256": "f30017c71b07df874df4af9e4613922bec72f5d6469c7de0d809cbcbe3a9dd5d",
+      "actual": "2 отв. Ø741",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø741",
+          "confidence": 0.8772
+        }
+      ]
+    },
+    {
+      "id": "val/000054.png",
+      "expected": "958,1+0,05",
+      "source_sha256": "94ac21874dca8bc8c19e39b0151ddb627045552e94e32e1c51fe6d325d1a26e9",
+      "actual": "958,1+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "958,1+0,05",
+          "confidence": 0.94823
+        }
+      ]
+    },
+    {
+      "id": "val/000055.png",
+      "expected": "Масса 290",
+      "source_sha256": "02bd9c78b0cc701a7bd2e1f774f3791d0e72fb261fefe469acfea304beabae97",
+      "actual": "Масса 290",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 290",
+          "confidence": 0.84969
+        }
+      ]
+    },
+    {
+      "id": "val/000056.png",
+      "expected": "Ø713",
+      "source_sha256": "ff3a4a7b94984cd9fadbc941e300749438af11f97a76bf2e2d1ace5909d48934",
+      "actual": "Ø713",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø713",
+          "confidence": 0.90932
+        }
+      ]
+    },
+    {
+      "id": "val/000057.png",
+      "expected": "Проверил 614,3",
+      "source_sha256": "6c39f748dbe6dae072f0152be5156491466c9c6e9c565a4bf59f61878bd12402",
+      "actual": "Проверил 614,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Проверил 614,3",
+          "confidence": 0.97558
+        }
+      ]
+    },
+    {
+      "id": "val/000058.png",
+      "expected": "⌀913,1",
+      "source_sha256": "080cb8b3bb927b18c127325e01fb97b8248cbdaa917fa20c536c3f2d8416ba31",
+      "actual": "Ø913,1",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø913,1",
+          "confidence": 0.9487
+        }
+      ]
+    },
+    {
+      "id": "val/000059.png",
+      "expected": "ГОСТ 779-88",
+      "source_sha256": "970fbbcad72b5a7f36882b251eb9892c21ac7bc3c5392cd7f11ba039555152d2",
+      "actual": "ГОСТ 779-88",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 779-88",
+          "confidence": 0.97956
+        }
+      ]
+    },
+    {
+      "id": "val/000060.png",
+      "expected": "M637,8",
+      "source_sha256": "1924ef18884dbf4f18e417c98e283f5aaba090e6db105e37d07b5e8aad4f6033",
+      "actual": "M637,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M637,8",
+          "confidence": 0.99349
+        }
+      ]
+    },
+    {
+      "id": "val/000061.png",
+      "expected": "Ø930",
+      "source_sha256": "ab8fda2a74f474586fbda5d4888a8ae77bcbc5d61cf860cba0fd9ad33f361a03",
+      "actual": "Ø930",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø930",
+          "confidence": 0.8781
+        }
+      ]
+    },
+    {
+      "id": "val/000062.png",
+      "expected": "Ст470,1",
+      "source_sha256": "23b69eaaae7ae6496ed42c0eeaab99982330c2f01861877b6899fd61fe8de91a",
+      "actual": "Ст470,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст470,1",
+          "confidence": 0.9964
+        }
+      ]
+    },
+    {
+      "id": "val/000063.png",
+      "expected": "ГОСТ 1128-62",
+      "source_sha256": "465ffd8671f256e43907f9dabb89074885006be72376d29d629974e87a3322d4",
+      "actual": "ГОСТ 1128-62",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1128-62",
+          "confidence": 0.98918
+        }
+      ]
+    },
+    {
+      "id": "val/000064.png",
+      "expected": "Гайка 245,8",
+      "source_sha256": "1ad8d20ceda572b744bffdf5ab8ad083721de6a513784daab64494e9aa32f0c6",
+      "actual": "Гайка 245,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Гайка 245,8",
+          "confidence": 0.99637
+        }
+      ]
+    },
+    {
+      "id": "val/000065.png",
+      "expected": "Втулка 16",
+      "source_sha256": "b919352bd875b9b12c6accd76c6aac2b6ce1fbba802bb9f4d217b336d84680e4",
+      "actual": "Втулка 16",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 16",
+          "confidence": 0.98479
+        }
+      ]
+    },
+    {
+      "id": "val/000066.png",
+      "expected": "Ø856",
+      "source_sha256": "d11fb0ca80b30285d858a845797e49340ad015569bf00404536091958bb91b18",
+      "actual": "Ø856",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø856",
+          "confidence": 0.9697
+        }
+      ]
+    },
+    {
+      "id": "val/000067.png",
+      "expected": "Масса 387",
+      "source_sha256": "ccaa768f56cebc67052d8e615fa0885ce0d3f205a75e1840f6ef85a777d6cec9",
+      "actual": "Масса 387",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 387",
+          "confidence": 0.99896
+        }
+      ]
+    },
+    {
+      "id": "val/000068.png",
+      "expected": "Втулка 859",
+      "source_sha256": "e341424ab93c85fabf7c01a4012e8f52e74651497b28216edb020e71284ffc76",
+      "actual": "Втулка 859",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 859",
+          "confidence": 0.96775
+        }
+      ]
+    },
+    {
+      "id": "val/000069.png",
+      "expected": "Проверил 215",
+      "source_sha256": "b58d6e17b81e7ee92c623e528d2aef3ba97248f60ac9ba91e3a7b3e313f3ef49",
+      "actual": "Проверил 215",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Проверил 215",
+          "confidence": 0.98151
+        }
+      ]
+    },
+    {
+      "id": "val/000070.png",
+      "expected": "256,4h14",
+      "source_sha256": "8fb64f3b3a443331bb238786925cb1c45328bc0d7b5fd8d92d59d8c405fa5b44",
+      "actual": "256,4h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "256,4h14",
+          "confidence": 0.99989
+        }
+      ]
+    },
+    {
+      "id": "val/000071.png",
+      "expected": "Ø588",
+      "source_sha256": "62cfa9b8fd066627ba2651896b41837ee6a4447f7c2926b71b6488fd5532dd1d",
+      "actual": "Ø588",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø588",
+          "confidence": 0.97075
+        }
+      ]
+    },
+    {
+      "id": "val/000072.png",
+      "expected": "Ø847",
+      "source_sha256": "595353166b168ae2d0b00a1aa446f8d76d42128ff15b45cae67bea06d34f8bfd",
+      "actual": "Ø847",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø847",
+          "confidence": 0.97618
+        }
+      ]
+    },
+    {
+      "id": "val/000073.png",
+      "expected": "ГОСТ 3091-60",
+      "source_sha256": "6d19c74cb8c218962ce75835a4be9d2fa1fdb2bd3a1bdefc00336a1b4548bd81",
+      "actual": "ГОСТ 3091-60",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3091-60",
+          "confidence": 0.98073
+        }
+      ]
+    },
+    {
+      "id": "val/000074.png",
+      "expected": "ГОСТ 8384-70",
+      "source_sha256": "99bbb22db31f248d3616971bd74a7637e940c44a9ef03321e503ef1fa139a3b3",
+      "actual": "ГОСТ 8384-70",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8384-70",
+          "confidence": 0.99302
+        }
+      ]
+    },
+    {
+      "id": "val/000075.png",
+      "expected": "265+0,05",
+      "source_sha256": "c2bc0e6fa783e82826ac87acfea1aef94157b71751a890d1292434b89aebe369",
+      "actual": "265+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "265+0,05",
+          "confidence": 0.97939
+        }
+      ]
+    },
+    {
+      "id": "val/000076.png",
+      "expected": "ГОСТ 6643-79",
+      "source_sha256": "dc7710926c4657c142c1c09520a685fa2abe7965ea841a52fc1cd0421fdde19e",
+      "actual": "ГОСТ 6643-79",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6643-79",
+          "confidence": 0.9939
+        }
+      ]
+    },
+    {
+      "id": "val/000077.png",
+      "expected": "Болт 893",
+      "source_sha256": "18953262d2d48b74502133824fed4aa04d9e8a2ad4125b030f063e21a5df9cbb",
+      "actual": "Болт 893",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Болт 893",
+          "confidence": 0.96576
+        }
+      ]
+    },
+    {
+      "id": "val/000078.png",
+      "expected": "ГОСТ 8502-84",
+      "source_sha256": "be17a1b6625234413c8c403f85c4b09c6e99babeb98967429a6c7c41b1e6c5ea",
+      "actual": "ГОСТ 8502-84",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8502-84",
+          "confidence": 0.97193
+        }
+      ]
+    },
+    {
+      "id": "val/000079.png",
+      "expected": "ГОСТ 1484-81",
+      "source_sha256": "9790804842912bbfaa7d6b29028c18ace8041ea80e2723585bded1e53c181491",
+      "actual": "ГОСТ 1484-81",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1484-81",
+          "confidence": 0.98299
+        }
+      ]
+    },
+    {
+      "id": "val/000080.png",
+      "expected": "Фланец 947",
+      "source_sha256": "7dd2f2b58a1b4a61c69b93c9c08c2ee423df675e9dc2224bb401e1704fadd938",
+      "actual": "Фланец 947",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Фланец 947",
+          "confidence": 0.99486
+        }
+      ]
+    },
+    {
+      "id": "val/000081.png",
+      "expected": "3 отв. Ø480,5",
+      "source_sha256": "3a0185ed33cf969a511aa6477e047ea592ccb3e9b1fc3b8e8dd21615413af670",
+      "actual": "3 отв. Ø480,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø480,5",
+          "confidence": 0.94269
+        }
+      ]
+    },
+    {
+      "id": "val/000082.png",
+      "expected": "Масса 251,2",
+      "source_sha256": "68ae10054c9db011a2f168057f93776e2b088337e6438bc322113f84b2fcf3c7",
+      "actual": "Масса 251,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 251,2",
+          "confidence": 0.94022
+        }
+      ]
+    },
+    {
+      "id": "val/000083.png",
+      "expected": "ГОСТ 3829-80",
+      "source_sha256": "6aae6c5b72dae87e317d2cf258edad693e3df6e1c9bda7b7e85bac3de5561d98",
+      "actual": "ГОСТ 3829-80",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3829-80",
+          "confidence": 0.96118
+        }
+      ]
+    },
+    {
+      "id": "val/000084.png",
+      "expected": "5 отв. Ø421",
+      "source_sha256": "412db953b2cc7e57abac6373214fdee16ef381a632c5032b690837db7e1ebc46",
+      "actual": "5 отв. Ø421",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø421",
+          "confidence": 0.95077
+        }
+      ]
+    },
+    {
+      "id": "val/000085.png",
+      "expected": "107h14",
+      "source_sha256": "c7dbe7d1cef87d689693c3871e6cb36fc8d66c40b49f1cfe4a82856626ff7dc6",
+      "actual": "107h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "107h14",
+          "confidence": 0.99592
+        }
+      ]
+    },
+    {
+      "id": "val/000086.png",
+      "expected": "Шайба 219,5",
+      "source_sha256": "a798482633505a0c82cbf3b028cd43971744fcc4bf973e2e93d2a1905253e3da",
+      "actual": "Шайба 219,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Шайба 219,5",
+          "confidence": 0.95572
+        }
+      ]
+    },
+    {
+      "id": "val/000087.png",
+      "expected": "ГОСТ 3048-84",
+      "source_sha256": "bbd56802a3ce8640743c7ea3613a94d3ba236cf1480142e07935af1edb233fa1",
+      "actual": "ГОСТ 3048-84",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3048-84",
+          "confidence": 0.97456
+        }
+      ]
+    },
+    {
+      "id": "val/000088.png",
+      "expected": "549,6h14",
+      "source_sha256": "67f4b2230ade9f843c8323b25e78d04131b31515229f9901bbb4a70c0e8024f7",
+      "actual": "549,6h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "549,6h14",
+          "confidence": 0.99404
+        }
+      ]
+    },
+    {
+      "id": "val/000089.png",
+      "expected": "Масса 183,7",
+      "source_sha256": "50843a7a0182c7645388daec75555602a3e988d5b6df8b62a39b480b055d0bca",
+      "actual": "Масса 183,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 183,7",
+          "confidence": 0.92345
+        }
+      ]
+    },
+    {
+      "id": "val/000090.png",
+      "expected": "850,9+0,05",
+      "source_sha256": "bc3ee34f48957eb2eb842d1ad28d6903dd19c575ff4ae6d02a28434a5d4a1e23",
+      "actual": "850,9+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "850,9+0,05",
+          "confidence": 0.98858
+        }
+      ]
+    },
+    {
+      "id": "val/000091.png",
+      "expected": "ГОСТ 3570-66",
+      "source_sha256": "c93828e2e8f41b411fad10950e733ac11215fd8e5ca6497505350bc3d25584d8",
+      "actual": "ГОСТ 3570-66",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3570-66",
+          "confidence": 0.9807
+        }
+      ]
+    },
+    {
+      "id": "val/000092.png",
+      "expected": "Лист 57,8",
+      "source_sha256": "519845f0c82bf57099fb49417d4888fe6d9141df057d8debbffb0e21f7e4bdfd",
+      "actual": "Лист 57,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист 57,8",
+          "confidence": 0.98861
+        }
+      ]
+    },
+    {
+      "id": "val/000093.png",
+      "expected": "950,7*",
+      "source_sha256": "dcde02c2e961f93282ff1a8896231c717d7d9b33ea0f1faa6b601ace2f7a9a86",
+      "actual": "950,7*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "950,7*",
+          "confidence": 0.96361
+        }
+      ]
+    },
+    {
+      "id": "val/000094.png",
+      "expected": "Листов 490,1",
+      "source_sha256": "08283ade0e79ad230dbecdaf88e4af89f68ed7b3f1715178c1c0a1a66fdbb9d9",
+      "actual": "Листов 490,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 490,1",
+          "confidence": 0.95308
+        }
+      ]
+    },
+    {
+      "id": "val/000095.png",
+      "expected": "Лист №975,6",
+      "source_sha256": "5f69ded45ad210e02d83aaa2059b8d1975a04ceaa5f31fb8d3563da38cfee1b5",
+      "actual": "Лист №975,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №975,6",
+          "confidence": 0.98323
+        }
+      ]
+    },
+    {
+      "id": "val/000096.png",
+      "expected": "3 отв. Ø969,6",
+      "source_sha256": "391add01075c2d791a7bac63935cb7383f5526fb2a6e6e501373f7870e8bbdc7",
+      "actual": "3 отв. Ø969,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø969,6",
+          "confidence": 0.9239
+        }
+      ]
+    },
+    {
+      "id": "val/000097.png",
+      "expected": "910,3H7",
+      "source_sha256": "d30564e2e61c63c28321149b1c7ae5c65c08dda9f782c5d8d50ad94b9e59bc49",
+      "actual": "910,3H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "910,3H7",
+          "confidence": 0.82537
+        }
+      ]
+    },
+    {
+      "id": "val/000098.png",
+      "expected": "⌀639",
+      "source_sha256": "9bc5b4895bdf5a70662843f7acc3668a968cf8790d9567a4d8faa65e18cece0a",
+      "actual": "Ø639",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø639",
+          "confidence": 0.91031
+        }
+      ]
+    },
+    {
+      "id": "val/000099.png",
+      "expected": "7 отв. Ø946,4",
+      "source_sha256": "5971b38e48fdb33307bc89f2942f8b37fce56ae86f60e848da9be2074dd95cf2",
+      "actual": "7 отв. Ø946,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø946,4",
+          "confidence": 0.92995
+        }
+      ]
+    },
+    {
+      "id": "val/000100.png",
+      "expected": "Болт 557",
+      "source_sha256": "342356faae2bda9d169024d8c44e9aa5d78ce12f05f777a753ea8a4a3e030dfe",
+      "actual": "Болт 557",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Болт 557",
+          "confidence": 0.97869
+        }
+      ]
+    },
+    {
+      "id": "val/000101.png",
+      "expected": "ГОСТ 3131-98",
+      "source_sha256": "84f90201761e02458a4b6c075b9730d82396a32ae87301e564ef5cb494ba45ca",
+      "actual": "ГОСТ 3131-98",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3131-98",
+          "confidence": 0.99512
+        }
+      ]
+    },
+    {
+      "id": "val/000102.png",
+      "expected": "M758",
+      "source_sha256": "cbcd63c3dc4d504584c33029bf68386189a8ba9ba9432f4f623e1c17be5ecede",
+      "actual": "M758",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M758",
+          "confidence": 0.87124
+        }
+      ]
+    },
+    {
+      "id": "val/000103.png",
+      "expected": "2 отв. Ø296,6",
+      "source_sha256": "58eb8deb3a272f6e6290c64ccf8c1f9e009d662d4776b2e743a73cc032845f2a",
+      "actual": "2 отв. Ø296,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø296,6",
+          "confidence": 0.91646
+        }
+      ]
+    },
+    {
+      "id": "val/000104.png",
+      "expected": "R764",
+      "source_sha256": "9431c18436bf0b4ee7f757ecfa329cd643dfe2fbbd89c27f4706da71f32fadfb",
+      "actual": "R764",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R764",
+          "confidence": 0.99973
+        }
+      ]
+    },
+    {
+      "id": "val/000105.png",
+      "expected": "ГОСТ 8324-70",
+      "source_sha256": "a912fec8f855b34004c20905cd0b614e80fc765fe3c5b6d1fabe734d41536e4d",
+      "actual": "ГОСТ 8324-70",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8324-70",
+          "confidence": 0.9771
+        }
+      ]
+    },
+    {
+      "id": "val/000106.png",
+      "expected": "ГОСТ 7990-95",
+      "source_sha256": "26c8d577c8d176413eb633e33fa24521d338c5959306c823b44148e7b7453897",
+      "actual": "ГОСТ 7990-95",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7990-95",
+          "confidence": 0.98453
+        }
+      ]
+    },
+    {
+      "id": "val/000107.png",
+      "expected": "Ст626",
+      "source_sha256": "08d13ddc6adf6ec1c659fcf9efef8ee8143ce0dc6535994f8f4b1a837cce285b",
+      "actual": "Ст626",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст626",
+          "confidence": 0.98934
+        }
+      ]
+    },
+    {
+      "id": "val/000108.png",
+      "expected": "913",
+      "source_sha256": "f046f6556627ac4fba7a29c7a898392b8ca2b25164abdc8411215e7e780a2d7e",
+      "actual": "913",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "913",
+          "confidence": 0.99979
+        }
+      ]
+    },
+    {
+      "id": "val/000109.png",
+      "expected": "8 отв. Ø276",
+      "source_sha256": "68d8bbef738b4cfdc4e1df3326e851348c280d7a75af5da0ca973b8de06b72e5",
+      "actual": "8 отв. Ø276",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø276",
+          "confidence": 0.93303
+        }
+      ]
+    },
+    {
+      "id": "val/000110.png",
+      "expected": "Ст772",
+      "source_sha256": "4b7e488fa0821706f4cfb095f0691277b24e23e9e9d71fb4062bd7fe9269b574",
+      "actual": "Ст772",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст772",
+          "confidence": 0.8594
+        }
+      ]
+    },
+    {
+      "id": "val/000111.png",
+      "expected": "M545",
+      "source_sha256": "4d0509c4abc2fefac2c20f7d3f58bdd9615b913d4c6a6eca8ef5d8b621228001",
+      "actual": "M545",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M545",
+          "confidence": 0.98527
+        }
+      ]
+    },
+    {
+      "id": "val/000112.png",
+      "expected": "ГОСТ 4227-69",
+      "source_sha256": "d3963b902d397fc63901da49977acf78a161bf19b78d2ee10f8c5142940dd52d",
+      "actual": "ГОСТ 4227-69",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4227-69",
+          "confidence": 0.99002
+        }
+      ]
+    },
+    {
+      "id": "val/000113.png",
+      "expected": "797*",
+      "source_sha256": "378c1758fcd47dbc27c83f253309a64b4a58064279328258443963b715ddba24",
+      "actual": "797*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "797*",
+          "confidence": 0.99958
+        }
+      ]
+    },
+    {
+      "id": "val/000114.png",
+      "expected": "ГОСТ 4757-61",
+      "source_sha256": "e3246f7bfd6898aecf5e1a38c14fdda5d58a88d3568bfcf61d2fe77e0532a6e0",
+      "actual": "ГОСТ 4757-61",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4757-61",
+          "confidence": 0.94907
+        }
+      ]
+    },
+    {
+      "id": "val/000115.png",
+      "expected": "ГОСТ 7300-84",
+      "source_sha256": "a49153c5ef138e8c1c0639edf64678a4b5a42b792323797fbd7e440f93ebc60d",
+      "actual": "ГОСТ 7300-84",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7300-84",
+          "confidence": 0.98557
+        }
+      ]
+    },
+    {
+      "id": "val/000116.png",
+      "expected": "ГОСТ 1296-79",
+      "source_sha256": "1b2e7ace11ed6efe2794f9947651f93484d61cbccf6c78313cc68bde9ce99d4a",
+      "actual": "ГОСТ 1296-79",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1296-79",
+          "confidence": 0.99564
+        }
+      ]
+    },
+    {
+      "id": "val/000117.png",
+      "expected": "309H7",
+      "source_sha256": "a753e91976332834392cc00a887316280d30a223be64f406b915bb7d32b39897",
+      "actual": "309H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "309H7",
+          "confidence": 0.99599
+        }
+      ]
+    },
+    {
+      "id": "val/000118.png",
+      "expected": "Ra22,9",
+      "source_sha256": "baa613bff91233e4913f418dd9624d51d5b0cbb69d1b2e66c5455be0fede5f4b",
+      "actual": "Ra22,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra22,9",
+          "confidence": 0.98211
+        }
+      ]
+    },
+    {
+      "id": "val/000119.png",
+      "expected": "ГОСТ 3510-68",
+      "source_sha256": "61be1c9dd101e0555cd9357199345e017e8d59f2a30ef158214eda98db177ac1",
+      "actual": "ГОСТ 351Ø-68",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 351Ø-68",
+          "confidence": 0.94859
+        }
+      ]
+    },
+    {
+      "id": "val/000120.png",
+      "expected": "R207",
+      "source_sha256": "d0de265a84a6da0bd4681b4aafa8d7fde46488379918589bb0d9a501fd11f11f",
+      "actual": "R207",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R207",
+          "confidence": 0.99532
+        }
+      ]
+    },
+    {
+      "id": "val/000121.png",
+      "expected": "Лист №360",
+      "source_sha256": "8e4cd0760e35ef85f1e2b085b7f98c9e034b8cab5fc72d409da87cd95a32f67a",
+      "actual": "Лист №360",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №360",
+          "confidence": 0.92728
+        }
+      ]
+    },
+    {
+      "id": "val/000122.png",
+      "expected": "11 отв. Ø801",
+      "source_sha256": "6919c6550f21067b5d7ad5f05687051eb0fdf70a331c9625877d802f4585004f",
+      "actual": "11 отв. Ø801",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø801",
+          "confidence": 0.94715
+        }
+      ]
+    },
+    {
+      "id": "val/000123.png",
+      "expected": "12 отв. Ø840",
+      "source_sha256": "7024104b9b5f8cf1076bbda7f1a2af53cc369982a719071d0c9e63da1e459498",
+      "actual": "12 отв. в840",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. в840",
+          "confidence": 0.90957
+        }
+      ]
+    },
+    {
+      "id": "val/000124.png",
+      "expected": "Лист №166",
+      "source_sha256": "09d85c27f01ff25dd56d0f3850f564d13819b5139205fc4228d40342bf40e83a",
+      "actual": "Лист №166",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №166",
+          "confidence": 0.99919
+        }
+      ]
+    },
+    {
+      "id": "val/000125.png",
+      "expected": "677±0,1",
+      "source_sha256": "45f21461ef07e96c27684b55600b89519bb000c6f3a1062fa455f4944c0ea224",
+      "actual": "677±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "677±0,1",
+          "confidence": 0.96335
+        }
+      ]
+    },
+    {
+      "id": "val/000126.png",
+      "expected": "Листов 692,3",
+      "source_sha256": "94a1b662bfcc5f024239026af4afffeb176081db74de17350ca199b4c19e1d71",
+      "actual": "Листов 692,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 692,3",
+          "confidence": 0.98463
+        }
+      ]
+    },
+    {
+      "id": "val/000127.png",
+      "expected": "12 отв. Ø998",
+      "source_sha256": "500aea54cb04e964df982699b6a8b137a29feccc25e74566580df1ed4d80a6a0",
+      "actual": "12 отв. Ø998",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø998",
+          "confidence": 0.9372
+        }
+      ]
+    },
+    {
+      "id": "val/000128.png",
+      "expected": "R444",
+      "source_sha256": "c1bfabcd6cde5c6e974b8d26d0f35103968712d909d6bd75766666b03ad5a1ed",
+      "actual": "R444",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R444",
+          "confidence": 0.9997
+        }
+      ]
+    },
+    {
+      "id": "val/000129.png",
+      "expected": "8 отв. Ø401",
+      "source_sha256": "3fba261d594c0855429ae52764c0b8d9f95e75e129c6f94d3684d3fc7c37725a",
+      "actual": "8 отв. Ø401",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø401",
+          "confidence": 0.93222
+        }
+      ]
+    },
+    {
+      "id": "val/000130.png",
+      "expected": "M626,5",
+      "source_sha256": "2a279251a73fd1718aad1cdc4943c89c63bad7e40e1259e79269d0ba45e440cc",
+      "actual": "M626,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M626,5",
+          "confidence": 0.98421
+        }
+      ]
+    },
+    {
+      "id": "val/000131.png",
+      "expected": "Подпись 955,9",
+      "source_sha256": "0f8dd879038d30b8ef668424bccc3426a5de89686d7e65503781dfefc1407eaa",
+      "actual": "Подпись 955,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подпись 955,9",
+          "confidence": 0.97854
+        }
+      ]
+    },
+    {
+      "id": "val/000132.png",
+      "expected": "M61",
+      "source_sha256": "10ba3653ecc6d26792862a74dbd4ece7310ed424930b91292d9c3940ccbfd01d",
+      "actual": "M61",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M61",
+          "confidence": 0.97545
+        }
+      ]
+    },
+    {
+      "id": "val/000133.png",
+      "expected": "992,3±0,1",
+      "source_sha256": "29ac19a147ba4790564d1344835aa680cb075c2ee8df1f62075a8fc16cd4fb5a",
+      "actual": "992,3±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "992,3±0,1",
+          "confidence": 0.98912
+        }
+      ]
+    },
+    {
+      "id": "val/000134.png",
+      "expected": "2 отв. Ø860",
+      "source_sha256": "9eea901d3a0054de225deeae7a81e93ceb43432b93d7f107d0f16db915df7238",
+      "actual": "2 отв. Ø860",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø860",
+          "confidence": 0.92316
+        }
+      ]
+    },
+    {
+      "id": "val/000135.png",
+      "expected": "ГОСТ 4252-91",
+      "source_sha256": "97d16e00f4351ade7f0cfb86fd0e43b26bb1107d44bce4dad40fc2ec41f3b0f1",
+      "actual": "ГОСТ 4252-91",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4252-91",
+          "confidence": 0.99262
+        }
+      ]
+    },
+    {
+      "id": "val/000136.png",
+      "expected": "Ra34",
+      "source_sha256": "54abf364f3081b202f8ea6262398331218bbc8e71fa0b139ce1e35ccaed43515",
+      "actual": "Ra34",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra34",
+          "confidence": 0.9408
+        }
+      ]
+    },
+    {
+      "id": "val/000137.png",
+      "expected": "Листов 940,6",
+      "source_sha256": "eb49b3db3021350cb73b2dc51dab3eecfdd7b860b572c285f3e3c9304a3590b5",
+      "actual": "Листов 940,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 940,6",
+          "confidence": 0.95245
+        }
+      ]
+    },
+    {
+      "id": "val/000138.png",
+      "expected": "Масса 739",
+      "source_sha256": "fbcca5b29d48ff6341296d3cca08c197ba8109338564a62421717759b3f8d85e",
+      "actual": "Масса 739",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 739",
+          "confidence": 0.87525
+        }
+      ]
+    },
+    {
+      "id": "val/000139.png",
+      "expected": "Ra850,4",
+      "source_sha256": "6f0279173712fcf31c2a31e29e2875f032e2ca853fb97dd5b102940a74ac73bd",
+      "actual": "Ra850,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra850,4",
+          "confidence": 0.96622
+        }
+      ]
+    },
+    {
+      "id": "val/000140.png",
+      "expected": "Корпус 115",
+      "source_sha256": "32b83991f92882c077d9e8441d249d496b079cbda7283b60659dc45cc3d350aa",
+      "actual": "Корпус 115",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Корпус 115",
+          "confidence": 0.98353
+        }
+      ]
+    },
+    {
+      "id": "val/000141.png",
+      "expected": "R648",
+      "source_sha256": "373a91c4d7edfc6fdc61c7faffef971e5badc87c954f7d2247ffd4860e3f6f8b",
+      "actual": "R648",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R648",
+          "confidence": 0.99944
+        }
+      ]
+    },
+    {
+      "id": "val/000142.png",
+      "expected": "M77",
+      "source_sha256": "8a576e3a62fc6d57b379273a4fcba4b2020bd8a08e38c1dfd36bd138a76be8c0",
+      "actual": "M77",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M77",
+          "confidence": 0.97768
+        }
+      ]
+    },
+    {
+      "id": "val/000143.png",
+      "expected": "Вал 758,3",
+      "source_sha256": "10a5595e4ab08f1339b70448436bb90d12c6c70a0321f8699c6845d718b538ed",
+      "actual": "Вал 758,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Вал 758,3",
+          "confidence": 0.95696
+        }
+      ]
+    },
+    {
+      "id": "val/000144.png",
+      "expected": "Крышка 503,2",
+      "source_sha256": "da93f2bcc4a0f8037dd66a42c1cb4e597afcb7f3fe456c18f481af3d9818d7c3",
+      "actual": "Крышка 503,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Крышка 503,2",
+          "confidence": 0.96505
+        }
+      ]
+    },
+    {
+      "id": "val/000145.png",
+      "expected": "ГОСТ 4599-62",
+      "source_sha256": "bbf85ee231bd8236bc7f53d957b559cbe87695fb0c54e12977b003b57d1031a2",
+      "actual": "ГОСТ 4599-62",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4599-62",
+          "confidence": 0.95684
+        }
+      ]
+    },
+    {
+      "id": "val/000146.png",
+      "expected": "576h14",
+      "source_sha256": "9beae78cbb12d91050b31fb016f5143cf2fe87d4e1d48b00905bfcf4d16778ca",
+      "actual": "576h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "576h14",
+          "confidence": 0.99919
+        }
+      ]
+    },
+    {
+      "id": "val/000147.png",
+      "expected": "689+0,05",
+      "source_sha256": "5ddcdc411f5ba78913e621192a65f25f74bc34fc98e1d265b329e9d3b38ff22b",
+      "actual": "689+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "689+0,05",
+          "confidence": 0.99634
+        }
+      ]
+    },
+    {
+      "id": "val/000148.png",
+      "expected": "673°",
+      "source_sha256": "0348b145fd2dc1826646f39c3c515c507fe7855183909acc2d650777e2852343",
+      "actual": "673°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "673°",
+          "confidence": 0.94041
+        }
+      ]
+    },
+    {
+      "id": "val/000149.png",
+      "expected": "517°",
+      "source_sha256": "539c21190ad3e275009b45a5c2b508332777429bc22208aa3bdfc448bd1ed4f8",
+      "actual": "517°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "517°",
+          "confidence": 0.92582
+        }
+      ]
+    },
+    {
+      "id": "val/000150.png",
+      "expected": "Крышка 993",
+      "source_sha256": "a18f0bfc51a556b55e555461546aab2ba6f6e03f23dc97883fa58e501cbbcd36",
+      "actual": "Крышка 993",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Крышка 993",
+          "confidence": 0.95768
+        }
+      ]
+    },
+    {
+      "id": "val/000151.png",
+      "expected": "ГОСТ 8218-80",
+      "source_sha256": "35707334fb645d1e165440959d534fb8fd8935072f0f187611875b09c94c6d8b",
+      "actual": "ГОСТ 8218-80",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8218-80",
+          "confidence": 0.95906
+        }
+      ]
+    },
+    {
+      "id": "val/000152.png",
+      "expected": "Масса 658,8",
+      "source_sha256": "4b289e40780ddc3028ef996b74c9f4caf94d196c413ce1780bf3abc3166dcfb8",
+      "actual": "Масса 658,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 658,8",
+          "confidence": 0.97502
+        }
+      ]
+    },
+    {
+      "id": "val/000153.png",
+      "expected": "Масштаб 201",
+      "source_sha256": "1d3c35dbbdf541a91b1fc13d0aecb3a80af066b3757bfe717e010aff43f7e913",
+      "actual": "Масштаб 201",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 201",
+          "confidence": 0.94647
+        }
+      ]
+    },
+    {
+      "id": "val/000154.png",
+      "expected": "ГОСТ 7291-96",
+      "source_sha256": "c5bb32444e4dd0ac58f1d5ce599ff25dd8095400d3401ebb2132c16dda3c15be",
+      "actual": "ГОСТ 7291-96",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7291-96",
+          "confidence": 0.99181
+        }
+      ]
+    },
+    {
+      "id": "val/000155.png",
+      "expected": "M743,8",
+      "source_sha256": "138dc9d4bdacc300e30f328d424a990a62f5ccc3923801a9c4838909d1aa1c1b",
+      "actual": "M743,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M743,8",
+          "confidence": 0.96978
+        }
+      ]
+    },
+    {
+      "id": "val/000156.png",
+      "expected": "Лист 128",
+      "source_sha256": "37b01f0f5f5988f301520a9e3e2edba74aecc0392a06a63a52b0d185afaef9a3",
+      "actual": "Лист 128",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист 128",
+          "confidence": 0.89994
+        }
+      ]
+    },
+    {
+      "id": "val/000157.png",
+      "expected": "6 отв. Ø821,2",
+      "source_sha256": "28da52448d631d5aebfd3cbcbe458da26461b90c7d59429f507b05e899004cb4",
+      "actual": "6 отв. Ø821,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø821,2",
+          "confidence": 0.93367
+        }
+      ]
+    },
+    {
+      "id": "val/000158.png",
+      "expected": "⌀858",
+      "source_sha256": "bcda46a3169c34d6c22af89394b9eccf5d3fed972d37bf9da520b76b9e502ff1",
+      "actual": "Ø858",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø858",
+          "confidence": 0.89962
+        }
+      ]
+    },
+    {
+      "id": "val/000159.png",
+      "expected": "10 отв. Ø78",
+      "source_sha256": "2cba20eaf65d6c462a83bc3e03a10e4f7a824f0dd62fa0acc3e12c76058dedee",
+      "actual": "10 отв. в78",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. в78",
+          "confidence": 0.87549
+        }
+      ]
+    },
+    {
+      "id": "val/000160.png",
+      "expected": "474",
+      "source_sha256": "b9b0ddf6781cc01aa685dd369a479490dc7a0d313a1ccfd0bcbbafe14e9796c0",
+      "actual": "474",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "474",
+          "confidence": 0.99994
+        }
+      ]
+    },
+    {
+      "id": "val/000161.png",
+      "expected": "Ст758,8",
+      "source_sha256": "4e50973c734b86315c847a29bf20a68d472ce3583533f40201eef74708d01cb3",
+      "actual": "Ст758,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст758,8",
+          "confidence": 0.88922
+        }
+      ]
+    },
+    {
+      "id": "val/000162.png",
+      "expected": "ГОСТ 2316-74",
+      "source_sha256": "a1cef1f50bca379be187860f3192e8be20a03449759fc60c002d8e21db1a1a1e",
+      "actual": "ГОСТ 2316-74",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2316-74",
+          "confidence": 0.9784
+        }
+      ]
+    },
+    {
+      "id": "val/000163.png",
+      "expected": "Гайка 773",
+      "source_sha256": "a661d66eed1203978482f5c039908e4bc313015f9aa217580ad13006cf6f8a5c",
+      "actual": "Гайка 773",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Гайка 773",
+          "confidence": 0.9915
+        }
+      ]
+    },
+    {
+      "id": "val/000164.png",
+      "expected": "12 отв. Ø105,4",
+      "source_sha256": "ae9583bfa02ce75f9bbe2a9f221c33a7211527249305c2b44ac6a4d0cd7f6f6e",
+      "actual": "12 отв. Ø105,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø105,4",
+          "confidence": 0.93015
+        }
+      ]
+    },
+    {
+      "id": "val/000165.png",
+      "expected": "ГОСТ 5859-73",
+      "source_sha256": "0a4b5e72ad2533b8a6fac9d566a1db57d4a9b815b0a15a2344900cdaeb3c2909",
+      "actual": "ГОСТ 5859-73",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5859-73",
+          "confidence": 0.98829
+        }
+      ]
+    },
+    {
+      "id": "val/000166.png",
+      "expected": "ГОСТ 961-75",
+      "source_sha256": "36af853f6aca1ed295a43dee90a01371b63284f2f1f50a5589e464c996c3e65d",
+      "actual": "ГОСТ 961-75",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 961-75",
+          "confidence": 0.99338
+        }
+      ]
+    },
+    {
+      "id": "val/000167.png",
+      "expected": "Лист №220",
+      "source_sha256": "19f90583f5cc4762dfaf66131d6d5f9398a83814cba8cf16256557d824a2809f",
+      "actual": "Лист №220",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №220",
+          "confidence": 0.94939
+        }
+      ]
+    },
+    {
+      "id": "val/000168.png",
+      "expected": "521,9°",
+      "source_sha256": "e8a155a23f16a087dafb35979ee0d6ae565268e50bc7ef3aa1b2f85371684d26",
+      "actual": "521,9°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "521,9°",
+          "confidence": 0.94465
+        }
+      ]
+    },
+    {
+      "id": "val/000169.png",
+      "expected": "⌀443",
+      "source_sha256": "58bd772671626af370537789cfb59992cd3d8b15f24e5ab55fd48f5b7ad93c3b",
+      "actual": "φ443",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "φ443",
+          "confidence": 0.86384
+        }
+      ]
+    },
+    {
+      "id": "val/000170.png",
+      "expected": "⌀749,1",
+      "source_sha256": "9fafaf3fb8ed815d33ae98a89fb851860c0d2ee7b36cb625c68f6650859aaf7d",
+      "actual": "Ø749,1",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø749,1",
+          "confidence": 0.92976
+        }
+      ]
+    },
+    {
+      "id": "val/000171.png",
+      "expected": "321h14",
+      "source_sha256": "e239b0089cbfb4baec4fc56640f8b3ea370d9d8c1ef557da283f1f9b0e3002bb",
+      "actual": "321h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "321h14",
+          "confidence": 0.99636
+        }
+      ]
+    },
+    {
+      "id": "val/000172.png",
+      "expected": "ГОСТ 1958-80",
+      "source_sha256": "76cb05d3a25952f969ab8909df1db8d0b09ca325210bc2f639d86cba1878b96c",
+      "actual": "ГОСТ 1958-80",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1958-80",
+          "confidence": 0.99005
+        }
+      ]
+    },
+    {
+      "id": "val/000173.png",
+      "expected": "715+0,05",
+      "source_sha256": "48c9b080adca4d0605afd45d364b36951b97430a2bf01ff8e66014a2946abaeb",
+      "actual": "715+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "715+0,05",
+          "confidence": 0.99433
+        }
+      ]
+    },
+    {
+      "id": "val/000174.png",
+      "expected": "Корпус 206",
+      "source_sha256": "965c3dd9fc95aff0088b65d7716f3e7b944fd6792d7f2173cf02b1558a04dd70",
+      "actual": "Корпус 206",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Корпус 206",
+          "confidence": 0.99085
+        }
+      ]
+    },
+    {
+      "id": "val/000175.png",
+      "expected": "Масштаб 329",
+      "source_sha256": "344a63acacff6aa56253b321a8f3b3e473995d884a0ba2a3a96da01489019225",
+      "actual": "Масштаб 329",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 329",
+          "confidence": 0.95292
+        }
+      ]
+    },
+    {
+      "id": "val/000176.png",
+      "expected": "ГОСТ 2837-78",
+      "source_sha256": "6409ea15c3e49dd6fc661c7da55610c9d4b6773e302b40100793393d4c647f8b",
+      "actual": "ГОСТ 2837-78",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2837-78",
+          "confidence": 0.99264
+        }
+      ]
+    },
+    {
+      "id": "val/000177.png",
+      "expected": "11 отв. Ø511,4",
+      "source_sha256": "79c2078bdb6162741603f0e7e24eda977507014919972e8920714860112257e5",
+      "actual": "11 отв. Ø511,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø511,4",
+          "confidence": 0.95503
+        }
+      ]
+    },
+    {
+      "id": "val/000178.png",
+      "expected": "Втулка 484,6",
+      "source_sha256": "588d377bde0dd26e7027ba1c36669c5487fb5db1e7a414d6695031c75602b2b8",
+      "actual": "Втулка 484,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 484,6",
+          "confidence": 0.95937
+        }
+      ]
+    },
+    {
+      "id": "val/000179.png",
+      "expected": "12 отв. Ø136",
+      "source_sha256": "113d3f25961b3fa855fe5f0229c0ee9ab515bfaf7ac12ebd95241797a90c3d1d",
+      "actual": "12 отв. в136",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. в136",
+          "confidence": 0.83236
+        }
+      ]
+    },
+    {
+      "id": "val/000180.png",
+      "expected": "Ra863",
+      "source_sha256": "6f20d539a736893103e41a6b3bb06478b4e650489b2f0cfc15bfa65c1e8936e5",
+      "actual": "Ra863",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra863",
+          "confidence": 0.95925
+        }
+      ]
+    },
+    {
+      "id": "val/000181.png",
+      "expected": "12 отв. Ø545",
+      "source_sha256": "30114276060ee71ec0d404ee65201f7f7de0f281abe87bf1e1135e318726a777",
+      "actual": "12 отв. Ø545",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø545",
+          "confidence": 0.89476
+        }
+      ]
+    },
+    {
+      "id": "val/000182.png",
+      "expected": "4 отв. Ø730",
+      "source_sha256": "fc096af533fc3c3155674ca3c30ed4a86ffcd48c8a06062ccc6927074895f1a5",
+      "actual": "4 отв. Ø730",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø730",
+          "confidence": 0.90656
+        }
+      ]
+    },
+    {
+      "id": "val/000183.png",
+      "expected": "5 отв. Ø678,5",
+      "source_sha256": "75c03b15e2c2495f4d44720db1fd3cca64bb60a8a79685b049a46f62e9b448c8",
+      "actual": "5 отв. Ø678,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø678,5",
+          "confidence": 0.94177
+        }
+      ]
+    },
+    {
+      "id": "val/000184.png",
+      "expected": "4 отв. Ø44",
+      "source_sha256": "e7e5cd3e97af723712e7273fdddba4777b39093da1cb9e0f1dcefb80d7863e25",
+      "actual": "4 отв. Ø44",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø44",
+          "confidence": 0.92575
+        }
+      ]
+    },
+    {
+      "id": "val/000185.png",
+      "expected": "ГОСТ 8098-73",
+      "source_sha256": "35fa7422c393e809798bae48e9b3211670a9d5705e99ce359cd31e037771b0de",
+      "actual": "ГОСТ 8098-73",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8098-73",
+          "confidence": 0.98705
+        }
+      ]
+    },
+    {
+      "id": "val/000186.png",
+      "expected": "183",
+      "source_sha256": "c7199bc828bbdb7ac1e30bd8101769d8bfd0dbf6421cd32c732d675cbc2638e5",
+      "actual": "183",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "183",
+          "confidence": 0.99986
+        }
+      ]
+    },
+    {
+      "id": "val/000187.png",
+      "expected": "Болт 355",
+      "source_sha256": "e6fe8c6b3b7a4ea277c853e3bdd3a8eae250f29b4cab661d757f3988297701fd",
+      "actual": "Болт 355",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Болт 355",
+          "confidence": 0.99278
+        }
+      ]
+    },
+    {
+      "id": "val/000188.png",
+      "expected": "Ст10,5",
+      "source_sha256": "7a06befe9969e59f8dd8f40414048dec84eadd839321b3cf839d276b06166f07",
+      "actual": "Ст10,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст10,5",
+          "confidence": 0.98372
+        }
+      ]
+    },
+    {
+      "id": "val/000189.png",
+      "expected": "652",
+      "source_sha256": "127ef380877540b78e489a23b18c6450abf81819794ab123f3f444639e7bdbe3",
+      "actual": "652",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "652",
+          "confidence": 0.99973
+        }
+      ]
+    },
+    {
+      "id": "val/000190.png",
+      "expected": "822,5H7",
+      "source_sha256": "7b67d78243a5b5917b1ffc4af158607758a72573b724b20e8a0b1e35fa52064c",
+      "actual": "822,5H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "822,5H7",
+          "confidence": 0.99948
+        }
+      ]
+    },
+    {
+      "id": "val/000191.png",
+      "expected": "9 отв. Ø217",
+      "source_sha256": "9b68f06c6ceef17a5bc82d30046222239b6ce70eb9f28547870f7651b87add1f",
+      "actual": "9 отв. Ø217",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø217",
+          "confidence": 0.98639
+        }
+      ]
+    },
+    {
+      "id": "val/000192.png",
+      "expected": "Лист №539",
+      "source_sha256": "c930f394c0970f545157cd9b5a2020a6e9234cbfc6e648031638b84a15c138e3",
+      "actual": "Лист №°539",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°539",
+          "confidence": 0.94729
+        }
+      ]
+    },
+    {
+      "id": "val/000193.png",
+      "expected": "774+0,05",
+      "source_sha256": "8beb020dd4b0d7e7b8f2e6f5f83b2290fcd5fb216ce02ea5d905ad2fdb5f4f81",
+      "actual": "774+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "774+0,05",
+          "confidence": 0.99728
+        }
+      ]
+    },
+    {
+      "id": "val/000194.png",
+      "expected": "4 отв. Ø843",
+      "source_sha256": "f41ebf636b48d2f5d6853c18bc58c0d68aea8e756a479a13f305a6e49bb2928d",
+      "actual": "4 отв. Ø843",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø843",
+          "confidence": 0.94843
+        }
+      ]
+    },
+    {
+      "id": "val/000195.png",
+      "expected": "Ст315",
+      "source_sha256": "6f1243ba1d90dbe5d3b9ba6cf2bd1476109b8c60f1a49705d3786e8a716fa167",
+      "actual": "Ст315",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст315",
+          "confidence": 0.97988
+        }
+      ]
+    },
+    {
+      "id": "val/000196.png",
+      "expected": "10 отв. Ø407,9",
+      "source_sha256": "b798fd214b6c5336abca56efba05bec156d589f904bdbcc982322acebbb5cb96",
+      "actual": "1Ø отв. Ø407,9",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "1Ø отв. Ø407,9",
+          "confidence": 0.95336
+        }
+      ]
+    },
+    {
+      "id": "val/000197.png",
+      "expected": "307*",
+      "source_sha256": "dc231b261c61434d6dccba3c7426cf5d18d7f62741842d9d54edb9bd03adecbc",
+      "actual": "307*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "307*",
+          "confidence": 0.99924
+        }
+      ]
+    },
+    {
+      "id": "val/000198.png",
+      "expected": "77",
+      "source_sha256": "b639880bc94ef6b844a09d1e3354dffb84f2449142a4d7a66fb1f155998edb64",
+      "actual": "77",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "77",
+          "confidence": 0.99993
+        }
+      ]
+    },
+    {
+      "id": "val/000199.png",
+      "expected": "ГОСТ 558-88",
+      "source_sha256": "427abf0e6941ef86025260f5c2395478a4f3c9ab39ddd1bdbf87a6b0e0b85276",
+      "actual": "ГОСТ 558-88",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 558-88",
+          "confidence": 0.99442
+        }
+      ]
+    },
+    {
+      "id": "val/000200.png",
+      "expected": "Вал 841,4",
+      "source_sha256": "cd15ec0ce96d4c3d9ed82a8b25e48d960fca6c0db37376e29d8e1d0c497b19b7",
+      "actual": "Вал 841,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Вал 841,4",
+          "confidence": 0.99074
+        }
+      ]
+    },
+    {
+      "id": "val/000201.png",
+      "expected": "552,8",
+      "source_sha256": "4aeb88f434770b00a732967b77c01c77baaefcf1ee763b73655242254fff7e36",
+      "actual": "552,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "552,8",
+          "confidence": 0.94704
+        }
+      ]
+    },
+    {
+      "id": "val/000202.png",
+      "expected": "Листов 621",
+      "source_sha256": "3a992dfe151b48d88d201c1dc62952cd932a108ee9746b46ebf1988a04bc86d7",
+      "actual": "Листов 621",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 621",
+          "confidence": 0.99691
+        }
+      ]
+    },
+    {
+      "id": "val/000203.png",
+      "expected": "524+0,05",
+      "source_sha256": "3656f956554ddbda49faa7a68c6d245a7108c2ca2f5b2c132b6b1fe0ac53c9fc",
+      "actual": "524+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "524+0,05",
+          "confidence": 0.94186
+        }
+      ]
+    },
+    {
+      "id": "val/000204.png",
+      "expected": "ГОСТ 9041-82",
+      "source_sha256": "b40e375668774c16c267d15c82ea58a5f61655cbba0b50131246bd1c85133c79",
+      "actual": "ГОСТ 9041-82",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 9041-82",
+          "confidence": 0.9579
+        }
+      ]
+    },
+    {
+      "id": "val/000205.png",
+      "expected": "8 отв. Ø303",
+      "source_sha256": "2d8085b87c23a929640a203082c43d8d45a61ba6e97b01ff7ea834c58ccb950d",
+      "actual": "8 отв. в303",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. в303",
+          "confidence": 0.89502
+        }
+      ]
+    },
+    {
+      "id": "val/000206.png",
+      "expected": "435*",
+      "source_sha256": "4bea954044b3014420f00ddfe5662f9b5bca0cce98965fc01a12389ebd7c97a7",
+      "actual": "435*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "435*",
+          "confidence": 0.97126
+        }
+      ]
+    },
+    {
+      "id": "val/000207.png",
+      "expected": "R166,1",
+      "source_sha256": "6b9d68b8926c9e45eee4a36ed5945f7eb62c31fa605039fdaa8fa7e4c34d4c9d",
+      "actual": "R166,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R166,1",
+          "confidence": 0.99973
+        }
+      ]
+    },
+    {
+      "id": "val/000208.png",
+      "expected": "Ст547",
+      "source_sha256": "6f41a645c2adce80d06ca3a07aedc4b0f59984352a5f8c47db6832f0e0864662",
+      "actual": "Ст547",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст547",
+          "confidence": 0.98148
+        }
+      ]
+    },
+    {
+      "id": "val/000209.png",
+      "expected": "3 отв. Ø594,8",
+      "source_sha256": "2697c243bd314fff481f95a98d645fce180a0dc55d30486298b39fff6aa71229",
+      "actual": "3 отв. Ø594,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø594,8",
+          "confidence": 0.91965
+        }
+      ]
+    },
+    {
+      "id": "val/000210.png",
+      "expected": "ГОСТ 7285-86",
+      "source_sha256": "ab6d226d84aa1131c7b4e519286d533b1921c8502b13422faa263e0051da026b",
+      "actual": "ГОСТ 7285-86",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7285-86",
+          "confidence": 0.99292
+        }
+      ]
+    },
+    {
+      "id": "val/000211.png",
+      "expected": "716,4H7",
+      "source_sha256": "1ad2e7f80cdf895aa4c163d38c1c8ad44e4bb56e19846f979126921e0028f1f2",
+      "actual": "716,4H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "716,4H7",
+          "confidence": 0.99987
+        }
+      ]
+    },
+    {
+      "id": "val/000212.png",
+      "expected": "Лист №473,2",
+      "source_sha256": "d355521146eacec46ea7f96887516f64eb02f7fd037fde5c8383c9c2f454d3a7",
+      "actual": "Лист №°473,2",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°473,2",
+          "confidence": 0.91787
+        }
+      ]
+    },
+    {
+      "id": "val/000213.png",
+      "expected": "R263,6",
+      "source_sha256": "66c4b88bfc55517e7030dde7a8aebbf7b5743d9297236cc3177594172de50b26",
+      "actual": "R263,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R263,6",
+          "confidence": 0.99963
+        }
+      ]
+    },
+    {
+      "id": "val/000214.png",
+      "expected": "Ra207",
+      "source_sha256": "ceedcb2b28b6d65795b38069631a031747dd4bbc63e6dac69586072fdd180a84",
+      "actual": "Ra207",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra207",
+          "confidence": 0.9641
+        }
+      ]
+    },
+    {
+      "id": "val/000215.png",
+      "expected": "Гайка 847",
+      "source_sha256": "ce1d5c1575e8e90943bdce01aed6f7aae26654eeda87c0659c8ffc003be6cb59",
+      "actual": "Гайка 847",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Гайка 847",
+          "confidence": 0.99185
+        }
+      ]
+    },
+    {
+      "id": "val/000216.png",
+      "expected": "ГОСТ 4242-62",
+      "source_sha256": "80eda09d6c2074dbfbda01b558a070200fdbb67d357c56169e21feaac84ed18e",
+      "actual": "ГОСТ 4242-62",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4242-62",
+          "confidence": 0.99055
+        }
+      ]
+    },
+    {
+      "id": "val/000217.png",
+      "expected": "Масса 336,1",
+      "source_sha256": "3a3806259690c27711841a19a13f6d98db1f377c2f751d64437ca9d544411b19",
+      "actual": "Масса 336,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 336,1",
+          "confidence": 0.98177
+        }
+      ]
+    },
+    {
+      "id": "val/000218.png",
+      "expected": "10 отв. Ø26,6",
+      "source_sha256": "233e72dfe19982a64ba0053d185a1dff1da5ce18b4ac68e94febcf9dac4a043f",
+      "actual": "1Ø отв. Ø26,6",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "1Ø отв. Ø26,6",
+          "confidence": 0.88769
+        }
+      ]
+    },
+    {
+      "id": "val/000219.png",
+      "expected": "ГОСТ 504-63",
+      "source_sha256": "6a3b839c53d4baafb4c9ea3e3d055b3948b33a2c8db7d45f7c640e3780aaa2aa",
+      "actual": "ГОСТ 504-63",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 504-63",
+          "confidence": 0.95914
+        }
+      ]
+    },
+    {
+      "id": "val/000220.png",
+      "expected": "Материал 588",
+      "source_sha256": "8b06c61557e0497755ce26a7b862d302cea126ca25eaa09c89afe6c3da555f79",
+      "actual": "Материал 588",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Материал 588",
+          "confidence": 0.99132
+        }
+      ]
+    },
+    {
+      "id": "val/000221.png",
+      "expected": "Вал 626",
+      "source_sha256": "1e3a1e5915764c830ef9b6ba9f9b74bc0d6e80cf59d43675ffed3917803bbb47",
+      "actual": "Вал 626",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Вал 626",
+          "confidence": 0.98678
+        }
+      ]
+    },
+    {
+      "id": "val/000222.png",
+      "expected": "8 отв. Ø993",
+      "source_sha256": "50d3195eea66ecfd7d3b5f87d4210632ef5318a5c2e59e044c18cb2c51b84ecd",
+      "actual": "8 отв. в993",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. в993",
+          "confidence": 0.89699
+        }
+      ]
+    },
+    {
+      "id": "val/000223.png",
+      "expected": "446°",
+      "source_sha256": "ab657ac422f2871c817fb97922a35c6d084d5c6ea462f7c235bf5d58aab99327",
+      "actual": "446°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "446°",
+          "confidence": 0.98742
+        }
+      ]
+    },
+    {
+      "id": "val/000224.png",
+      "expected": "Ra797,8",
+      "source_sha256": "24c8080537d653414a72336b43d79e7487654d9418f48a96afebe3a3faf54157",
+      "actual": "Ra797,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra797,8",
+          "confidence": 0.89265
+        }
+      ]
+    },
+    {
+      "id": "val/000225.png",
+      "expected": "Ra939",
+      "source_sha256": "63f257e4bdd9d500cd13aee8df1b6af3778dd647baa36e4c47264441ce4ff049",
+      "actual": "Ra939",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra939",
+          "confidence": 0.98393
+        }
+      ]
+    },
+    {
+      "id": "val/000226.png",
+      "expected": "⌀940",
+      "source_sha256": "6b90340f0f120707a0f35f4624ae484b23173894702468d89ea4f7c625474e7d",
+      "actual": "940",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "940",
+          "confidence": 0.96908
+        }
+      ]
+    },
+    {
+      "id": "val/000227.png",
+      "expected": "Ra725",
+      "source_sha256": "6ca4440aa815dd90714c97bdfea23752217ced653979e655889ce565cab3b805",
+      "actual": "Ra725",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra725",
+          "confidence": 0.99078
+        }
+      ]
+    },
+    {
+      "id": "val/000228.png",
+      "expected": "4 отв. Ø921",
+      "source_sha256": "0fe559cf6e12ba7202dad217e6c9f1fb960f4b035522fba4971b667b639ede58",
+      "actual": "4 отв. Ø921",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø921",
+          "confidence": 0.94307
+        }
+      ]
+    },
+    {
+      "id": "val/000229.png",
+      "expected": "ГОСТ 5700-71",
+      "source_sha256": "8d333ade14e8f1312a7c31b5834542d600da5852feff2e379a412430d3b9860f",
+      "actual": "ГОСТ 5700-71",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5700-71",
+          "confidence": 0.97563
+        }
+      ]
+    },
+    {
+      "id": "val/000230.png",
+      "expected": "ГОСТ 6991-91",
+      "source_sha256": "a36c249d67030e8c08c792f603267cdb019eb09769c04394abb34da3e517f95e",
+      "actual": "ГОСТ 6991-91",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6991-91",
+          "confidence": 0.99246
+        }
+      ]
+    },
+    {
+      "id": "val/000231.png",
+      "expected": "3 отв. Ø442",
+      "source_sha256": "1292c89fc5b8a63cc454f4053734164284982c5356350dd63060e27b71abf285",
+      "actual": "3 отв. Ø442",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø442",
+          "confidence": 0.90801
+        }
+      ]
+    },
+    {
+      "id": "val/000232.png",
+      "expected": "Лист 489",
+      "source_sha256": "8bd0aa7a8de8e2ebf1617466fcccb99f875fc3f40fb7798cef435db0fe5da0ec",
+      "actual": "Лист 489",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист 489",
+          "confidence": 0.96899
+        }
+      ]
+    },
+    {
+      "id": "val/000233.png",
+      "expected": "11 отв. Ø135,2",
+      "source_sha256": "af404ec00fa5c0f99a0d14e0557e160a0d0ab5c95cd978d7b87ac3ae5109fed0",
+      "actual": "11 отв. Ø135,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø135,2",
+          "confidence": 0.96923
+        }
+      ]
+    },
+    {
+      "id": "val/000234.png",
+      "expected": "176,9",
+      "source_sha256": "88b0379a339f10c4d025560a4c2b177ad2127f6710223cbaf5c5651b9079a28f",
+      "actual": "176,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "176,9",
+          "confidence": 0.99615
+        }
+      ]
+    },
+    {
+      "id": "val/000235.png",
+      "expected": "Ra270",
+      "source_sha256": "54f9ef070a8ec39dab45ff36f50eb99178d6d1a467e7259a7776164e13c00e4f",
+      "actual": "Ra270",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra270",
+          "confidence": 0.97023
+        }
+      ]
+    },
+    {
+      "id": "val/000236.png",
+      "expected": "Ra217",
+      "source_sha256": "e7423b2324855f60926bbb1d3654c28b7317bbf7ac7c27d731ee8e19bcc4f664",
+      "actual": "Ra217",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra217",
+          "confidence": 0.9754
+        }
+      ]
+    },
+    {
+      "id": "val/000237.png",
+      "expected": "Разраб. 181",
+      "source_sha256": "c34d75d78c9b2c60fb42edd5b3226d4cd3f14fcf01bff32afbef44549f56f911",
+      "actual": "Разраб. 181",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 181",
+          "confidence": 0.98233
+        }
+      ]
+    },
+    {
+      "id": "val/000238.png",
+      "expected": "M269,9",
+      "source_sha256": "74b50a401fd3ff922ef96aaf1cf8066627ff3e57f93947b8869b94a835827ae0",
+      "actual": "M269,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M269,9",
+          "confidence": 0.98063
+        }
+      ]
+    },
+    {
+      "id": "val/000239.png",
+      "expected": "625,9+0,05",
+      "source_sha256": "d42ca1af9fd8bfcca0a9efbc9bd3320a99f5b3ce72a8768731520a3fa859843c",
+      "actual": "625,9+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "625,9+0,05",
+          "confidence": 0.99735
+        }
+      ]
+    },
+    {
+      "id": "val/000240.png",
+      "expected": "ГОСТ 7370-99",
+      "source_sha256": "90c353b7bc20c1d772bad236cfbb248ef55854e00a14869d0cdbc35489af9db8",
+      "actual": "ГОСТ 7370-99",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7370-99",
+          "confidence": 0.97158
+        }
+      ]
+    },
+    {
+      "id": "val/000241.png",
+      "expected": "10 отв. Ø191,9",
+      "source_sha256": "b897b23a2c227f96a16b1c6e7f0fb9ebbd5ade16da57794d7e85197506958b5b",
+      "actual": "10 отв. Ø191,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø191,9",
+          "confidence": 0.90116
+        }
+      ]
+    },
+    {
+      "id": "val/000242.png",
+      "expected": "Ø907,5",
+      "source_sha256": "1ae4e1505eb6acc695911f41ddbacbfc2c2819eac209ce47514c80c4705fc948",
+      "actual": "Ø907,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø907,5",
+          "confidence": 0.95073
+        }
+      ]
+    },
+    {
+      "id": "val/000243.png",
+      "expected": "Ст995",
+      "source_sha256": "fcfbdead6d77b9953e66fffe60cfd33d4170ce0fdb83b8e596b086801c51099a",
+      "actual": "Ст995",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст995",
+          "confidence": 0.99463
+        }
+      ]
+    },
+    {
+      "id": "val/000244.png",
+      "expected": "ГОСТ 4349-79",
+      "source_sha256": "eb6e80d3d33408735e5aa7f11f7b2becb09b9166f9d1aba5432fbfcea2957c2d",
+      "actual": "ГОСТ 4349-79",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4349-79",
+          "confidence": 0.99105
+        }
+      ]
+    },
+    {
+      "id": "val/000245.png",
+      "expected": "⌀429",
+      "source_sha256": "b779e79bf6b3ddd2e1b392490314a2fea9435203e0c8f92a2cacb78bcde076c9",
+      "actual": "Ø429",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø429",
+          "confidence": 0.92976
+        }
+      ]
+    },
+    {
+      "id": "val/000246.png",
+      "expected": "Материал 777,2",
+      "source_sha256": "bba99a071fe69dcb0a4705483afed0b781ac822e00886e21fdbceaeaf68f2b29",
+      "actual": "Материал 77,2",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Материал 77,2",
+          "confidence": 0.96084
+        }
+      ]
+    },
+    {
+      "id": "val/000247.png",
+      "expected": "118*",
+      "source_sha256": "178a80507a0e71a9a5324c0608e46a03374e0bd6797c3e2afba9717111882ce5",
+      "actual": "118*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "118*",
+          "confidence": 0.92119
+        }
+      ]
+    },
+    {
+      "id": "val/000248.png",
+      "expected": "5 отв. Ø172,3",
+      "source_sha256": "f678e2d0830d8e0e419de20620319f26d25c70804ae9eff1242f9eaea5f61844",
+      "actual": "5 отв. Ø172,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø172,3",
+          "confidence": 0.9749
+        }
+      ]
+    },
+    {
+      "id": "val/000249.png",
+      "expected": "935,2h14",
+      "source_sha256": "cbe34a4ef01a7d56567e51e0492c26475f9a3b3512d637178ce10e6f3fdffaa8",
+      "actual": "935,2h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "935,2h14",
+          "confidence": 0.99968
+        }
+      ]
+    },
+    {
+      "id": "val/000250.png",
+      "expected": "⌀531,7",
+      "source_sha256": "0b05a8a0938a1dbca04a1458cada6905e153d7a159035c03b6972e91b94238e1",
+      "actual": "Ø531,7",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø531,7",
+          "confidence": 0.95984
+        }
+      ]
+    },
+    {
+      "id": "val/000251.png",
+      "expected": "Ra952",
+      "source_sha256": "c96fa2bd297fb93a6b7e8f5785c7343b72b384439c84d16609161a148f3c6944",
+      "actual": "Ra952",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra952",
+          "confidence": 0.98726
+        }
+      ]
+    },
+    {
+      "id": "val/000252.png",
+      "expected": "⌀927,4",
+      "source_sha256": "288c2b8ed81f9405bd8f0254c4752aade0472ff890178d65a902ce09d429640b",
+      "actual": "Ø927,4",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø927,4",
+          "confidence": 0.97951
+        }
+      ]
+    },
+    {
+      "id": "val/000253.png",
+      "expected": "Масса 202,6",
+      "source_sha256": "864986091cad361aa02235f0fc1ea0aa9e9a140c385d5caf89ae628a61818da6",
+      "actual": "Масса 202,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 202,6",
+          "confidence": 0.97929
+        }
+      ]
+    },
+    {
+      "id": "val/000254.png",
+      "expected": "M686",
+      "source_sha256": "969af9210769de8843f5c038e73a587ab7b438e11dfd2d32274f684d8bdcff52",
+      "actual": "M686",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M686",
+          "confidence": 0.98848
+        }
+      ]
+    },
+    {
+      "id": "val/000255.png",
+      "expected": "Крышка 403",
+      "source_sha256": "7ea325c2672de586f0aa1508ecea9691fb43610c510f6ae599aa23f39925ea1d",
+      "actual": "Крышка 403",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Крышка 403",
+          "confidence": 0.95561
+        }
+      ]
+    },
+    {
+      "id": "val/000256.png",
+      "expected": "Масса 112",
+      "source_sha256": "0c6308517e2a4ffa35a80314e7284a99e3cfe8a746c0d49fdb56184f003cd52b",
+      "actual": "Масса 112",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 112",
+          "confidence": 0.90093
+        }
+      ]
+    },
+    {
+      "id": "val/000257.png",
+      "expected": "2 отв. Ø426",
+      "source_sha256": "fbb60495bf65cfda778d2e29eef53943eac9783ead23629a45066b41d2a7a8dd",
+      "actual": "2 отв. Ø426",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø426",
+          "confidence": 0.92059
+        }
+      ]
+    },
+    {
+      "id": "val/000258.png",
+      "expected": "8 отв. Ø593",
+      "source_sha256": "0c6be89cab1e45ea4147dd5f8b9110eb25a321945e864908bf53ddfb9776e544",
+      "actual": "8 отв. Ø593",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø593",
+          "confidence": 0.824
+        }
+      ]
+    },
+    {
+      "id": "val/000259.png",
+      "expected": "Шайба 532,8",
+      "source_sha256": "52fd8e51f2d15b6ea6bfbe5ca75bb0a538d67d09d6c15d701817eccde998e940",
+      "actual": "Шайба 532,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Шайба 532,8",
+          "confidence": 0.97934
+        }
+      ]
+    },
+    {
+      "id": "val/000260.png",
+      "expected": "8 отв. Ø121",
+      "source_sha256": "d9e29b85d5d8b6dc60bf677a7d6da67e407224c8e61b79f409413eaab8cf0f52",
+      "actual": "8 отв. Ø121",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø121",
+          "confidence": 0.94253
+        }
+      ]
+    },
+    {
+      "id": "val/000261.png",
+      "expected": "3,2h14",
+      "source_sha256": "ac0921414c8a5033f365346fc820ff1d8d2b91f2f321a34c82132fde6b11de56",
+      "actual": "3,2h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3,2h14",
+          "confidence": 0.90343
+        }
+      ]
+    },
+    {
+      "id": "val/000262.png",
+      "expected": "407+0,05",
+      "source_sha256": "8741ed2f0989f0c591b161521660ec707ffb248a596b04f7b8f44afe4a57659b",
+      "actual": "407+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "407+0,05",
+          "confidence": 0.9737
+        }
+      ]
+    },
+    {
+      "id": "val/000263.png",
+      "expected": "Лист №823,9",
+      "source_sha256": "276b6a883e9477a2b24bcedd0993f939e9693dba3fa202942414444d67c5862d",
+      "actual": "Лист №°823, 9",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°823, 9",
+          "confidence": 0.87705
+        }
+      ]
+    },
+    {
+      "id": "val/000264.png",
+      "expected": "430H7",
+      "source_sha256": "4a14e82b6e17420ce40c2f6fb472cc5d453dac564b00d946046042c9cde4bb8a",
+      "actual": "430H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "430H7",
+          "confidence": 0.99634
+        }
+      ]
+    },
+    {
+      "id": "val/000265.png",
+      "expected": "M593",
+      "source_sha256": "b93d44f5c57346ccbd117d584aa3fd715043f84bea158e89d2d65f3f7603c630",
+      "actual": "M593",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M593",
+          "confidence": 0.95756
+        }
+      ]
+    },
+    {
+      "id": "val/000266.png",
+      "expected": "709,4H7",
+      "source_sha256": "3847069b89c9701665a0b8d0a3eef89c467abffcb57602d8577c89da5c8d9307",
+      "actual": "709,4H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "709,4H7",
+          "confidence": 0.99504
+        }
+      ]
+    },
+    {
+      "id": "val/000267.png",
+      "expected": "12 отв. Ø685,5",
+      "source_sha256": "afc87c132827050f3ef9d32bdbabebc62757ec09a087ae99bc45103d0ce463bc",
+      "actual": "12 отв. Ø685,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø685,5",
+          "confidence": 0.94184
+        }
+      ]
+    },
+    {
+      "id": "val/000268.png",
+      "expected": "3 отв. Ø334",
+      "source_sha256": "5935c1eee7934a4dab9e55dea2d8cdec0d94b26dcc07085f00b02f8616683128",
+      "actual": "3 отв. Ø334",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø334",
+          "confidence": 0.911
+        }
+      ]
+    },
+    {
+      "id": "val/000269.png",
+      "expected": "ГОСТ 2307-63",
+      "source_sha256": "0679f99060d1d234fd4cbbfe150e1ea08cc0dfb4647fa435a3797ff6d9c76363",
+      "actual": "ГОСТ 2307-63",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2307-63",
+          "confidence": 0.98293
+        }
+      ]
+    },
+    {
+      "id": "val/000270.png",
+      "expected": "⌀70",
+      "source_sha256": "1844f344fe47df32222a273670b1d25c5ff71f0c2e9bc852c4bad9b8de8733bc",
+      "actual": "70",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "70",
+          "confidence": 0.98346
+        }
+      ]
+    },
+    {
+      "id": "val/000271.png",
+      "expected": "Ra300",
+      "source_sha256": "4ecf31b60f02df394f9e5a17f07f6fa1652804d3a6cef0021a167bcc645ab3e3",
+      "actual": "Ra300",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra300",
+          "confidence": 0.9688
+        }
+      ]
+    },
+    {
+      "id": "val/000272.png",
+      "expected": "⌀818,6",
+      "source_sha256": "3d8a6454b04e4ef1c4144cb1e52675449850ae48e48ee67585bcffc06cb6268e",
+      "actual": "Ø818,6",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø818,6",
+          "confidence": 0.97698
+        }
+      ]
+    },
+    {
+      "id": "val/000273.png",
+      "expected": "Масштаб 376",
+      "source_sha256": "647a696f8067b036f9bae63bee1c58c3c1680dad11f2a5da5b17cbc05ad4c106",
+      "actual": "Масштаб 376",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 376",
+          "confidence": 0.97381
+        }
+      ]
+    },
+    {
+      "id": "val/000274.png",
+      "expected": "R712",
+      "source_sha256": "3ede41831c71aaebfa350dc71d29665d098df217ecc15ca662aece267f36e181",
+      "actual": "R712",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R712",
+          "confidence": 0.9995
+        }
+      ]
+    },
+    {
+      "id": "val/000275.png",
+      "expected": "Масса 355",
+      "source_sha256": "1b847a67e4c8be020a48aa27dd76d56bbb4e513121c7fe7f92fde4662f1674b8",
+      "actual": "Масса 355",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 355",
+          "confidence": 0.84415
+        }
+      ]
+    },
+    {
+      "id": "val/000276.png",
+      "expected": "91*",
+      "source_sha256": "f751e5b9ad6cd709227e95a2554e4e5d9b0ceb13ba21e0aee658159bc860d592",
+      "actual": "91*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "91*",
+          "confidence": 0.99883
+        }
+      ]
+    },
+    {
+      "id": "val/000277.png",
+      "expected": "Болт 311,6",
+      "source_sha256": "49010d96b7e60bcdd44106997a08060d0e1f643d1c2b2c2fcda8d7e2a4e04af0",
+      "actual": "Болт 311,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Болт 311,6",
+          "confidence": 0.92449
+        }
+      ]
+    },
+    {
+      "id": "val/000278.png",
+      "expected": "625,2±0,1",
+      "source_sha256": "95290e9d5e844e9b5d2330a68b1305ad1705e4838f4e184e7cf6bcb62ebf8960",
+      "actual": "625,2±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "625,2±0,1",
+          "confidence": 0.97917
+        }
+      ]
+    },
+    {
+      "id": "val/000279.png",
+      "expected": "7",
+      "source_sha256": "7a37c4d7b722c36b9d57597c0fd51c8d5811af40eb77079a972acc62329bd7c1",
+      "actual": "7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7",
+          "confidence": 0.99997
+        }
+      ]
+    },
+    {
+      "id": "val/000280.png",
+      "expected": "ГОСТ 6115-67",
+      "source_sha256": "029f0d5402be2ce8081620917acc483cd07e2fd5d9b05799c0389a38bbafb96d",
+      "actual": "ГОСТ 6115-67",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6115-67",
+          "confidence": 0.97421
+        }
+      ]
+    },
+    {
+      "id": "val/000281.png",
+      "expected": "R372,9",
+      "source_sha256": "57dcdee05243eea62242a03e1a5c81eed6550ec4556be441da77b510fe0eb1b6",
+      "actual": "R372,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R372,9",
+          "confidence": 0.99153
+        }
+      ]
+    },
+    {
+      "id": "val/000282.png",
+      "expected": "Лист №299,9",
+      "source_sha256": "ad278438650e15acffff8059b0349c36bdfc73d63479f00dab953788fe3f7174",
+      "actual": "Лист №299,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №299,9",
+          "confidence": 0.97028
+        }
+      ]
+    },
+    {
+      "id": "val/000283.png",
+      "expected": "R19",
+      "source_sha256": "4cbe309523a2876b6285d3261f4afb96dacecb4ad938ad63d63b36ba070f0a2f",
+      "actual": "R19",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R19",
+          "confidence": 0.99985
+        }
+      ]
+    },
+    {
+      "id": "val/000284.png",
+      "expected": "Фланец 495",
+      "source_sha256": "09c60b9687010f7862942606065f89383f4d701e64f992f69f7ebe30298d9346",
+      "actual": "Фланец 495",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Фланец 495",
+          "confidence": 0.968
+        }
+      ]
+    },
+    {
+      "id": "val/000285.png",
+      "expected": "920,6H7",
+      "source_sha256": "bb3ee451b3cf3596267db5b0d2a67a4a0c6de8c6a4e4187623e6db8641972a00",
+      "actual": "920,6H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "920,6H7",
+          "confidence": 0.99804
+        }
+      ]
+    },
+    {
+      "id": "val/000286.png",
+      "expected": "⌀793,4",
+      "source_sha256": "08c195af037776123ed367b1176938a11b8d3da9ebfcb618794b9f255e9fef46",
+      "actual": "793,4",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "793,4",
+          "confidence": 0.99827
+        }
+      ]
+    },
+    {
+      "id": "val/000287.png",
+      "expected": "6 отв. Ø331",
+      "source_sha256": "34b092600a8ff5df4f4c2fc35ef12c6058efa518b9dcbfc69bc7677de7fea339",
+      "actual": "6 отв. Ø331",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø331",
+          "confidence": 0.97577
+        }
+      ]
+    },
+    {
+      "id": "val/000288.png",
+      "expected": "R841",
+      "source_sha256": "e34141134ff39a8dfa4824cf329ffd3f7b88e746af9bb4924ab75753ffd6afe9",
+      "actual": "R841",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R841",
+          "confidence": 0.99788
+        }
+      ]
+    },
+    {
+      "id": "val/000289.png",
+      "expected": "202H7",
+      "source_sha256": "7d65d8c039c2a53afeb44a352cd876b03c23eefa770de95424b4f15b865e7734",
+      "actual": "202H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "202H7",
+          "confidence": 0.99648
+        }
+      ]
+    },
+    {
+      "id": "val/000290.png",
+      "expected": "6 отв. Ø635",
+      "source_sha256": "91d938ba049344a065171b6dfbc7d0b6d19d1feadcb3fc9d6d02a1c392f42251",
+      "actual": "6 отв. Ø635",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø635",
+          "confidence": 0.91951
+        }
+      ]
+    },
+    {
+      "id": "val/000291.png",
+      "expected": "305°",
+      "source_sha256": "e210cd4a51bfae00702a2f22702027dd8907fe74d86eda2c8f755cdf9385f94c",
+      "actual": "305°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "305°",
+          "confidence": 0.8958
+        }
+      ]
+    },
+    {
+      "id": "val/000292.png",
+      "expected": "ГОСТ 8172-89",
+      "source_sha256": "c152f3b8deb351f7eb54414d61065183a6b54ac458828b4a902ba48934f07993",
+      "actual": "ГОСТ 8172-89",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8172-89",
+          "confidence": 0.99412
+        }
+      ]
+    },
+    {
+      "id": "val/000293.png",
+      "expected": "211",
+      "source_sha256": "aedeb9ba09ca594119c1e2e2825b48f14e1b44ed62f3ca99c30c7a179849ed17",
+      "actual": "211",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "211",
+          "confidence": 0.99993
+        }
+      ]
+    },
+    {
+      "id": "val/000294.png",
+      "expected": "Ст66",
+      "source_sha256": "a2669b9abbc64bc4549ea4ab613d3ed855ca9fde93bf9e36f4f1ddf515e6efba",
+      "actual": "Ст66",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст66",
+          "confidence": 0.98476
+        }
+      ]
+    },
+    {
+      "id": "val/000295.png",
+      "expected": "Ст683",
+      "source_sha256": "482bb5d6ef90e3b9025856909d647d8fd053dfe08d8f1fd26c525042a7af2ea2",
+      "actual": "Ст683",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст683",
+          "confidence": 0.99641
+        }
+      ]
+    },
+    {
+      "id": "val/000296.png",
+      "expected": "3 отв. Ø575",
+      "source_sha256": "6943e46370c929b2bd9b92592e0535f7085333d92a24d330a22736b1a0d723c4",
+      "actual": "3 отв. Ø575",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø575",
+          "confidence": 0.93968
+        }
+      ]
+    },
+    {
+      "id": "val/000297.png",
+      "expected": "ГОСТ 7293-66",
+      "source_sha256": "74326856ec910e7887a93188c5e8b384f260312b5e96bd377a2bf49c45cde92c",
+      "actual": "ГОСТ 7293-66",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7293-66",
+          "confidence": 0.95087
+        }
+      ]
+    },
+    {
+      "id": "val/000298.png",
+      "expected": "Болт 549,1",
+      "source_sha256": "df4890fe2222f180adb0122a2e88d8a73daf252bb7aaa7ca40f4c8ac79f3aae7",
+      "actual": "Болт 549,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Болт 549,1",
+          "confidence": 0.99305
+        }
+      ]
+    },
+    {
+      "id": "val/000299.png",
+      "expected": "2 отв. Ø145",
+      "source_sha256": "4596f58c644c12d8a77a57afc7a0eca8b3488173a0cbe53ff09cf9295b369c01",
+      "actual": "2 отв. Ø145",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø145",
+          "confidence": 0.9154
+        }
+      ]
+    },
+    {
+      "id": "val/000300.png",
+      "expected": "46±0,1",
+      "source_sha256": "4620e57a3704bf9fd8e96c7afe815f59778c6b1b33e8d6294299ad57669b1039",
+      "actual": "46±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "46±0,1",
+          "confidence": 0.99649
+        }
+      ]
+    },
+    {
+      "id": "val/000301.png",
+      "expected": "ГОСТ 1728-62",
+      "source_sha256": "5557115580402d2d7c6761591bc96583be857f4f8c197082e177b6e883b88a9f",
+      "actual": "ГОСТ 1728-62",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1728-62",
+          "confidence": 0.99548
+        }
+      ]
+    },
+    {
+      "id": "val/000302.png",
+      "expected": "883H7",
+      "source_sha256": "bcf2c47f44947cad3d719cc40ecb74333d0a515c46683e76db480f7dd595197b",
+      "actual": "883H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "883H7",
+          "confidence": 0.99946
+        }
+      ]
+    },
+    {
+      "id": "val/000303.png",
+      "expected": "Масса 826",
+      "source_sha256": "038722d0c178ac29ca0ab186edb882d2ba5d1dbb1297818e93397891d88e8800",
+      "actual": "Масса 826",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 826",
+          "confidence": 0.96068
+        }
+      ]
+    },
+    {
+      "id": "val/000304.png",
+      "expected": "482±0,1",
+      "source_sha256": "be3028acc2cc02eee332604855d41a730d418951e8689140d2e169783ed5283a",
+      "actual": "482±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "482±0,1",
+          "confidence": 0.99719
+        }
+      ]
+    },
+    {
+      "id": "val/000305.png",
+      "expected": "Втулка 439",
+      "source_sha256": "d84983da2eae398fac8330adf0c43964634ca75d5fcd58300c416e045ce6dfdf",
+      "actual": "Втулка 439",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 439",
+          "confidence": 0.98008
+        }
+      ]
+    },
+    {
+      "id": "val/000306.png",
+      "expected": "9 отв. Ø533",
+      "source_sha256": "fbee43cd6b1ad53ebe9200c843293f98e1283f761ffc761f759a5ce5986aa3be",
+      "actual": "9 отв. Ø533",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø533",
+          "confidence": 0.93073
+        }
+      ]
+    },
+    {
+      "id": "val/000307.png",
+      "expected": "503*",
+      "source_sha256": "3df55dfd1052ef0605cb4fd26663561d3991f20ba6873804b313ce1f6cb9b8c0",
+      "actual": "503*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "503*",
+          "confidence": 0.99805
+        }
+      ]
+    },
+    {
+      "id": "val/000308.png",
+      "expected": "Масса 523",
+      "source_sha256": "0c3a658f21794b1214acd03f73bf406ab9170f4833946a197257697f19984a93",
+      "actual": "Масса 523",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 523",
+          "confidence": 0.93563
+        }
+      ]
+    },
+    {
+      "id": "val/000309.png",
+      "expected": "399,4+0,05",
+      "source_sha256": "1038ac241068974a2e33dd88b4b09e9061848bf70a0396e249d155db2b86cebb",
+      "actual": "399,4+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "399,4+0,05",
+          "confidence": 0.97693
+        }
+      ]
+    },
+    {
+      "id": "val/000310.png",
+      "expected": "⌀222",
+      "source_sha256": "f1097c57bb1ed73638d9b0f50a2e182a9f46f3600583836d61c5f71eb12b66c7",
+      "actual": "Ø222",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø222",
+          "confidence": 0.91536
+        }
+      ]
+    },
+    {
+      "id": "val/000311.png",
+      "expected": "M624",
+      "source_sha256": "bb763da44d805438fb9350696057dfdfeefafd688378b979f09faddf6c8d245b",
+      "actual": "M624",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M624",
+          "confidence": 0.98932
+        }
+      ]
+    },
+    {
+      "id": "val/000312.png",
+      "expected": "829",
+      "source_sha256": "67751abc5d0be7f6806fbb26552b8a0131e26afbb7bb12e4d971e7f183c17c5c",
+      "actual": "829",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "829",
+          "confidence": 0.99974
+        }
+      ]
+    },
+    {
+      "id": "val/000313.png",
+      "expected": "ГОСТ 2760-83",
+      "source_sha256": "3e5e4339430136b651a54e4dd502adc74a88a60a1b150c37083523bd41dd4ade",
+      "actual": "ГОСТ 2760-83",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2760-83",
+          "confidence": 0.99238
+        }
+      ]
+    },
+    {
+      "id": "val/000314.png",
+      "expected": "⌀841,7",
+      "source_sha256": "56799f4c8e4ebf291f24f215f5fbc3ae37912d7c7382f99bf631a8acbb6c4780",
+      "actual": "Ø841,7",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø841,7",
+          "confidence": 0.91126
+        }
+      ]
+    },
+    {
+      "id": "val/000315.png",
+      "expected": "⌀277",
+      "source_sha256": "8a25eb965d7668c02bddb7994c0d36eeaeec8e80a898a10605b9c562e8e3dd51",
+      "actual": "Ø277",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø277",
+          "confidence": 0.88002
+        }
+      ]
+    },
+    {
+      "id": "val/000316.png",
+      "expected": "Ra637,8",
+      "source_sha256": "ef8cde10810313e1badcac956734c5ff1bfd31198095bc2c7e743fa21b9378c9",
+      "actual": "Ra637,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra637,8",
+          "confidence": 0.98832
+        }
+      ]
+    },
+    {
+      "id": "val/000317.png",
+      "expected": "643H7",
+      "source_sha256": "b14af60c91cce8cc29f3efadd2e029824de8020c114c9369884ad2561b2c5241",
+      "actual": "643H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "643H7",
+          "confidence": 0.99988
+        }
+      ]
+    },
+    {
+      "id": "val/000318.png",
+      "expected": "Втулка 894",
+      "source_sha256": "333686bc4a57e41f27f632a360a40eb70918f9fdabfd176084c0bd936f9d2517",
+      "actual": "Втулка 894",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 894",
+          "confidence": 0.98076
+        }
+      ]
+    },
+    {
+      "id": "val/000319.png",
+      "expected": "R911,1",
+      "source_sha256": "6fc2d835a36a04d9cd9e29aad309c5cea4247544826d3c6ae3a3516abcebf993",
+      "actual": "R911,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R911,1",
+          "confidence": 0.99956
+        }
+      ]
+    },
+    {
+      "id": "val/000320.png",
+      "expected": "Фланец 320",
+      "source_sha256": "37afc10e79b35f677b85aacc132f3e12f3f34e7ef14014e72acd9565a49983b4",
+      "actual": "Фланец 320",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Фланец 320",
+          "confidence": 0.97961
+        }
+      ]
+    },
+    {
+      "id": "val/000321.png",
+      "expected": "ГОСТ 7555-93",
+      "source_sha256": "3d4b7505a58cf31f37c5b019f1dd817b98eabbe6943b6f7ab4b1f7f8a3a78659",
+      "actual": "ГОСТ 7555-93",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7555-93",
+          "confidence": 0.98975
+        }
+      ]
+    },
+    {
+      "id": "val/000322.png",
+      "expected": "10 отв. Ø665",
+      "source_sha256": "46c06d53da201c4b6a67a2f8ce72e47c90cc052ef01086d43ace4067c3ccd4ce",
+      "actual": "10 отв. Ø665",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø665",
+          "confidence": 0.86823
+        }
+      ]
+    },
+    {
+      "id": "val/000323.png",
+      "expected": "3 отв. Ø283,8",
+      "source_sha256": "ad60bed6a0f15dd7b2f8868587c143de21fb2f61d91ee216428dee2030ffa2db",
+      "actual": "3 отв. Ø283,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø283,8",
+          "confidence": 0.93118
+        }
+      ]
+    },
+    {
+      "id": "val/000324.png",
+      "expected": "Масса 397,9",
+      "source_sha256": "715cafbe32fcc36b6611a851c528fb525cd412fba2f62a57cad180dd74d5312c",
+      "actual": "Масса 397,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 397,9",
+          "confidence": 0.95559
+        }
+      ]
+    },
+    {
+      "id": "val/000325.png",
+      "expected": "ГОСТ 7869-95",
+      "source_sha256": "a71b355d766960b9f4c47a7b71030f97db1243d4423e06bbc07fbf09ba89b34e",
+      "actual": "ГОСТ 7869-95",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7869-95",
+          "confidence": 0.97879
+        }
+      ]
+    },
+    {
+      "id": "val/000326.png",
+      "expected": "11 отв. Ø637",
+      "source_sha256": "1c383a6e3a7676ccb5a69f050f4b68e51c8ddf82b5ecbeb36e44c343d783ce1f",
+      "actual": "11 отв. Ø637",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø637",
+          "confidence": 0.92893
+        }
+      ]
+    },
+    {
+      "id": "val/000327.png",
+      "expected": "Ra397,3",
+      "source_sha256": "b44a397e2f84b735fd409f617949708296da1aeac66ecc4107c91dbcff7ea57b",
+      "actual": "Ra397,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra397,3",
+          "confidence": 0.96724
+        }
+      ]
+    },
+    {
+      "id": "val/000328.png",
+      "expected": "12 отв. Ø688,4",
+      "source_sha256": "81156870fc8e56b642d470171d6b7623809b52c0bd907b976ea812eab68865d3",
+      "actual": "12 отв. Ø688,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø688,4",
+          "confidence": 0.95055
+        }
+      ]
+    },
+    {
+      "id": "val/000329.png",
+      "expected": "ГОСТ 7073-83",
+      "source_sha256": "8fe9b207d96d89d67004be33ad05f578ba9133111050659fd1f101384cdfa6aa",
+      "actual": "ГОСТ 7073-83",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7073-83",
+          "confidence": 0.97988
+        }
+      ]
+    },
+    {
+      "id": "val/000330.png",
+      "expected": "ГОСТ 6138-61",
+      "source_sha256": "16dcf520c7ae0bd125a0b063c497b8397672b354092a72ff4def3ede146262b6",
+      "actual": "ГОСТ 6138-61",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6138-61",
+          "confidence": 0.98582
+        }
+      ]
+    },
+    {
+      "id": "val/000331.png",
+      "expected": "ГОСТ 1404-97",
+      "source_sha256": "1efe9f9494d1d473db0620e9e2818257e030c69141b7bd3c864caa119c117451",
+      "actual": "ГОСТ 1404-97",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1404-97",
+          "confidence": 0.96813
+        }
+      ]
+    },
+    {
+      "id": "val/000332.png",
+      "expected": "276,2±0,1",
+      "source_sha256": "8656bf47ba56518b7b6ca57e18cb601aa9f10aa6287d00f40c9668e1214b1d0e",
+      "actual": "276,2±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "276,2±0,1",
+          "confidence": 0.99726
+        }
+      ]
+    },
+    {
+      "id": "val/000333.png",
+      "expected": "4 отв. Ø165",
+      "source_sha256": "6e00c5989598809221e792e2b37ecfba2a175ba8a0781bfd2b52b9e6987ab350",
+      "actual": "4 отв. Ø165",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø165",
+          "confidence": 0.91865
+        }
+      ]
+    },
+    {
+      "id": "val/000334.png",
+      "expected": "804,2°",
+      "source_sha256": "b16b35f21824dc3ee880d077494414b153404672046828211eff3ee4b2b5577e",
+      "actual": "804,2°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "804,2°",
+          "confidence": 0.95752
+        }
+      ]
+    },
+    {
+      "id": "val/000335.png",
+      "expected": "Ra352,3",
+      "source_sha256": "6addd4649df0fefb02c56d398b430de54bcba5256d1d497e74ef33bf4c7321f2",
+      "actual": "Ra352,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra352,3",
+          "confidence": 0.9899
+        }
+      ]
+    },
+    {
+      "id": "val/000336.png",
+      "expected": "Масса 48",
+      "source_sha256": "91b10d01b0a9fbaec033bdf39948639a42894a77270d5527714cb48d6eaec6e8",
+      "actual": "Масса 48",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 48",
+          "confidence": 0.87789
+        }
+      ]
+    },
+    {
+      "id": "val/000337.png",
+      "expected": "Крышка 64,3",
+      "source_sha256": "8ac3f5448d540bc6ec64830d9e6062c25c419f6b5d745560ba2b4af075ec2409",
+      "actual": "Крышка 64,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Крышка 64,3",
+          "confidence": 0.9716
+        }
+      ]
+    },
+    {
+      "id": "val/000338.png",
+      "expected": "M567,8",
+      "source_sha256": "7a3a3e17ed1b44f100bcac403d1218af4d2f8e7eb578a5e3e59cf35feb9d4592",
+      "actual": "M567,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M567,8",
+          "confidence": 0.99071
+        }
+      ]
+    },
+    {
+      "id": "val/000339.png",
+      "expected": "8 отв. Ø892",
+      "source_sha256": "2be433b4ad56524b2543bd750f15e4b73bb9f1bf39de15dd023f064ccac369dc",
+      "actual": "8 отв. Ø892",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø892",
+          "confidence": 0.92449
+        }
+      ]
+    },
+    {
+      "id": "val/000340.png",
+      "expected": "Гайка 189",
+      "source_sha256": "d3659f8f14ed5e46384dd08941b616c0e0030fc31e4c8e64292126b941137f6d",
+      "actual": "Гайка 189",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Гайка 189",
+          "confidence": 0.99718
+        }
+      ]
+    },
+    {
+      "id": "val/000341.png",
+      "expected": "ГОСТ 3160-76",
+      "source_sha256": "615f0fcada779117a599672ef105144a0006538f2a6d17d18e0fce2e8827416b",
+      "actual": "ГОСТ 3160-76",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3160-76",
+          "confidence": 0.97816
+        }
+      ]
+    },
+    {
+      "id": "val/000342.png",
+      "expected": "2 отв. Ø431",
+      "source_sha256": "1f0eee86a1dc1c1215f9f1601d6ccfea2221aeac4e705521aec6b12fecb7fbeb",
+      "actual": "2 отв. Ø431",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø431",
+          "confidence": 0.95149
+        }
+      ]
+    },
+    {
+      "id": "val/000343.png",
+      "expected": "519h14",
+      "source_sha256": "8a46963cb9555cec13fddba1b94e25cd37d1b7f2a033b4b3efc9021d4c3e2194",
+      "actual": "519h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "519h14",
+          "confidence": 0.99929
+        }
+      ]
+    },
+    {
+      "id": "val/000344.png",
+      "expected": "7 отв. Ø615",
+      "source_sha256": "f160267245c62c3a32fab7dd8aa830fce7e3fa8ebd96544c17a450b2ec3ae200",
+      "actual": "7 отв. Ø615",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø615",
+          "confidence": 0.92602
+        }
+      ]
+    },
+    {
+      "id": "val/000345.png",
+      "expected": "7 отв. Ø416",
+      "source_sha256": "8e49f325db28a9a08305593f8ff7aff4f77dc99302c2331882bbadf25dac78b0",
+      "actual": "7 отв. Ø416",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø416",
+          "confidence": 0.86928
+        }
+      ]
+    },
+    {
+      "id": "val/000346.png",
+      "expected": "11 отв. Ø590,5",
+      "source_sha256": "684d3c3112ce4002a7c717769cb963409fecdb0e81bd18b0310ad8e2bd202452",
+      "actual": "11 отв. Ø590,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø590,5",
+          "confidence": 0.95648
+        }
+      ]
+    },
+    {
+      "id": "val/000347.png",
+      "expected": "8 отв. Ø968,6",
+      "source_sha256": "3d29cf4d2ed644b7ff32ddee49eb5992c42178b6a99ecd5189557c912de81c70",
+      "actual": "8 отв. 0968,6",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. 0968,6",
+          "confidence": 0.9414
+        }
+      ]
+    },
+    {
+      "id": "val/000348.png",
+      "expected": "Крышка 140,5",
+      "source_sha256": "32ff8cf598a6b4034a5a596f7ee539e0770ced6bc877e32aff96accb81f3800f",
+      "actual": "Крышка 140,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Крышка 140,5",
+          "confidence": 0.93874
+        }
+      ]
+    },
+    {
+      "id": "val/000349.png",
+      "expected": "Разраб. 26,6",
+      "source_sha256": "61902181fbb176b33b67b5b9450e833f97ea11376b789ac4c36d7325b981990c",
+      "actual": "Разраб. 26,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 26,6",
+          "confidence": 0.95932
+        }
+      ]
+    },
+    {
+      "id": "val/000350.png",
+      "expected": "714,2°",
+      "source_sha256": "ea0a862ccd8bed12ab494dfe06760bcce07d034bb654fd27dbcae1458bd4885c",
+      "actual": "714,2°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "714,2°",
+          "confidence": 0.95332
+        }
+      ]
+    },
+    {
+      "id": "val/000351.png",
+      "expected": "Масса 762",
+      "source_sha256": "864bee081dc1130be9188ad58acc5758a456bf83dafa7df5bf6b226724d8db2d",
+      "actual": "Масса 762",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 762",
+          "confidence": 0.9147
+        }
+      ]
+    },
+    {
+      "id": "val/000352.png",
+      "expected": "R608",
+      "source_sha256": "e64a33d72adade43253e7a67a77572f6d4285a2a8244a01cc023bbf4e523ae50",
+      "actual": "R608",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R608",
+          "confidence": 0.98731
+        }
+      ]
+    },
+    {
+      "id": "val/000353.png",
+      "expected": "601,4*",
+      "source_sha256": "906a77f84b0518ba29c1614c706edfdde5195d5c2e9c2d5f0718a8b6a7e9e97b",
+      "actual": "601,4 *",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "601,4 *",
+          "confidence": 0.89372
+        }
+      ]
+    },
+    {
+      "id": "val/000354.png",
+      "expected": "M242",
+      "source_sha256": "478bfc61063c76aa3264b60c76af4913f48e8618a1068c41c9771777e7c4ebcd",
+      "actual": "M242",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M242",
+          "confidence": 0.9809
+        }
+      ]
+    },
+    {
+      "id": "val/000355.png",
+      "expected": "5 отв. Ø308",
+      "source_sha256": "f5a9b8e3f920149bac4b9e0f550b982784e65cc2dc0b0287e303e0d422056263",
+      "actual": "5 отв. Ø308",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø308",
+          "confidence": 0.95206
+        }
+      ]
+    },
+    {
+      "id": "val/000356.png",
+      "expected": "980,5±0,1",
+      "source_sha256": "8fe1a2e70f3338b7a8d6209364b1fb490b54dbbe26eda6910b06fd1fe08a3c34",
+      "actual": "980,5±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "980,5±0,1",
+          "confidence": 0.96495
+        }
+      ]
+    },
+    {
+      "id": "val/000357.png",
+      "expected": "ГОСТ 7113-61",
+      "source_sha256": "e52c254f555bc92f518d9fa9b01c9615f46fc4d3efb6045292e01b1bf3f14e4a",
+      "actual": "ГОСТ 7113-61",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7113-61",
+          "confidence": 0.99147
+        }
+      ]
+    },
+    {
+      "id": "val/000358.png",
+      "expected": "⌀414",
+      "source_sha256": "356c46d77bdbc454b9f0d46ba9cd2e7db09e268556b260bc89ef951ba5e7ce4b",
+      "actual": "Ø414",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø414",
+          "confidence": 0.95522
+        }
+      ]
+    },
+    {
+      "id": "val/000359.png",
+      "expected": "906,6",
+      "source_sha256": "18d1846d8ef889fd99761185e2244097daaf9bf3139416e097b661dca2524442",
+      "actual": "906,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "906,6",
+          "confidence": 0.9877
+        }
+      ]
+    },
+    {
+      "id": "val/000360.png",
+      "expected": "Фланец 249",
+      "source_sha256": "ce1ce23e0bc08473442d6854b60daa628d9a18b35ab4d372fe2af3523651bf95",
+      "actual": "Фланец 249",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Фланец 249",
+          "confidence": 0.96407
+        }
+      ]
+    },
+    {
+      "id": "val/000361.png",
+      "expected": "5 отв. Ø156,4",
+      "source_sha256": "da94e83ed907bf617cc1eb275c3723d904fb110465a0f3abacf62f43cb1e5df3",
+      "actual": "5 отв. Ø156,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø156,4",
+          "confidence": 0.97108
+        }
+      ]
+    },
+    {
+      "id": "val/000362.png",
+      "expected": "8 отв. Ø379",
+      "source_sha256": "01669a42f947d1af121d0de896706519818f285b81f306b3249630454eefd67c",
+      "actual": "8 отв. в379",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. в379",
+          "confidence": 0.90932
+        }
+      ]
+    },
+    {
+      "id": "val/000363.png",
+      "expected": "Лист №541",
+      "source_sha256": "e77f7441d03f9572db4f6c7a0ea50602146ab0bc43ebcd8a561376f547920274",
+      "actual": "Лист №°541",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°541",
+          "confidence": 0.89013
+        }
+      ]
+    },
+    {
+      "id": "val/000364.png",
+      "expected": "3 отв. Ø329",
+      "source_sha256": "434d6456faebac7d1c3ace4e7ff77e6e50a2e5e0078c925e241c4fee02c06b9d",
+      "actual": "3 отв. 0329",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. 0329",
+          "confidence": 0.90614
+        }
+      ]
+    },
+    {
+      "id": "val/000365.png",
+      "expected": "2 отв. Ø93,9",
+      "source_sha256": "bf25b87032275db3fd724477851e56e7ac99e7918373bf5989605df8338a6225",
+      "actual": "2 отв. 093,9",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. 093,9",
+          "confidence": 0.91266
+        }
+      ]
+    },
+    {
+      "id": "val/000366.png",
+      "expected": "Лист 172",
+      "source_sha256": "080418ccf962d02c8c3d71f38846199e060b400dc002f6fb89d2d871ea566beb",
+      "actual": "Лист 172",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист 172",
+          "confidence": 0.98359
+        }
+      ]
+    },
+    {
+      "id": "val/000367.png",
+      "expected": "Разраб. 220,8",
+      "source_sha256": "1a40e822bdf95a5a80bb07a877a17dc0f3ef81da3c96998e24fb41553ff52ab2",
+      "actual": "Разраб. 220,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 220,8",
+          "confidence": 0.96891
+        }
+      ]
+    },
+    {
+      "id": "val/000368.png",
+      "expected": "12 отв. Ø354",
+      "source_sha256": "762dd86b4953bdc27b46bb2fed73a365af40824db64c8298c89345781c89b86e",
+      "actual": "12 отв. Ø354",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø354",
+          "confidence": 0.96009
+        }
+      ]
+    },
+    {
+      "id": "val/000369.png",
+      "expected": "441±0,1",
+      "source_sha256": "9afaa030dd029aaed6a06ba785765cdc7cf64b481bcf05a96a54b72cfbbe4595",
+      "actual": "441±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "441±0,1",
+          "confidence": 0.97639
+        }
+      ]
+    },
+    {
+      "id": "val/000370.png",
+      "expected": "R991",
+      "source_sha256": "724bedd59fe61bfe0234fbe64e16752ebfedb5b6ff050e769b4e9059f47ba4bb",
+      "actual": "R991",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R991",
+          "confidence": 0.9987
+        }
+      ]
+    },
+    {
+      "id": "val/000371.png",
+      "expected": "Материал 173,3",
+      "source_sha256": "7e4276158aaf4b7577bb259408e71fb20991a65d03c141c3a7f22bc27e6004bb",
+      "actual": "Материал 173,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Материал 173,3",
+          "confidence": 0.96036
+        }
+      ]
+    },
+    {
+      "id": "val/000372.png",
+      "expected": "R165,4",
+      "source_sha256": "07a8fcaeb731d563de8c411a7788ec458714450bb1af50a19cf64d156a255027",
+      "actual": "R165,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R165,4",
+          "confidence": 0.99944
+        }
+      ]
+    },
+    {
+      "id": "val/000373.png",
+      "expected": "Проверил 509",
+      "source_sha256": "2bd5f545173f5f8fe57b216f1254d6daa4d185f059b6e20dec92502f0bd55b43",
+      "actual": "Проверил 509",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Проверил 509",
+          "confidence": 0.95358
+        }
+      ]
+    },
+    {
+      "id": "val/000374.png",
+      "expected": "Масштаб 508",
+      "source_sha256": "96838d7358751f9c241e3554ac1735f45510f08faf134431a78d07269791e75a",
+      "actual": "Масштаб 508",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 508",
+          "confidence": 0.9409
+        }
+      ]
+    },
+    {
+      "id": "val/000375.png",
+      "expected": "Масштаб 161",
+      "source_sha256": "3f6d86397e587356939fa909fc9fba60bc51cea427859b6e2cddfe3853225258",
+      "actual": "Масштаб 161",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 161",
+          "confidence": 0.95181
+        }
+      ]
+    },
+    {
+      "id": "val/000376.png",
+      "expected": "152,8±0,1",
+      "source_sha256": "3f9d9107dcc25b8a27ec0df9c8ca4d311215c7e2b556ae7eff91229c9e6b2f15",
+      "actual": "152,8±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "152,8±0,1",
+          "confidence": 0.96688
+        }
+      ]
+    },
+    {
+      "id": "val/000377.png",
+      "expected": "8 отв. Ø960,1",
+      "source_sha256": "d886ea5d2b4257628a5e9b84ac3d37a952976e6c007d51082fc7c2912ef47db3",
+      "actual": "8 отв. Ø960,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø960,1",
+          "confidence": 0.94773
+        }
+      ]
+    },
+    {
+      "id": "val/000378.png",
+      "expected": "Материал 169",
+      "source_sha256": "1f0b5f63b39a11d33b6ac33bd6882ebbf518de6fc5c0e70bb93d7d5eaf2dbbfb",
+      "actual": "Материал 169",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Материал 169",
+          "confidence": 0.99506
+        }
+      ]
+    },
+    {
+      "id": "val/000379.png",
+      "expected": "M779",
+      "source_sha256": "bffd3f5b9446e2b952fe54ba9dd734f5c93be77c0dcce5377d8a0d730dd1da83",
+      "actual": "M779",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M779",
+          "confidence": 0.97413
+        }
+      ]
+    },
+    {
+      "id": "val/000380.png",
+      "expected": "Фланец 670",
+      "source_sha256": "2604b863e6f68a823f02bc6a26c05d4284591804d5aa18ddde6c3f28b79bfbf0",
+      "actual": "Фланец 670",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Фланец 670",
+          "confidence": 0.89912
+        }
+      ]
+    },
+    {
+      "id": "val/000381.png",
+      "expected": "ГОСТ 5482-77",
+      "source_sha256": "ccd190c12eef256cb456cc1b306022995d5090ac098d9bc5b403e9e22c95cd08",
+      "actual": "ГОСТ 5482-77",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5482-77",
+          "confidence": 0.9903
+        }
+      ]
+    },
+    {
+      "id": "val/000382.png",
+      "expected": "Масса 10",
+      "source_sha256": "198819834187a06fa7431913fd358805020713bfe47dd0e9a9a6c828d8d6b2b6",
+      "actual": "Масса 10",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 10",
+          "confidence": 0.9046
+        }
+      ]
+    },
+    {
+      "id": "val/000383.png",
+      "expected": "Ra331,3",
+      "source_sha256": "07208895fbfa7fb4a82fed6f625c2c6923a90f906b833910d03c8a967f4ef180",
+      "actual": "Ra331,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra331,3",
+          "confidence": 0.9912
+        }
+      ]
+    },
+    {
+      "id": "val/000384.png",
+      "expected": "Ra222",
+      "source_sha256": "fb652be25d73cfac667851b3e3bf91c04de62e0db47925abd27682f539fb7a51",
+      "actual": "Ra222",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra222",
+          "confidence": 0.97596
+        }
+      ]
+    },
+    {
+      "id": "val/000385.png",
+      "expected": "6 отв. Ø386",
+      "source_sha256": "16c7a166a7dfb501a9f1ae17b5a93deeea5d69219ee8bd990d41acf42876d4b9",
+      "actual": "6 отв. 0386",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. 0386",
+          "confidence": 0.90605
+        }
+      ]
+    },
+    {
+      "id": "val/000386.png",
+      "expected": "10 отв. Ø222,9",
+      "source_sha256": "22dee5201fdb0bf19829657309043a3741f3cf685b4b6926a2d968f125911cb4",
+      "actual": "10 отв. 0222,9",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. 0222,9",
+          "confidence": 0.88684
+        }
+      ]
+    },
+    {
+      "id": "val/000387.png",
+      "expected": "Ст310,2",
+      "source_sha256": "89f61f3398c86b30b079ca49fe1c6e30107f571c6b950c49782cad6fd73ceb2b",
+      "actual": "Ст310,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст310,2",
+          "confidence": 0.97739
+        }
+      ]
+    },
+    {
+      "id": "val/000388.png",
+      "expected": "619,2h14",
+      "source_sha256": "76422ca3e05cb46d41b640916718b71cd3dd0fd3b0574b7c173dbdb2147b694d",
+      "actual": "619,2h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "619,2h14",
+          "confidence": 0.99962
+        }
+      ]
+    },
+    {
+      "id": "val/000389.png",
+      "expected": "ГОСТ 3436-64",
+      "source_sha256": "a6602c1efbca7288400c1eb9c26ba7a4133b99d8d39de1ebe32fcb7025667dd9",
+      "actual": "ГОСТ 3436-64",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3436-64",
+          "confidence": 0.96222
+        }
+      ]
+    },
+    {
+      "id": "val/000390.png",
+      "expected": "ГОСТ 7512-87",
+      "source_sha256": "40c31619ee8368f4df263391a51ccfbf226cd91db922ca3f973961593a42766f",
+      "actual": "ГОСТ 7512-87",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7512-87",
+          "confidence": 0.99238
+        }
+      ]
+    },
+    {
+      "id": "val/000391.png",
+      "expected": "R434",
+      "source_sha256": "9847b9ef2804d8cc6dc57d8e7c98810d9ab4355dc3829f26a16e8e525240a504",
+      "actual": "R434",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R434",
+          "confidence": 0.99988
+        }
+      ]
+    },
+    {
+      "id": "val/000392.png",
+      "expected": "R319",
+      "source_sha256": "21379447322c50113436576c869f7b8634cfcf8d53ce21d9e0afa58b6557580d",
+      "actual": "R319",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R319",
+          "confidence": 0.9998
+        }
+      ]
+    },
+    {
+      "id": "val/000393.png",
+      "expected": "8 отв. Ø81,3",
+      "source_sha256": "e23484540796fe837c728667ce48f2b8e9a2ba91e38caca3ce6aac118b8bcbe4",
+      "actual": "8 отв. в81,3",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. в81,3",
+          "confidence": 0.9262
+        }
+      ]
+    },
+    {
+      "id": "val/000394.png",
+      "expected": "Лист №421,7",
+      "source_sha256": "e2dbbc2f6a343322378e73867d4ece630a6f2deeed41f5069bf93b0e74d274a6",
+      "actual": "Лист №421,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №421,7",
+          "confidence": 0.99679
+        }
+      ]
+    },
+    {
+      "id": "val/000395.png",
+      "expected": "94+0,05",
+      "source_sha256": "2c92a17cbc9eb0de3cda02082ac2a06925ce9368cb0a94c156b7e5641910e72d",
+      "actual": "94+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "94+0,05",
+          "confidence": 0.99755
+        }
+      ]
+    },
+    {
+      "id": "val/000396.png",
+      "expected": "Лист №946",
+      "source_sha256": "e4cfe62d9077c8c3f62ee932f070a2c14fb7c4a338c8ef290a2475390063462c",
+      "actual": "Лист №946",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №946",
+          "confidence": 0.93546
+        }
+      ]
+    },
+    {
+      "id": "val/000397.png",
+      "expected": "Масса 867",
+      "source_sha256": "64f3e88130420245ae36d4b4b9b38bbae59200450ad42896a9d4f777e5f33eed",
+      "actual": "Масса 867",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 867",
+          "confidence": 0.96028
+        }
+      ]
+    },
+    {
+      "id": "val/000398.png",
+      "expected": "711,3°",
+      "source_sha256": "e9fff0dd150562e709f2529f958893e045ad97a8f53fe24c0bac3dc6cd55e513",
+      "actual": "711,3°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "711,3°",
+          "confidence": 0.90981
+        }
+      ]
+    },
+    {
+      "id": "val/000399.png",
+      "expected": "Ø4,8",
+      "source_sha256": "c3d77c19c8c47ca61452b1ffeb9207e44360d97fa0b78653df02c50c6c316e07",
+      "actual": "Ø4,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø4,8",
+          "confidence": 0.99317
+        }
+      ]
+    },
+    {
+      "id": "val/000400.png",
+      "expected": "ГОСТ 4243-97",
+      "source_sha256": "6d667c7c14a954e5904195ee1661d5f0b1d628eca7e4dca56588fe3a1d83128a",
+      "actual": "ГОСТ 4243-97",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4243-97",
+          "confidence": 0.98503
+        }
+      ]
+    },
+    {
+      "id": "val/000401.png",
+      "expected": "ГОСТ 2615-63",
+      "source_sha256": "f769351a6f62e2882bb806629ef1cd58b8d7ab6bcf2b34a4250208ccff2c80b5",
+      "actual": "ГОСТ 2615-63",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2615-63",
+          "confidence": 0.96743
+        }
+      ]
+    },
+    {
+      "id": "val/000402.png",
+      "expected": "Подпись 44",
+      "source_sha256": "ba6fc246135cf1f89b501ebf8cae0f25cd8d4b8d8b30c9e525861986b8f62b44",
+      "actual": "Подпись 44",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подпись 44",
+          "confidence": 0.97218
+        }
+      ]
+    },
+    {
+      "id": "val/000403.png",
+      "expected": "64,4h14",
+      "source_sha256": "be13670ec0d87aa7df7e6409356b267b86097fcd2df8a8a8fb831641c9eb7f10",
+      "actual": "64,4h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "64,4h14",
+          "confidence": 0.99941
+        }
+      ]
+    },
+    {
+      "id": "val/000404.png",
+      "expected": "ГОСТ 2576-94",
+      "source_sha256": "559d4c1e5c52e58fe28809d4a6be8eb2dca9f6d1fd556d4ab9c69c129e151d4b",
+      "actual": "ГОСТ 2576-94",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2576-94",
+          "confidence": 0.96436
+        }
+      ]
+    },
+    {
+      "id": "val/000405.png",
+      "expected": "ГОСТ 892-76",
+      "source_sha256": "df46b08d62fdf6041e47a3909eec30d81fd5729886740fbb1443ef4f13435d0e",
+      "actual": "ГОСТ 892-76",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 892-76",
+          "confidence": 0.95464
+        }
+      ]
+    },
+    {
+      "id": "val/000406.png",
+      "expected": "11 отв. Ø620",
+      "source_sha256": "24e214cd8685333e2a695f9c570f82388ee7f2ea821651bc54930cef32e7cb97",
+      "actual": "11 отв. Ø620",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø620",
+          "confidence": 0.93927
+        }
+      ]
+    },
+    {
+      "id": "val/000407.png",
+      "expected": "Ст357",
+      "source_sha256": "75f8c74fcde1ef6fa2f90585b6ff145e433dac5bd5c2c6bec2230386d4872481",
+      "actual": "Ст357",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст357",
+          "confidence": 0.97618
+        }
+      ]
+    },
+    {
+      "id": "val/000408.png",
+      "expected": "11 отв. Ø742",
+      "source_sha256": "31204543b6770c981f12b329e0a852503a118b3c23f26995ac6778b2d4db28ac",
+      "actual": "11 отв. о742",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. о742",
+          "confidence": 0.89821
+        }
+      ]
+    },
+    {
+      "id": "val/000409.png",
+      "expected": "Вал 312",
+      "source_sha256": "31e48fe84ee79adc52998f2bcedbf845ebce3d779d1003b3608e3d76a530583f",
+      "actual": "Вал 312",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Вал 312",
+          "confidence": 0.98783
+        }
+      ]
+    },
+    {
+      "id": "val/000410.png",
+      "expected": "810H7",
+      "source_sha256": "1d6f1851eb887dbf9cdd9ce6258724e50f59ebfe4292a5c9f969d9b1deeee0f0",
+      "actual": "810H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "810H7",
+          "confidence": 0.91187
+        }
+      ]
+    },
+    {
+      "id": "val/000411.png",
+      "expected": "Болт 734",
+      "source_sha256": "fcfb6a379d6b21d6f836e90198dec8794b85bc907a94373768609fbf078c76e3",
+      "actual": "Болт 734",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Болт 734",
+          "confidence": 0.97926
+        }
+      ]
+    },
+    {
+      "id": "val/000412.png",
+      "expected": "Лист №447,3",
+      "source_sha256": "2dbaf95d26430c26343d1438b0a4ea14e8da71390e1b11c418be28e55a677abc",
+      "actual": "Лист №447,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №447,3",
+          "confidence": 0.98444
+        }
+      ]
+    },
+    {
+      "id": "val/000413.png",
+      "expected": "Ra910",
+      "source_sha256": "62e3e0e4bac7f5d2090ba1f89d22a31a918b4cc0677ca1faa3f306960f268c2a",
+      "actual": "Ra910",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra910",
+          "confidence": 0.9686
+        }
+      ]
+    },
+    {
+      "id": "val/000414.png",
+      "expected": "4 отв. Ø957",
+      "source_sha256": "18506405c657d2ab67d4e9c568ef3ab5f56531c0bd9d9d419f80290764798b19",
+      "actual": "4 отв. Ø957",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø957",
+          "confidence": 0.93305
+        }
+      ]
+    },
+    {
+      "id": "val/000415.png",
+      "expected": "854°",
+      "source_sha256": "fffb434bdba0af1bbb0320cb9a19abbace2d757ed1ff7463849f8e8eab1b19fe",
+      "actual": "854°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "854°",
+          "confidence": 0.91451
+        }
+      ]
+    },
+    {
+      "id": "val/000416.png",
+      "expected": "Разраб. 278",
+      "source_sha256": "44601b9b43d15c97a1995d15619809063ff228c516ed4b104de6d74e70a8fb09",
+      "actual": "Разраб. 278",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 278",
+          "confidence": 0.98973
+        }
+      ]
+    },
+    {
+      "id": "val/000417.png",
+      "expected": "3 отв. Ø911",
+      "source_sha256": "b19a0341d57a72d2ffaf8f75d101bfa3fcd96667c0b45bab46f78c48d2fababa",
+      "actual": "3 отв. 0911",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. 0911",
+          "confidence": 0.89885
+        }
+      ]
+    },
+    {
+      "id": "val/000418.png",
+      "expected": "ГОСТ 6370-81",
+      "source_sha256": "f337901754ba97e83a31e914254051dd540a25b2505d35ac09cc917d95a87490",
+      "actual": "ГОСТ 6370-81",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6370-81",
+          "confidence": 0.9896
+        }
+      ]
+    },
+    {
+      "id": "val/000419.png",
+      "expected": "759,6°",
+      "source_sha256": "f1312f1f1117357fe61a0bccf91917f04f95dec75583ed1fe950573419379379",
+      "actual": "759,6°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "759,6°",
+          "confidence": 0.97192
+        }
+      ]
+    },
+    {
+      "id": "val/000420.png",
+      "expected": "Масса 949,4",
+      "source_sha256": "770bfa3ba83378db9a61b07629e9ed6254abb24f86fa0736668da7bed2997c64",
+      "actual": "Масса 949,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 949,4",
+          "confidence": 0.90064
+        }
+      ]
+    },
+    {
+      "id": "val/000421.png",
+      "expected": "2 отв. Ø373,9",
+      "source_sha256": "043e1b851ee064f3194c06a8dba9ee16236b0eb627fe87133dd88b9543d5599a",
+      "actual": "2 отв. Ø373,9",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø373,9",
+          "confidence": 0.94686
+        }
+      ]
+    },
+    {
+      "id": "val/000422.png",
+      "expected": "ГОСТ 6866-73",
+      "source_sha256": "15576549581cf50076f3e1ce069029e209b3969573126c2b2ec5d1124e1b27e4",
+      "actual": "ГОСТ 6866-73",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6866-73",
+          "confidence": 0.96209
+        }
+      ]
+    },
+    {
+      "id": "val/000423.png",
+      "expected": "ГОСТ 4544-87",
+      "source_sha256": "80b8fe6cfcbd0fffe6f287c0e0605eaef98d73c47ef98ddad57791a01efd069b",
+      "actual": "ГОСТ 4544-87",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4544-87",
+          "confidence": 0.95705
+        }
+      ]
+    },
+    {
+      "id": "val/000424.png",
+      "expected": "5 отв. Ø196",
+      "source_sha256": "76adf4bd9940f3a70e17caa06d1ba75ccf8c38cfa7bd2bb704a60d7cefaf8fb0",
+      "actual": "5 отв. Ø196",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø196",
+          "confidence": 0.91414
+        }
+      ]
+    },
+    {
+      "id": "val/000425.png",
+      "expected": "Лист 967,1",
+      "source_sha256": "e0fe0024ea0b7f209a940727059f148e5a566eea94efb1d3b04bd46d73fe2ca9",
+      "actual": "Лист 967,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист 967,1",
+          "confidence": 0.9864
+        }
+      ]
+    },
+    {
+      "id": "val/000426.png",
+      "expected": "ГОСТ 2043-95",
+      "source_sha256": "3e6c0e59b534716594c79dc7470e42cb2f4a82087ff29e70157f8252c5694817",
+      "actual": "ГОСТ 2043-95",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2043-95",
+          "confidence": 0.953
+        }
+      ]
+    },
+    {
+      "id": "val/000427.png",
+      "expected": "8 отв. Ø752",
+      "source_sha256": "5f17cf07480c5bb0ff8c86c5b5f521f43bce96f8a268b95d5625e37c78e37bb5",
+      "actual": "8 отв. Ø752",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø752",
+          "confidence": 0.94614
+        }
+      ]
+    },
+    {
+      "id": "val/000428.png",
+      "expected": "Втулка 770",
+      "source_sha256": "7a359f8300b5846f57ba3594593523d9afe04e9869ffff87452f42821e5b35ac",
+      "actual": "Втулка 770",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 770",
+          "confidence": 0.99352
+        }
+      ]
+    },
+    {
+      "id": "val/000429.png",
+      "expected": "10 отв. Ø577",
+      "source_sha256": "c118982b6a497a8d3674fb889912935ea6ac1fcf39f5b8441580e3edf31c74d9",
+      "actual": "10 отв. Ø577",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø577",
+          "confidence": 0.88762
+        }
+      ]
+    },
+    {
+      "id": "val/000430.png",
+      "expected": "765*",
+      "source_sha256": "b4177d1a380a5fc268fa3ec65710a9704c791b669aeac231291e57000e7abd34",
+      "actual": "765*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "765*",
+          "confidence": 0.99927
+        }
+      ]
+    },
+    {
+      "id": "val/000431.png",
+      "expected": "Ст227,4",
+      "source_sha256": "24eef10785a837b62e4e565ac2569ad762764686057e1e942d305157bd2c395e",
+      "actual": "Ст227,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст227,4",
+          "confidence": 0.96506
+        }
+      ]
+    },
+    {
+      "id": "val/000432.png",
+      "expected": "11 отв. Ø781",
+      "source_sha256": "36f7ce63f326ac1075db61a12316671d398f8a9ea7bf32b5836b83f53e7a72c7",
+      "actual": "11 отв. Ø781",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø781",
+          "confidence": 0.96385
+        }
+      ]
+    },
+    {
+      "id": "val/000433.png",
+      "expected": "Втулка 375",
+      "source_sha256": "304c12161872abed94792a441995156a28e4c628ef8b9ba52352c994b2590290",
+      "actual": "Втулка 375",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 375",
+          "confidence": 0.99701
+        }
+      ]
+    },
+    {
+      "id": "val/000434.png",
+      "expected": "Лист №929",
+      "source_sha256": "14f4391c0e918026a9464738af9cfb2e7afaded3ad4e7110abe0fe3e9f5e695d",
+      "actual": "Лист №929",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №929",
+          "confidence": 0.98867
+        }
+      ]
+    },
+    {
+      "id": "val/000435.png",
+      "expected": "11 отв. Ø473",
+      "source_sha256": "8f701709ce8921a03df2b3eea90901572f2adc3de8260cb0f00d90948eef0ff3",
+      "actual": "11 отв. Ø473",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø473",
+          "confidence": 0.95877
+        }
+      ]
+    },
+    {
+      "id": "val/000436.png",
+      "expected": "Ra834",
+      "source_sha256": "5675a786dbb8c493a8155485444c7a36b63422f1dbb9947fa21cbdbb466e7fe9",
+      "actual": "Ra834",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra834",
+          "confidence": 0.9885
+        }
+      ]
+    },
+    {
+      "id": "val/000437.png",
+      "expected": "Подпись 338,3",
+      "source_sha256": "c5ececd08e459684e03d049f793c82cadbad77b852f512c9539775c1e00aab87",
+      "actual": "Подпись 338,3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подпись 338,3",
+          "confidence": 0.98624
+        }
+      ]
+    },
+    {
+      "id": "val/000438.png",
+      "expected": "907,2h14",
+      "source_sha256": "e9258e46af615ecb141bc510b0012b7dcc391702a2b3ec0f701edf6a683fb0d9",
+      "actual": "907,2h14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "907,2h14",
+          "confidence": 0.9972
+        }
+      ]
+    },
+    {
+      "id": "val/000439.png",
+      "expected": "Лист №617,4",
+      "source_sha256": "dd14147735fa45754b50aa746308244a7634e7f26743437df5ef2c0a8e1ee140",
+      "actual": "Лист №°617,4",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°617,4",
+          "confidence": 0.9147
+        }
+      ]
+    },
+    {
+      "id": "val/000440.png",
+      "expected": "ГОСТ 4135-84",
+      "source_sha256": "87ad77f03f2d9fd7a9d79448b7c5af54003f739ba166ac6ceafcfc6c0cef3c98",
+      "actual": "ГОСТ 4135-84",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4135-84",
+          "confidence": 0.98252
+        }
+      ]
+    },
+    {
+      "id": "val/000441.png",
+      "expected": "Проверил 69",
+      "source_sha256": "ffa23f621e1d07b01ead21227988c4ac1d38d4a1fc565f720f1630314e968163",
+      "actual": "Проверил 69",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Проверил 69",
+          "confidence": 0.95706
+        }
+      ]
+    },
+    {
+      "id": "val/000442.png",
+      "expected": "ГОСТ 3909-76",
+      "source_sha256": "f96a15bb3fa05bb1e948908b9637ee2a6ee6832fe4e898d4e46b2691c7039683",
+      "actual": "ГОСТ 3909-76",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3909-76",
+          "confidence": 0.98922
+        }
+      ]
+    },
+    {
+      "id": "val/000443.png",
+      "expected": "ГОСТ 7314-82",
+      "source_sha256": "aba1a77246d004f1d2d0ade8777182c3ce51c7ce22a954148ca3a80f432d66c3",
+      "actual": "ГОСТ 7314-82",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7314-82",
+          "confidence": 0.98065
+        }
+      ]
+    },
+    {
+      "id": "val/000444.png",
+      "expected": "5 отв. Ø747",
+      "source_sha256": "849463127be8b2f54b679acc7d4c6b9c4adf2219f280804148b4b632fa972be1",
+      "actual": "5 отв. Ø747",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø747",
+          "confidence": 0.91596
+        }
+      ]
+    },
+    {
+      "id": "val/000445.png",
+      "expected": "11 отв. Ø575",
+      "source_sha256": "1eb6785b255167719d717634b2fd8ca35e88b4f006fee7b969bafc8cbb44295d",
+      "actual": "11 отв. Ø575",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø575",
+          "confidence": 0.95503
+        }
+      ]
+    },
+    {
+      "id": "val/000446.png",
+      "expected": "11 отв. Ø957",
+      "source_sha256": "6f099da81f2c0d0bb1c7f6bf33d50e7349209ad6611c91e7e0c225d4bc1f55fb",
+      "actual": "11 отв. Ø957",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø957",
+          "confidence": 0.92829
+        }
+      ]
+    },
+    {
+      "id": "val/000447.png",
+      "expected": "430,1*",
+      "source_sha256": "5898b5e9fb5db86ff04632c173bc5329295c35d5edf9778f0d181fe2b33621c0",
+      "actual": "430,1*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "430,1*",
+          "confidence": 0.91321
+        }
+      ]
+    },
+    {
+      "id": "val/000448.png",
+      "expected": "Масса 155",
+      "source_sha256": "0eb95b5e99e290719423d8e52f0222b3ed87491172012db221125e8c01454630",
+      "actual": "Mасса 155",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Mасса 155",
+          "confidence": 0.89216
+        }
+      ]
+    },
+    {
+      "id": "val/000449.png",
+      "expected": "651H7",
+      "source_sha256": "2766af8810f5045dbffd6aa5a491c3504e05f17ae527b9d9e665f1926cd4f796",
+      "actual": "651H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "651H7",
+          "confidence": 0.99955
+        }
+      ]
+    },
+    {
+      "id": "val/000450.png",
+      "expected": "Болт 216",
+      "source_sha256": "62e503a7279d0d87f771cd1f0286d697ed77eb9f6eaf4a50590427cf161bd040",
+      "actual": "Болт 216",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Болт 216",
+          "confidence": 0.9952
+        }
+      ]
+    },
+    {
+      "id": "val/000451.png",
+      "expected": "Материал 300,4",
+      "source_sha256": "8898fb74fa575ae8afff8d85f3134a049ac02cc875fe930f5b0e3aa55294a534",
+      "actual": "Материал 300,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Материал 300,4",
+          "confidence": 0.97263
+        }
+      ]
+    },
+    {
+      "id": "val/000452.png",
+      "expected": "479H7",
+      "source_sha256": "0b08c21d3e1023087122acec0f66c21b391ae4eff349f26315dea844c9184913",
+      "actual": "479H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "479H7",
+          "confidence": 0.99955
+        }
+      ]
+    },
+    {
+      "id": "val/000453.png",
+      "expected": "9 отв. Ø928,4",
+      "source_sha256": "f1d07bb2c106c2b93c37f0494cc2c70f0cf479f27ed7ef37cf2c811efb283293",
+      "actual": "9 отв. 0928,4",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. 0928,4",
+          "confidence": 0.93363
+        }
+      ]
+    },
+    {
+      "id": "val/000454.png",
+      "expected": "ГОСТ 9184-94",
+      "source_sha256": "57c10a4646834ebaa3a2c02f6c57b988349c7025f619ac5e08da0f26a804c0a1",
+      "actual": "ГОСТ 9184-94",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 9184-94",
+          "confidence": 0.99238
+        }
+      ]
+    },
+    {
+      "id": "val/000455.png",
+      "expected": "Ст626,7",
+      "source_sha256": "8d8b3179ce3871eabc672ccf8ae065907bbd7804d96ef2e11862117b47c762cc",
+      "actual": "Ст626,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ст626,7",
+          "confidence": 0.99675
+        }
+      ]
+    },
+    {
+      "id": "val/000456.png",
+      "expected": "Ra303,4",
+      "source_sha256": "d151b1dd0702d48a62f8c0b0879ba9353bc8109bf6fa87ad08ba2ead5778e567",
+      "actual": "Ra303,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra303,4",
+          "confidence": 0.97582
+        }
+      ]
+    },
+    {
+      "id": "val/000457.png",
+      "expected": "361",
+      "source_sha256": "91418bf78ea2a021debaf581868a9c383406324997f6e0fc524fcc9ff441f7d6",
+      "actual": "361",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "361",
+          "confidence": 0.99976
+        }
+      ]
+    },
+    {
+      "id": "val/000458.png",
+      "expected": "Корпус 983",
+      "source_sha256": "0060af4a6f1118a54f751c77caa338f7f437541e1b089eb34d1eaf6a81a39d09",
+      "actual": "Корпус 983",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Корпус 983",
+          "confidence": 0.89754
+        }
+      ]
+    },
+    {
+      "id": "val/000459.png",
+      "expected": "974,5H7",
+      "source_sha256": "37e0cbc77b30819ea8cf65feded315a60d4f8d6438c49bf26d99f8cd51b57ebe",
+      "actual": "974,5H7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "974,5H7",
+          "confidence": 0.99972
+        }
+      ]
+    },
+    {
+      "id": "val/000460.png",
+      "expected": "211,4±0,1",
+      "source_sha256": "dadf5a3599db6115894ec9444ac7f237867bde17f44a75659fee97264d70804d",
+      "actual": "211,4± 0,1",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "211,4± 0,1",
+          "confidence": 0.90278
+        }
+      ]
+    },
+    {
+      "id": "val/000461.png",
+      "expected": "Листов 531,6",
+      "source_sha256": "bf01f2651f7c0c12f2f03e3746edf02f8a2921d7aa3c1f29c50f686c8ff0a0a3",
+      "actual": "Листов 531,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 531,6",
+          "confidence": 0.9907
+        }
+      ]
+    },
+    {
+      "id": "val/000462.png",
+      "expected": "Ø825",
+      "source_sha256": "5e6296aaa738ddffbf21193a92ec3f462f6ed2abc7ceb962f7dfee944d0be309",
+      "actual": "Ø825",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø825",
+          "confidence": 0.98801
+        }
+      ]
+    },
+    {
+      "id": "val/000463.png",
+      "expected": "M662",
+      "source_sha256": "c90440fba1efc42963e84c99accc4bd820b989ce766e512f23be6ad60ad83652",
+      "actual": "M662",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M662",
+          "confidence": 0.97102
+        }
+      ]
+    },
+    {
+      "id": "val/000464.png",
+      "expected": "11 отв. Ø654,8",
+      "source_sha256": "d9ab32ce3e403a38d1bfd43cbefc63225f511ba40316e15333f6c2cbfe2d74c4",
+      "actual": "11 отв. Ø654,8",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø654,8",
+          "confidence": 0.92818
+        }
+      ]
+    },
+    {
+      "id": "val/000465.png",
+      "expected": "7 отв. Ø397,4",
+      "source_sha256": "61c3371c471524b80a6f07cc9b321297c88529bd84bdecdc2cd2760ce86ec7e7",
+      "actual": "7 отв. Ø397,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø397,4",
+          "confidence": 0.96439
+        }
+      ]
+    },
+    {
+      "id": "val/000466.png",
+      "expected": "ГОСТ 2533-78",
+      "source_sha256": "72519d73b5ea625223eec8451cb7fdf5d84c607a0f00c3b564239758e8f0c7e1",
+      "actual": "ГОСТ 2533-78",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2533-78",
+          "confidence": 0.99155
+        }
+      ]
+    },
+    {
+      "id": "val/000467.png",
+      "expected": "571+0,05",
+      "source_sha256": "68837c20d2e01d06acbdb7a88132ffd4bb08b8f7b564f93f574f78f6649437be",
+      "actual": "571+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "571+0,05",
+          "confidence": 0.97594
+        }
+      ]
+    },
+    {
+      "id": "val/000468.png",
+      "expected": "Материал 853",
+      "source_sha256": "c615209a7af2d6b1ff1f39ea7cbf9103b7c5b9aeb831d1b9c27cf58b5b9c0994",
+      "actual": "Материал 853",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Материал 853",
+          "confidence": 0.99969
+        }
+      ]
+    },
+    {
+      "id": "val/000469.png",
+      "expected": "11 отв. Ø863",
+      "source_sha256": "8c3386b77ba17e34d9865094d67049dff38c31d1736ee14dcb8e9041ca4d2f5a",
+      "actual": "11 отв. в863",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. в863",
+          "confidence": 0.91323
+        }
+      ]
+    },
+    {
+      "id": "val/000470.png",
+      "expected": "⌀461",
+      "source_sha256": "b3a3ead296ac4daba3f9e44aa040a1877c382f0759897a53fd8f1707a359f804",
+      "actual": "Ø461",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø461",
+          "confidence": 0.87772
+        }
+      ]
+    },
+    {
+      "id": "val/000471.png",
+      "expected": "317,2°",
+      "source_sha256": "ff58f1af93b720e738248135579dacf719b03112c094ee03e6e3da26423ef90a",
+      "actual": "317,2°",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "317,2°",
+          "confidence": 0.95247
+        }
+      ]
+    },
+    {
+      "id": "val/000472.png",
+      "expected": "4 отв. Ø355,7",
+      "source_sha256": "474a8c9e2b21f93091a950d506b16bca76b885505a76ed17d6534ccf0fc94612",
+      "actual": "4 отв. Ø355,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø355,7",
+          "confidence": 0.96381
+        }
+      ]
+    },
+    {
+      "id": "val/000473.png",
+      "expected": "ГОСТ 5000-80",
+      "source_sha256": "3462536f0e3f8aceb0062dea35fcbb68c3f9093565ef3e4e0fd815a56a921d16",
+      "actual": "ГОСТ 5000-80",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5000-80",
+          "confidence": 0.96464
+        }
+      ]
+    },
+    {
+      "id": "val/000474.png",
+      "expected": "Листов 163,2",
+      "source_sha256": "c40858cfedd67b6f9328b5a5d072ea0d25dd84f1ebf912f31a3c2c9a846c7020",
+      "actual": "Листов 163,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 163,2",
+          "confidence": 0.97783
+        }
+      ]
+    },
+    {
+      "id": "val/000475.png",
+      "expected": "ГОСТ 6652-87",
+      "source_sha256": "829b28079d77e79df599d869b4804a6bab0c7ca7e1651adf9accbad657192756",
+      "actual": "ГОСТ 6652-87",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6652-87",
+          "confidence": 0.98951
+        }
+      ]
+    },
+    {
+      "id": "val/000476.png",
+      "expected": "Масса 117,7",
+      "source_sha256": "21e3acfd46f8fbc6c2399a8ee03643413a20aa524376ab01ecbaacc560ca9a9d",
+      "actual": "Масса 117,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 117,7",
+          "confidence": 0.91321
+        }
+      ]
+    },
+    {
+      "id": "val/000477.png",
+      "expected": "R557",
+      "source_sha256": "3e51e0d5e4dc3bfdbcd95d4c73c1f0b9b3400f602aab9659475160fabb59628c",
+      "actual": "R557",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R557",
+          "confidence": 0.99974
+        }
+      ]
+    },
+    {
+      "id": "val/000478.png",
+      "expected": "9 отв. Ø874,7",
+      "source_sha256": "1f4590f828a2c2f050f4fa319bb00f18f564633676bc65b814f307d29feec185",
+      "actual": "9 отв. Ø874,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø874,7",
+          "confidence": 0.94997
+        }
+      ]
+    },
+    {
+      "id": "val/000479.png",
+      "expected": "12 отв. Ø607",
+      "source_sha256": "a0e1e407aa81e8fc910753dff749f20857a17549d332b226cd08a390bbe37975",
+      "actual": "12 отв. Ø607",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø607",
+          "confidence": 0.95882
+        }
+      ]
+    },
+    {
+      "id": "val/000480.png",
+      "expected": "Лист №721,7",
+      "source_sha256": "ed046b0ddb5ef0670d34dd39caac97d00e705dd5fedab80eff96247db4cea496",
+      "actual": "Лист №721,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №721,7",
+          "confidence": 0.99165
+        }
+      ]
+    },
+    {
+      "id": "val/000481.png",
+      "expected": "9 отв. Ø834",
+      "source_sha256": "0373faacdbd7b3a981f6fcf2864aaf167038f4dc80561c4e5e9fa457c6248844",
+      "actual": "9 отв. Ø834",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø834",
+          "confidence": 0.96386
+        }
+      ]
+    },
+    {
+      "id": "val/000482.png",
+      "expected": "Масса 419",
+      "source_sha256": "c4df86f2663b66dd5285d14e3a490694474991a674dd31c0cefa9212aacd5cd3",
+      "actual": "Масса 419",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масса 419",
+          "confidence": 0.93635
+        }
+      ]
+    },
+    {
+      "id": "val/000483.png",
+      "expected": "ГОСТ 4474-66",
+      "source_sha256": "4781869159200b07faf06b0a8025977322483d74e4852550318cdf89738e74f6",
+      "actual": "ГОСТ 4474-66",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4474-66",
+          "confidence": 0.98384
+        }
+      ]
+    },
+    {
+      "id": "val/000484.png",
+      "expected": "12 отв. Ø9",
+      "source_sha256": "6ffeaffc1548cfda1ade6a3d417a22ebc56c103d855266279e34aba640d59549",
+      "actual": "12 отв. в9",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. в9",
+          "confidence": 0.86881
+        }
+      ]
+    },
+    {
+      "id": "val/000485.png",
+      "expected": "195+0,05",
+      "source_sha256": "4554373bb0a0fc90ea8936118f927aa1e2c4cba7007fe5251996ccb794f3f9fe",
+      "actual": "195+0,05",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "195+0,05",
+          "confidence": 0.99123
+        }
+      ]
+    },
+    {
+      "id": "val/000486.png",
+      "expected": "⌀671",
+      "source_sha256": "df66a0f05ba18c2331119bf86a7c845c100ce8516df7ab5eca70c2efbdbf13e3",
+      "actual": "Ø671",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ø671",
+          "confidence": 0.95238
+        }
+      ]
+    },
+    {
+      "id": "val/000487.png",
+      "expected": "Втулка 857",
+      "source_sha256": "eb3ca0ea675a2f947112f53d426df8861a18cfc456f082c47aea630200cd606b",
+      "actual": "Втулка 857",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка 857",
+          "confidence": 0.97794
+        }
+      ]
+    },
+    {
+      "id": "val/000488.png",
+      "expected": "Гайка 391",
+      "source_sha256": "73437df9bfbdd37c3289ff5b00ef912e8725bcb134932eb88bd432a66b056b2a",
+      "actual": "Гайка 391",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Гайка 391",
+          "confidence": 0.98469
+        }
+      ]
+    },
+    {
+      "id": "val/000489.png",
+      "expected": "Корпус 509",
+      "source_sha256": "b8a9d83c4f452cbb79191dc8608379c0638c0bdd9f612d994a42b4a5134e21e2",
+      "actual": "Корпyс 509",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Корпyс 509",
+          "confidence": 0.78972
+        }
+      ]
+    },
+    {
+      "id": "val/000490.png",
+      "expected": "308",
+      "source_sha256": "00a6ae2d14ef6b89e3c225825b7bcfd700d4a02c5153a902fddcba274f2c5045",
+      "actual": "308",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "308",
+          "confidence": 0.99291
+        }
+      ]
+    },
+    {
+      "id": "val/000491.png",
+      "expected": "M691",
+      "source_sha256": "846c02f5ed38a12ba9276f9c92061006a52592a9d8167af967044775cbf8c420",
+      "actual": "M691",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "M691",
+          "confidence": 0.97212
+        }
+      ]
+    },
+    {
+      "id": "val/000492.png",
+      "expected": "Шайба 517",
+      "source_sha256": "60c3bf2bdd06e1a205e6b9d5d913d45f86fc72d94f2f86757e4708e2cd3e2ea3",
+      "actual": "Шайба 517",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Шайба 517",
+          "confidence": 0.9249
+        }
+      ]
+    },
+    {
+      "id": "val/000493.png",
+      "expected": "539,5*",
+      "source_sha256": "3325ee47badd4302c23065ab51a8a3e0c91c8bd87fbdf49773d7b6b7a85cf795",
+      "actual": "539,5*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "539,5*",
+          "confidence": 0.99918
+        }
+      ]
+    },
+    {
+      "id": "val/000494.png",
+      "expected": "11 отв. Ø85",
+      "source_sha256": "34f9e7822e2ee8bba9ec52b237adc7112eca0984dba2ecf65e6519f500111336",
+      "actual": "11 отв. Ø85",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø85",
+          "confidence": 0.93115
+        }
+      ]
+    },
+    {
+      "id": "val/000495.png",
+      "expected": "R379,2",
+      "source_sha256": "31b8c6505611f20c2673ff9926aee78a1002c65a6a5ee7d17a57487e31f3e27e",
+      "actual": "R379,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R379,2",
+          "confidence": 0.98559
+        }
+      ]
+    },
+    {
+      "id": "val/000496.png",
+      "expected": "Крышка 570,6",
+      "source_sha256": "46129c4a3a05aa5f058cfea3596ef17b9b698b14fa9d18542078ab5b250ffaa6",
+      "actual": "Крышка 570,6",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Крышка 570,6",
+          "confidence": 0.98986
+        }
+      ]
+    },
+    {
+      "id": "val/000497.png",
+      "expected": "Лист 834",
+      "source_sha256": "ad4472261ed52ab86e06e4f26f92e8144291dc8ba73bf3853537db2df59d18eb",
+      "actual": "Лист 834",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист 834",
+          "confidence": 0.97552
+        }
+      ]
+    },
+    {
+      "id": "val/000498.png",
+      "expected": "ГОСТ 5247-86",
+      "source_sha256": "2b3f300e8b538dc8f9746df2be90a32f0210b356745aacabd24b1efe5b0f11dc",
+      "actual": "ГОСТ 5247-86",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5247-86",
+          "confidence": 0.99346
+        }
+      ]
+    },
+    {
+      "id": "val/000499.png",
+      "expected": "Масштаб 704,4",
+      "source_sha256": "89588be4dfdf19aba1cc09ff52a49c211a4df8d0c83326fecb1533ddfcd5fff4",
+      "actual": "Масштаб 704,4",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 704,4",
+          "confidence": 0.98786
+        }
+      ]
+    }
+  ]
+}

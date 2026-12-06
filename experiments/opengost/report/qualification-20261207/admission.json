@@ -1,0 +1,65 @@
+{
+  "schema": "opengost-admission/1",
+  "date": "2026-12-07",
+  "decision": "NO_GO_DEFAULT_OR_WEB_PROMOTION",
+  "research_merge": "ADMITTED_ISOLATED_EXPERIMENT_ONLY",
+  "scope": "One fixed rec-only candidate on target runtime; no retraining or tuning",
+  "regressions": [
+    {
+      "csv_line": 10,
+      "analysis": "Unicode script in designation; raster cannot establish the code point. No global remap."
+    },
+    {
+      "csv_line": 29,
+      "analysis": "Critical radius corruption: digit 0 becomes diameter sign Ø; visually confirmed R10."
+    },
+    {
+      "csv_line": 54,
+      "analysis": "Critical material grade corruption: digit 0 becomes Cyrillic О; visually confirmed 09Г2С."
+    },
+    {
+      "csv_line": 71,
+      "analysis": "N/№ plus whitespace across separate title-block cells. Preserve raw and split context."
+    },
+    {
+      "csv_line": 94,
+      "analysis": "Whitespace across separate title-block cells; not a new numerical error."
+    },
+    {
+      "csv_line": 95,
+      "analysis": "N becomes № in title block; literal reference differs."
+    },
+    {
+      "csv_line": 101,
+      "analysis": "A/А code point ambiguity in paper format; raster alone cannot resolve Unicode."
+    },
+    {
+      "csv_line": 113,
+      "analysis": "Critical numerical corruption: digit 0 becomes Cyrillic О in 0,2; visually confirmed."
+    },
+    {
+      "csv_line": 136,
+      "analysis": "A/А code point ambiguity in paper format; raster alone cannot resolve Unicode."
+    }
+  ],
+  "policy": {
+    "rule": "Keep baseline on every model disagreement; candidate is evidence only. No GT lookup, whitelist or cross-model confidence arbitration.",
+    "legacy_cases": 159,
+    "agreements": 69,
+    "agreement_exact": 58,
+    "disagreements": 90,
+    "baseline_fallback_exact": 67,
+    "candidate_promotions": 0,
+    "measured_exact_gain": 0,
+    "critical_candidate_losses": 3
+  },
+  "limits": [
+    "Historical training PNG bytes are unavailable. New image manifest certifies newly rendered inputs only; original training provenance remains incomplete.",
+    "QA v2 retains owner references and marks unresolved labels UNKNOWN; it is development, not independent acceptance.",
+    "No worker profile, inventory/distribution change or Windows/Linux OpenGOST package is admitted.",
+    "Full PNG/JPEG/scan-PDF to visible DXF geometry/dimensions/layers/resources not qualified. Known critical raw losses already fail the admission criterion; acceptance remains open."
+  ],
+  "default_changed": false,
+  "training": false,
+  "full_page_ab_run": false
+}

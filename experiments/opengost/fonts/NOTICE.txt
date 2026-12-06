@@ -1,0 +1,17 @@
+OpenGOST type A and OpenGOST type B, version 0.7, unmodified font binaries.
+
+Copyright (c) 2012, Nikita Volchenkov <nikitavolchenkov@gmail.com>
+Copyright (c) 2022, Levon Melikyan <lmelikyan@gmail.com> (Armenian glyphs)
+
+License: SIL Open Font License 1.1; see OFL.txt and the embedded font notices.
+Reserved Font Names: OpenGOST type A, OpenGOST type B.
+
+Source release:
+https://github.com/ingenium-am/open-gost-arm/releases/tag/v0.7
+
+Original font project:
+https://bitbucket.org/fat_angel/opengostfont
+
+The upstream release archive and the font binaries are identified by SHA-256
+in manifest.json. The rendering code generates images; it does not change or
+rename the fonts. No ASCON GOST_A font is bundled here.

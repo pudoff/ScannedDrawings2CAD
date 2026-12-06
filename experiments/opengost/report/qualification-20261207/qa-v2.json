@@ -1,0 +1,1807 @@
+{
+  "schema": "opengost-qa/2",
+  "source_sha256": "e32ef1748cf512d29b6a906836fd9d3315a9fb19669e138d0b30573875fe1599",
+  "policy": "Russian title-block words use Cyrillic; engineering symbols remain literal. No global homoglyph substitution. Unknown labels excluded only from revised metrics. CSV159 numero mark remains unresolved. Owner references are not new independent verification.",
+  "records": [
+    {
+      "csv_line": 2,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0002",
+      "original": "Ra12,5",
+      "expected": "Ra12,5",
+      "candidate": "Ra12,5",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "стоит корень из Ra12,5 скобка открывается галка скобка закрывается"
+    },
+    {
+      "csv_line": 3,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0004",
+      "original": "Ø140",
+      "expected": "Ø140",
+      "candidate": "Ø140",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 4,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0005",
+      "original": "Ø300",
+      "expected": "Ø300",
+      "candidate": "Ø300",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 5,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0006",
+      "original": "Подп. и дата",
+      "expected": "Подп. и дата",
+      "candidate": "Подп. и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 6,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0008",
+      "original": "2 фаски",
+      "expected": "2 фаски",
+      "candidate": "2 фаски",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " какой-то комментарий "
+    },
+    {
+      "csv_line": 7,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0009",
+      "original": "Инв. №° дубл.",
+      "expected": "Инв. №° дубл.",
+      "candidate": "Инв. №° дубл.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 8,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0011",
+      "original": "Взам. инв. №o",
+      "expected": "Взам. инв. №o",
+      "candidate": "Взам. инв. №o",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 9,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0014",
+      "original": "Подп. и дата",
+      "expected": "Подп. и дата",
+      "candidate": "Подп. и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 10,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0015",
+      "original": "260620-KM3.18-00.00.21",
+      "expected": "260620-KM3.18-00.00.21",
+      "candidate": "260620-KM3.18-00.00.21",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 11,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0016",
+      "original": "Лит.",
+      "expected": "Лит.",
+      "candidate": "Лит.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 12,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0017",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "не уверен что это за слово в оригинале"
+    },
+    {
+      "csv_line": 13,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0018",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "правильно, но это два отдельных слова"
+    },
+    {
+      "csv_line": 14,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0019",
+      "original": "№° докум.",
+      "expected": "№° докум.",
+      "candidate": "№° докум.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"верно\""
+    },
+    {
+      "csv_line": 15,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0021",
+      "original": "Дата",
+      "expected": "Дата",
+      "candidate": "Дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 16,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0025",
+      "original": "Разраб.",
+      "expected": "Разраб.",
+      "candidate": "Разраб.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 17,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0026",
+      "original": "Фомичев",
+      "expected": "Фомичев",
+      "candidate": "Фомичев",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 18,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0028",
+      "original": "Пров.",
+      "expected": "Пров.",
+      "candidate": "Пров.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 19,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0035",
+      "original": "Лист",
+      "expected": "Лист",
+      "candidate": "Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 20,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0036",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "правильно изменено, но там  'Листов 1' с очень большим пробелом"
+    },
+    {
+      "csv_line": 21,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0038",
+      "original": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "candidate": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 22,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0039",
+      "original": "H.контр.",
+      "expected": "H.контр.",
+      "candidate": "H.контр.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 23,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0045",
+      "original": "Haч. oтдeлa",
+      "expected": "Нач. отдела",
+      "candidate": "Нач. отдела",
+      "status": "review_corrected",
+      "originally_included": true,
+      "note": "не было поправлено"
+    },
+    {
+      "csv_line": 24,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0046",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "слились нескок ячеек а именно 'Нач. отдела' и 'Вишняков'"
+    },
+    {
+      "csv_line": 25,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0050",
+      "original": "Формат",
+      "expected": "Формат",
+      "candidate": "Формат",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 26,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0052",
+      "original": "Перв. прiмен.",
+      "expected": null,
+      "candidate": "Перв. прiмен.",
+      "status": "UNKNOWN",
+      "originally_included": true,
+      "note": " не поправлено "
+    },
+    {
+      "csv_line": 27,
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0053",
+      "original": "Масса",
+      "expected": "Масса",
+      "candidate": "Масса",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 28,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0006",
+      "original": "4 скоса",
+      "expected": "4 скоса",
+      "candidate": "4 скоса",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 29,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0007",
+      "original": "R10",
+      "expected": "R10",
+      "candidate": "R10",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 30,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0009",
+      "original": "Ø100+2",
+      "expected": "Ø100+2",
+      "candidate": "Ø100+2",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "+2 — верхний допуск, напечатан надстрочно; номинал Ø100. OCR присоединил 2 к номиналу."
+    },
+    {
+      "csv_line": 31,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0011",
+      "original": "Ø118",
+      "expected": "Ø118",
+      "candidate": "Ø118",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 32,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0012",
+      "original": "Ø112",
+      "expected": "Ø112",
+      "candidate": "Ø112",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 33,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0015",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно что за число"
+    },
+    {
+      "csv_line": 34,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0017",
+      "original": "Ø11",
+      "expected": "Ø11",
+      "candidate": "Ø11",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 35,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0022",
+      "original": "4 отв.",
+      "expected": "4 отв.",
+      "candidate": "4 отв.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "почему-то не был поставлен пробел"
+    },
+    {
+      "csv_line": 36,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0026",
+      "original": "Подп. и дата",
+      "expected": "Подп. и дата",
+      "candidate": "Подп. и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 37,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0029",
+      "original": "R2",
+      "expected": "R2",
+      "candidate": "R2",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 38,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0030",
+      "original": "Инв. №° дубл.",
+      "expected": "Инв. №° дубл.",
+      "candidate": "Инв. №° дубл.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 39,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0031",
+      "original": "R3",
+      "expected": "R3",
+      "candidate": "R3",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 40,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0032",
+      "original": "Взам. инв. №",
+      "expected": "Взам. инв. №",
+      "candidate": "Взам. инв. №",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "лишняя o"
+    },
+    {
+      "csv_line": 41,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0036",
+      "original": "Подп. и дата",
+      "expected": "Подп. и дата",
+      "candidate": "Подп. и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 42,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0037",
+      "original": "260620-KM3.18-00.07.02",
+      "expected": "260620-KM3.18-00.07.02",
+      "candidate": "260620-KM3.18-00.07.02",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 43,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0038",
+      "original": "Лит.",
+      "expected": "Лит.",
+      "candidate": "Лит.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 44,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0039",
+      "original": "Macca Масштаб",
+      "expected": "Macca Масштаб",
+      "candidate": "Macca Масштаб",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "неверно прочитано слово Масштаб и объеденены две ячейки"
+    },
+    {
+      "csv_line": 45,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0040",
+      "original": "Фланец буфера",
+      "expected": "Фланец буфера",
+      "candidate": "Фланец буфера",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 46,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0041",
+      "original": "Изм. Лист",
+      "expected": "Изм. Лист",
+      "candidate": "Изм. Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"объеденены две ячейки\""
+    },
+    {
+      "csv_line": 47,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0042",
+      "original": "№° докум.",
+      "expected": "№° докум.",
+      "candidate": "№° докум.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 48,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0043",
+      "original": "Подп. Дата",
+      "expected": "Подп. Дата",
+      "candidate": "Подп. Дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "объеденены две ячейки"
+    },
+    {
+      "csv_line": 49,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0044",
+      "original": "0,7",
+      "expected": "0,7",
+      "candidate": "0,7",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 50,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0046",
+      "original": "Разраб.",
+      "expected": "Разраб.",
+      "candidate": "Разраб.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 51,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0047",
+      "original": "Фомичев",
+      "expected": "Фомичев",
+      "candidate": "Фомичев",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 52,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0057",
+      "original": "Лист",
+      "expected": "Лист",
+      "candidate": "Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 53,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0058",
+      "original": "Листов 1",
+      "expected": "Листов 1",
+      "candidate": "Листов 1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "слово прочитано верно, но пропущено число 1 из за его большого пробела в чертеже"
+    },
+    {
+      "csv_line": 54,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0060",
+      "original": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "candidate": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "нету пробела"
+    },
+    {
+      "csv_line": 55,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0061",
+      "original": "H.контр.",
+      "expected": "H.контр.",
+      "candidate": "H.контр.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 56,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0067",
+      "original": "Нач. отдела",
+      "expected": null,
+      "candidate": "Нач. отдела",
+      "status": "UNKNOWN",
+      "originally_included": true,
+      "note": "не исправлены английские буквы"
+    },
+    {
+      "csv_line": 57,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0068",
+      "original": "Вишняков",
+      "expected": "Вишняков",
+      "candidate": "Вишняков",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "продублировано Нач. отдела и должно быть просто фамилия"
+    },
+    {
+      "csv_line": 58,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0070",
+      "original": "Формат",
+      "expected": "Формат",
+      "candidate": "Формат",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 59,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0072",
+      "original": "Перв. примен.",
+      "expected": "Перв. примен.",
+      "candidate": "Перв. примен.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 60,
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0078",
+      "original": "Масса",
+      "expected": "Масса",
+      "candidate": "Масса",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 61,
+      "id": "Вал.png:page-1-ocr-0001",
+      "original": "03.XXXX.03",
+      "expected": "03.XXXX.03",
+      "candidate": "03.XXXX.03",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "не перевернули вверх ногами"
+    },
+    {
+      "csv_line": 62,
+      "id": "Вал.png:page-1-ocr-0008",
+      "original": "Ø30",
+      "expected": "Ø30",
+      "candidate": "Ø30",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 63,
+      "id": "Вал.png:page-1-ocr-0009",
+      "original": "Ø50",
+      "expected": "Ø50",
+      "candidate": "Ø50",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "перевернуто не в ту сторону"
+    },
+    {
+      "csv_line": 64,
+      "id": "Вал.png:page-1-ocr-0011",
+      "original": "Ø24",
+      "expected": "Ø24",
+      "candidate": "Ø24",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 65,
+      "id": "Вал.png:page-1-ocr-0013",
+      "original": "Ø70",
+      "expected": "Ø70",
+      "candidate": "Ø70",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 66,
+      "id": "Вал.png:page-1-ocr-0016",
+      "original": "Ø12",
+      "expected": "Ø12",
+      "candidate": "Ø12",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 67,
+      "id": "Вал.png:page-1-ocr-0019",
+      "original": "Лит.",
+      "expected": "Лит.",
+      "candidate": "Лит.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 68,
+      "id": "Вал.png:page-1-ocr-0020",
+      "original": "Масса",
+      "expected": "Масса",
+      "candidate": "Масса",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "два разных слова с разных ячеек и неправильно прочитано слово Масштаб"
+    },
+    {
+      "csv_line": 69,
+      "id": "Вал.png:page-1-ocr-0021",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "скорее всего Масштаб"
+    },
+    {
+      "csv_line": 70,
+      "id": "Вал.png:page-1-ocr-0023",
+      "original": "Изм.Лист",
+      "expected": "Изм.Лист",
+      "candidate": "Изм.Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "два разных слова с разных ячеек"
+    },
+    {
+      "csv_line": 71,
+      "id": "Вал.png:page-1-ocr-0024",
+      "original": "N докум. Подп.Дата",
+      "expected": "N докум. Подп.Дата",
+      "candidate": "N докум. Подп.Дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "два разных слова с разных ячеек"
+    },
+    {
+      "csv_line": 72,
+      "id": "Вал.png:page-1-ocr-0026",
+      "original": "Разраб.",
+      "expected": "Разраб.",
+      "candidate": "Разраб.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 73,
+      "id": "Вал.png:page-1-ocr-0029",
+      "original": "Утв.",
+      "expected": "Утв.",
+      "candidate": "Утв.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 74,
+      "id": "Вал.png:page-1-ocr-0030",
+      "original": "Лист",
+      "expected": "Лист",
+      "candidate": "Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 75,
+      "id": "Вал.png:page-1-ocr-0031",
+      "original": "Листов 1",
+      "expected": "Листов 1",
+      "candidate": "Листов 1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 76,
+      "id": "Вал.png:page-1-ocr-0032",
+      "original": "Кафедра графики",
+      "expected": "Кафедра графики",
+      "candidate": "Кафедра графики",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 77,
+      "id": "Вал.png:page-1-ocr-0034",
+      "original": "Формат А1",
+      "expected": "Формат А1",
+      "candidate": "Формат А1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 78,
+      "id": "Воронка.png:page-1-ocr-0001",
+      "original": "17.XXXX.02",
+      "expected": "17.XXXX.02",
+      "candidate": "17.XXXX.02",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "было прочитано не под тем градусом"
+    },
+    {
+      "csv_line": 79,
+      "id": "Воронка.png:page-1-ocr-0002",
+      "original": "R6",
+      "expected": "R6",
+      "candidate": "R6",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 80,
+      "id": "Воронка.png:page-1-ocr-0003",
+      "original": "R14",
+      "expected": "R14",
+      "candidate": "R14",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 81,
+      "id": "Воронка.png:page-1-ocr-0004",
+      "original": "Ø14",
+      "expected": "Ø14",
+      "candidate": "Ø14",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "лишняя 0"
+    },
+    {
+      "csv_line": 82,
+      "id": "Воронка.png:page-1-ocr-0005",
+      "original": "2 отв.",
+      "expected": null,
+      "candidate": "2 отв.",
+      "status": "UNKNOWN",
+      "originally_included": true,
+      "note": "не исправлены английские буквы"
+    },
+    {
+      "csv_line": 83,
+      "id": "Воронка.png:page-1-ocr-0006",
+      "original": "R5",
+      "expected": "R5",
+      "candidate": "R5",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 84,
+      "id": "Воронка.png:page-1-ocr-0008",
+      "original": "Ø36",
+      "expected": "Ø36",
+      "candidate": "Ø36",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 85,
+      "id": "Воронка.png:page-1-ocr-0009",
+      "original": "R20",
+      "expected": "R20",
+      "candidate": "R20",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 86,
+      "id": "Воронка.png:page-1-ocr-0012",
+      "original": "32",
+      "expected": "32",
+      "candidate": "32",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "На изображении размер 32 без Ø; стрелки по краям попали в область OCR и прочитались как $ и f."
+    },
+    {
+      "csv_line": 87,
+      "id": "Воронка.png:page-1-ocr-0013",
+      "original": "R34",
+      "expected": "R34",
+      "candidate": "R34",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 88,
+      "id": "Воронка.png:page-1-ocr-0014",
+      "original": "R7",
+      "expected": "R7",
+      "candidate": "R7",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 89,
+      "id": "Воронка.png:page-1-ocr-0015",
+      "original": "R14",
+      "expected": "R14",
+      "candidate": "R14",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 90,
+      "id": "Воронка.png:page-1-ocr-0018",
+      "original": "Лит.",
+      "expected": "Лит.",
+      "candidate": "Лит.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 91,
+      "id": "Воронка.png:page-1-ocr-0019",
+      "original": "Масса",
+      "expected": "Масса",
+      "candidate": "Масса",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "вставлено лишнее слово с другой ячейки"
+    },
+    {
+      "csv_line": 92,
+      "id": "Воронка.png:page-1-ocr-0020",
+      "original": "Масштаб",
+      "expected": null,
+      "candidate": "Масштаб",
+      "status": "UNKNOWN",
+      "originally_included": true,
+      "note": "не исправлены английские буквы"
+    },
+    {
+      "csv_line": 93,
+      "id": "Воронка.png:page-1-ocr-0022",
+      "original": "Изм.Лист",
+      "expected": "Изм.Лист",
+      "candidate": "Изм.Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "вставлено лишнее слово с другой ячейки"
+    },
+    {
+      "csv_line": 94,
+      "id": "Воронка.png:page-1-ocr-0023",
+      "original": "Подп.Дата",
+      "expected": "Подп.Дата",
+      "candidate": "Подп.Дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "вставлено лишнее слово с другой ячейки"
+    },
+    {
+      "csv_line": 95,
+      "id": "Воронка.png:page-1-ocr-0024",
+      "original": "N докум.",
+      "expected": "N докум.",
+      "candidate": "N докум.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 96,
+      "id": "Воронка.png:page-1-ocr-0026",
+      "original": "Разраб.",
+      "expected": "Разраб.",
+      "candidate": "Разраб.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 97,
+      "id": "Воронка.png:page-1-ocr-0029",
+      "original": "Утв.",
+      "expected": "Утв.",
+      "candidate": "Утв.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 98,
+      "id": "Воронка.png:page-1-ocr-0030",
+      "original": "Лист",
+      "expected": "Лист",
+      "candidate": "Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 99,
+      "id": "Воронка.png:page-1-ocr-0031",
+      "original": "Листов 1",
+      "expected": "Листов 1",
+      "candidate": "Листов 1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 100,
+      "id": "Воронка.png:page-1-ocr-0032",
+      "original": "Кафедра графики",
+      "expected": "Кафедра графики",
+      "candidate": "Кафедра графики",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 101,
+      "id": "Воронка.png:page-1-ocr-0034",
+      "original": "Формат A1",
+      "expected": "Формат A1",
+      "candidate": "Формат A1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 102,
+      "id": "втулка резьбовая.png:page-1-ocr-0002",
+      "original": "Первичная примен.",
+      "expected": "Первичная примен.",
+      "candidate": "Первичная примен.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 103,
+      "id": "втулка резьбовая.png:page-1-ocr-0003",
+      "original": "M16×1,5-6H",
+      "expected": "M16×1,5-6H",
+      "candidate": "M16×1,5-6H",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "неверных х"
+    },
+    {
+      "csv_line": 104,
+      "id": "втулка резьбовая.png:page-1-ocr-0005",
+      "original": "M24×1,5 t1",
+      "expected": "M24×1,5 t1",
+      "candidate": "M24×1,5 t1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 105,
+      "id": "втулка резьбовая.png:page-1-ocr-0006",
+      "original": "32±0,5",
+      "expected": "32±0,5",
+      "candidate": "32±0,5",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 106,
+      "id": "втулка резьбовая.png:page-1-ocr-0011",
+      "original": "4 фаски",
+      "expected": "4 фаски",
+      "candidate": "4 фаски",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "не вставлен пробел"
+    },
+    {
+      "csv_line": 107,
+      "id": "втулка резьбовая.png:page-1-ocr-0014",
+      "original": "1,5±0,031",
+      "expected": "1,5±0,031",
+      "candidate": "1,5±0,031",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 108,
+      "id": "втулка резьбовая.png:page-1-ocr-0015",
+      "original": "Ø24-0,25",
+      "expected": "Ø24-0,25",
+      "candidate": "Ø24-0,25",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 109,
+      "id": "втулка резьбовая.png:page-1-ocr-0016",
+      "original": "Ø23,051+0,089",
+      "expected": "Ø23,051+0,089",
+      "candidate": "Ø23,051+0,089",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"лишнее число 0\""
+    },
+    {
+      "csv_line": 110,
+      "id": "втулка резьбовая.png:page-1-ocr-0017",
+      "original": "Инв. N дубл. Подп. и дата",
+      "expected": "Инв. N дубл. Подп. и дата",
+      "candidate": "Инв. N дубл. Подп. и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но Инв. N дубл. и Подп. и дат должны быть раздельно "
+    },
+    {
+      "csv_line": 111,
+      "id": "втулка резьбовая.png:page-1-ocr-0018",
+      "original": "внутренней и наружной резьб",
+      "expected": "внутренней и наружной резьб",
+      "candidate": "внутренней и наружной резьб",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 112,
+      "id": "втулка резьбовая.png:page-1-ocr-0020",
+      "original": "Несоосность",
+      "expected": "Несоосность",
+      "candidate": "Несоосность",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 113,
+      "id": "втулка резьбовая.png:page-1-ocr-0021",
+      "original": "более 0,2мм.",
+      "expected": "более 0,2мм.",
+      "candidate": "более 0,2мм.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 114,
+      "id": "втулка резьбовая.png:page-1-ocr-0023",
+      "original": ". Резьбу контролировать до покрытия.",
+      "expected": ". Резьбу контролировать до покрытия.",
+      "candidate": ". Резьбу контролировать до покрытия.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 115,
+      "id": "втулка резьбовая.png:page-1-ocr-0025",
+      "original": "3. Покрытие:",
+      "expected": "3. Покрытие:",
+      "candidate": "3. Покрытие:",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 116,
+      "id": "втулка резьбовая.png:page-1-ocr-0028",
+      "original": ". с удалением",
+      "expected": ". с удалением",
+      "candidate": ". с удалением",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 117,
+      "id": "втулка резьбовая.png:page-1-ocr-0029",
+      "original": "хрупкости.",
+      "expected": "хрупкости.",
+      "candidate": "хрупкости.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 118,
+      "id": "втулка резьбовая.png:page-1-ocr-0030",
+      "original": "Взам. инв.N",
+      "expected": "Взам. инв.N",
+      "candidate": "Взам. инв.N",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "пропущен пробел"
+    },
+    {
+      "csv_line": 119,
+      "id": "втулка резьбовая.png:page-1-ocr-0031",
+      "original": "4. Клеймить на",
+      "expected": "4. Клеймить на",
+      "candidate": "4. Клеймить на",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 120,
+      "id": "втулка резьбовая.png:page-1-ocr-0033",
+      "original": "окончательную",
+      "expected": "окончательную",
+      "candidate": "окончательную",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 121,
+      "id": "втулка резьбовая.png:page-1-ocr-0034",
+      "original": "приемку",
+      "expected": "приемку",
+      "candidate": "приемку",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано неверно и это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 122,
+      "id": "втулка резьбовая.png:page-1-ocr-0035",
+      "original": "для партии",
+      "expected": "для партии",
+      "candidate": "для партии",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 123,
+      "id": "втулка резьбовая.png:page-1-ocr-0036",
+      "original": "деталей",
+      "expected": "деталей",
+      "candidate": "деталей",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 124,
+      "id": "втулка резьбовая.png:page-1-ocr-0038",
+      "original": "Литер.",
+      "expected": "Литер.",
+      "candidate": "Литер.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 125,
+      "id": "втулка резьбовая.png:page-1-ocr-0039",
+      "original": "Масса",
+      "expected": "Масса",
+      "candidate": "Масса",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 126,
+      "id": "втулка резьбовая.png:page-1-ocr-0040",
+      "original": "Maсшт.",
+      "expected": "Масшт.",
+      "candidate": "Масшт.",
+      "status": "review_corrected",
+      "originally_included": true,
+      "note": " \"не исправлены английские буквы\""
+    },
+    {
+      "csv_line": 127,
+      "id": "втулка резьбовая.png:page-1-ocr-0041",
+      "original": "Втулка резьбовая",
+      "expected": "Втулка резьбовая",
+      "candidate": "Втулка резьбовая",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но неполностью тк слово резьбовая находится ниже"
+    },
+    {
+      "csv_line": 128,
+      "id": "втулка резьбовая.png:page-1-ocr-0042",
+      "original": "Изм. Лист №докум.",
+      "expected": "Изм. Лист №докум.",
+      "candidate": "Изм. Лист №докум.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно но Изм. и Лист и №докум. должны быть по отдельности читаться"
+    },
+    {
+      "csv_line": 129,
+      "id": "втулка резьбовая.png:page-1-ocr-0043",
+      "original": "Подпись Дата",
+      "expected": "Подпись Дата",
+      "candidate": "Подпись Дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но Дата должна быть отдельно"
+    },
+    {
+      "csv_line": 130,
+      "id": "втулка резьбовая.png:page-1-ocr-0044",
+      "original": "0,07",
+      "expected": "0,07",
+      "candidate": "0,07",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 131,
+      "id": "втулка резьбовая.png:page-1-ocr-0051",
+      "original": "Лист",
+      "expected": "Лист",
+      "candidate": "Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 132,
+      "id": "втулка резьбовая.png:page-1-ocr-0052",
+      "original": "Листов 1",
+      "expected": "Листов 1",
+      "candidate": "Листов 1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 133,
+      "id": "втулка резьбовая.png:page-1-ocr-0054",
+      "original": "25(ч)ГОСТ 7417-57",
+      "expected": "25(ч)ГОСТ 7417-57",
+      "candidate": "25(ч)ГОСТ 7417-57",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "ч было прочитано как 4"
+    },
+    {
+      "csv_line": 134,
+      "id": "втулка резьбовая.png:page-1-ocr-0056",
+      "original": "Hopмoк",
+      "expected": "Hopмoк",
+      "candidate": "Hopмoк",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "к было прочитано как k"
+    },
+    {
+      "csv_line": 135,
+      "id": "втулка резьбовая.png:page-1-ocr-0058",
+      "original": "Утв.",
+      "expected": "Утв.",
+      "candidate": "Утв.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 136,
+      "id": "втулка резьбовая.png:page-1-ocr-0060",
+      "original": "Формат A3",
+      "expected": "Формат A3",
+      "candidate": "Формат A3",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 137,
+      "id": "втулка резьбовая.png:page-1-ocr-0062",
+      "original": "Инв.№ подл. Подпись и дата",
+      "expected": "Инв.№ подл. Подпись и дата",
+      "candidate": "Инв.№ подл. Подпись и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно но Инв.№ подл. и Подпись и дата должны быть по отдельности читаться"
+    },
+    {
+      "csv_line": 138,
+      "id": "втулка резьбовая.png:page-1-ocr-0064",
+      "original": "N докум.",
+      "expected": "N докум.",
+      "candidate": "N докум.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "забыт пробел"
+    },
+    {
+      "csv_line": 139,
+      "id": "гайка накидная4.png:page-1-ocr-0006",
+      "original": "Ø16",
+      "expected": "Ø16",
+      "candidate": "Ø16",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 140,
+      "id": "гайка накидная4.png:page-1-ocr-0007",
+      "original": "Ø12",
+      "expected": "Ø12",
+      "candidate": "Ø12",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 141,
+      "id": "гайка накидная4.png:page-1-ocr-0013",
+      "original": "M12×1,5-7H",
+      "expected": "M12×1,5-7H",
+      "candidate": "M12×1,5-7H",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 142,
+      "id": "гайка накидная4.png:page-1-ocr-0017",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "не понятно что за значение"
+    },
+    {
+      "csv_line": 143,
+      "id": "гайка накидная4.png:page-1-ocr-0022",
+      "original": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+      "expected": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+      "candidate": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 144,
+      "id": "гайка накидная4.png:page-1-ocr-0023",
+      "original": "не более 3 мм.",
+      "expected": "не более 3 мм.",
+      "candidate": "не более 3 мм.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 145,
+      "id": "гайка накидная4.png:page-1-ocr-0024",
+      "original": "2. Допускается изготавливать без наружной проточки по Ø14.",
+      "expected": "2. Допускается изготавливать без наружной проточки по Ø14.",
+      "candidate": "2. Допускается изготавливать без наружной проточки по Ø14.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано почти верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 146,
+      "id": "гайка накидная4.png:page-1-ocr-0026",
+      "original": "е - Хим. Oкс. пpм.",
+      "expected": "е - Хим. Oкс. пpм.",
+      "candidate": "е - Хим. Oкс. пpм.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "к прочитано как k и это часть описания"
+    },
+    {
+      "csv_line": 147,
+      "id": "гайка накидная4.png:page-1-ocr-0027",
+      "original": "4. Покрытие",
+      "expected": "4. Покрытие",
+      "candidate": "4. Покрытие",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "прочитано почти верно, но это только отрывок из описания на чертеже"
+    },
+    {
+      "csv_line": 148,
+      "id": "гайка накидная4.png:page-1-ocr-0032",
+      "original": "Лит.",
+      "expected": "Лит.",
+      "candidate": "Лит.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 149,
+      "id": "гайка накидная4.png:page-1-ocr-0033",
+      "original": "Масса",
+      "expected": "Масса",
+      "candidate": "Масса",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": " \"вставлено лишнее слово\""
+    },
+    {
+      "csv_line": 150,
+      "id": "гайка накидная4.png:page-1-ocr-0034",
+      "original": "Изм Лист № докум.",
+      "expected": "Изм Лист № докум.",
+      "candidate": "Изм Лист № докум.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "вставлены лишние ячейки и пропущен пробел"
+    },
+    {
+      "csv_line": 151,
+      "id": "гайка накидная4.png:page-1-ocr-0035",
+      "original": "Подп. Дата",
+      "expected": "Подп. Дата",
+      "candidate": "Подп. Дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "вставлены лишние ячейки"
+    },
+    {
+      "csv_line": 152,
+      "id": "гайка накидная4.png:page-1-ocr-0040",
+      "original": "0,008",
+      "expected": "0,008",
+      "candidate": "0,008",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 153,
+      "id": "гайка накидная4.png:page-1-ocr-0045",
+      "original": "Лист",
+      "expected": "Лист",
+      "candidate": "Лист",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 154,
+      "id": "гайка накидная4.png:page-1-ocr-0046",
+      "original": "Листов: 1",
+      "expected": "Листов: 1",
+      "candidate": "Листов: 1",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 155,
+      "id": "гайка накидная4.png:page-1-ocr-0047",
+      "original": "Сталь 35",
+      "expected": "Сталь 35",
+      "candidate": "Сталь 35",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 156,
+      "id": "гайка накидная4.png:page-1-ocr-0049",
+      "original": "H.контр.",
+      "expected": "H.контр.",
+      "candidate": "H.контр.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "взято лишнее слово с др ячейки"
+    },
+    {
+      "csv_line": 157,
+      "id": "гайка накидная4.png:page-1-ocr-0053",
+      "original": "Утв.",
+      "expected": "Утв.",
+      "candidate": "Утв.",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 158,
+      "id": "гайка накидная4.png:page-1-ocr-0055",
+      "original": "Формат A4",
+      "expected": "Формат A4",
+      "candidate": "Формат A4",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 159,
+      "id": "гайка накидная4.png:page-1-ocr-0056",
+      "original": "Инв. №° noдл.",
+      "expected": null,
+      "candidate": "Инв. № подл.",
+      "status": "UNKNOWN",
+      "originally_included": true,
+      "note": "недоконца поправлено"
+    },
+    {
+      "csv_line": 160,
+      "id": "гайка накидная4.png:page-1-ocr-0057",
+      "original": "Инв. № ду6л.",
+      "expected": "Инв. № дубл.",
+      "candidate": "Инв. № дубл.",
+      "status": "review_corrected",
+      "originally_included": true,
+      "note": "недоконца поправлено"
+    },
+    {
+      "csv_line": 161,
+      "id": "гайка накидная4.png:page-1-ocr-0058",
+      "original": "Подп. и дата",
+      "expected": "Подп. и дата",
+      "candidate": "Подп. и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 162,
+      "id": "гайка накидная4.png:page-1-ocr-0059",
+      "original": "Взам.инв. №",
+      "expected": "Взам.инв. №",
+      "candidate": "Взам.инв. №",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "пропущен пробел"
+    },
+    {
+      "csv_line": 163,
+      "id": "гайка накидная4.png:page-1-ocr-0060",
+      "original": "Подп. и дата",
+      "expected": "Подп. и дата",
+      "candidate": "Подп. и дата",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 164,
+      "id": "гайка накидная4.png:page-1-ocr-0063",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 165,
+      "id": "гайка накидная4.png:page-1-ocr-0066",
+      "original": "Ø12,5",
+      "expected": "Ø12,5",
+      "candidate": "Ø12,5",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 166,
+      "id": "гайка накидная4.png:page-1-ocr-0071",
+      "original": "Ø7H12",
+      "expected": "Ø7H12",
+      "candidate": "Ø7H12",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 167,
+      "id": "гайка накидная4.png:page-1-ocr-0074",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 168,
+      "id": "гайка накидная4.png:page-1-ocr-0075",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 169,
+      "id": "гайка накидная4.png:page-1-ocr-0077",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 170,
+      "id": "гайка накидная4.png:page-1-ocr-0079",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 171,
+      "id": "гайка накидная4.png:page-1-ocr-0081",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 172,
+      "id": "гайка накидная4.png:page-1-ocr-0082",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 173,
+      "id": "гайка накидная4.png:page-1-ocr-0083",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 174,
+      "id": "гайка накидная4.png:page-1-ocr-0085",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 175,
+      "id": "гайка накидная4.png:page-1-ocr-0088",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 176,
+      "id": "гайка накидная4.png:page-1-ocr-0090",
+      "original": "Ø14",
+      "expected": "Ø14",
+      "candidate": "Ø14",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 177,
+      "id": "гайка накидная4.png:page-1-ocr-0096",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 178,
+      "id": "гайка накидная4.png:page-1-ocr-0097",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 179,
+      "id": "гайка накидная4.png:page-1-ocr-0101",
+      "original": "Масштаб",
+      "expected": "Масштаб",
+      "candidate": "Масштаб",
+      "status": "owner_reference",
+      "originally_included": true,
+      "note": "верно"
+    },
+    {
+      "csv_line": 180,
+      "id": "гайка накидная4.png:page-1-ocr-0103",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    },
+    {
+      "csv_line": 181,
+      "id": "гайка накидная4.png:page-1-ocr-0104",
+      "original": "",
+      "expected": null,
+      "candidate": "",
+      "status": "UNKNOWN",
+      "originally_included": false,
+      "note": "неизвестно откуда он прочитал данное значение"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "seed": 20261204,
+  "train_count": 5000,
+  "val_count": 500,
+  "scope": "synthetic recognition crops; not independent real-scan evaluation",
+  "split": "distinct labels, including whitespace-equivalent labels; real QA labels excluded",
+  "excluded_real_reference_files": {
+    "experiments\\opengost\\cases.json": "b7cd21bf290fa6d9196273f33700c247ad470d5efc22285c1dd788f4bcfdf74e",
+    "experiments\\opengost\\qa_review.csv": "e32ef1748cf512d29b6a906836fd9d3315a9fb19669e138d0b30573875fe1599"
+  },
+  "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+  "fonts": [
+    {
+      "file": "OpenGOSTtypeA-Regular.ttf",
+      "sha256": "f77d96f832b7c902d42fc391fddf15b622c1eadeb263dd31b926888d72e0773a",
+      "license": "OFL-1.1",
+      "source": "https://github.com/ingenium-am/open-gost-arm/releases/tag/v0.7",
+      "source_archive_sha256": "b666e4f139d7ea2fc55334334e117ddde4139cea33a8dc6905aba01d089569dc"
+    },
+    {
+      "file": "OpenGOSTtypeB-Regular.ttf",
+      "sha256": "8307a636e921a3be10d36034581caafd8cf36cb85909b8add21d22f71fcde1f8",
+      "license": "OFL-1.1",
+      "source": "https://github.com/ingenium-am/open-gost-arm/releases/tag/v0.7",
+      "source_archive_sha256": "b666e4f139d7ea2fc55334334e117ddde4139cea33a8dc6905aba01d089569dc"
+    }
+  ],
+  "schema": "opengost-inputs/2",
+  "generator_sha256": "db1d5b7386d38bd7d1c242f4041daa1daedf1f32a1ec2e1fece96463d34458bb",
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.5.4",
+    "fonttools": "4.67.0",
+    "opencv-python": "5.0.0.93"
+  },
+  "samples_sha256": "b5f748620cbcaf7d7d20d346e5865dfe60cb9353f4578bf4cf908e0f29aa2520",
+  "labels_sha256": {
+    "train": "0775e67fd89a54ac33f00fdde34f938a0c5dd9d8c6b1e39aca513a4d826e6c97",
+    "val": "ad08cb1cefc3a6c244dfd88d0f06dc5d9ae9dd5388611ca7e65f0a704b7c8161"
+  }
+}

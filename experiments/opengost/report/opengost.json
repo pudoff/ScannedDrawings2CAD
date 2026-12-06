@@ -1,0 +1,134 @@
+{
+  "training": {
+    "base_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+    "onnx_sha256": "6ae9ba0c3ea142b0800657e1d7d2d59149f96b67125bd58d58badb4facd633ef",
+    "data_manifest_sha256": "1d36337e18199182161a4ab3d7cf4a53bb219049c9af3aca9a2d652e3369d2a2",
+    "samples": 5000,
+    "train_labels_sha256": "0775e67fd89a54ac33f00fdde34f938a0c5dd9d8c6b1e39aca513a4d826e6c97",
+    "epochs": 1,
+    "batch": 16,
+    "optimizer": "Adam",
+    "lr": 0.0003,
+    "shuffle_seed": 1024,
+    "trainable": [
+      "linear_8.w_0",
+      "linear_8.b_0"
+    ],
+    "torch": "2.10.0+cpu",
+    "onnx": "1.19.1",
+    "onnxruntime": "1.31.1"
+  },
+  "dataset": {
+    "seed": 20261204,
+    "train_count": 5000,
+    "val_count": 500,
+    "scope": "synthetic recognition crops; not independent real-scan evaluation",
+    "split": "distinct labels, including whitespace-equivalent labels; real QA labels excluded",
+    "excluded_real_reference_files": {
+      "mlocr/evaluation/cases.json": "b7cd21bf290fa6d9196273f33700c247ad470d5efc22285c1dd788f4bcfdf74e",
+      "mlocr/qa_samples/qa_review.csv": "e32ef1748cf512d29b6a906836fd9d3315a9fb19669e138d0b30573875fe1599"
+    },
+    "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+    "fonts": [
+      {
+        "file": "OpenGOSTtypeA-Regular.ttf",
+        "sha256": "f77d96f832b7c902d42fc391fddf15b622c1eadeb263dd31b926888d72e0773a",
+        "license": "OFL-1.1",
+        "source": "https://github.com/ingenium-am/open-gost-arm/releases/tag/v0.7",
+        "source_archive_sha256": "b666e4f139d7ea2fc55334334e117ddde4139cea33a8dc6905aba01d089569dc"
+      },
+      {
+        "file": "OpenGOSTtypeB-Regular.ttf",
+        "sha256": "8307a636e921a3be10d36034581caafd8cf36cb85909b8add21d22f71fcde1f8",
+        "license": "OFL-1.1",
+        "source": "https://github.com/ingenium-am/open-gost-arm/releases/tag/v0.7",
+        "source_archive_sha256": "b666e4f139d7ea2fc55334334e117ddde4139cea33a8dc6905aba01d089569dc"
+      }
+    ]
+  },
+  "sets": {
+    "qa": {
+      "eslav": {
+        "cases": 159,
+        "exact": 67,
+        "cer": 0.1842456608811749,
+        "model_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab"
+      },
+      "opengost": {
+        "cases": 159,
+        "exact": 96,
+        "cer": 0.11481975967957277,
+        "model_sha256": "6ae9ba0c3ea142b0800657e1d7d2d59149f96b67125bd58d58badb4facd633ef"
+      },
+      "new_exact": 38,
+      "lost_exact": 9
+    },
+    "real": {
+      "eslav": {
+        "cases": 3,
+        "exact": 0,
+        "cer": 0.2962962962962963,
+        "model_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab"
+      },
+      "opengost": {
+        "cases": 3,
+        "exact": 2,
+        "cer": 0.037037037037037035,
+        "model_sha256": "6ae9ba0c3ea142b0800657e1d7d2d59149f96b67125bd58d58badb4facd633ef"
+      },
+      "new_exact": 2,
+      "lost_exact": 0,
+      "examples": [
+        {
+          "id": "real-1",
+          "expected": "Ø32",
+          "eslav": "032",
+          "opengost": "Ø32"
+        },
+        {
+          "id": "real-2",
+          "expected": "8отв.Ø4",
+          "eslav": "8omb.04",
+          "opengost": "8оmв.Ø4"
+        },
+        {
+          "id": "real-3",
+          "expected": "Ст3 ГОСТ 380-2005",
+          "eslav": "Cm3 Г0СТ 380-2005",
+          "opengost": "Ст3 ГОСТ 380-2005"
+        }
+      ]
+    },
+    "val": {
+      "eslav": {
+        "cases": 500,
+        "exact": 220,
+        "cer": 0.18165548098434003,
+        "model_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab"
+      },
+      "opengost": {
+        "cases": 500,
+        "exact": 446,
+        "cer": 0.012304250559284116,
+        "model_sha256": "6ae9ba0c3ea142b0800657e1d7d2d59149f96b67125bd58d58badb4facd633ef"
+      },
+      "new_exact": 229,
+      "lost_exact": 3
+    }
+  },
+  "runtime": {
+    "rapidocr_version": "3.10.0",
+    "onnxruntime_version": "1.31.1",
+    "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+    "selection": "maximum recognition confidence across fixed rotations, never the reference label"
+  },
+  "whole_page": {
+    "source": "втулка.pdf",
+    "source_sha256": "ea4dd91e9472fc8bc62afcf97cbfa147af455e5ea6dd06c7f4a48af9ac5e2fd3",
+    "complete": "complete",
+    "ocr_status": "ok",
+    "ocr_observations": 67,
+    "graph_texts": 67,
+    "rec_sha256": "6ae9ba0c3ea142b0800657e1d7d2d59149f96b67125bd58d58badb4facd633ef"
+  }
+}

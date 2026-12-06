@@ -1,0 +1,7487 @@
+{
+  "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+  "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+  "model_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+  "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+  "rapidocr_version": "3.9.2",
+  "onnxruntime_version": "1.31.0",
+  "cases": 159,
+  "exact": 67,
+  "cer": 0.1842456608811749,
+  "seconds": 7.202437299999929,
+  "records": [
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0002",
+      "expected": "Ra12,5",
+      "csv_line": 2,
+      "revision": {
+        "csv_line": 2,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0002",
+        "original": "Ra12,5",
+        "expected": "Ra12,5",
+        "candidate": "Ra12,5",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "стоит корень из Ra12,5 скобка открывается галка скобка закрывается"
+      },
+      "bbox": [
+        3667,
+        296,
+        4584,
+        576
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "R12,5",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R12,5",
+          "confidence": 0.98513
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0004",
+      "expected": "Ø140",
+      "csv_line": 3,
+      "revision": {
+        "csv_line": 3,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0004",
+        "original": "Ø140",
+        "expected": "Ø140",
+        "candidate": "Ø140",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        2759,
+        2863,
+        2902,
+        3108
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "$140",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "0+lφ",
+          "confidence": 0.43418
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "$140",
+          "confidence": 0.72336
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0005",
+      "expected": "Ø300",
+      "csv_line": 4,
+      "revision": {
+        "csv_line": 4,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0005",
+        "original": "Ø300",
+        "expected": "Ø300",
+        "candidate": "Ø300",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        3107,
+        2858,
+        3249,
+        3113
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "φ300",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "00Eφ",
+          "confidence": 0.64979
+        },
+        {
+          "angle": 180,
+          "text": "(0",
+          "confidence": 0.29506
+        },
+        {
+          "angle": 270,
+          "text": "φ300",
+          "confidence": 0.81904
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0006",
+      "expected": "Подп. и дата",
+      "csv_line": 5,
+      "revision": {
+        "csv_line": 5,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0006",
+        "original": "Подп. и дата",
+        "expected": "Подп. и дата",
+        "candidate": "Подп. и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        194,
+        3631,
+        317,
+        4168
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Подп. и дата",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "o о",
+          "confidence": 0.36891
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Подп. и дата",
+          "confidence": 0.86044
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0008",
+      "expected": "2 фаски",
+      "csv_line": 6,
+      "revision": {
+        "csv_line": 6,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0008",
+        "original": "2 фаски",
+        "expected": "2 фаски",
+        "candidate": "2 фаски",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " какой-то комментарий "
+      },
+      "bbox": [
+        2707,
+        3890,
+        3078,
+        4030
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "2фаски",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2фаски",
+          "confidence": 0.74896
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "ф",
+          "confidence": 0.25476
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0009",
+      "expected": "Инв. №° дубл.",
+      "csv_line": 7,
+      "revision": {
+        "csv_line": 7,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0009",
+        "original": "Инв. №° дубл.",
+        "expected": "Инв. №° дубл.",
+        "candidate": "Инв. №° дубл.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        191,
+        4339,
+        320,
+        4862
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Инв. №° дудл.",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "VOПO N OHM",
+          "confidence": 0.38823
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Инв. №° дудл.",
+          "confidence": 0.67985
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0011",
+      "expected": "Взам. инв. №o",
+      "csv_line": 8,
+      "revision": {
+        "csv_line": 8,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0011",
+        "original": "Взам. инв. №o",
+        "expected": "Взам. инв. №o",
+        "candidate": "Взам. инв. №o",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        189,
+        4917,
+        321,
+        5462
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Взам. инв. №",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "  E",
+          "confidence": 0.50857
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Взам. инв. №",
+          "confidence": 0.72041
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0014",
+      "expected": "Подп. и дата",
+      "csv_line": 9,
+      "revision": {
+        "csv_line": 9,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0014",
+        "original": "Подп. и дата",
+        "expected": "Подп. и дата",
+        "candidate": "Подп. и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        193,
+        5636,
+        319,
+        6177
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Подп. и дата",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "op  o",
+          "confidence": 0.38826
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Подп. и дата",
+          "confidence": 0.86043
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0015",
+      "expected": "260620-KM3.18-00.00.21",
+      "csv_line": 10,
+      "revision": {
+        "csv_line": 10,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0015",
+        "original": "260620-KM3.18-00.00.21",
+        "expected": "260620-KM3.18-00.00.21",
+        "candidate": "260620-KM3.18-00.00.21",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        2438,
+        5639,
+        4446,
+        5921
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "260620-KM3.18-00.00.21",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "260620-KM3.18-00.00.21",
+          "confidence": 0.98296
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "0000-80-02909",
+          "confidence": 0.58329
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0016",
+      "expected": "Лит.",
+      "csv_line": 11,
+      "revision": {
+        "csv_line": 11,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0016",
+        "original": "Лит.",
+        "expected": "Лит.",
+        "candidate": "Лит.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        3755,
+        5961,
+        3966,
+        6083
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Луm.",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Луm.",
+          "confidence": 0.58168
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "wn",
+          "confidence": 0.47256
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0019",
+      "expected": "№° докум.",
+      "csv_line": 14,
+      "revision": {
+        "csv_line": 14,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0019",
+        "original": "№° докум.",
+        "expected": "№° докум.",
+        "candidate": "№° докум.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"верно\""
+      },
+      "bbox": [
+        966,
+        6073,
+        1355,
+        6205
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": " ",
+      "angle": 180,
+      "errors": 8,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "№° докUм.",
+          "confidence": 0.5438
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.62107
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0021",
+      "expected": "Дата",
+      "csv_line": 15,
+      "revision": {
+        "csv_line": 15,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0021",
+        "original": "Дата",
+        "expected": "Дата",
+        "candidate": "Дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        1744,
+        6077,
+        2013,
+        6202
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Дama",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Дama",
+          "confidence": 0.58532
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "0wo7",
+          "confidence": 0.40456
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0025",
+      "expected": "Разраб.",
+      "csv_line": 16,
+      "revision": {
+        "csv_line": 16,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0025",
+        "original": "Разраб.",
+        "expected": "Разраб.",
+        "candidate": "Разраб.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        490,
+        6195,
+        800,
+        6318
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Разрад.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад.",
+          "confidence": 0.76055
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0026",
+      "expected": "Фомичев",
+      "csv_line": 17,
+      "revision": {
+        "csv_line": 17,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0026",
+        "original": "Фомичев",
+        "expected": "Фомичев",
+        "candidate": "Фомичев",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        903,
+        6197,
+        1270,
+        6315
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Фомичев",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Фомичев",
+          "confidence": 0.9589
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "дahwоф",
+          "confidence": 0.40467
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0028",
+      "expected": "Пров.",
+      "csv_line": 18,
+      "revision": {
+        "csv_line": 18,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0028",
+        "original": "Пров.",
+        "expected": "Пров.",
+        "candidate": "Пров.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        480,
+        6303,
+        720,
+        6446
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "god",
+      "angle": 180,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Пpов.",
+          "confidence": 0.67017
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "god",
+          "confidence": 0.72597
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0035",
+      "expected": "Лист",
+      "csv_line": 19,
+      "revision": {
+        "csv_line": 19,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0035",
+        "original": "Лист",
+        "expected": "Лист",
+        "candidate": "Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3705,
+        6439,
+        3950,
+        6562
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Луcт",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Луcт",
+          "confidence": 0.44558
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "n",
+          "confidence": 0.25711
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0038",
+      "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "csv_line": 21,
+      "revision": {
+        "csv_line": 21,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0038",
+        "original": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+        "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+        "candidate": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2025,
+        6593,
+        3655,
+        6852
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Столь 09Г2C-ГCГОСТ19281-2014",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Столь 09Г2C-ГCГОСТ19281-2014",
+          "confidence": 0.82322
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "102186100",
+          "confidence": 0.34373
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0039",
+      "expected": "H.контр.",
+      "csv_line": 22,
+      "revision": {
+        "csv_line": 22,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0039",
+        "original": "H.контр.",
+        "expected": "H.контр.",
+        "candidate": "H.контр.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        489,
+        6674,
+        835,
+        6797
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "H.контр.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "H.контр.",
+          "confidence": 0.77917
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "О",
+          "confidence": 0.21675
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0045",
+      "expected": "Haч. oтдeлa",
+      "csv_line": 23,
+      "revision": {
+        "csv_line": 23,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0045",
+        "original": "Haч. oтдeлa",
+        "expected": "Нач. отдела",
+        "candidate": "Нач. отдела",
+        "status": "review_corrected",
+        "originally_included": true,
+        "note": "не было поправлено"
+      },
+      "bbox": [
+        490,
+        6792,
+        884,
+        6905
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Haч. omdena",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Haч. omdena",
+          "confidence": 0.70623
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "ао ",
+          "confidence": 0.31033
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0050",
+      "expected": "Формат",
+      "csv_line": 25,
+      "revision": {
+        "csv_line": 25,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0050",
+        "original": "Формат",
+        "expected": "Формат",
+        "candidate": "Формат",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3919,
+        6913,
+        4268,
+        7039
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Формат",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Формат",
+          "confidence": 0.88679
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "wdoф",
+          "confidence": 0.33242
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0052",
+      "expected": "Перв. прiмен.",
+      "csv_line": 26,
+      "revision": {
+        "csv_line": 26,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0052",
+        "original": "Перв. прiмен.",
+        "expected": null,
+        "candidate": "Перв. прiмен.",
+        "status": "UNKNOWN",
+        "originally_included": true,
+        "note": " не поправлено "
+      },
+      "bbox": [
+        194,
+        557,
+        323,
+        1101
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Перб. примен.",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Перб. примен.",
+          "confidence": 0.61714
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0053",
+      "expected": "Масса",
+      "csv_line": 27,
+      "revision": {
+        "csv_line": 27,
+        "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0053",
+        "original": "Масса",
+        "expected": "Масса",
+        "candidate": "Масса",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4079,
+        5962,
+        4368,
+        6092
+      ],
+      "source_sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed",
+      "actual": "Macca",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca",
+          "confidence": 0.90047
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "DW",
+          "confidence": 0.47958
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0006",
+      "expected": "4 скоса",
+      "csv_line": 28,
+      "revision": {
+        "csv_line": 28,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0006",
+        "original": "4 скоса",
+        "expected": "4 скоса",
+        "candidate": "4 скоса",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2140,
+        1095,
+        2508,
+        1218
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "4 CKOCa",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 CKOCa",
+          "confidence": 0.76948
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0007",
+      "expected": "R10",
+      "csv_line": 29,
+      "revision": {
+        "csv_line": 29,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0007",
+        "original": "R10",
+        "expected": "R10",
+        "candidate": "R10",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4296,
+        1198,
+        4493,
+        1339
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "R10",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R10",
+          "confidence": 0.99578
+        },
+        {
+          "angle": 90,
+          "text": "m",
+          "confidence": 0.31028
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0009",
+      "expected": "Ø100+2",
+      "csv_line": 30,
+      "revision": {
+        "csv_line": 30,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0009",
+        "original": "Ø100+2",
+        "expected": "Ø100+2",
+        "candidate": "Ø100+2",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "+2 — верхний допуск, напечатан надстрочно; номинал Ø100. OCR присоединил 2 к номиналу."
+      },
+      "bbox": [
+        4291,
+        1973,
+        4525,
+        2351
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "2.006",
+      "angle": 90,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "2.006",
+          "confidence": 0.79837
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "$1002",
+          "confidence": 0.55307
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0011",
+      "expected": "Ø118",
+      "csv_line": 31,
+      "revision": {
+        "csv_line": 31,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0011",
+        "original": "Ø118",
+        "expected": "Ø118",
+        "candidate": "Ø118",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3584,
+        2055,
+        3731,
+        2281
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "118",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0",
+          "confidence": 0.23406
+        },
+        {
+          "angle": 90,
+          "text": "8l",
+          "confidence": 0.64657
+        },
+        {
+          "angle": 180,
+          "text": "10",
+          "confidence": 0.25774
+        },
+        {
+          "angle": 270,
+          "text": "118",
+          "confidence": 0.97873
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0012",
+      "expected": "Ø112",
+      "csv_line": 32,
+      "revision": {
+        "csv_line": 32,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0012",
+        "original": "Ø112",
+        "expected": "Ø112",
+        "candidate": "Ø112",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4547,
+        2052,
+        4701,
+        2286
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "$112",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "Zlφ",
+          "confidence": 0.34418
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "$112",
+          "confidence": 0.84433
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0017",
+      "expected": "Ø11",
+      "csv_line": 34,
+      "revision": {
+        "csv_line": 34,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0017",
+        "original": "Ø11",
+        "expected": "Ø11",
+        "candidate": "Ø11",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3086,
+        3016,
+        3270,
+        3155
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "φ11",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "φ11",
+          "confidence": 0.77923
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "lφ",
+          "confidence": 0.46882
+        },
+        {
+          "angle": 270,
+          "text": "0",
+          "confidence": 0.20661
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0022",
+      "expected": "4 отв.",
+      "csv_line": 35,
+      "revision": {
+        "csv_line": 35,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0022",
+        "original": "4 отв.",
+        "expected": "4 отв.",
+        "candidate": "4 отв.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "почему-то не был поставлен пробел"
+      },
+      "bbox": [
+        3088,
+        3148,
+        3371,
+        3280
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "4 omb.",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 omb.",
+          "confidence": 0.73818
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "9wo ",
+          "confidence": 0.43511
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0026",
+      "expected": "Подп. и дата",
+      "csv_line": 36,
+      "revision": {
+        "csv_line": 36,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0026",
+        "original": "Подп. и дата",
+        "expected": "Подп. и дата",
+        "candidate": "Подп. и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        191,
+        3627,
+        321,
+        4172
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Подп. и дата",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "oшop n upo",
+          "confidence": 0.3978
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Подп. и дата",
+          "confidence": 0.89238
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0029",
+      "expected": "R2",
+      "csv_line": 37,
+      "revision": {
+        "csv_line": 37,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0029",
+        "original": "R2",
+        "expected": "R2",
+        "candidate": "R2",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4003,
+        4042,
+        4164,
+        4178
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "R2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R2",
+          "confidence": 0.99572
+        },
+        {
+          "angle": 90,
+          "text": "2",
+          "confidence": 0.36791
+        },
+        {
+          "angle": 180,
+          "text": "2",
+          "confidence": 0.36208
+        },
+        {
+          "angle": 270,
+          "text": "B",
+          "confidence": 0.21454
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0030",
+      "expected": "Инв. №° дубл.",
+      "csv_line": 38,
+      "revision": {
+        "csv_line": 38,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0030",
+        "original": "Инв. №° дубл.",
+        "expected": "Инв. №° дубл.",
+        "candidate": "Инв. №° дубл.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        189,
+        4337,
+        320,
+        4863
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Инв. №° дудл.",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "ОПD N HИ",
+          "confidence": 0.40284
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Инв. №° дудл.",
+          "confidence": 0.66614
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0031",
+      "expected": "R3",
+      "csv_line": 39,
+      "revision": {
+        "csv_line": 39,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0031",
+        "original": "R3",
+        "expected": "R3",
+        "candidate": "R3",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3775,
+        4479,
+        3924,
+        4613
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "R3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R3",
+          "confidence": 0.99292
+        },
+        {
+          "angle": 90,
+          "text": "R",
+          "confidence": 0.41814
+        },
+        {
+          "angle": 180,
+          "text": "2",
+          "confidence": 0.18554
+        },
+        {
+          "angle": 270,
+          "text": "2",
+          "confidence": 0.15532
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0032",
+      "expected": "Взам. инв. №",
+      "csv_line": 40,
+      "revision": {
+        "csv_line": 40,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0032",
+        "original": "Взам. инв. №",
+        "expected": "Взам. инв. №",
+        "candidate": "Взам. инв. №",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "лишняя o"
+      },
+      "bbox": [
+        187,
+        4916,
+        325,
+        5466
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Взам. шнB. №O",
+      "angle": 270,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "  E",
+          "confidence": 0.59643
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Взам. шнB. №O",
+          "confidence": 0.62471
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0036",
+      "expected": "Подп. и дата",
+      "csv_line": 41,
+      "revision": {
+        "csv_line": 41,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0036",
+        "original": "Подп. и дата",
+        "expected": "Подп. и дата",
+        "candidate": "Подп. и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        191,
+        5634,
+        319,
+        6179
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Подп. и дата",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "oшop n o",
+          "confidence": 0.37834
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Подп. и дата",
+          "confidence": 0.87998
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0037",
+      "expected": "260620-KM3.18-00.07.02",
+      "csv_line": 42,
+      "revision": {
+        "csv_line": 42,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0037",
+        "original": "260620-KM3.18-00.07.02",
+        "expected": "260620-KM3.18-00.07.02",
+        "candidate": "260620-KM3.18-00.07.02",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2413,
+        5633,
+        4457,
+        5928
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "260620-KM3.18-00.07.02",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "260620-KM3.18-00.07.02",
+          "confidence": 0.97785
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "02000-8003-029092",
+          "confidence": 0.55107
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0038",
+      "expected": "Лит.",
+      "csv_line": 43,
+      "revision": {
+        "csv_line": 43,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0038",
+        "original": "Лит.",
+        "expected": "Лит.",
+        "candidate": "Лит.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3751,
+        5957,
+        3967,
+        6085
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "wny",
+      "angle": 180,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Луm.",
+          "confidence": 0.57141
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "wny",
+          "confidence": 0.6419
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0039",
+      "expected": "Macca Масштаб",
+      "csv_line": 44,
+      "revision": {
+        "csv_line": 44,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0039",
+        "original": "Macca Масштаб",
+        "expected": "Macca Масштаб",
+        "candidate": "Macca Масштаб",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "неверно прочитано слово Масштаб и объеденены две ячейки"
+      },
+      "bbox": [
+        4079,
+        5952,
+        4841,
+        6092
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "MaccaMacwmad",
+      "angle": 0,
+      "errors": 8,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "MaccaMacwmad",
+          "confidence": 0.64388
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "OW O",
+          "confidence": 0.36706
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0040",
+      "expected": "Фланец буфера",
+      "csv_line": 45,
+      "revision": {
+        "csv_line": 45,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0040",
+        "original": "Фланец буфера",
+        "expected": "Фланец буфера",
+        "candidate": "Фланец буфера",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2367,
+        6023,
+        3317,
+        6285
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Флонец дуфера",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Флонец дуфера",
+          "confidence": 0.88012
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "оdaфhо hануф",
+          "confidence": 0.46588
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0041",
+      "expected": "Изм. Лист",
+      "csv_line": 46,
+      "revision": {
+        "csv_line": 46,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0041",
+        "original": "Изм. Лист",
+        "expected": "Изм. Лист",
+        "candidate": "Изм. Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"объеденены две ячейки\""
+      },
+      "bbox": [
+        487,
+        6070,
+        884,
+        6204
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "ИзмЛuст",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ИзмЛuст",
+          "confidence": 0.58767
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "ΕM",
+          "confidence": 0.13599
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0042",
+      "expected": "№° докум.",
+      "csv_line": 47,
+      "revision": {
+        "csv_line": 47,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0042",
+        "original": "№° докум.",
+        "expected": "№° докум.",
+        "candidate": "№° докум.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        966,
+        6071,
+        1357,
+        6205
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": " ",
+      "angle": 180,
+      "errors": 8,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "№°доKUM.",
+          "confidence": 0.51091
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.61799
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0043",
+      "expected": "Подп. Дата",
+      "csv_line": 48,
+      "revision": {
+        "csv_line": 48,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0043",
+        "original": "Подп. Дата",
+        "expected": "Подп. Дата",
+        "candidate": "Подп. Дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "объеденены две ячейки"
+      },
+      "bbox": [
+        1491,
+        6068,
+        2019,
+        6208
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Подп.Дата",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подп.Дата",
+          "confidence": 0.80065
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "Dwoo",
+          "confidence": 0.23023
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0044",
+      "expected": "0,7",
+      "csv_line": 49,
+      "revision": {
+        "csv_line": 49,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0044",
+        "original": "0,7",
+        "expected": "0,7",
+        "candidate": "0,7",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4111,
+        6159,
+        4359,
+        6358
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "0,7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0,7",
+          "confidence": 0.94939
+        },
+        {
+          "angle": 90,
+          "text": "0",
+          "confidence": 0.42437
+        },
+        {
+          "angle": 180,
+          "text": "L0",
+          "confidence": 0.75494
+        },
+        {
+          "angle": 270,
+          "text": "0",
+          "confidence": 0.26083
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0046",
+      "expected": "Разраб.",
+      "csv_line": 50,
+      "revision": {
+        "csv_line": 50,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0046",
+        "original": "Разраб.",
+        "expected": "Разраб.",
+        "candidate": "Разраб.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        487,
+        6192,
+        804,
+        6320
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Разрад.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад.",
+          "confidence": 0.77274
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0047",
+      "expected": "Фомичев",
+      "csv_line": 51,
+      "revision": {
+        "csv_line": 51,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0047",
+        "original": "Фомичев",
+        "expected": "Фомичев",
+        "candidate": "Фомичев",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        901,
+        6197,
+        1271,
+        6315
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Фомичев",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Фомичев",
+          "confidence": 0.95609
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "даhпwоф",
+          "confidence": 0.40543
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0057",
+      "expected": "Лист",
+      "csv_line": 52,
+      "revision": {
+        "csv_line": 52,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0057",
+        "original": "Лист",
+        "expected": "Лист",
+        "candidate": "Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3704,
+        6436,
+        3954,
+        6565
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Лucm",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лucm",
+          "confidence": 0.46483
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "n",
+          "confidence": 0.20403
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0058",
+      "expected": "Листов 1",
+      "csv_line": 53,
+      "revision": {
+        "csv_line": 53,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0058",
+        "original": "Листов 1",
+        "expected": "Листов 1",
+        "candidate": "Листов 1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "слово прочитано верно, но пропущено число 1 из за его большого пробела в чертеже"
+      },
+      "bbox": [
+        4198,
+        6429,
+        4535,
+        6555
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Листов",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов",
+          "confidence": 0.67254
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "gon",
+          "confidence": 0.36082
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0060",
+      "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "csv_line": 54,
+      "revision": {
+        "csv_line": 54,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0060",
+        "original": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+        "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+        "candidate": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "нету пробела"
+      },
+      "bbox": [
+        2013,
+        6628,
+        3658,
+        6826
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+          "confidence": 0.8566
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "02-18000",
+          "confidence": 0.39184
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0061",
+      "expected": "H.контр.",
+      "csv_line": 55,
+      "revision": {
+        "csv_line": 55,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0061",
+        "original": "H.контр.",
+        "expected": "H.контр.",
+        "candidate": "H.контр.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        487,
+        6671,
+        838,
+        6805
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "H.контр.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "H.контр.",
+          "confidence": 0.73485
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "О",
+          "confidence": 0.27433
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0067",
+      "expected": "Нач. отдела",
+      "csv_line": 56,
+      "revision": {
+        "csv_line": 56,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0067",
+        "original": "Нач. отдела",
+        "expected": null,
+        "candidate": "Нач. отдела",
+        "status": "UNKNOWN",
+        "originally_included": true,
+        "note": "не исправлены английские буквы"
+      },
+      "bbox": [
+        490,
+        6792,
+        884,
+        6905
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Haч. omdena",
+      "angle": 0,
+      "errors": 8,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Haч. omdena",
+          "confidence": 0.70623
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "ао ",
+          "confidence": 0.31033
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0068",
+      "expected": "Вишняков",
+      "csv_line": 57,
+      "revision": {
+        "csv_line": 57,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0068",
+        "original": "Вишняков",
+        "expected": "Вишняков",
+        "candidate": "Вишняков",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "продублировано Нач. отдела и должно быть просто фамилия"
+      },
+      "bbox": [
+        481,
+        6791,
+        1305,
+        6918
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Нач. отдела Вишняков",
+      "angle": 0,
+      "errors": 12,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Нач. отдела Вишняков",
+          "confidence": 0.79793
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "дота олао он",
+          "confidence": 0.29723
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0070",
+      "expected": "Формат",
+      "csv_line": 58,
+      "revision": {
+        "csv_line": 58,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0070",
+        "original": "Формат",
+        "expected": "Формат",
+        "candidate": "Формат",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3921,
+        6913,
+        4268,
+        7038
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Формат",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Формат",
+          "confidence": 0.90204
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "wdoф",
+          "confidence": 0.39683
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0072",
+      "expected": "Перв. примен.",
+      "csv_line": 59,
+      "revision": {
+        "csv_line": 59,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0072",
+        "original": "Перв. примен.",
+        "expected": "Перв. примен.",
+        "candidate": "Перв. примен.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        193,
+        555,
+        324,
+        1103
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Пеpв. примен.",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Пеpв. примен.",
+          "confidence": 0.65128
+        }
+      ]
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0078",
+      "expected": "Масса",
+      "csv_line": 60,
+      "revision": {
+        "csv_line": 60,
+        "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0078",
+        "original": "Масса",
+        "expected": "Масса",
+        "candidate": "Масса",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4076,
+        5958,
+        4370,
+        6098
+      ],
+      "source_sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4",
+      "actual": "Macca",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca",
+          "confidence": 0.9544
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "OW",
+          "confidence": 0.38906
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0001",
+      "expected": "03.XXXX.03",
+      "csv_line": 61,
+      "revision": {
+        "csv_line": 61,
+        "id": "Вал.png:page-1-ocr-0001",
+        "original": "03.XXXX.03",
+        "expected": "03.XXXX.03",
+        "candidate": "03.XXXX.03",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "не перевернули вверх ногами"
+      },
+      "bbox": [
+        1315,
+        292,
+        3825,
+        897
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "03.XXXX.03",
+      "angle": 180,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "E0'XXXXE0",
+          "confidence": 0.77564
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "03.XXXX.03",
+          "confidence": 0.99514
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0008",
+      "expected": "Ø30",
+      "csv_line": 62,
+      "revision": {
+        "csv_line": 62,
+        "id": "Вал.png:page-1-ocr-0008",
+        "original": "Ø30",
+        "expected": "Ø30",
+        "candidate": "Ø30",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3839,
+        3228,
+        4252,
+        3886
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "ф30",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "20",
+          "confidence": 0.2552
+        },
+        {
+          "angle": 90,
+          "text": "0Eφ",
+          "confidence": 0.52937
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "ф30",
+          "confidence": 0.71241
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0009",
+      "expected": "Ø50",
+      "csv_line": 63,
+      "revision": {
+        "csv_line": 63,
+        "id": "Вал.png:page-1-ocr-0009",
+        "original": "Ø50",
+        "expected": "Ø50",
+        "candidate": "Ø50",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "перевернуто не в ту сторону"
+      },
+      "bbox": [
+        14103,
+        3222,
+        14512,
+        3880
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "$50",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0",
+          "confidence": 0.16754
+        },
+        {
+          "angle": 90,
+          "text": "05φ",
+          "confidence": 0.75122
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "$50",
+          "confidence": 0.78124
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0011",
+      "expected": "Ø24",
+      "csv_line": 64,
+      "revision": {
+        "csv_line": 64,
+        "id": "Вал.png:page-1-ocr-0011",
+        "original": "Ø24",
+        "expected": "Ø24",
+        "candidate": "Ø24",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        10607,
+        5295,
+        11257,
+        5704
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "φ24",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "φ24",
+          "confidence": 0.80938
+        },
+        {
+          "angle": 90,
+          "text": "2",
+          "confidence": 0.48123
+        },
+        {
+          "angle": 180,
+          "text": "72φ",
+          "confidence": 0.38274
+        },
+        {
+          "angle": 270,
+          "text": "10",
+          "confidence": 0.27097
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0013",
+      "expected": "Ø70",
+      "csv_line": 65,
+      "revision": {
+        "csv_line": 65,
+        "id": "Вал.png:page-1-ocr-0013",
+        "original": "Ø70",
+        "expected": "Ø70",
+        "candidate": "Ø70",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        11130,
+        6602,
+        11816,
+        7031
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "70",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "70",
+          "confidence": 0.99676
+        },
+        {
+          "angle": 90,
+          "text": "0",
+          "confidence": 0.49669
+        },
+        {
+          "angle": 180,
+          "text": "0φ",
+          "confidence": 0.62154
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0016",
+      "expected": "Ø12",
+      "csv_line": 66,
+      "revision": {
+        "csv_line": 66,
+        "id": "Вал.png:page-1-ocr-0016",
+        "original": "Ø12",
+        "expected": "Ø12",
+        "candidate": "Ø12",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        12223,
+        9952,
+        12859,
+        10451
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "$12",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "$12",
+          "confidence": 0.70944
+        },
+        {
+          "angle": 90,
+          "text": "2$",
+          "confidence": 0.47326
+        },
+        {
+          "angle": 180,
+          "text": "z$",
+          "confidence": 0.25728
+        },
+        {
+          "angle": 270,
+          "text": "0",
+          "confidence": 0.16203
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0019",
+      "expected": "Лит.",
+      "csv_line": 67,
+      "revision": {
+        "csv_line": 67,
+        "id": "Вал.png:page-1-ocr-0019",
+        "original": "Лит.",
+        "expected": "Лит.",
+        "candidate": "Лит.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17394,
+        11911,
+        17840,
+        12143
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "wn",
+      "angle": 180,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лит.",
+          "confidence": 0.71423
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "wn",
+          "confidence": 0.77964
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0020",
+      "expected": "Масса",
+      "csv_line": 68,
+      "revision": {
+        "csv_line": 68,
+        "id": "Вал.png:page-1-ocr-0020",
+        "original": "Масса",
+        "expected": "Масса",
+        "candidate": "Масса",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "два разных слова с разных ячеек и неправильно прочитано слово Масштаб"
+      },
+      "bbox": [
+        18084,
+        11890,
+        19599,
+        12144
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Macca Мacшmad",
+      "angle": 0,
+      "errors": 12,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca Мacшmad",
+          "confidence": 0.57451
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "ODDW DW",
+          "confidence": 0.29037
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0023",
+      "expected": "Изм.Лист",
+      "csv_line": 70,
+      "revision": {
+        "csv_line": 70,
+        "id": "Вал.png:page-1-ocr-0023",
+        "original": "Изм.Лист",
+        "expected": "Изм.Лист",
+        "candidate": "Изм.Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "два разных слова с разных ячеек"
+      },
+      "bbox": [
+        10876,
+        12138,
+        11678,
+        12379
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Изм. Лист",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Изм. Лист",
+          "confidence": 0.71499
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0024",
+      "expected": "N докум. Подп.Дата",
+      "csv_line": 71,
+      "revision": {
+        "csv_line": 71,
+        "id": "Вал.png:page-1-ocr-0024",
+        "original": "N докум. Подп.Дата",
+        "expected": "N докум. Подп.Дата",
+        "candidate": "N докум. Подп.Дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "два разных слова с разных ячеек"
+      },
+      "bbox": [
+        11890,
+        12110,
+        13947,
+        12384
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "N докум. Подп.Дата",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "N докум. Подп.Дата",
+          "confidence": 0.90445
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.57587
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0026",
+      "expected": "Разраб.",
+      "csv_line": 72,
+      "revision": {
+        "csv_line": 72,
+        "id": "Вал.png:page-1-ocr-0026",
+        "original": "Разраб.",
+        "expected": "Разраб.",
+        "candidate": "Разраб.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        10927,
+        12359,
+        11662,
+        12609
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Разрад.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад.",
+          "confidence": 0.86696
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "E",
+          "confidence": 0.26706
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0029",
+      "expected": "Утв.",
+      "csv_line": 73,
+      "revision": {
+        "csv_line": 73,
+        "id": "Вал.png:page-1-ocr-0029",
+        "original": "Утв.",
+        "expected": "Утв.",
+        "candidate": "Утв.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        10937,
+        12823,
+        11379,
+        13072
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Yт6.",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Yт6.",
+          "confidence": 0.64439
+        },
+        {
+          "angle": 90,
+          "text": "10",
+          "confidence": 0.3159
+        },
+        {
+          "angle": 180,
+          "text": "'9Wh",
+          "confidence": 0.43644
+        },
+        {
+          "angle": 270,
+          "text": "(50",
+          "confidence": 0.15886
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0030",
+      "expected": "Лист",
+      "csv_line": 74,
+      "revision": {
+        "csv_line": 74,
+        "id": "Вал.png:page-1-ocr-0030",
+        "original": "Лист",
+        "expected": "Лист",
+        "candidate": "Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17354,
+        12853,
+        17870,
+        13090
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Лист",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист",
+          "confidence": 0.50345
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "n",
+          "confidence": 0.26731
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0031",
+      "expected": "Листов 1",
+      "csv_line": 75,
+      "revision": {
+        "csv_line": 75,
+        "id": "Вал.png:page-1-ocr-0031",
+        "original": "Листов 1",
+        "expected": "Листов 1",
+        "candidate": "Листов 1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        18272,
+        12846,
+        19257,
+        13087
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Листов 1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 1",
+          "confidence": 0.86338
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " go",
+          "confidence": 0.38688
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0032",
+      "expected": "Кафедра графики",
+      "csv_line": 76,
+      "revision": {
+        "csv_line": 76,
+        "id": "Вал.png:page-1-ocr-0032",
+        "original": "Кафедра графики",
+        "expected": "Кафедра графики",
+        "candidate": "Кафедра графики",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17417,
+        13259,
+        19436,
+        13735
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Кафедра графики",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Кафедра графики",
+          "confidence": 0.96301
+        },
+        {
+          "angle": 90,
+          "text": "2",
+          "confidence": 0.29769
+        },
+        {
+          "angle": 180,
+          "text": "пфог drф",
+          "confidence": 0.34167
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0034",
+      "expected": "Формат А1",
+      "csv_line": 77,
+      "revision": {
+        "csv_line": 77,
+        "id": "Вал.png:page-1-ocr-0034",
+        "original": "Формат А1",
+        "expected": "Формат А1",
+        "candidate": "Формат А1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17294,
+        13780,
+        18039,
+        14014
+      ],
+      "source_sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5",
+      "actual": "Формат А1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Формат А1",
+          "confidence": 0.88704
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " owdoφ",
+          "confidence": 0.33075
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0001",
+      "expected": "17.XXXX.02",
+      "csv_line": 78,
+      "revision": {
+        "csv_line": 78,
+        "id": "Воронка.png:page-1-ocr-0001",
+        "original": "17.XXXX.02",
+        "expected": "17.XXXX.02",
+        "candidate": "17.XXXX.02",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "было прочитано не под тем градусом"
+      },
+      "bbox": [
+        1460,
+        334,
+        3770,
+        852
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "17.XXXX.02",
+      "angle": 180,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Z0'XXXX",
+          "confidence": 0.90499
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "17.XXXX.02",
+          "confidence": 0.99624
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0002",
+      "expected": "R6",
+      "csv_line": 79,
+      "revision": {
+        "csv_line": 79,
+        "id": "Воронка.png:page-1-ocr-0002",
+        "original": "R6",
+        "expected": "R6",
+        "candidate": "R6",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        6759,
+        2212,
+        7327,
+        2850
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "R6",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "9y",
+          "confidence": 0.50607
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "R6",
+          "confidence": 0.81932
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0003",
+      "expected": "R14",
+      "csv_line": 80,
+      "revision": {
+        "csv_line": 80,
+        "id": "Воронка.png:page-1-ocr-0003",
+        "original": "R14",
+        "expected": "R14",
+        "candidate": "R14",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        8801,
+        2537,
+        9367,
+        2920
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "R14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R14",
+          "confidence": 0.99948
+        },
+        {
+          "angle": 90,
+          "text": "2",
+          "confidence": 0.41248
+        },
+        {
+          "angle": 180,
+          "text": "8",
+          "confidence": 0.39115
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0004",
+      "expected": "Ø14",
+      "csv_line": 81,
+      "revision": {
+        "csv_line": 81,
+        "id": "Воронка.png:page-1-ocr-0004",
+        "original": "Ø14",
+        "expected": "Ø14",
+        "candidate": "Ø14",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "лишняя 0"
+      },
+      "bbox": [
+        4261,
+        2543,
+        4868,
+        2944
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "φ14",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "φ14",
+          "confidence": 0.7904
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "7lφ",
+          "confidence": 0.42708
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0005",
+      "expected": "2 отв.",
+      "csv_line": 82,
+      "revision": {
+        "csv_line": 82,
+        "id": "Воронка.png:page-1-ocr-0005",
+        "original": "2 отв.",
+        "expected": null,
+        "candidate": "2 отв.",
+        "status": "UNKNOWN",
+        "originally_included": true,
+        "note": "не исправлены английские буквы"
+      },
+      "bbox": [
+        4140,
+        2937,
+        5019,
+        3370
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "20m6.",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "20m6.",
+          "confidence": 0.78199
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "o",
+          "confidence": 0.24299
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0006",
+      "expected": "R5",
+      "csv_line": 83,
+      "revision": {
+        "csv_line": 83,
+        "id": "Воронка.png:page-1-ocr-0006",
+        "original": "R5",
+        "expected": "R5",
+        "candidate": "R5",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        8811,
+        3484,
+        9263,
+        3857
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "R5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R5",
+          "confidence": 0.99512
+        },
+        {
+          "angle": 90,
+          "text": "42",
+          "confidence": 0.35852
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0008",
+      "expected": "Ø36",
+      "csv_line": 84,
+      "revision": {
+        "csv_line": 84,
+        "id": "Воронка.png:page-1-ocr-0008",
+        "original": "Ø36",
+        "expected": "Ø36",
+        "candidate": "Ø36",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4686,
+        5246,
+        5337,
+        5649
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "φ36",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "φ36",
+          "confidence": 0.784
+        },
+        {
+          "angle": 90,
+          "text": "219",
+          "confidence": 0.29565
+        },
+        {
+          "angle": 180,
+          "text": "9E",
+          "confidence": 0.7829
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0009",
+      "expected": "R20",
+      "csv_line": 85,
+      "revision": {
+        "csv_line": 85,
+        "id": "Воронка.png:page-1-ocr-0009",
+        "original": "R20",
+        "expected": "R20",
+        "candidate": "R20",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        8474,
+        5966,
+        9153,
+        6468
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "R20",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R20",
+          "confidence": 0.98268
+        },
+        {
+          "angle": 90,
+          "text": "20",
+          "confidence": 0.37846
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0012",
+      "expected": "32",
+      "csv_line": 86,
+      "revision": {
+        "csv_line": 86,
+        "id": "Воронка.png:page-1-ocr-0012",
+        "original": "32",
+        "expected": "32",
+        "candidate": "32",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "На изображении размер 32 без Ø; стрелки по краям попали в область OCR и прочитались как $ и f."
+      },
+      "bbox": [
+        6844,
+        6618,
+        7286,
+        7027
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "ZE",
+      "angle": 180,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "$32f",
+          "confidence": 0.52534
+        },
+        {
+          "angle": 90,
+          "text": "7",
+          "confidence": 0.30203
+        },
+        {
+          "angle": 180,
+          "text": "ZE",
+          "confidence": 0.76887
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0013",
+      "expected": "R34",
+      "csv_line": 87,
+      "revision": {
+        "csv_line": 87,
+        "id": "Воронка.png:page-1-ocr-0013",
+        "original": "R34",
+        "expected": "R34",
+        "candidate": "R34",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        9248,
+        8029,
+        9869,
+        8402
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "R34",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R34",
+          "confidence": 0.99741
+        },
+        {
+          "angle": 90,
+          "text": "2 ",
+          "confidence": 0.2648
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0014",
+      "expected": "R7",
+      "csv_line": 88,
+      "revision": {
+        "csv_line": 88,
+        "id": "Воронка.png:page-1-ocr-0014",
+        "original": "R7",
+        "expected": "R7",
+        "candidate": "R7",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4902,
+        9275,
+        5389,
+        9673
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "R7",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R7",
+          "confidence": 0.9892
+        },
+        {
+          "angle": 90,
+          "text": "2R",
+          "confidence": 0.29187
+        },
+        {
+          "angle": 180,
+          "text": "8",
+          "confidence": 0.28003
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0015",
+      "expected": "R14",
+      "csv_line": 89,
+      "revision": {
+        "csv_line": 89,
+        "id": "Воронка.png:page-1-ocr-0015",
+        "original": "R14",
+        "expected": "R14",
+        "candidate": "R14",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        9089,
+        9329,
+        9665,
+        9708
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "R14",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "R14",
+          "confidence": 0.99916
+        },
+        {
+          "angle": 90,
+          "text": "2",
+          "confidence": 0.56263
+        },
+        {
+          "angle": 180,
+          "text": "8",
+          "confidence": 0.2145
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0018",
+      "expected": "Лит.",
+      "csv_line": 90,
+      "revision": {
+        "csv_line": 90,
+        "id": "Воронка.png:page-1-ocr-0018",
+        "original": "Лит.",
+        "expected": "Лит.",
+        "candidate": "Лит.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17385,
+        11912,
+        17840,
+        12143
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "wn",
+      "angle": 180,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лит.",
+          "confidence": 0.69848
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "wn",
+          "confidence": 0.81083
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0019",
+      "expected": "Масса",
+      "csv_line": 91,
+      "revision": {
+        "csv_line": 91,
+        "id": "Воронка.png:page-1-ocr-0019",
+        "original": "Масса",
+        "expected": "Масса",
+        "candidate": "Масса",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "вставлено лишнее слово с другой ячейки"
+      },
+      "bbox": [
+        18078,
+        11889,
+        19599,
+        12155
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Мacca Маcштaд",
+      "angle": 0,
+      "errors": 11,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Мacca Маcштaд",
+          "confidence": 0.5699
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "ODm3DWDW",
+          "confidence": 0.34144
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0020",
+      "expected": "Масштаб",
+      "csv_line": 92,
+      "revision": {
+        "csv_line": 92,
+        "id": "Воронка.png:page-1-ocr-0020",
+        "original": "Масштаб",
+        "expected": null,
+        "candidate": "Масштаб",
+        "status": "UNKNOWN",
+        "originally_included": true,
+        "note": "не исправлены английские буквы"
+      },
+      "bbox": [
+        18695,
+        11901,
+        19594,
+        12125
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Macwmad",
+      "angle": 0,
+      "errors": 7,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macwmad",
+          "confidence": 0.53348
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "OmDw",
+          "confidence": 0.27009
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0022",
+      "expected": "Изм.Лист",
+      "csv_line": 93,
+      "revision": {
+        "csv_line": 93,
+        "id": "Воронка.png:page-1-ocr-0022",
+        "original": "Изм.Лист",
+        "expected": "Изм.Лист",
+        "candidate": "Изм.Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "вставлено лишнее слово с другой ячейки"
+      },
+      "bbox": [
+        10876,
+        12138,
+        11678,
+        12379
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Изм. Лист",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Изм. Лист",
+          "confidence": 0.71499
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0023",
+      "expected": "Подп.Дата",
+      "csv_line": 94,
+      "revision": {
+        "csv_line": 94,
+        "id": "Воронка.png:page-1-ocr-0023",
+        "original": "Подп.Дата",
+        "expected": "Подп.Дата",
+        "candidate": "Подп.Дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "вставлено лишнее слово с другой ячейки"
+      },
+      "bbox": [
+        12838,
+        12109,
+        13938,
+        12380
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Подп.Дата",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подп.Дата",
+          "confidence": 0.86431
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "puouo",
+          "confidence": 0.25913
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0024",
+      "expected": "N докум.",
+      "csv_line": 95,
+      "revision": {
+        "csv_line": 95,
+        "id": "Воронка.png:page-1-ocr-0024",
+        "original": "N докум.",
+        "expected": "N докум.",
+        "candidate": "N докум.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        11883,
+        12137,
+        12718,
+        12381
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "N докум.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "N докум.",
+          "confidence": 0.88316
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.46112
+        },
+        {
+          "angle": 270,
+          "text": "2",
+          "confidence": 0.30354
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0026",
+      "expected": "Разраб.",
+      "csv_line": 96,
+      "revision": {
+        "csv_line": 96,
+        "id": "Воронка.png:page-1-ocr-0026",
+        "original": "Разраб.",
+        "expected": "Разраб.",
+        "candidate": "Разраб.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        10927,
+        12359,
+        11657,
+        12609
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Разрад.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад.",
+          "confidence": 0.85958
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "E",
+          "confidence": 0.21395
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0029",
+      "expected": "Утв.",
+      "csv_line": 97,
+      "revision": {
+        "csv_line": 97,
+        "id": "Воронка.png:page-1-ocr-0029",
+        "original": "Утв.",
+        "expected": "Утв.",
+        "candidate": "Утв.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        10937,
+        12828,
+        11379,
+        13072
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Утв.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Утв.",
+          "confidence": 0.88656
+        },
+        {
+          "angle": 90,
+          "text": "0",
+          "confidence": 0.27459
+        },
+        {
+          "angle": 180,
+          "text": "'9Wh",
+          "confidence": 0.43954
+        },
+        {
+          "angle": 270,
+          "text": "20",
+          "confidence": 0.14517
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0030",
+      "expected": "Лист",
+      "csv_line": 98,
+      "revision": {
+        "csv_line": 98,
+        "id": "Воронка.png:page-1-ocr-0030",
+        "original": "Лист",
+        "expected": "Лист",
+        "candidate": "Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17356,
+        12854,
+        17863,
+        13084
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Луст",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Луст",
+          "confidence": 0.54744
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "n",
+          "confidence": 0.25893
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0031",
+      "expected": "Листов 1",
+      "csv_line": 99,
+      "revision": {
+        "csv_line": 99,
+        "id": "Воронка.png:page-1-ocr-0031",
+        "original": "Листов 1",
+        "expected": "Листов 1",
+        "candidate": "Листов 1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        18272,
+        12846,
+        19257,
+        13087
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Листов 1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 1",
+          "confidence": 0.86338
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " go",
+          "confidence": 0.38688
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0032",
+      "expected": "Кафедра графики",
+      "csv_line": 100,
+      "revision": {
+        "csv_line": 100,
+        "id": "Воронка.png:page-1-ocr-0032",
+        "original": "Кафедра графики",
+        "expected": "Кафедра графики",
+        "candidate": "Кафедра графики",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17481,
+        13269,
+        19402,
+        13702
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Кафедра графики",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Кафедра графики",
+          "confidence": 0.99348
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "пюпфоdг оdrф",
+          "confidence": 0.36211
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0034",
+      "expected": "Формат A1",
+      "csv_line": 101,
+      "revision": {
+        "csv_line": 101,
+        "id": "Воронка.png:page-1-ocr-0034",
+        "original": "Формат A1",
+        "expected": "Формат A1",
+        "candidate": "Формат A1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        17288,
+        13774,
+        18040,
+        14020
+      ],
+      "source_sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97",
+      "actual": "Формат A1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Формат A1",
+          "confidence": 0.88829
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " Ddoф",
+          "confidence": 0.30857
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0002",
+      "expected": "Первичная примен.",
+      "csv_line": 102,
+      "revision": {
+        "csv_line": 102,
+        "id": "втулка резьбовая.png:page-1-ocr-0002",
+        "original": "Первичная примен.",
+        "expected": "Первичная примен.",
+        "candidate": "Первичная примен.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        206,
+        500,
+        321,
+        1264
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Первичная примен.",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "nwndu ohhngde",
+          "confidence": 0.53444
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Первичная примен.",
+          "confidence": 0.94766
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0003",
+      "expected": "M16×1,5-6H",
+      "csv_line": 103,
+      "revision": {
+        "csv_line": 103,
+        "id": "втулка резьбовая.png:page-1-ocr-0003",
+        "original": "M16×1,5-6H",
+        "expected": "M16×1,5-6H",
+        "candidate": "M16×1,5-6H",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "неверных х"
+      },
+      "bbox": [
+        609,
+        646,
+        816,
+        1603
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "M16x1,5-6H",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "H9-9X9W",
+          "confidence": 0.66198
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "M16x1,5-6H",
+          "confidence": 0.93922
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0005",
+      "expected": "M24×1,5 t1",
+      "csv_line": 104,
+      "revision": {
+        "csv_line": 104,
+        "id": "втулка резьбовая.png:page-1-ocr-0005",
+        "original": "M24×1,5 t1",
+        "expected": "M24×1,5 t1",
+        "candidate": "M24×1,5 t1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2676,
+        674,
+        2954,
+        1546
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "M24×1,5 t1",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "75X+ZW",
+          "confidence": 0.43912
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "M24×1,5 t1",
+          "confidence": 0.85967
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0006",
+      "expected": "32±0,5",
+      "csv_line": 105,
+      "revision": {
+        "csv_line": 105,
+        "id": "втулка резьбовая.png:page-1-ocr-0006",
+        "original": "32±0,5",
+        "expected": "32±0,5",
+        "candidate": "32±0,5",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        1394,
+        902,
+        1994,
+        1112
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "32±0,5",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "32±0,5",
+          "confidence": 0.91712
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "9'0732",
+          "confidence": 0.37944
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0011",
+      "expected": "4 фаски",
+      "csv_line": 106,
+      "revision": {
+        "csv_line": 106,
+        "id": "втулка резьбовая.png:page-1-ocr-0011",
+        "original": "4 фаски",
+        "expected": "4 фаски",
+        "candidate": "4 фаски",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "не вставлен пробел"
+      },
+      "bbox": [
+        2228,
+        1858,
+        2724,
+        2066
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "4фаски",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4фаски",
+          "confidence": 0.82234
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0014",
+      "expected": "1,5±0,031",
+      "csv_line": 107,
+      "revision": {
+        "csv_line": 107,
+        "id": "втулка резьбовая.png:page-1-ocr-0014",
+        "original": "1,5±0,031",
+        "expected": "1,5±0,031",
+        "candidate": "1,5±0,031",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3444,
+        2105,
+        4262,
+        2307
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "1,5±0,031",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "1,5±0,031",
+          "confidence": 0.96069
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "120'079",
+          "confidence": 0.41024
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0015",
+      "expected": "Ø24-0,25",
+      "csv_line": 108,
+      "revision": {
+        "csv_line": 108,
+        "id": "втулка резьбовая.png:page-1-ocr-0015",
+        "original": "Ø24-0,25",
+        "expected": "Ø24-0,25",
+        "candidate": "Ø24-0,25",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        1999,
+        2717,
+        2201,
+        3351
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "240,25",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "500",
+          "confidence": 0.30904
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "240,25",
+          "confidence": 0.91908
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0016",
+      "expected": "Ø23,051+0,089",
+      "csv_line": 109,
+      "revision": {
+        "csv_line": 109,
+        "id": "втулка резьбовая.png:page-1-ocr-0016",
+        "original": "Ø23,051+0,089",
+        "expected": "Ø23,051+0,089",
+        "candidate": "Ø23,051+0,089",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"лишнее число 0\""
+      },
+      "bbox": [
+        2695,
+        2962,
+        2972,
+        3996
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "023,05+0,089",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "6800+9000",
+          "confidence": 0.55314
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "023,05+0,089",
+          "confidence": 0.91868
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0017",
+      "expected": "Инв. N дубл. Подп. и дата",
+      "csv_line": 110,
+      "revision": {
+        "csv_line": 110,
+        "id": "втулка резьбовая.png:page-1-ocr-0017",
+        "original": "Инв. N дубл. Подп. и дата",
+        "expected": "Инв. N дубл. Подп. и дата",
+        "candidate": "Инв. N дубл. Подп. и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но Инв. N дубл. и Подп. и дат должны быть раздельно "
+      },
+      "bbox": [
+        190,
+        3619,
+        342,
+        4866
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "ИнB. N дубл Подп. и дата",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "pwob n uborgb № ",
+          "confidence": 0.48328
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "ИнB. N дубл Подп. и дата",
+          "confidence": 0.73985
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0018",
+      "expected": "внутренней и наружной резьб",
+      "csv_line": 111,
+      "revision": {
+        "csv_line": 111,
+        "id": "втулка резьбовая.png:page-1-ocr-0018",
+        "original": "внутренней и наружной резьб",
+        "expected": "внутренней и наружной резьб",
+        "candidate": "внутренней и наружной резьб",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        2171,
+        4063,
+        4639,
+        4300
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "внутренней и наружной резьб",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "внутренней и наружной резьб",
+          "confidence": 0.96499
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "дд пожн п пнднд",
+          "confidence": 0.47089
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0020",
+      "expected": "Несоосность",
+      "csv_line": 112,
+      "revision": {
+        "csv_line": 112,
+        "id": "втулка резьбовая.png:page-1-ocr-0020",
+        "original": "Несоосность",
+        "expected": "Несоосность",
+        "candidate": "Несоосность",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        1080,
+        4080,
+        2136,
+        4281
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Несоосность",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Несоосность",
+          "confidence": 0.89631
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0021",
+      "expected": "более 0,2мм.",
+      "csv_line": 113,
+      "revision": {
+        "csv_line": 113,
+        "id": "втулка резьбовая.png:page-1-ocr-0021",
+        "original": "более 0,2мм.",
+        "expected": "более 0,2мм.",
+        "candidate": "более 0,2мм.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        861,
+        4268,
+        1900,
+        4470
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "более 0,2мм.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "более 0,2мм.",
+          "confidence": 0.86963
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.45208
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0023",
+      "expected": ". Резьбу контролировать до покрытия.",
+      "csv_line": 114,
+      "revision": {
+        "csv_line": 114,
+        "id": "втулка резьбовая.png:page-1-ocr-0023",
+        "original": ". Резьбу контролировать до покрытия.",
+        "expected": ". Резьбу контролировать до покрытия.",
+        "candidate": ". Резьбу контролировать до покрытия.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        945,
+        4461,
+        4185,
+        4700
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": ". Резьбу контролировать до покрытия.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": ". Резьбу контролировать до покрытия.",
+          "confidence": 0.95181
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " об доодно ",
+          "confidence": 0.45895
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0025",
+      "expected": "3. Покрытие:",
+      "csv_line": 115,
+      "revision": {
+        "csv_line": 115,
+        "id": "втулка резьбовая.png:page-1-ocr-0025",
+        "original": "3. Покрытие:",
+        "expected": "3. Покрытие:",
+        "candidate": "3. Покрытие:",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        842,
+        4653,
+        1945,
+        4887
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "3. Покрытие:",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3. Покрытие:",
+          "confidence": 0.96664
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0028",
+      "expected": ". с удалением",
+      "csv_line": 116,
+      "revision": {
+        "csv_line": 116,
+        "id": "втулка резьбовая.png:page-1-ocr-0028",
+        "original": ". с удалением",
+        "expected": ". с удалением",
+        "candidate": ". с удалением",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        2526,
+        4679,
+        3705,
+        4897
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "о. с удалением",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "о. с удалением",
+          "confidence": 0.88366
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0029",
+      "expected": "хрупкости.",
+      "csv_line": 117,
+      "revision": {
+        "csv_line": 117,
+        "id": "втулка резьбовая.png:page-1-ocr-0029",
+        "original": "хрупкости.",
+        "expected": "хрупкости.",
+        "candidate": "хрупкости.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        588,
+        4895,
+        1430,
+        5084
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "хрупкости.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "хрупкости.",
+          "confidence": 0.9249
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0030",
+      "expected": "Взам. инв.N",
+      "csv_line": 118,
+      "revision": {
+        "csv_line": 118,
+        "id": "втулка резьбовая.png:page-1-ocr-0030",
+        "original": "Взам. инв.N",
+        "expected": "Взам. инв.N",
+        "candidate": "Взам. инв.N",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "пропущен пробел"
+      },
+      "bbox": [
+        202,
+        4967,
+        317,
+        5467
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Взам.инB.N",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": ". ",
+          "confidence": 0.4422
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Взам.инB.N",
+          "confidence": 0.774
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0031",
+      "expected": "4. Клеймить на",
+      "csv_line": 119,
+      "revision": {
+        "csv_line": 119,
+        "id": "втулка резьбовая.png:page-1-ocr-0031",
+        "original": "4. Клеймить на",
+        "expected": "4. Клеймить на",
+        "candidate": "4. Клеймить на",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        857,
+        5071,
+        2200,
+        5270
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "4. Клеймить на",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4. Клеймить на",
+          "confidence": 0.97127
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.53419
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0033",
+      "expected": "окончательную",
+      "csv_line": 120,
+      "revision": {
+        "csv_line": 120,
+        "id": "втулка резьбовая.png:page-1-ocr-0033",
+        "original": "окончательную",
+        "expected": "окончательную",
+        "candidate": "окончательную",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        2678,
+        5110,
+        3987,
+        5274
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "окончательную",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "окончательную",
+          "confidence": 0.98754
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "о",
+          "confidence": 0.20466
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0034",
+      "expected": "приемку",
+      "csv_line": 121,
+      "revision": {
+        "csv_line": 121,
+        "id": "втулка резьбовая.png:page-1-ocr-0034",
+        "original": "приемку",
+        "expected": "приемку",
+        "candidate": "приемку",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано неверно и это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        4023,
+        5105,
+        4658,
+        5278
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "priemku",
+      "angle": 0,
+      "errors": 7,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "priemku",
+          "confidence": 0.62109
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "d",
+          "confidence": 0.29708
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0035",
+      "expected": "для партии",
+      "csv_line": 122,
+      "revision": {
+        "csv_line": 122,
+        "id": "втулка резьбовая.png:page-1-ocr-0035",
+        "original": "для партии",
+        "expected": "для партии",
+        "candidate": "для партии",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        856,
+        5279,
+        1888,
+        5504
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "для партии",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "для партии",
+          "confidence": 0.90219
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "nnudou vu6",
+          "confidence": 0.73126
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0036",
+      "expected": "деталей",
+      "csv_line": 123,
+      "revision": {
+        "csv_line": 123,
+        "id": "втулка резьбовая.png:page-1-ocr-0036",
+        "original": "деталей",
+        "expected": "деталей",
+        "candidate": "деталей",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        1872,
+        5285,
+        2598,
+        5484
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "деталей.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "деталей.",
+          "confidence": 0.9155
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "ne",
+          "confidence": 0.2802
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0038",
+      "expected": "Литер.",
+      "csv_line": 124,
+      "revision": {
+        "csv_line": 124,
+        "id": "втулка резьбовая.png:page-1-ocr-0038",
+        "original": "Литер.",
+        "expected": "Литер.",
+        "candidate": "Литер.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3650,
+        5938,
+        3982,
+        6063
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Литер.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Литер.",
+          "confidence": 0.64248
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "d",
+          "confidence": 0.35204
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0039",
+      "expected": "Масса",
+      "csv_line": 125,
+      "revision": {
+        "csv_line": 125,
+        "id": "втулка резьбовая.png:page-1-ocr-0039",
+        "original": "Масса",
+        "expected": "Масса",
+        "candidate": "Масса",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4036,
+        5940,
+        4325,
+        6054
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Macca",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca",
+          "confidence": 0.99484
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0040",
+      "expected": "Maсшт.",
+      "csv_line": 126,
+      "revision": {
+        "csv_line": 126,
+        "id": "втулка резьбовая.png:page-1-ocr-0040",
+        "original": "Maсшт.",
+        "expected": "Масшт.",
+        "candidate": "Масшт.",
+        "status": "review_corrected",
+        "originally_included": true,
+        "note": " \"не исправлены английские буквы\""
+      },
+      "bbox": [
+        4435,
+        5939,
+        4780,
+        6057
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Macum.",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macum.",
+          "confidence": 0.95955
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0041",
+      "expected": "Втулка резьбовая",
+      "csv_line": 127,
+      "revision": {
+        "csv_line": 127,
+        "id": "втулка резьбовая.png:page-1-ocr-0041",
+        "original": "Втулка резьбовая",
+        "expected": "Втулка резьбовая",
+        "candidate": "Втулка резьбовая",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но неполностью тк слово резьбовая находится ниже"
+      },
+      "bbox": [
+        2335,
+        5964,
+        3118,
+        6208
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Втулка",
+      "angle": 0,
+      "errors": 10,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Втулка",
+          "confidence": 0.93882
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0042",
+      "expected": "Изм. Лист №докум.",
+      "csv_line": 128,
+      "revision": {
+        "csv_line": 128,
+        "id": "втулка резьбовая.png:page-1-ocr-0042",
+        "original": "Изм. Лист №докум.",
+        "expected": "Изм. Лист №докум.",
+        "candidate": "Изм. Лист №докум.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно но Изм. и Лист и №докум. должны быть по отдельности читаться"
+      },
+      "bbox": [
+        487,
+        6038,
+        1312,
+        6179
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Изм. Лист N докум.",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Изм. Лист N докум.",
+          "confidence": 0.82052
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.70163
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0043",
+      "expected": "Подпись Дата",
+      "csv_line": 129,
+      "revision": {
+        "csv_line": 129,
+        "id": "втулка резьбовая.png:page-1-ocr-0043",
+        "original": "Подпись Дата",
+        "expected": "Подпись Дата",
+        "candidate": "Подпись Дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но Дата должна быть отдельно"
+      },
+      "bbox": [
+        1432,
+        6048,
+        2018,
+        6176
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Подпись Дата",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подпись Дата",
+          "confidence": 0.86611
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0044",
+      "expected": "0,07",
+      "csv_line": 130,
+      "revision": {
+        "csv_line": 130,
+        "id": "втулка резьбовая.png:page-1-ocr-0044",
+        "original": "0,07",
+        "expected": "0,07",
+        "candidate": "0,07",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4027,
+        6117,
+        4371,
+        6303
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "0,07",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0,07",
+          "confidence": 0.9549
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "∠0'0",
+          "confidence": 0.85389
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0051",
+      "expected": "Лист",
+      "csv_line": 131,
+      "revision": {
+        "csv_line": 131,
+        "id": "втулка резьбовая.png:page-1-ocr-0051",
+        "original": "Лист",
+        "expected": "Лист",
+        "candidate": "Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3676,
+        6422,
+        3935,
+        6525
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Лист",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист",
+          "confidence": 0.54002
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0052",
+      "expected": "Листов 1",
+      "csv_line": 132,
+      "revision": {
+        "csv_line": 132,
+        "id": "втулка резьбовая.png:page-1-ocr-0052",
+        "original": "Листов 1",
+        "expected": "Листов 1",
+        "candidate": "Листов 1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4174,
+        6410,
+        4653,
+        6519
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Листов 1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов 1",
+          "confidence": 0.90534
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0054",
+      "expected": "25(ч)ГОСТ 7417-57",
+      "csv_line": 133,
+      "revision": {
+        "csv_line": 133,
+        "id": "втулка резьбовая.png:page-1-ocr-0054",
+        "original": "25(ч)ГОСТ 7417-57",
+        "expected": "25(ч)ГОСТ 7417-57",
+        "candidate": "25(ч)ГОСТ 7417-57",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "ч было прочитано как 4"
+      },
+      "bbox": [
+        2707,
+        6528,
+        3658,
+        6716
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "25(4)ГОCТ 7417-57",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "25(4)ГОCТ 7417-57",
+          "confidence": 0.81699
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "-40",
+          "confidence": 0.25692
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0056",
+      "expected": "Hopмoк",
+      "csv_line": 134,
+      "revision": {
+        "csv_line": 134,
+        "id": "втулка резьбовая.png:page-1-ocr-0056",
+        "original": "Hopмoк",
+        "expected": "Hopмoк",
+        "candidate": "Hopмoк",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "к было прочитано как k"
+      },
+      "bbox": [
+        494,
+        6641,
+        811,
+        6767
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Hopмok",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Hopмok",
+          "confidence": 0.60615
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0058",
+      "expected": "Утв.",
+      "csv_line": 135,
+      "revision": {
+        "csv_line": 135,
+        "id": "втулка резьбовая.png:page-1-ocr-0058",
+        "original": "Утв.",
+        "expected": "Утв.",
+        "candidate": "Утв.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        488,
+        6758,
+        682,
+        6876
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Ym8.",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ym8.",
+          "confidence": 0.75672
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "gur",
+          "confidence": 0.43318
+        },
+        {
+          "angle": 270,
+          "text": "h",
+          "confidence": 0.23398
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0060",
+      "expected": "Формат A3",
+      "csv_line": 136,
+      "revision": {
+        "csv_line": 136,
+        "id": "втулка резьбовая.png:page-1-ocr-0060",
+        "original": "Формат A3",
+        "expected": "Формат A3",
+        "candidate": "Формат A3",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3844,
+        6868,
+        4378,
+        6994
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Формат A3",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Формат A3",
+          "confidence": 0.90079
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "2 wd",
+          "confidence": 0.3261
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0062",
+      "expected": "Инв.№ подл. Подпись и дата",
+      "csv_line": 137,
+      "revision": {
+        "csv_line": 137,
+        "id": "втулка резьбовая.png:page-1-ocr-0062",
+        "original": "Инв.№ подл. Подпись и дата",
+        "expected": "Инв.№ подл. Подпись и дата",
+        "candidate": "Инв.№ подл. Подпись и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно но Инв.№ подл. и Подпись и дата должны быть по отдельности читаться"
+      },
+      "bbox": [
+        192,
+        5486,
+        340,
+        6839
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Инв.N подл. Пoдпись и дата",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "po n nbo bo ",
+          "confidence": 0.46384
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Инв.N подл. Пoдпись и дата",
+          "confidence": 0.76953
+        }
+      ]
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0064",
+      "expected": "N докум.",
+      "csv_line": 138,
+      "revision": {
+        "csv_line": 138,
+        "id": "втулка резьбовая.png:page-1-ocr-0064",
+        "original": "N докум.",
+        "expected": "N докум.",
+        "candidate": "N докум.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "забыт пробел"
+      },
+      "bbox": [
+        927,
+        6048,
+        1313,
+        6186
+      ],
+      "source_sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147",
+      "actual": "Nдoкум.",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Nдoкум.",
+          "confidence": 0.65011
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "06.N",
+          "confidence": 0.50146
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0006",
+      "expected": "Ø16",
+      "csv_line": 139,
+      "revision": {
+        "csv_line": 139,
+        "id": "гайка накидная4.png:page-1-ocr-0006",
+        "original": "Ø16",
+        "expected": "Ø16",
+        "candidate": "Ø16",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3168,
+        1833,
+        3395,
+        1972
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "16",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "16",
+          "confidence": 0.99728
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "9l",
+          "confidence": 0.64937
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0007",
+      "expected": "Ø12",
+      "csv_line": 140,
+      "revision": {
+        "csv_line": 140,
+        "id": "гайка накидная4.png:page-1-ocr-0007",
+        "original": "Ø12",
+        "expected": "Ø12",
+        "candidate": "Ø12",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4022,
+        1867,
+        4249,
+        2017
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "12",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12",
+          "confidence": 0.99856
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "Zl0",
+          "confidence": 0.36115
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0013",
+      "expected": "M12×1,5-7H",
+      "csv_line": 141,
+      "revision": {
+        "csv_line": 141,
+        "id": "гайка накидная4.png:page-1-ocr-0013",
+        "original": "M12×1,5-7H",
+        "expected": "M12×1,5-7H",
+        "candidate": "M12×1,5-7H",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2424,
+        2826,
+        2588,
+        3447
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "M12x1,5-7H",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "H7-5X12",
+          "confidence": 0.29596
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "M12x1,5-7H",
+          "confidence": 0.9456
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0022",
+      "expected": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+      "csv_line": 143,
+      "revision": {
+        "csv_line": 143,
+        "id": "гайка накидная4.png:page-1-ocr-0022",
+        "original": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+        "expected": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+        "candidate": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        551,
+        4680,
+        4730,
+        4868
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+          "confidence": 0.94829
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "o     ",
+          "confidence": 0.50246
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0023",
+      "expected": "не более 3 мм.",
+      "csv_line": 144,
+      "revision": {
+        "csv_line": 144,
+        "id": "гайка накидная4.png:page-1-ocr-0023",
+        "original": "не более 3 мм.",
+        "expected": "не более 3 мм.",
+        "candidate": "не более 3 мм.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        720,
+        4845,
+        1645,
+        5001
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "не более 3 мм.",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "не более 3 мм.",
+          "confidence": 0.93833
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "   ",
+          "confidence": 0.57915
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0024",
+      "expected": "2. Допускается изготавливать без наружной проточки по Ø14.",
+      "csv_line": 145,
+      "revision": {
+        "csv_line": 145,
+        "id": "гайка накидная4.png:page-1-ocr-0024",
+        "original": "2. Допускается изготавливать без наружной проточки по Ø14.",
+        "expected": "2. Допускается изготавливать без наружной проточки по Ø14.",
+        "candidate": "2. Допускается изготавливать без наружной проточки по Ø14.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано почти верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        578,
+        4998,
+        4307,
+        5173
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "2. Допускается изготавливать без наружной проточки по Ф14.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2. Допускается изготавливать без наружной проточки по Ф14.",
+          "confidence": 0.96587
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " н о о  и ",
+          "confidence": 0.50492
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0026",
+      "expected": "е - Хим. Oкс. пpм.",
+      "csv_line": 146,
+      "revision": {
+        "csv_line": 146,
+        "id": "гайка накидная4.png:page-1-ocr-0026",
+        "original": "е - Хим. Oкс. пpм.",
+        "expected": "е - Хим. Oкс. пpм.",
+        "candidate": "е - Хим. Oкс. пpм.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "к прочитано как k и это часть описания"
+      },
+      "bbox": [
+        1253,
+        5323,
+        2359,
+        5506
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "е - Хим. Oкс. прм.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "е - Хим. Oкс. прм.",
+          "confidence": 0.73208
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "   -",
+          "confidence": 0.65489
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0027",
+      "expected": "4. Покрытие",
+      "csv_line": 147,
+      "revision": {
+        "csv_line": 147,
+        "id": "гайка накидная4.png:page-1-ocr-0027",
+        "original": "4. Покрытие",
+        "expected": "4. Покрытие",
+        "candidate": "4. Покрытие",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "прочитано почти верно, но это только отрывок из описания на чертеже"
+      },
+      "bbox": [
+        580,
+        5334,
+        1334,
+        5499
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "4. Покрытие",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4. Покрытие",
+          "confidence": 0.95149
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0032",
+      "expected": "Лит.",
+      "csv_line": 148,
+      "revision": {
+        "csv_line": 148,
+        "id": "гайка накидная4.png:page-1-ocr-0032",
+        "original": "Лит.",
+        "expected": "Лит.",
+        "candidate": "Лит.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3691,
+        5936,
+        4080,
+        6047
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "un",
+      "angle": 180,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лит.",
+          "confidence": 0.4627
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "un",
+          "confidence": 0.698
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0033",
+      "expected": "Масса",
+      "csv_line": 149,
+      "revision": {
+        "csv_line": 149,
+        "id": "гайка накидная4.png:page-1-ocr-0033",
+        "original": "Масса",
+        "expected": "Масса",
+        "candidate": "Масса",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": " \"вставлено лишнее слово\""
+      },
+      "bbox": [
+        4026,
+        5935,
+        4793,
+        6049
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Macca Macuma6",
+      "angle": 0,
+      "errors": 13,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca Macuma6",
+          "confidence": 0.79413
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "g",
+          "confidence": 0.20106
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0034",
+      "expected": "Изм Лист № докум.",
+      "csv_line": 150,
+      "revision": {
+        "csv_line": 150,
+        "id": "гайка накидная4.png:page-1-ocr-0034",
+        "original": "Изм Лист № докум.",
+        "expected": "Изм Лист № докум.",
+        "candidate": "Изм Лист № докум.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "вставлены лишние ячейки и пропущен пробел"
+      },
+      "bbox": [
+        480,
+        6043,
+        1332,
+        6175
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "ИзмЛист № докум.",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ИзмЛист № докум.",
+          "confidence": 0.81008
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.61397
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0035",
+      "expected": "Подп. Дата",
+      "csv_line": 151,
+      "revision": {
+        "csv_line": 151,
+        "id": "гайка накидная4.png:page-1-ocr-0035",
+        "original": "Подп. Дата",
+        "expected": "Подп. Дата",
+        "candidate": "Подп. Дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "вставлены лишние ячейки"
+      },
+      "bbox": [
+        1465,
+        6050,
+        2015,
+        6173
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Подп. Дата",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подп. Дата",
+          "confidence": 0.67885
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "p uo",
+          "confidence": 0.4377
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0040",
+      "expected": "0,008",
+      "csv_line": 152,
+      "revision": {
+        "csv_line": 152,
+        "id": "гайка накидная4.png:page-1-ocr-0040",
+        "original": "0,008",
+        "expected": "0,008",
+        "candidate": "0,008",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4011,
+        6158,
+        4388,
+        6322
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "0,008",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0,008",
+          "confidence": 0.99258
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "800'0",
+          "confidence": 0.97662
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0045",
+      "expected": "Лист",
+      "csv_line": 153,
+      "revision": {
+        "csv_line": 153,
+        "id": "гайка накидная4.png:page-1-ocr-0045",
+        "original": "Лист",
+        "expected": "Лист",
+        "candidate": "Лист",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3680,
+        6404,
+        3940,
+        6519
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Лист",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист",
+          "confidence": 0.42112
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0046",
+      "expected": "Листов: 1",
+      "csv_line": 154,
+      "revision": {
+        "csv_line": 154,
+        "id": "гайка накидная4.png:page-1-ocr-0046",
+        "original": "Листов: 1",
+        "expected": "Листов: 1",
+        "candidate": "Листов: 1",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4161,
+        6414,
+        4658,
+        6512
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Листов: 1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Листов: 1",
+          "confidence": 0.88951
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": ":gouon",
+          "confidence": 0.68722
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0047",
+      "expected": "Сталь 35",
+      "csv_line": 155,
+      "revision": {
+        "csv_line": 155,
+        "id": "гайка накидная4.png:page-1-ocr-0047",
+        "original": "Сталь 35",
+        "expected": "Сталь 35",
+        "candidate": "Сталь 35",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2474,
+        6538,
+        3093,
+        6696
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Сталь 35",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Сталь 35",
+          "confidence": 0.97931
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": " ",
+          "confidence": 0.65413
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0049",
+      "expected": "H.контр.",
+      "csv_line": 156,
+      "revision": {
+        "csv_line": 156,
+        "id": "гайка накидная4.png:page-1-ocr-0049",
+        "original": "H.контр.",
+        "expected": "H.контр.",
+        "candidate": "H.контр.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "взято лишнее слово с др ячейки"
+      },
+      "bbox": [
+        487,
+        6641,
+        1298,
+        6768
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "H.konmp.xxxxxxxx",
+      "angle": 0,
+      "errors": 13,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "H.konmp.xxxxxxxx",
+          "confidence": 0.71311
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "xxxxxxxxdHOXH",
+          "confidence": 0.56629
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0053",
+      "expected": "Утв.",
+      "csv_line": 157,
+      "revision": {
+        "csv_line": 157,
+        "id": "гайка накидная4.png:page-1-ocr-0053",
+        "original": "Утв.",
+        "expected": "Утв.",
+        "candidate": "Утв.",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        497,
+        6756,
+        743,
+        6873
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Ymb.",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ymb.",
+          "confidence": 0.82756
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "gu",
+          "confidence": 0.65288
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0055",
+      "expected": "Формат A4",
+      "csv_line": 158,
+      "revision": {
+        "csv_line": 158,
+        "id": "гайка накидная4.png:page-1-ocr-0055",
+        "original": "Формат A4",
+        "expected": "Формат A4",
+        "candidate": "Формат A4",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        3674,
+        6878,
+        4220,
+        6983
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "формат A4",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "формат A4",
+          "confidence": 0.78718
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "o",
+          "confidence": 0.4728
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0056",
+      "expected": "Инв. №° noдл.",
+      "csv_line": 159,
+      "revision": {
+        "csv_line": 159,
+        "id": "гайка накидная4.png:page-1-ocr-0056",
+        "original": "Инв. №° noдл.",
+        "expected": null,
+        "candidate": "Инв. № подл.",
+        "status": "UNKNOWN",
+        "originally_included": true,
+        "note": "недоконца поправлено"
+      },
+      "bbox": [
+        220,
+        6278,
+        373,
+        6844
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "ИнB. № noдл.",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "60u N 9HM",
+          "confidence": 0.52362
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "ИнB. № noдл.",
+          "confidence": 0.68591
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0057",
+      "expected": "Инв. № ду6л.",
+      "csv_line": 160,
+      "revision": {
+        "csv_line": 160,
+        "id": "гайка накидная4.png:page-1-ocr-0057",
+        "original": "Инв. № ду6л.",
+        "expected": "Инв. № дубл.",
+        "candidate": "Инв. № дубл.",
+        "status": "review_corrected",
+        "originally_included": true,
+        "note": "недоконца поправлено"
+      },
+      "bbox": [
+        214,
+        4287,
+        375,
+        4867
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "ИнB. № gу6л.",
+      "angle": 270,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "rg16 N 9H",
+          "confidence": 0.4577
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "ИнB. № gу6л.",
+          "confidence": 0.68607
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0058",
+      "expected": "Подп. и дата",
+      "csv_line": 161,
+      "revision": {
+        "csv_line": 161,
+        "id": "гайка накидная4.png:page-1-ocr-0058",
+        "original": "Подп. и дата",
+        "expected": "Подп. и дата",
+        "candidate": "Подп. и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        232,
+        5590,
+        370,
+        6172
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Подп. и дата",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "b n ubo",
+          "confidence": 0.43026
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Подп. и дата",
+          "confidence": 0.82183
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0059",
+      "expected": "Взам.инв. №",
+      "csv_line": 162,
+      "revision": {
+        "csv_line": 162,
+        "id": "гайка накидная4.png:page-1-ocr-0059",
+        "original": "Взам.инв. №",
+        "expected": "Взам.инв. №",
+        "candidate": "Взам.инв. №",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "пропущен пробел"
+      },
+      "bbox": [
+        223,
+        4856,
+        357,
+        5401
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Взам.инв. №",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Взам.инв. №",
+          "confidence": 0.8282
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0060",
+      "expected": "Подп. и дата",
+      "csv_line": 163,
+      "revision": {
+        "csv_line": 163,
+        "id": "гайка накидная4.png:page-1-ocr-0060",
+        "original": "Подп. и дата",
+        "expected": "Подп. и дата",
+        "candidate": "Подп. и дата",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        234,
+        3614,
+        368,
+        4194
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Подп. и дата",
+      "angle": 270,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "oob n ubo",
+          "confidence": 0.47395
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "Подп. и дата",
+          "confidence": 0.81691
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0066",
+      "expected": "Ø12,5",
+      "csv_line": 165,
+      "revision": {
+        "csv_line": 165,
+        "id": "гайка накидная4.png:page-1-ocr-0066",
+        "original": "Ø12,5",
+        "expected": "Ø12,5",
+        "candidate": "Ø12,5",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        810,
+        2278,
+        970,
+        2653
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "12,5",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "5210",
+          "confidence": 0.22432
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "12,5",
+          "confidence": 0.95886
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0071",
+      "expected": "Ø7H12",
+      "csv_line": 166,
+      "revision": {
+        "csv_line": 166,
+        "id": "гайка накидная4.png:page-1-ocr-0071",
+        "original": "Ø7H12",
+        "expected": "Ø7H12",
+        "candidate": "Ø7H12",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        1079,
+        2292,
+        1227,
+        2629
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "07H12",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "ZLHLO",
+          "confidence": 0.58522
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "07H12",
+          "confidence": 0.86753
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0090",
+      "expected": "Ø14",
+      "csv_line": 176,
+      "revision": {
+        "csv_line": 176,
+        "id": "гайка накидная4.png:page-1-ocr-0090",
+        "original": "Ø14",
+        "expected": "Ø14",
+        "candidate": "Ø14",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        2740,
+        2357,
+        2867,
+        2599
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "14",
+      "angle": 270,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 90,
+          "text": "l",
+          "confidence": 0.34554
+        },
+        {
+          "angle": 180,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 270,
+          "text": "14",
+          "confidence": 0.9991
+        }
+      ]
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0101",
+      "expected": "Масштаб",
+      "csv_line": 179,
+      "revision": {
+        "csv_line": 179,
+        "id": "гайка накидная4.png:page-1-ocr-0101",
+        "original": "Масштаб",
+        "expected": "Масштаб",
+        "candidate": "Масштаб",
+        "status": "owner_reference",
+        "originally_included": true,
+        "note": "верно"
+      },
+      "bbox": [
+        4409,
+        5949,
+        4792,
+        6046
+      ],
+      "source_sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38",
+      "actual": "Маcumaб",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Маcumaб",
+          "confidence": 0.52039
+        },
+        {
+          "angle": 90,
+          "text": "",
+          "confidence": 0.0
+        },
+        {
+          "angle": 180,
+          "text": "go",
+          "confidence": 0.40383
+        },
+        {
+          "angle": 270,
+          "text": "",
+          "confidence": 0.0
+        }
+      ]
+    }
+  ]
+}

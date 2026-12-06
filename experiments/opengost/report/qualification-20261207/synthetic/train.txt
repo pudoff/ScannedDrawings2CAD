@@ -1,0 +1,5000 @@
+train/000000.png	3 отв. Ø749
+train/000001.png	4 отв. Ø915
+train/000002.png	11 отв. Ø726,1
+train/000003.png	662,8h14
+train/000004.png	Ra924
+train/000005.png	Проверил 910,5
+train/000006.png	Шайба 987
+train/000007.png	8 отв. Ø79
+train/000008.png	⌀457
+train/000009.png	Ø896,2
+train/000010.png	ГОСТ 7462-90
+train/000011.png	7 отв. Ø850
+train/000012.png	560°
+train/000013.png	9 отв. Ø155
+train/000014.png	ГОСТ 6725-63
+train/000015.png	848*
+train/000016.png	756
+train/000017.png	11 отв. Ø396
+train/000018.png	Ø626
+train/000019.png	Проверил 173,8
+train/000020.png	ГОСТ 2601-86
+train/000021.png	ГОСТ 7220-78
+train/000022.png	ГОСТ 3335-71
+train/000023.png	Вал 119,7
+train/000024.png	Масса 478
+train/000025.png	7 отв. Ø746
+train/000026.png	107,9
+train/000027.png	ГОСТ 8943-65
+train/000028.png	ГОСТ 9007-75
+train/000029.png	11 отв. Ø121
+train/000030.png	ГОСТ 5929-69
+train/000031.png	ГОСТ 5453-76
+train/000032.png	Ra104
+train/000033.png	8 отв. Ø29,9
+train/000034.png	3 отв. Ø543,8
+train/000035.png	757,7±0,1
+train/000036.png	ГОСТ 302-70
+train/000037.png	Лист №741
+train/000038.png	Подпись 106,6
+train/000039.png	Масса 300
+train/000040.png	11 отв. Ø745
+train/000041.png	R738,4
+train/000042.png	8 отв. Ø840,6
+train/000043.png	660*
+train/000044.png	M361
+train/000045.png	705±0,1
+train/000046.png	Масштаб 590
+train/000047.png	Ø747,9
+train/000048.png	161+0,05
+train/000049.png	ГОСТ 5593-96
+train/000050.png	ГОСТ 2613-86
+train/000051.png	Крышка 74
+train/000052.png	ГОСТ 2620-79
+train/000053.png	ГОСТ 1940-97
+train/000054.png	R908
+train/000055.png	Втулка 239,6
+train/000056.png	726,1H7
+train/000057.png	485,8°
+train/000058.png	689*
+train/000059.png	5 отв. Ø132
+train/000060.png	ГОСТ 944-92
+train/000061.png	Крышка 489,7
+train/000062.png	669+0,05
+train/000063.png	978°
+train/000064.png	613,4*
+train/000065.png	Лист №612
+train/000066.png	R650
+train/000067.png	Ст816
+train/000068.png	Ra957,9
+train/000069.png	Ra1,7
+train/000070.png	6 отв. Ø756,6
+train/000071.png	701,5
+train/000072.png	Разраб. 874
+train/000073.png	Ra607
+train/000074.png	ГОСТ 9423-85
+train/000075.png	ГОСТ 6018-87
+train/000076.png	5 отв. Ø256
+train/000077.png	356h14
+train/000078.png	512H7
+train/000079.png	ГОСТ 8283-73
+train/000080.png	2 отв. Ø210,9
+train/000081.png	Ст250
+train/000082.png	652,8*
+train/000083.png	Ст983
+train/000084.png	R239,4
+train/000085.png	Ra616
+train/000086.png	Вал 594
+train/000087.png	633,9+0,05
+train/000088.png	Ст903
+train/000089.png	936H7
+train/000090.png	Ø719
+train/000091.png	Гайка 100
+train/000092.png	Масса 247
+train/000093.png	922
+train/000094.png	ГОСТ 9009-94
+train/000095.png	⌀622
+train/000096.png	ГОСТ 6662-68
+train/000097.png	Ст467
+train/000098.png	ГОСТ 3100-63
+train/000099.png	⌀901
+train/000100.png	4 отв. Ø755
+train/000101.png	711+0,05
+train/000102.png	ГОСТ 2733-92
+train/000103.png	Лист №930
+train/000104.png	⌀282
+train/000105.png	⌀650
+train/000106.png	12 отв. Ø353
+train/000107.png	87,1±0,1
+train/000108.png	12 отв. Ø916
+train/000109.png	Лист №564,9
+train/000110.png	ГОСТ 4500-77
+train/000111.png	ГОСТ 6278-83
+train/000112.png	Ra58,4
+train/000113.png	Ra481,7
+train/000114.png	R898,1
+train/000115.png	ГОСТ 4584-71
+train/000116.png	Ст980
+train/000117.png	Ст830
+train/000118.png	Лист 683,7
+train/000119.png	675h14
+train/000120.png	ГОСТ 7342-66
+train/000121.png	408,5+0,05
+train/000122.png	ГОСТ 1990-62
+train/000123.png	Масштаб 729
+train/000124.png	286+0,05
+train/000125.png	Ø606
+train/000126.png	Шайба 327
+train/000127.png	713,3°
+train/000128.png	⌀967
+train/000129.png	Фланец 825
+train/000130.png	3 отв. Ø3
+train/000131.png	Ø308
+train/000132.png	R291,3
+train/000133.png	ГОСТ 521-82
+train/000134.png	584,1H7
+train/000135.png	ГОСТ 198-90
+train/000136.png	⌀17
+train/000137.png	Шайба 745
+train/000138.png	572,7
+train/000139.png	Листов 36
+train/000140.png	17±0,1
+train/000141.png	Шайба 680,2
+train/000142.png	612,4h14
+train/000143.png	143*
+train/000144.png	ГОСТ 8275-87
+train/000145.png	339H7
+train/000146.png	4 отв. Ø917
+train/000147.png	4 отв. Ø429,3
+train/000148.png	12 отв. Ø38,2
+train/000149.png	924,5h14
+train/000150.png	3 отв. Ø499
+train/000151.png	438,5
+train/000152.png	Ra680
+train/000153.png	8 отв. Ø965,7
+train/000154.png	20+0,05
+train/000155.png	ГОСТ 8240-69
+train/000156.png	5 отв. Ø474
+train/000157.png	ГОСТ 4736-97
+train/000158.png	3 отв. Ø336
+train/000159.png	Лист 258,3
+train/000160.png	Масса 66
+train/000161.png	ГОСТ 4485-72
+train/000162.png	M971
+train/000163.png	ГОСТ 6371-77
+train/000164.png	ГОСТ 8983-83
+train/000165.png	Подпись 621
+train/000166.png	7 отв. Ø638,9
+train/000167.png	Масса 308,7
+train/000168.png	4 отв. Ø753,6
+train/000169.png	8 отв. Ø797
+train/000170.png	⌀946
+train/000171.png	Крышка 364
+train/000172.png	⌀900
+train/000173.png	Подпись 706
+train/000174.png	M143
+train/000175.png	9 отв. Ø19,1
+train/000176.png	ГОСТ 2145-71
+train/000177.png	211±0,1
+train/000178.png	M966
+train/000179.png	Ст390
+train/000180.png	Вал 775,6
+train/000181.png	Подпись 293
+train/000182.png	ГОСТ 4904-97
+train/000183.png	Масштаб 812
+train/000184.png	ГОСТ 6874-62
+train/000185.png	314+0,05
+train/000186.png	Вал 882,2
+train/000187.png	Ø38,7
+train/000188.png	ГОСТ 8106-72
+train/000189.png	Ст468,1
+train/000190.png	10 отв. Ø640
+train/000191.png	549H7
+train/000192.png	ГОСТ 4118-78
+train/000193.png	Масштаб 119
+train/000194.png	Вал 598,8
+train/000195.png	Материал 66
+train/000196.png	Ra421
+train/000197.png	Лист №73,4
+train/000198.png	180*
+train/000199.png	2 отв. Ø887
+train/000200.png	Гайка 639
+train/000201.png	ГОСТ 8023-96
+train/000202.png	Болт 866
+train/000203.png	2 отв. Ø407
+train/000204.png	12 отв. Ø906
+train/000205.png	Масштаб 664
+train/000206.png	9 отв. Ø954
+train/000207.png	Болт 429,8
+train/000208.png	R167
+train/000209.png	5 отв. Ø803
+train/000210.png	Материал 576
+train/000211.png	ГОСТ 3263-72
+train/000212.png	Масса 196,9
+train/000213.png	872
+train/000214.png	12 отв. Ø698
+train/000215.png	12 отв. Ø75
+train/000216.png	773±0,1
+train/000217.png	4 отв. Ø175
+train/000218.png	507±0,1
+train/000219.png	Болт 619,9
+train/000220.png	Лист №552,5
+train/000221.png	R854
+train/000222.png	865
+train/000223.png	⌀384
+train/000224.png	5 отв. Ø242
+train/000225.png	ГОСТ 4474-61
+train/000226.png	ГОСТ 122-68
+train/000227.png	Лист №812
+train/000228.png	919,3*
+train/000229.png	Вал 515
+train/000230.png	ГОСТ 5198-79
+train/000231.png	339°
+train/000232.png	⌀9,3
+train/000233.png	R875
+train/000234.png	Ст444
+train/000235.png	12 отв. Ø924
+train/000236.png	R595
+train/000237.png	M907
+train/000238.png	ГОСТ 7292-99
+train/000239.png	615
+train/000240.png	10 отв. Ø809
+train/000241.png	Болт 691
+train/000242.png	Втулка 836,7
+train/000243.png	244*
+train/000244.png	Масса 853
+train/000245.png	5 отв. Ø591,3
+train/000246.png	871,5
+train/000247.png	Проверил 695
+train/000248.png	Фланец 120
+train/000249.png	Масса 264
+train/000250.png	Лист №658,1
+train/000251.png	ГОСТ 991-94
+train/000252.png	ГОСТ 5169-91
+train/000253.png	R70,5
+train/000254.png	ГОСТ 1323-71
+train/000255.png	Масштаб 98,4
+train/000256.png	Ø338
+train/000257.png	M38,8
+train/000258.png	ГОСТ 5879-88
+train/000259.png	Масса 508
+train/000260.png	ГОСТ 3667-95
+train/000261.png	Гайка 279
+train/000262.png	R319,3
+train/000263.png	ГОСТ 4310-88
+train/000264.png	⌀82
+train/000265.png	Лист №108
+train/000266.png	R718
+train/000267.png	6 отв. Ø500
+train/000268.png	ГОСТ 6225-61
+train/000269.png	Листов 721
+train/000270.png	ГОСТ 4753-99
+train/000271.png	ГОСТ 8068-96
+train/000272.png	M315
+train/000273.png	Гайка 707
+train/000274.png	Масса 44
+train/000275.png	Проверил 480,2
+train/000276.png	Корпус 829
+train/000277.png	10 отв. Ø834,8
+train/000278.png	716*
+train/000279.png	Шайба 390,4
+train/000280.png	2 отв. Ø184,6
+train/000281.png	10 отв. Ø342
+train/000282.png	913+0,05
+train/000283.png	Подпись 220
+train/000284.png	ГОСТ 6514-86
+train/000285.png	⌀241
+train/000286.png	817
+train/000287.png	Ст574
+train/000288.png	886,3h14
+train/000289.png	M992
+train/000290.png	ГОСТ 8322-86
+train/000291.png	5 отв. Ø927
+train/000292.png	Масштаб 816,2
+train/000293.png	273+0,05
+train/000294.png	Болт 523
+train/000295.png	411,4*
+train/000296.png	6 отв. Ø556,9
+train/000297.png	R368
+train/000298.png	Масса 901
+train/000299.png	Фланец 826,4
+train/000300.png	R442
+train/000301.png	Материал 995,7
+train/000302.png	Корпус 735
+train/000303.png	802±0,1
+train/000304.png	326±0,1
+train/000305.png	8 отв. Ø105,8
+train/000306.png	⌀514,7
+train/000307.png	Гайка 958,7
+train/000308.png	642,9±0,1
+train/000309.png	⌀474
+train/000310.png	Масса 990,9
+train/000311.png	354h14
+train/000312.png	9 отв. Ø55,8
+train/000313.png	699±0,1
+train/000314.png	Материал 794
+train/000315.png	700,2±0,1
+train/000316.png	Ст634
+train/000317.png	ГОСТ 9935-98
+train/000318.png	14*
+train/000319.png	Масштаб 426
+train/000320.png	ГОСТ 9512-93
+train/000321.png	ГОСТ 5616-99
+train/000322.png	31*
+train/000323.png	ГОСТ 3777-98
+train/000324.png	Шайба 538
+train/000325.png	Лист 456
+train/000326.png	771±0,1
+train/000327.png	Листов 319
+train/000328.png	Проверил 35,7
+train/000329.png	M582
+train/000330.png	2 отв. Ø302,8
+train/000331.png	ГОСТ 5020-76
+train/000332.png	Ra696,5
+train/000333.png	Листов 860
+train/000334.png	R133,4
+train/000335.png	Крышка 88
+train/000336.png	804
+train/000337.png	ГОСТ 7379-85
+train/000338.png	Масса 801,7
+train/000339.png	711
+train/000340.png	M226
+train/000341.png	237
+train/000342.png	Лист №376
+train/000343.png	ГОСТ 2897-79
+train/000344.png	Листов 516
+train/000345.png	Вал 706,1
+train/000346.png	11 отв. Ø332,4
+train/000347.png	Ст429,1
+train/000348.png	Разраб. 526
+train/000349.png	Крышка 455,7
+train/000350.png	ГОСТ 5343-87
+train/000351.png	11 отв. Ø403,5
+train/000352.png	ГОСТ 7639-99
+train/000353.png	2 отв. Ø322
+train/000354.png	ГОСТ 9250-93
+train/000355.png	ГОСТ 6258-62
+train/000356.png	11 отв. Ø535
+train/000357.png	862,4°
+train/000358.png	8 отв. Ø292,9
+train/000359.png	ГОСТ 1809-65
+train/000360.png	7 отв. Ø395
+train/000361.png	R679,9
+train/000362.png	7 отв. Ø577
+train/000363.png	Разраб. 187
+train/000364.png	Проверил 411
+train/000365.png	4 отв. Ø463,1
+train/000366.png	12 отв. Ø851,2
+train/000367.png	4 отв. Ø535,2
+train/000368.png	ГОСТ 2333-88
+train/000369.png	Масса 995
+train/000370.png	714+0,05
+train/000371.png	Гайка 904
+train/000372.png	ГОСТ 1249-81
+train/000373.png	Лист №394
+train/000374.png	⌀356,4
+train/000375.png	Ra770,2
+train/000376.png	ГОСТ 7046-90
+train/000377.png	4 отв. Ø488
+train/000378.png	6 отв. Ø643,8
+train/000379.png	282*
+train/000380.png	Шайба 116
+train/000381.png	Лист №429
+train/000382.png	Материал 715
+train/000383.png	ГОСТ 8462-80
+train/000384.png	Масса 348,9
+train/000385.png	Листов 497,3
+train/000386.png	Подпись 560
+train/000387.png	61°
+train/000388.png	ГОСТ 5233-83
+train/000389.png	6 отв. Ø838
+train/000390.png	Ø151,1
+train/000391.png	ГОСТ 3277-73
+train/000392.png	6 отв. Ø778
+train/000393.png	Ø763
+train/000394.png	Гайка 885,7
+train/000395.png	M390,4
+train/000396.png	12+0,05
+train/000397.png	139
+train/000398.png	Болт 319,1
+train/000399.png	Шайба 634
+train/000400.png	Лист №726,8
+train/000401.png	ГОСТ 5509-78
+train/000402.png	615,8*
+train/000403.png	ГОСТ 2332-86
+train/000404.png	Ø645,9
+train/000405.png	4 отв. Ø76,7
+train/000406.png	Ra776,4
+train/000407.png	ГОСТ 3141-97
+train/000408.png	139°
+train/000409.png	4 отв. Ø278
+train/000410.png	12 отв. Ø733
+train/000411.png	Шайба 581
+train/000412.png	ГОСТ 7779-77
+train/000413.png	Корпус 483,4
+train/000414.png	2 отв. Ø338,3
+train/000415.png	9 отв. Ø153
+train/000416.png	9 отв. Ø79,9
+train/000417.png	Материал 813
+train/000418.png	ГОСТ 5765-79
+train/000419.png	Материал 706
+train/000420.png	8 отв. Ø916,3
+train/000421.png	886,2
+train/000422.png	Болт 15,2
+train/000423.png	569,6+0,05
+train/000424.png	R511
+train/000425.png	Масса 20
+train/000426.png	740,7°
+train/000427.png	Масса 724
+train/000428.png	3 отв. Ø512,9
+train/000429.png	771,7+0,05
+train/000430.png	7 отв. Ø301
+train/000431.png	4 отв. Ø196,7
+train/000432.png	ГОСТ 4372-62
+train/000433.png	ГОСТ 4515-65
+train/000434.png	555
+train/000435.png	11 отв. Ø911,4
+train/000436.png	344±0,1
+train/000437.png	Ø318
+train/000438.png	Ст11
+train/000439.png	40+0,05
+train/000440.png	ГОСТ 6120-97
+train/000441.png	3 отв. Ø491,3
+train/000442.png	ГОСТ 6567-64
+train/000443.png	4 отв. Ø617
+train/000444.png	ГОСТ 9097-70
+train/000445.png	931
+train/000446.png	973,1*
+train/000447.png	35±0,1
+train/000448.png	Масса 26,1
+train/000449.png	ГОСТ 8850-63
+train/000450.png	Ø96,5
+train/000451.png	ГОСТ 5398-70
+train/000452.png	Шайба 950,1
+train/000453.png	825,1
+train/000454.png	Фланец 641
+train/000455.png	⌀221,2
+train/000456.png	4±0,1
+train/000457.png	Масштаб 461,4
+train/000458.png	68+0,05
+train/000459.png	Ra470,6
+train/000460.png	922+0,05
+train/000461.png	⌀673,6
+train/000462.png	Ст594,4
+train/000463.png	5 отв. Ø264,6
+train/000464.png	781,8H7
+train/000465.png	Масса 247,7
+train/000466.png	Масса 234,6
+train/000467.png	Ø750,4
+train/000468.png	200H7
+train/000469.png	ГОСТ 1472-61
+train/000470.png	Крышка 480
+train/000471.png	⌀482
+train/000472.png	ГОСТ 9234-64
+train/000473.png	Ст882
+train/000474.png	Масса 949
+train/000475.png	ГОСТ 3163-60
+train/000476.png	ГОСТ 9908-92
+train/000477.png	Материал 7,6
+train/000478.png	Вал 432
+train/000479.png	944±0,1
+train/000480.png	Ø122
+train/000481.png	Лист №942
+train/000482.png	605H7
+train/000483.png	Масса 655,2
+train/000484.png	521h14
+train/000485.png	Ra656,6
+train/000486.png	ГОСТ 6765-95
+train/000487.png	2 отв. Ø156
+train/000488.png	Корпус 847,1
+train/000489.png	ГОСТ 6800-92
+train/000490.png	839,9°
+train/000491.png	Масса 32
+train/000492.png	ГОСТ 4171-87
+train/000493.png	566,8h14
+train/000494.png	356°
+train/000495.png	ГОСТ 7002-97
+train/000496.png	4 отв. Ø395
+train/000497.png	Материал 609,9
+train/000498.png	575h14
+train/000499.png	7 отв. Ø344
+train/000500.png	ГОСТ 4449-95
+train/000501.png	Гайка 251
+train/000502.png	2 отв. Ø597
+train/000503.png	153
+train/000504.png	Масса 152,7
+train/000505.png	11 отв. Ø456,5
+train/000506.png	144*
+train/000507.png	Ст735
+train/000508.png	285±0,1
+train/000509.png	Ø410
+train/000510.png	3 отв. Ø791,3
+train/000511.png	Ø459
+train/000512.png	105*
+train/000513.png	Шайба 717,1
+train/000514.png	ГОСТ 3427-68
+train/000515.png	Проверил 653
+train/000516.png	123h14
+train/000517.png	870,1h14
+train/000518.png	ГОСТ 6092-83
+train/000519.png	Масса 365
+train/000520.png	12 отв. Ø130
+train/000521.png	11 отв. Ø561,6
+train/000522.png	Втулка 423
+train/000523.png	249,2
+train/000524.png	Фланец 490
+train/000525.png	465°
+train/000526.png	156h14
+train/000527.png	21H7
+train/000528.png	Масса 53,1
+train/000529.png	Ø701,2
+train/000530.png	Ст696
+train/000531.png	Ra85
+train/000532.png	8H7
+train/000533.png	Корпус 745
+train/000534.png	3 отв. Ø392
+train/000535.png	60°
+train/000536.png	Гайка 675
+train/000537.png	Лист №884,5
+train/000538.png	ГОСТ 8556-62
+train/000539.png	Ø985,8
+train/000540.png	Масса 818,6
+train/000541.png	Листов 191
+train/000542.png	Ø614
+train/000543.png	Ст181
+train/000544.png	Ст978,3
+train/000545.png	Проверил 3,2
+train/000546.png	Масса 845
+train/000547.png	Масса 809,6
+train/000548.png	Вал 892,6
+train/000549.png	464°
+train/000550.png	831,9
+train/000551.png	448H7
+train/000552.png	Корпус 90,9
+train/000553.png	ГОСТ 866-90
+train/000554.png	43,6*
+train/000555.png	Корпус 762,5
+train/000556.png	R66,3
+train/000557.png	ГОСТ 5781-97
+train/000558.png	R856
+train/000559.png	245*
+train/000560.png	Гайка 648
+train/000561.png	ГОСТ 8587-66
+train/000562.png	Лист №188
+train/000563.png	Ra442
+train/000564.png	Ø128
+train/000565.png	11 отв. Ø78
+train/000566.png	Вал 579,7
+train/000567.png	408*
+train/000568.png	ГОСТ 7291-73
+train/000569.png	9 отв. Ø730
+train/000570.png	12 отв. Ø167
+train/000571.png	Ø179
+train/000572.png	Подпись 258
+train/000573.png	ГОСТ 8016-99
+train/000574.png	Ст860
+train/000575.png	Ø558
+train/000576.png	Ø647
+train/000577.png	Лист 941,1
+train/000578.png	Листов 380
+train/000579.png	ГОСТ 7428-65
+train/000580.png	R459,4
+train/000581.png	907,9*
+train/000582.png	Подпись 728,7
+train/000583.png	6 отв. Ø330
+train/000584.png	Проверил 474,7
+train/000585.png	12 отв. Ø875
+train/000586.png	Корпус 443
+train/000587.png	Проверил 218
+train/000588.png	ГОСТ 9882-74
+train/000589.png	43*
+train/000590.png	925+0,05
+train/000591.png	Ø130
+train/000592.png	Лист №733,3
+train/000593.png	ГОСТ 7867-93
+train/000594.png	ГОСТ 3293-67
+train/000595.png	Подпись 881
+train/000596.png	Ст501
+train/000597.png	ГОСТ 1897-94
+train/000598.png	Материал 437
+train/000599.png	ГОСТ 6172-65
+train/000600.png	359h14
+train/000601.png	ГОСТ 709-86
+train/000602.png	Фланец 987,9
+train/000603.png	824+0,05
+train/000604.png	ГОСТ 4555-87
+train/000605.png	12 отв. Ø208
+train/000606.png	6 отв. Ø129
+train/000607.png	Разраб. 928
+train/000608.png	10 отв. Ø445
+train/000609.png	Проверил 419,9
+train/000610.png	Гайка 967,6
+train/000611.png	10 отв. Ø957
+train/000612.png	5 отв. Ø706
+train/000613.png	Фланец 742
+train/000614.png	12 отв. Ø594
+train/000615.png	Подпись 196
+train/000616.png	Лист №175
+train/000617.png	Корпус 200,7
+train/000618.png	ГОСТ 7378-61
+train/000619.png	ГОСТ 3658-70
+train/000620.png	821
+train/000621.png	ГОСТ 9476-70
+train/000622.png	Ст302,1
+train/000623.png	Ra200,5
+train/000624.png	Лист 273
+train/000625.png	10 отв. Ø279
+train/000626.png	9 отв. Ø435,8
+train/000627.png	3 отв. Ø134
+train/000628.png	3 отв. Ø924,3
+train/000629.png	ГОСТ 288-83
+train/000630.png	500
+train/000631.png	Масса 43,2
+train/000632.png	Масса 968,7
+train/000633.png	Крышка 57,1
+train/000634.png	⌀268
+train/000635.png	⌀415,6
+train/000636.png	12 отв. Ø783
+train/000637.png	688±0,1
+train/000638.png	ГОСТ 8991-62
+train/000639.png	Ст77
+train/000640.png	ГОСТ 9894-81
+train/000641.png	Разраб. 357
+train/000642.png	5 отв. Ø58
+train/000643.png	Лист №109
+train/000644.png	R490
+train/000645.png	⌀794,5
+train/000646.png	ГОСТ 5379-74
+train/000647.png	780±0,1
+train/000648.png	Масса 608
+train/000649.png	ГОСТ 3543-95
+train/000650.png	ГОСТ 1108-78
+train/000651.png	M744
+train/000652.png	Ø279,1
+train/000653.png	ГОСТ 2489-75
+train/000654.png	210h14
+train/000655.png	12 отв. Ø666
+train/000656.png	⌀191,7
+train/000657.png	Ø921
+train/000658.png	2 отв. Ø537
+train/000659.png	ГОСТ 2199-84
+train/000660.png	Лист №778,4
+train/000661.png	ГОСТ 4422-66
+train/000662.png	ГОСТ 941-99
+train/000663.png	Лист №983
+train/000664.png	Подпись 706,6
+train/000665.png	3 отв. Ø155
+train/000666.png	324,2h14
+train/000667.png	ГОСТ 3202-92
+train/000668.png	9 отв. Ø363
+train/000669.png	675±0,1
+train/000670.png	⌀85
+train/000671.png	⌀76,7
+train/000672.png	Крышка 352
+train/000673.png	Ra377
+train/000674.png	Гайка 568
+train/000675.png	6 отв. Ø955
+train/000676.png	Ra755
+train/000677.png	R572
+train/000678.png	ГОСТ 4311-81
+train/000679.png	8 отв. Ø186,6
+train/000680.png	151
+train/000681.png	Ra721
+train/000682.png	Масса 302,9
+train/000683.png	374,6°
+train/000684.png	Лист №689,7
+train/000685.png	Материал 541,5
+train/000686.png	Лист 458
+train/000687.png	Масса 303,6
+train/000688.png	Гайка 285
+train/000689.png	Масса 501
+train/000690.png	422h14
+train/000691.png	ГОСТ 7528-63
+train/000692.png	⌀597
+train/000693.png	268,2±0,1
+train/000694.png	Гайка 928
+train/000695.png	Ra218
+train/000696.png	611,2°
+train/000697.png	Листов 78
+train/000698.png	ГОСТ 3506-91
+train/000699.png	Лист №711
+train/000700.png	10 отв. Ø594,2
+train/000701.png	ГОСТ 9149-62
+train/000702.png	ГОСТ 1270-61
+train/000703.png	⌀26
+train/000704.png	6 отв. Ø51
+train/000705.png	Разраб. 499
+train/000706.png	533*
+train/000707.png	677,4*
+train/000708.png	Масштаб 150
+train/000709.png	Ст673
+train/000710.png	ГОСТ 118-84
+train/000711.png	Материал 251,1
+train/000712.png	12 отв. Ø31
+train/000713.png	ГОСТ 3881-70
+train/000714.png	Масштаб 24
+train/000715.png	M125
+train/000716.png	⌀608
+train/000717.png	R859
+train/000718.png	12 отв. Ø69,1
+train/000719.png	Ø894
+train/000720.png	8 отв. Ø519
+train/000721.png	Листов 190
+train/000722.png	Ø856,2
+train/000723.png	Ra87,2
+train/000724.png	12 отв. Ø367,3
+train/000725.png	⌀593
+train/000726.png	⌀760,6
+train/000727.png	179°
+train/000728.png	Лист №397,4
+train/000729.png	194
+train/000730.png	609,8+0,05
+train/000731.png	Ст369
+train/000732.png	6 отв. Ø323
+train/000733.png	3 отв. Ø615
+train/000734.png	Подпись 990
+train/000735.png	7 отв. Ø630,1
+train/000736.png	Ø402,1
+train/000737.png	Масса 982
+train/000738.png	ГОСТ 5189-89
+train/000739.png	⌀999,3
+train/000740.png	Втулка 998,6
+train/000741.png	760*
+train/000742.png	Ст813,9
+train/000743.png	ГОСТ 4547-83
+train/000744.png	Подпись 59,7
+train/000745.png	2 отв. Ø169
+train/000746.png	Листов 456
+train/000747.png	Масса 143
+train/000748.png	8 отв. Ø314,6
+train/000749.png	Ст730
+train/000750.png	ГОСТ 360-98
+train/000751.png	Масса 996
+train/000752.png	Ст365
+train/000753.png	820,1H7
+train/000754.png	Масса 751
+train/000755.png	⌀826,2
+train/000756.png	6 отв. Ø654
+train/000757.png	Болт 112
+train/000758.png	447*
+train/000759.png	M352,9
+train/000760.png	625°
+train/000761.png	183H7
+train/000762.png	Корпус 211
+train/000763.png	ГОСТ 8786-78
+train/000764.png	845,4
+train/000765.png	Ст471
+train/000766.png	Лист №239
+train/000767.png	696H7
+train/000768.png	ГОСТ 3857-90
+train/000769.png	11 отв. Ø851
+train/000770.png	825,5+0,05
+train/000771.png	R501,9
+train/000772.png	ГОСТ 2429-92
+train/000773.png	2 отв. Ø731
+train/000774.png	ГОСТ 4823-69
+train/000775.png	136h14
+train/000776.png	R896
+train/000777.png	3 отв. Ø640
+train/000778.png	ГОСТ 1527-64
+train/000779.png	ГОСТ 2325-72
+train/000780.png	ГОСТ 8858-96
+train/000781.png	M493
+train/000782.png	7 отв. Ø460,9
+train/000783.png	Масса 368
+train/000784.png	Ст933
+train/000785.png	Масса 974,8
+train/000786.png	ГОСТ 4619-87
+train/000787.png	Лист №313,8
+train/000788.png	250,4h14
+train/000789.png	Лист 455
+train/000790.png	ГОСТ 2633-74
+train/000791.png	Ст676
+train/000792.png	Лист №911
+train/000793.png	Фланец 518
+train/000794.png	7 отв. Ø539
+train/000795.png	5 отв. Ø514,6
+train/000796.png	Ст668,7
+train/000797.png	10 отв. Ø609,6
+train/000798.png	Подпись 640,4
+train/000799.png	Лист №787
+train/000800.png	260,8°
+train/000801.png	11 отв. Ø290
+train/000802.png	2 отв. Ø797
+train/000803.png	Крышка 360,1
+train/000804.png	158,9
+train/000805.png	ГОСТ 5866-98
+train/000806.png	775H7
+train/000807.png	ГОСТ 770-69
+train/000808.png	Корпус 188
+train/000809.png	ГОСТ 9946-96
+train/000810.png	⌀498,4
+train/000811.png	Лист №507,1
+train/000812.png	ГОСТ 857-73
+train/000813.png	ГОСТ 7088-72
+train/000814.png	12 отв. Ø224,5
+train/000815.png	371±0,1
+train/000816.png	Ст779
+train/000817.png	ГОСТ 2735-88
+train/000818.png	978,8*
+train/000819.png	Проверил 921,9
+train/000820.png	Ø211
+train/000821.png	5 отв. Ø429
+train/000822.png	ГОСТ 2089-95
+train/000823.png	Лист №362
+train/000824.png	ГОСТ 7946-70
+train/000825.png	R902,5
+train/000826.png	1°
+train/000827.png	ГОСТ 6258-73
+train/000828.png	ГОСТ 3373-93
+train/000829.png	Крышка 611
+train/000830.png	362+0,05
+train/000831.png	Ст25
+train/000832.png	ГОСТ 8570-94
+train/000833.png	ГОСТ 9794-74
+train/000834.png	ГОСТ 3744-94
+train/000835.png	Лист №362,3
+train/000836.png	3 отв. Ø965,3
+train/000837.png	Подпись 88
+train/000838.png	Ст140
+train/000839.png	814°
+train/000840.png	Вал 150,4
+train/000841.png	ГОСТ 8088-91
+train/000842.png	628H7
+train/000843.png	884*
+train/000844.png	Ст982
+train/000845.png	Лист №145
+train/000846.png	Лист №497
+train/000847.png	Ø595
+train/000848.png	Масса 943
+train/000849.png	789,8H7
+train/000850.png	Ст81
+train/000851.png	7 отв. Ø241
+train/000852.png	M317,9
+train/000853.png	3 отв. Ø552
+train/000854.png	10 отв. Ø447
+train/000855.png	Подпись 127,7
+train/000856.png	659,4*
+train/000857.png	Корпус 477,8
+train/000858.png	ГОСТ 2703-72
+train/000859.png	740,9*
+train/000860.png	8 отв. Ø508
+train/000861.png	Ст650,8
+train/000862.png	ГОСТ 3959-60
+train/000863.png	6 отв. Ø570
+train/000864.png	55+0,05
+train/000865.png	M97,2
+train/000866.png	R342
+train/000867.png	Крышка 329
+train/000868.png	958H7
+train/000869.png	R294,3
+train/000870.png	338H7
+train/000871.png	Ст776,3
+train/000872.png	ГОСТ 201-63
+train/000873.png	Разраб. 465
+train/000874.png	353h14
+train/000875.png	464
+train/000876.png	⌀435,7
+train/000877.png	Гайка 375
+train/000878.png	Масса 404,7
+train/000879.png	326h14
+train/000880.png	ГОСТ 9060-95
+train/000881.png	114
+train/000882.png	5 отв. Ø2
+train/000883.png	7 отв. Ø182
+train/000884.png	Болт 150
+train/000885.png	105,3H7
+train/000886.png	ГОСТ 9393-77
+train/000887.png	188°
+train/000888.png	12 отв. Ø234,2
+train/000889.png	ГОСТ 1798-76
+train/000890.png	Ст347,3
+train/000891.png	Ø115
+train/000892.png	Подпись 249
+train/000893.png	12 отв. Ø334
+train/000894.png	Материал 876,3
+train/000895.png	Подпись 759,8
+train/000896.png	Ст997
+train/000897.png	Листов 214
+train/000898.png	3 отв. Ø625,6
+train/000899.png	420±0,1
+train/000900.png	Материал 373
+train/000901.png	Крышка 877,8
+train/000902.png	Масса 754
+train/000903.png	Ø434
+train/000904.png	⌀509
+train/000905.png	R193
+train/000906.png	7 отв. Ø946
+train/000907.png	616h14
+train/000908.png	985h14
+train/000909.png	9 отв. Ø886,1
+train/000910.png	2 отв. Ø221
+train/000911.png	Масса 32,3
+train/000912.png	951H7
+train/000913.png	Ø759
+train/000914.png	ГОСТ 1404-64
+train/000915.png	Вал 544,7
+train/000916.png	ГОСТ 9179-96
+train/000917.png	12 отв. Ø307
+train/000918.png	Ø940
+train/000919.png	Корпус 384
+train/000920.png	ГОСТ 186-75
+train/000921.png	ГОСТ 3809-91
+train/000922.png	ГОСТ 4492-95
+train/000923.png	12 отв. Ø431
+train/000924.png	ГОСТ 8856-98
+train/000925.png	ГОСТ 8301-91
+train/000926.png	Лист №495
+train/000927.png	Лист №325
+train/000928.png	Болт 692,7
+train/000929.png	Листов 549,1
+train/000930.png	Фланец 927,8
+train/000931.png	M676,8
+train/000932.png	⌀532
+train/000933.png	Ø986,3
+train/000934.png	Масса 705
+train/000935.png	635*
+train/000936.png	⌀817
+train/000937.png	36,5°
+train/000938.png	Проверил 735,4
+train/000939.png	7 отв. Ø482
+train/000940.png	225+0,05
+train/000941.png	215,3
+train/000942.png	Ra876
+train/000943.png	9 отв. Ø901,9
+train/000944.png	ГОСТ 4269-86
+train/000945.png	ГОСТ 2103-79
+train/000946.png	616*
+train/000947.png	Корпус 805
+train/000948.png	M36,7
+train/000949.png	Лист 756
+train/000950.png	Втулка 237,3
+train/000951.png	Ø381
+train/000952.png	Лист 424,7
+train/000953.png	⌀737
+train/000954.png	Масса 400
+train/000955.png	ГОСТ 7165-73
+train/000956.png	404,2
+train/000957.png	631,5+0,05
+train/000958.png	Фланец 198,4
+train/000959.png	Болт 534
+train/000960.png	516,3
+train/000961.png	R354,8
+train/000962.png	⌀260
+train/000963.png	59
+train/000964.png	Лист №27
+train/000965.png	4 отв. Ø326,7
+train/000966.png	Вал 230,4
+train/000967.png	566
+train/000968.png	Материал 656
+train/000969.png	Подпись 787
+train/000970.png	Ст903,7
+train/000971.png	Болт 85
+train/000972.png	603,5+0,05
+train/000973.png	Шайба 650
+train/000974.png	8 отв. Ø887
+train/000975.png	Материал 785
+train/000976.png	Масштаб 670,3
+train/000977.png	ГОСТ 3545-77
+train/000978.png	Масса 811,3
+train/000979.png	Ra610,7
+train/000980.png	ГОСТ 8125-61
+train/000981.png	347H7
+train/000982.png	540
+train/000983.png	Масштаб 2
+train/000984.png	M370
+train/000985.png	ГОСТ 1883-80
+train/000986.png	Ст689
+train/000987.png	ГОСТ 4484-60
+train/000988.png	8 отв. Ø130
+train/000989.png	10 отв. Ø231
+train/000990.png	Ø914
+train/000991.png	982
+train/000992.png	Лист №631
+train/000993.png	Масштаб 238,9
+train/000994.png	Листов 906,3
+train/000995.png	Ст729
+train/000996.png	Подпись 320,2
+train/000997.png	535*
+train/000998.png	Ст140,7
+train/000999.png	498,8±0,1
+train/001000.png	ГОСТ 3951-65
+train/001001.png	552,4H7
+train/001002.png	Лист 91
+train/001003.png	10 отв. Ø568,4
+train/001004.png	Ra677
+train/001005.png	Проверил 890
+train/001006.png	10 отв. Ø302
+train/001007.png	Корпус 597
+train/001008.png	Ra725,3
+train/001009.png	ГОСТ 3813-84
+train/001010.png	10 отв. Ø812
+train/001011.png	5 отв. Ø322
+train/001012.png	Масса 309
+train/001013.png	ГОСТ 669-85
+train/001014.png	914*
+train/001015.png	Ст212,8
+train/001016.png	ГОСТ 8092-77
+train/001017.png	Масштаб 447
+train/001018.png	Масштаб 334
+train/001019.png	Гайка 346
+train/001020.png	6 отв. Ø587
+train/001021.png	Листов 350
+train/001022.png	7 отв. Ø72
+train/001023.png	Лист №160
+train/001024.png	4 отв. Ø99
+train/001025.png	ГОСТ 8206-62
+train/001026.png	ГОСТ 6978-84
+train/001027.png	Проверил 610
+train/001028.png	8 отв. Ø148
+train/001029.png	8 отв. Ø233
+train/001030.png	Проверил 179,1
+train/001031.png	36±0,1
+train/001032.png	Проверил 760
+train/001033.png	M354
+train/001034.png	810
+train/001035.png	Подпись 239,8
+train/001036.png	87,7h14
+train/001037.png	4 отв. Ø170
+train/001038.png	Болт 381
+train/001039.png	R419
+train/001040.png	ГОСТ 4312-92
+train/001041.png	ГОСТ 2800-65
+train/001042.png	Лист 633
+train/001043.png	900+0,05
+train/001044.png	4 отв. Ø876
+train/001045.png	R997
+train/001046.png	91
+train/001047.png	ГОСТ 8670-86
+train/001048.png	10 отв. Ø130,4
+train/001049.png	224H7
+train/001050.png	⌀212,4
+train/001051.png	12 отв. Ø992
+train/001052.png	ГОСТ 9755-77
+train/001053.png	⌀180
+train/001054.png	Корпус 500
+train/001055.png	Лист №399,7
+train/001056.png	Масса 174
+train/001057.png	Ст363
+train/001058.png	Подпись 745
+train/001059.png	ГОСТ 4280-92
+train/001060.png	R670
+train/001061.png	Масштаб 551,1
+train/001062.png	⌀374,7
+train/001063.png	12 отв. Ø428,5
+train/001064.png	11 отв. Ø588,1
+train/001065.png	10 отв. Ø45,3
+train/001066.png	ГОСТ 1673-64
+train/001067.png	12 отв. Ø451
+train/001068.png	M201
+train/001069.png	ГОСТ 1086-69
+train/001070.png	Масса 897,6
+train/001071.png	M119,1
+train/001072.png	Ra730
+train/001073.png	691,4
+train/001074.png	Масштаб 338,1
+train/001075.png	ГОСТ 1758-62
+train/001076.png	Лист №956
+train/001077.png	163,9
+train/001078.png	980+0,05
+train/001079.png	Лист №760
+train/001080.png	104°
+train/001081.png	Ø677,5
+train/001082.png	Лист №771
+train/001083.png	Лист 720
+train/001084.png	Лист №361
+train/001085.png	Материал 258,6
+train/001086.png	Ø227
+train/001087.png	ГОСТ 4436-86
+train/001088.png	Масса 207,6
+train/001089.png	Корпус 564
+train/001090.png	Лист №665,3
+train/001091.png	945°
+train/001092.png	⌀112
+train/001093.png	7 отв. Ø945,6
+train/001094.png	628*
+train/001095.png	461+0,05
+train/001096.png	500±0,1
+train/001097.png	793°
+train/001098.png	195°
+train/001099.png	Лист №331
+train/001100.png	ГОСТ 1829-79
+train/001101.png	ГОСТ 3037-81
+train/001102.png	ГОСТ 1298-68
+train/001103.png	746,5H7
+train/001104.png	ГОСТ 9946-93
+train/001105.png	Листов 489
+train/001106.png	Крышка 340
+train/001107.png	872,9h14
+train/001108.png	ГОСТ 5407-82
+train/001109.png	ГОСТ 3688-97
+train/001110.png	6 отв. Ø962
+train/001111.png	Ra287,6
+train/001112.png	Ст294,6
+train/001113.png	Ra870,1
+train/001114.png	8 отв. Ø381
+train/001115.png	3 отв. Ø43,7
+train/001116.png	7 отв. Ø812,3
+train/001117.png	Гайка 227,9
+train/001118.png	8 отв. Ø173,8
+train/001119.png	Корпус 555
+train/001120.png	M133
+train/001121.png	Листов 944,4
+train/001122.png	Болт 30,2
+train/001123.png	ГОСТ 5939-72
+train/001124.png	5 отв. Ø544,6
+train/001125.png	R724
+train/001126.png	471,8*
+train/001127.png	ГОСТ 5117-99
+train/001128.png	ГОСТ 2490-82
+train/001129.png	R381,5
+train/001130.png	Ст80
+train/001131.png	Масштаб 875
+train/001132.png	10 отв. Ø840,1
+train/001133.png	517+0,05
+train/001134.png	Шайба 159
+train/001135.png	Проверил 739
+train/001136.png	Корпус 136
+train/001137.png	R162
+train/001138.png	Ra748
+train/001139.png	10 отв. Ø299,7
+train/001140.png	Масса 128
+train/001141.png	Ст601,4
+train/001142.png	ГОСТ 8958-99
+train/001143.png	ГОСТ 4056-82
+train/001144.png	Масса 45
+train/001145.png	Ra441,9
+train/001146.png	Втулка 515,9
+train/001147.png	ГОСТ 8349-98
+train/001148.png	ГОСТ 3661-81
+train/001149.png	Подпись 789,3
+train/001150.png	699h14
+train/001151.png	ГОСТ 5321-61
+train/001152.png	R640
+train/001153.png	ГОСТ 3197-77
+train/001154.png	Разраб. 400,2
+train/001155.png	7 отв. Ø985,2
+train/001156.png	Масса 461
+train/001157.png	ГОСТ 6681-60
+train/001158.png	Масса 266
+train/001159.png	Втулка 645,9
+train/001160.png	⌀550
+train/001161.png	Ra895,1
+train/001162.png	Ra733
+train/001163.png	595+0,05
+train/001164.png	786*
+train/001165.png	Крышка 156
+train/001166.png	Лист №177
+train/001167.png	Ø119
+train/001168.png	ГОСТ 9939-94
+train/001169.png	Ст552
+train/001170.png	Ø526
+train/001171.png	ГОСТ 8866-68
+train/001172.png	6 отв. Ø989
+train/001173.png	543+0,05
+train/001174.png	Листов 641
+train/001175.png	374±0,1
+train/001176.png	69
+train/001177.png	10 отв. Ø20
+train/001178.png	Проверил 495,4
+train/001179.png	Ст420
+train/001180.png	ГОСТ 6036-81
+train/001181.png	ГОСТ 3281-67
+train/001182.png	Гайка 885
+train/001183.png	5 отв. Ø599
+train/001184.png	ГОСТ 3073-83
+train/001185.png	ГОСТ 4499-65
+train/001186.png	Масса 505
+train/001187.png	Подпись 135
+train/001188.png	7 отв. Ø259,3
+train/001189.png	ГОСТ 7336-60
+train/001190.png	⌀98
+train/001191.png	ГОСТ 6117-61
+train/001192.png	9 отв. Ø758
+train/001193.png	ГОСТ 9852-65
+train/001194.png	719
+train/001195.png	Корпус 709
+train/001196.png	R75
+train/001197.png	ГОСТ 7529-92
+train/001198.png	10 отв. Ø392
+train/001199.png	Лист №900,5
+train/001200.png	Ra329
+train/001201.png	ГОСТ 8928-80
+train/001202.png	621,1H7
+train/001203.png	Ø219,7
+train/001204.png	11 отв. Ø789
+train/001205.png	Ra845
+train/001206.png	7 отв. Ø804,1
+train/001207.png	ГОСТ 1304-65
+train/001208.png	Масса 639
+train/001209.png	Вал 928
+train/001210.png	Лист №218
+train/001211.png	Проверил 819,6
+train/001212.png	ГОСТ 659-69
+train/001213.png	643+0,05
+train/001214.png	Ø717
+train/001215.png	4 отв. Ø27,2
+train/001216.png	Ø189
+train/001217.png	2 отв. Ø670,5
+train/001218.png	ГОСТ 4584-62
+train/001219.png	Ra164
+train/001220.png	4 отв. Ø747
+train/001221.png	Листов 914,2
+train/001222.png	ГОСТ 5289-99
+train/001223.png	7 отв. Ø813
+train/001224.png	592h14
+train/001225.png	R376
+train/001226.png	ГОСТ 8039-66
+train/001227.png	Ст394
+train/001228.png	305,4°
+train/001229.png	ГОСТ 4302-85
+train/001230.png	ГОСТ 6368-68
+train/001231.png	ГОСТ 8122-70
+train/001232.png	ГОСТ 3010-77
+train/001233.png	Ст590
+train/001234.png	9 отв. Ø711
+train/001235.png	Ra66,6
+train/001236.png	Материал 931
+train/001237.png	2 отв. Ø154
+train/001238.png	8 отв. Ø968,9
+train/001239.png	146,2*
+train/001240.png	Ст545
+train/001241.png	Вал 962
+train/001242.png	Ra747,3
+train/001243.png	665*
+train/001244.png	Фланец 490,5
+train/001245.png	609,1+0,05
+train/001246.png	ГОСТ 9266-65
+train/001247.png	ГОСТ 3130-88
+train/001248.png	ГОСТ 7496-63
+train/001249.png	ГОСТ 280-86
+train/001250.png	5 отв. Ø414
+train/001251.png	268°
+train/001252.png	130,8°
+train/001253.png	Ø766
+train/001254.png	477h14
+train/001255.png	Масса 620
+train/001256.png	ГОСТ 2323-81
+train/001257.png	Ст644
+train/001258.png	Масса 35
+train/001259.png	323h14
+train/001260.png	111+0,05
+train/001261.png	Лист 701,7
+train/001262.png	Подпись 67
+train/001263.png	Лист №263,9
+train/001264.png	M857
+train/001265.png	ГОСТ 5270-63
+train/001266.png	Лист №71
+train/001267.png	ГОСТ 841-99
+train/001268.png	Разраб. 133
+train/001269.png	ГОСТ 3681-90
+train/001270.png	R79,3
+train/001271.png	M756
+train/001272.png	Вал 489,5
+train/001273.png	8 отв. Ø716
+train/001274.png	ГОСТ 2550-65
+train/001275.png	M26
+train/001276.png	133h14
+train/001277.png	Ra109
+train/001278.png	ГОСТ 1963-79
+train/001279.png	118H7
+train/001280.png	Ra711
+train/001281.png	Проверил 554
+train/001282.png	12 отв. Ø49,7
+train/001283.png	ГОСТ 2272-69
+train/001284.png	Ø266
+train/001285.png	R333
+train/001286.png	ГОСТ 4397-84
+train/001287.png	790°
+train/001288.png	122
+train/001289.png	ГОСТ 5941-77
+train/001290.png	451±0,1
+train/001291.png	Корпус 961,8
+train/001292.png	ГОСТ 1916-71
+train/001293.png	ГОСТ 173-84
+train/001294.png	R387
+train/001295.png	Ø58
+train/001296.png	Ø935
+train/001297.png	R264,6
+train/001298.png	Масштаб 541
+train/001299.png	10 отв. Ø101
+train/001300.png	7 отв. Ø107
+train/001301.png	ГОСТ 663-68
+train/001302.png	6 отв. Ø511
+train/001303.png	Лист №754
+train/001304.png	Масса 144,4
+train/001305.png	454,1±0,1
+train/001306.png	Масштаб 313
+train/001307.png	Материал 471,2
+train/001308.png	Ø337
+train/001309.png	ГОСТ 741-67
+train/001310.png	700*
+train/001311.png	10 отв. Ø71,8
+train/001312.png	Ст29
+train/001313.png	2 отв. Ø944,4
+train/001314.png	Гайка 352,6
+train/001315.png	⌀957
+train/001316.png	2 отв. Ø518
+train/001317.png	ГОСТ 4466-76
+train/001318.png	Ø174,6
+train/001319.png	Масса 631
+train/001320.png	7 отв. Ø530
+train/001321.png	M972
+train/001322.png	Лист №838
+train/001323.png	7 отв. Ø957,4
+train/001324.png	Лист 230
+train/001325.png	197±0,1
+train/001326.png	10 отв. Ø710,1
+train/001327.png	12 отв. Ø287
+train/001328.png	3 отв. Ø8
+train/001329.png	3 отв. Ø556,9
+train/001330.png	ГОСТ 7459-87
+train/001331.png	Лист 704
+train/001332.png	6 отв. Ø613
+train/001333.png	Фланец 363
+train/001334.png	Ø299
+train/001335.png	ГОСТ 8492-81
+train/001336.png	R822,5
+train/001337.png	Ст756
+train/001338.png	Лист №371
+train/001339.png	554,2°
+train/001340.png	R858
+train/001341.png	ГОСТ 968-83
+train/001342.png	10 отв. Ø337,1
+train/001343.png	ГОСТ 7007-98
+train/001344.png	787,5*
+train/001345.png	Ст536
+train/001346.png	Листов 465,3
+train/001347.png	R98
+train/001348.png	ГОСТ 2976-77
+train/001349.png	ГОСТ 9055-71
+train/001350.png	Масса 284,6
+train/001351.png	870°
+train/001352.png	9 отв. Ø779
+train/001353.png	11 отв. Ø721
+train/001354.png	ГОСТ 3219-68
+train/001355.png	7 отв. Ø782
+train/001356.png	977h14
+train/001357.png	5 отв. Ø483
+train/001358.png	226+0,05
+train/001359.png	⌀872
+train/001360.png	Лист №592
+train/001361.png	Гайка 650
+train/001362.png	Лист №80,8
+train/001363.png	ГОСТ 8534-94
+train/001364.png	Болт 464
+train/001365.png	762,9*
+train/001366.png	Ø492,7
+train/001367.png	6 отв. Ø992,5
+train/001368.png	Масса 774
+train/001369.png	Болт 495,8
+train/001370.png	3 отв. Ø273,3
+train/001371.png	Подпись 24,6
+train/001372.png	711,6H7
+train/001373.png	166,1°
+train/001374.png	Лист №100
+train/001375.png	R666
+train/001376.png	429,5H7
+train/001377.png	Проверил 544
+train/001378.png	Фланец 783,5
+train/001379.png	M337,2
+train/001380.png	Разраб. 460,8
+train/001381.png	ГОСТ 6143-61
+train/001382.png	Ст550
+train/001383.png	Ø727,5
+train/001384.png	159,1±0,1
+train/001385.png	38°
+train/001386.png	Масса 358,5
+train/001387.png	Масса 126
+train/001388.png	645H7
+train/001389.png	Ra304,8
+train/001390.png	Ø538
+train/001391.png	12 отв. Ø641
+train/001392.png	7 отв. Ø39,4
+train/001393.png	10 отв. Ø469
+train/001394.png	5 отв. Ø676
+train/001395.png	Разраб. 27,7
+train/001396.png	ГОСТ 2017-65
+train/001397.png	662°
+train/001398.png	ГОСТ 7623-70
+train/001399.png	9 отв. Ø378,4
+train/001400.png	Лист №868,2
+train/001401.png	234*
+train/001402.png	M166,5
+train/001403.png	8 отв. Ø913
+train/001404.png	187*
+train/001405.png	3 отв. Ø746
+train/001406.png	ГОСТ 9392-76
+train/001407.png	ГОСТ 3086-95
+train/001408.png	ГОСТ 5992-96
+train/001409.png	345*
+train/001410.png	303h14
+train/001411.png	M413
+train/001412.png	Подпись 420
+train/001413.png	Фланец 522,5
+train/001414.png	Масса 767
+train/001415.png	Лист 499
+train/001416.png	188,9+0,05
+train/001417.png	Масса 73
+train/001418.png	Болт 979,9
+train/001419.png	Корпус 80
+train/001420.png	ГОСТ 5191-70
+train/001421.png	Фланец 100,7
+train/001422.png	Ra572,2
+train/001423.png	Проверил 875
+train/001424.png	ГОСТ 3202-89
+train/001425.png	576*
+train/001426.png	977±0,1
+train/001427.png	6 отв. Ø258,7
+train/001428.png	276,3°
+train/001429.png	4 отв. Ø169
+train/001430.png	Масса 993
+train/001431.png	ГОСТ 8605-60
+train/001432.png	481±0,1
+train/001433.png	6 отв. Ø814,5
+train/001434.png	Ra234,1
+train/001435.png	ГОСТ 3967-96
+train/001436.png	ГОСТ 2094-83
+train/001437.png	ГОСТ 6105-75
+train/001438.png	729±0,1
+train/001439.png	Втулка 741
+train/001440.png	Ст825
+train/001441.png	ГОСТ 5186-60
+train/001442.png	9 отв. Ø769,4
+train/001443.png	884H7
+train/001444.png	9 отв. Ø555,8
+train/001445.png	Корпус 693,7
+train/001446.png	M307,5
+train/001447.png	873°
+train/001448.png	227,9±0,1
+train/001449.png	280*
+train/001450.png	Масса 808
+train/001451.png	ГОСТ 1206-69
+train/001452.png	⌀468,1
+train/001453.png	4 отв. Ø436
+train/001454.png	R413
+train/001455.png	Болт 947,3
+train/001456.png	Масса 454,3
+train/001457.png	4 отв. Ø456,9
+train/001458.png	⌀847
+train/001459.png	M199
+train/001460.png	⌀183
+train/001461.png	Болт 41
+train/001462.png	Ст23,2
+train/001463.png	9 отв. Ø159
+train/001464.png	2 отв. Ø817
+train/001465.png	Разраб. 177,2
+train/001466.png	Ra134,4
+train/001467.png	Ø516
+train/001468.png	830,1±0,1
+train/001469.png	Ø941
+train/001470.png	6 отв. Ø290,3
+train/001471.png	Проверил 270
+train/001472.png	6 отв. Ø727
+train/001473.png	11 отв. Ø797
+train/001474.png	663±0,1
+train/001475.png	⌀991,7
+train/001476.png	Лист №189
+train/001477.png	491
+train/001478.png	ГОСТ 1472-99
+train/001479.png	595,9*
+train/001480.png	7 отв. Ø212
+train/001481.png	574,5H7
+train/001482.png	ГОСТ 9177-79
+train/001483.png	Ra513
+train/001484.png	187°
+train/001485.png	8 отв. Ø170,2
+train/001486.png	Ст39
+train/001487.png	Масса 977
+train/001488.png	2 отв. Ø757,3
+train/001489.png	R517,5
+train/001490.png	Масштаб 342
+train/001491.png	Ст182
+train/001492.png	R581
+train/001493.png	Ra942,6
+train/001494.png	Масса 313
+train/001495.png	Масштаб 122,7
+train/001496.png	Ra514
+train/001497.png	Масса 82
+train/001498.png	4 отв. Ø593
+train/001499.png	R699
+train/001500.png	11 отв. Ø304
+train/001501.png	Ст100
+train/001502.png	3 отв. Ø713
+train/001503.png	787,9*
+train/001504.png	ГОСТ 4906-80
+train/001505.png	Ra437,7
+train/001506.png	Крышка 992
+train/001507.png	738°
+train/001508.png	Масса 397,2
+train/001509.png	M846
+train/001510.png	Масса 122
+train/001511.png	841
+train/001512.png	ГОСТ 9550-98
+train/001513.png	480,1+0,05
+train/001514.png	ГОСТ 8880-69
+train/001515.png	740,2
+train/001516.png	3 отв. Ø515
+train/001517.png	11 отв. Ø519
+train/001518.png	ГОСТ 6664-86
+train/001519.png	Ra108
+train/001520.png	ГОСТ 7340-81
+train/001521.png	Подпись 52
+train/001522.png	M323
+train/001523.png	Втулка 251,1
+train/001524.png	4 отв. Ø773
+train/001525.png	6 отв. Ø106
+train/001526.png	ГОСТ 8150-69
+train/001527.png	6 отв. Ø126
+train/001528.png	⌀328
+train/001529.png	196
+train/001530.png	⌀884
+train/001531.png	8 отв. Ø830
+train/001532.png	6 отв. Ø128
+train/001533.png	ГОСТ 4497-74
+train/001534.png	Лист №8
+train/001535.png	Лист №620
+train/001536.png	ГОСТ 5636-94
+train/001537.png	Ст115,8
+train/001538.png	ГОСТ 1488-97
+train/001539.png	ГОСТ 9105-78
+train/001540.png	Гайка 198
+train/001541.png	Ra89
+train/001542.png	507H7
+train/001543.png	3 отв. Ø591
+train/001544.png	11 отв. Ø423
+train/001545.png	Ra675
+train/001546.png	Ø878
+train/001547.png	Втулка 882
+train/001548.png	7 отв. Ø968
+train/001549.png	Болт 846,9
+train/001550.png	Масса 796,4
+train/001551.png	30
+train/001552.png	12 отв. Ø843
+train/001553.png	8 отв. Ø771
+train/001554.png	Масса 966,6
+train/001555.png	ГОСТ 4582-97
+train/001556.png	ГОСТ 7859-90
+train/001557.png	ГОСТ 8706-99
+train/001558.png	4 отв. Ø502
+train/001559.png	6 отв. Ø79
+train/001560.png	ГОСТ 2577-91
+train/001561.png	25,8H7
+train/001562.png	2 отв. Ø100
+train/001563.png	R745,5
+train/001564.png	Материал 539
+train/001565.png	10 отв. Ø865
+train/001566.png	332,4H7
+train/001567.png	191,9H7
+train/001568.png	⌀361
+train/001569.png	646
+train/001570.png	300,9
+train/001571.png	ГОСТ 5417-94
+train/001572.png	3 отв. Ø715
+train/001573.png	4 отв. Ø324
+train/001574.png	3 отв. Ø29
+train/001575.png	621*
+train/001576.png	10 отв. Ø498
+train/001577.png	Масса 167
+train/001578.png	Лист 830,2
+train/001579.png	M508
+train/001580.png	⌀588
+train/001581.png	392H7
+train/001582.png	11 отв. Ø179,5
+train/001583.png	R134
+train/001584.png	Ø42
+train/001585.png	Листов 132
+train/001586.png	Ø903,5
+train/001587.png	Проверил 404
+train/001588.png	Ø315
+train/001589.png	Материал 272
+train/001590.png	Разраб. 441
+train/001591.png	7 отв. Ø966
+train/001592.png	889°
+train/001593.png	5 отв. Ø170
+train/001594.png	ГОСТ 7985-75
+train/001595.png	ГОСТ 1805-96
+train/001596.png	M305
+train/001597.png	567°
+train/001598.png	ГОСТ 3570-62
+train/001599.png	ГОСТ 6127-79
+train/001600.png	ГОСТ 7938-83
+train/001601.png	613±0,1
+train/001602.png	Корпус 747
+train/001603.png	369,4H7
+train/001604.png	214,9±0,1
+train/001605.png	ГОСТ 8342-97
+train/001606.png	2 отв. Ø569
+train/001607.png	7 отв. Ø934
+train/001608.png	Вал 799,3
+train/001609.png	Ø652,1
+train/001610.png	7 отв. Ø984,7
+train/001611.png	Материал 571
+train/001612.png	Масштаб 851
+train/001613.png	236*
+train/001614.png	6 отв. Ø654,5
+train/001615.png	ГОСТ 1325-93
+train/001616.png	Разраб. 956
+train/001617.png	R44,2
+train/001618.png	Масса 103
+train/001619.png	7 отв. Ø981
+train/001620.png	Гайка 201
+train/001621.png	R229,1
+train/001622.png	330
+train/001623.png	Масса 237
+train/001624.png	932,2h14
+train/001625.png	Материал 175
+train/001626.png	Листов 311,1
+train/001627.png	Масса 4,6
+train/001628.png	957,8h14
+train/001629.png	10 отв. Ø272
+train/001630.png	ГОСТ 7295-82
+train/001631.png	11 отв. Ø61
+train/001632.png	ГОСТ 189-99
+train/001633.png	M580
+train/001634.png	Корпус 702
+train/001635.png	M765
+train/001636.png	12 отв. Ø647
+train/001637.png	Проверил 380
+train/001638.png	729h14
+train/001639.png	Лист №945
+train/001640.png	Ø865,6
+train/001641.png	Масштаб 70
+train/001642.png	Корпус 133
+train/001643.png	953,4h14
+train/001644.png	ГОСТ 4399-90
+train/001645.png	ГОСТ 6661-88
+train/001646.png	ГОСТ 3458-79
+train/001647.png	Ст72
+train/001648.png	Масштаб 765
+train/001649.png	6 отв. Ø728
+train/001650.png	76,9*
+train/001651.png	Материал 511,9
+train/001652.png	Гайка 155
+train/001653.png	Шайба 817
+train/001654.png	10 отв. Ø745
+train/001655.png	7 отв. Ø584,8
+train/001656.png	R614
+train/001657.png	Лист №767
+train/001658.png	ГОСТ 3954-77
+train/001659.png	5 отв. Ø889
+train/001660.png	ГОСТ 7341-96
+train/001661.png	2 отв. Ø202,9
+train/001662.png	420,8+0,05
+train/001663.png	6 отв. Ø181
+train/001664.png	R356,2
+train/001665.png	11 отв. Ø201
+train/001666.png	Масса 873
+train/001667.png	R302
+train/001668.png	11 отв. Ø80,3
+train/001669.png	Ст176,3
+train/001670.png	ГОСТ 6690-82
+train/001671.png	Болт 969,7
+train/001672.png	Фланец 443
+train/001673.png	R547
+train/001674.png	Лист №191,2
+train/001675.png	R282
+train/001676.png	ГОСТ 6883-85
+train/001677.png	Материал 127
+train/001678.png	Масса 592
+train/001679.png	Корпус 228
+train/001680.png	5,9±0,1
+train/001681.png	Ст865
+train/001682.png	Ra312
+train/001683.png	12 отв. Ø197,6
+train/001684.png	3 отв. Ø880,6
+train/001685.png	9 отв. Ø51,5
+train/001686.png	Ст681
+train/001687.png	⌀796
+train/001688.png	ГОСТ 7972-76
+train/001689.png	ГОСТ 2127-88
+train/001690.png	12 отв. Ø624
+train/001691.png	9 отв. Ø754
+train/001692.png	ГОСТ 6064-63
+train/001693.png	Крышка 181,5
+train/001694.png	5 отв. Ø152
+train/001695.png	⌀720
+train/001696.png	Гайка 349
+train/001697.png	806
+train/001698.png	288+0,05
+train/001699.png	Ra753,6
+train/001700.png	Ra679
+train/001701.png	5 отв. Ø79
+train/001702.png	Лист №580,3
+train/001703.png	M843
+train/001704.png	M567
+train/001705.png	Ø658
+train/001706.png	Материал 412,3
+train/001707.png	Материал 473
+train/001708.png	192*
+train/001709.png	6 отв. Ø93
+train/001710.png	M126
+train/001711.png	ГОСТ 8837-79
+train/001712.png	Ст962
+train/001713.png	134H7
+train/001714.png	12 отв. Ø621
+train/001715.png	Вал 723
+train/001716.png	11 отв. Ø845,1
+train/001717.png	M504
+train/001718.png	656°
+train/001719.png	ГОСТ 9467-80
+train/001720.png	7 отв. Ø747,4
+train/001721.png	574°
+train/001722.png	M506
+train/001723.png	8 отв. Ø482
+train/001724.png	12 отв. Ø796
+train/001725.png	Ст197
+train/001726.png	ГОСТ 1896-66
+train/001727.png	M769,4
+train/001728.png	362,4+0,05
+train/001729.png	Материал 24,7
+train/001730.png	8 отв. Ø327
+train/001731.png	12 отв. Ø80
+train/001732.png	Проверил 138
+train/001733.png	268+0,05
+train/001734.png	Ra787
+train/001735.png	10 отв. Ø961
+train/001736.png	Масса 196
+train/001737.png	55,9±0,1
+train/001738.png	ГОСТ 928-84
+train/001739.png	⌀99,4
+train/001740.png	431h14
+train/001741.png	Материал 957,1
+train/001742.png	⌀890,5
+train/001743.png	M609
+train/001744.png	R702
+train/001745.png	Ra87
+train/001746.png	561,6h14
+train/001747.png	Масса 647,5
+train/001748.png	Разраб. 299,3
+train/001749.png	4 отв. Ø839
+train/001750.png	Вал 495
+train/001751.png	10 отв. Ø46
+train/001752.png	R758,9
+train/001753.png	Ra595
+train/001754.png	Подпись 567
+train/001755.png	Масса 509
+train/001756.png	ГОСТ 4611-77
+train/001757.png	11 отв. Ø403
+train/001758.png	Лист №506,1
+train/001759.png	525+0,05
+train/001760.png	ГОСТ 3791-91
+train/001761.png	ГОСТ 3862-81
+train/001762.png	9 отв. Ø835
+train/001763.png	5 отв. Ø284,4
+train/001764.png	Вал 1
+train/001765.png	ГОСТ 8668-65
+train/001766.png	Ст314
+train/001767.png	Лист 910
+train/001768.png	795H7
+train/001769.png	Корпус 686
+train/001770.png	Фланец 752
+train/001771.png	Ø295
+train/001772.png	Масса 630,9
+train/001773.png	Разраб. 906
+train/001774.png	Втулка 836,6
+train/001775.png	Гайка 671
+train/001776.png	M873
+train/001777.png	9 отв. Ø138,9
+train/001778.png	Шайба 570
+train/001779.png	Ra778,8
+train/001780.png	Масса 740
+train/001781.png	Разраб. 684
+train/001782.png	ГОСТ 7358-72
+train/001783.png	245,7
+train/001784.png	922*
+train/001785.png	6 отв. Ø283,7
+train/001786.png	Ra318
+train/001787.png	Листов 250
+train/001788.png	807,9H7
+train/001789.png	Ст754
+train/001790.png	ГОСТ 853-82
+train/001791.png	ГОСТ 3801-84
+train/001792.png	ГОСТ 9686-61
+train/001793.png	Фланец 454
+train/001794.png	259±0,1
+train/001795.png	Подпись 993,3
+train/001796.png	143,8
+train/001797.png	Лист №263,3
+train/001798.png	4 отв. Ø511
+train/001799.png	ГОСТ 1212-72
+train/001800.png	Лист 205
+train/001801.png	Проверил 323,8
+train/001802.png	Ra305,6
+train/001803.png	Фланец 491
+train/001804.png	ГОСТ 5855-90
+train/001805.png	7 отв. Ø959
+train/001806.png	Ст751
+train/001807.png	ГОСТ 717-82
+train/001808.png	ГОСТ 2642-75
+train/001809.png	M54,9
+train/001810.png	429*
+train/001811.png	4 отв. Ø497
+train/001812.png	Крышка 960,8
+train/001813.png	ГОСТ 3797-98
+train/001814.png	514,1H7
+train/001815.png	Ra877
+train/001816.png	12 отв. Ø191,5
+train/001817.png	12 отв. Ø444
+train/001818.png	291H7
+train/001819.png	51±0,1
+train/001820.png	ГОСТ 5507-97
+train/001821.png	Масштаб 538
+train/001822.png	9 отв. Ø501
+train/001823.png	Лист №906
+train/001824.png	3 отв. Ø391,7
+train/001825.png	Ст902
+train/001826.png	4 отв. Ø337
+train/001827.png	738±0,1
+train/001828.png	5 отв. Ø358
+train/001829.png	727,5*
+train/001830.png	⌀460,3
+train/001831.png	ГОСТ 6496-94
+train/001832.png	ГОСТ 1470-66
+train/001833.png	214±0,1
+train/001834.png	Масса 222
+train/001835.png	M501
+train/001836.png	ГОСТ 3852-97
+train/001837.png	Шайба 843
+train/001838.png	5 отв. Ø881
+train/001839.png	⌀839,2
+train/001840.png	Ст437
+train/001841.png	ГОСТ 5843-69
+train/001842.png	381,5H7
+train/001843.png	755,2
+train/001844.png	6 отв. Ø199
+train/001845.png	9 отв. Ø764
+train/001846.png	10 отв. Ø849
+train/001847.png	912
+train/001848.png	Лист №884
+train/001849.png	Лист №469
+train/001850.png	750,3
+train/001851.png	Лист №422,4
+train/001852.png	9 отв. Ø955
+train/001853.png	Лист №60
+train/001854.png	ГОСТ 4746-62
+train/001855.png	961,3
+train/001856.png	349,5±0,1
+train/001857.png	Болт 312,3
+train/001858.png	228±0,1
+train/001859.png	M564,4
+train/001860.png	ГОСТ 6726-95
+train/001861.png	10 отв. Ø350,6
+train/001862.png	Ст21
+train/001863.png	Ra199
+train/001864.png	ГОСТ 8943-70
+train/001865.png	Масса 189
+train/001866.png	463H7
+train/001867.png	ГОСТ 9118-92
+train/001868.png	Ст378,4
+train/001869.png	900h14
+train/001870.png	ГОСТ 2564-70
+train/001871.png	Ra464
+train/001872.png	ГОСТ 7008-84
+train/001873.png	3 отв. Ø89
+train/001874.png	⌀904
+train/001875.png	Масштаб 620
+train/001876.png	929,6°
+train/001877.png	2 отв. Ø982,9
+train/001878.png	2 отв. Ø931
+train/001879.png	ГОСТ 1258-98
+train/001880.png	879+0,05
+train/001881.png	Лист №300
+train/001882.png	Разраб. 190,8
+train/001883.png	225,3*
+train/001884.png	ГОСТ 2901-78
+train/001885.png	33
+train/001886.png	R472,4
+train/001887.png	2 отв. Ø739,7
+train/001888.png	288°
+train/001889.png	R534,6
+train/001890.png	Ст144
+train/001891.png	10 отв. Ø2
+train/001892.png	Ra485
+train/001893.png	9 отв. Ø444,4
+train/001894.png	ГОСТ 5189-67
+train/001895.png	553h14
+train/001896.png	ГОСТ 687-65
+train/001897.png	Ra970,2
+train/001898.png	Ст457
+train/001899.png	M617,1
+train/001900.png	Разраб. 695
+train/001901.png	625h14
+train/001902.png	ГОСТ 5705-91
+train/001903.png	3 отв. Ø176
+train/001904.png	⌀777
+train/001905.png	3 отв. Ø643,2
+train/001906.png	Проверил 793
+train/001907.png	9 отв. Ø52,4
+train/001908.png	815H7
+train/001909.png	⌀324
+train/001910.png	10 отв. Ø24,5
+train/001911.png	Ra493,1
+train/001912.png	M141
+train/001913.png	9 отв. Ø260,8
+train/001914.png	5 отв. Ø68
+train/001915.png	ГОСТ 4272-85
+train/001916.png	⌀560
+train/001917.png	Лист №485,8
+train/001918.png	869,8H7
+train/001919.png	941
+train/001920.png	3 отв. Ø842,9
+train/001921.png	979*
+train/001922.png	ГОСТ 3859-89
+train/001923.png	773+0,05
+train/001924.png	Ra625,8
+train/001925.png	2 отв. Ø357
+train/001926.png	Масса 289
+train/001927.png	357
+train/001928.png	Ст504
+train/001929.png	922H7
+train/001930.png	11 отв. Ø477
+train/001931.png	ГОСТ 4578-63
+train/001932.png	814+0,05
+train/001933.png	5 отв. Ø15,9
+train/001934.png	842
+train/001935.png	Лист №21
+train/001936.png	Разраб. 218
+train/001937.png	R161
+train/001938.png	2 отв. Ø321
+train/001939.png	Ra465,6
+train/001940.png	ГОСТ 4399-69
+train/001941.png	Лист №387,1
+train/001942.png	132+0,05
+train/001943.png	536,7H7
+train/001944.png	7 отв. Ø432
+train/001945.png	Фланец 648
+train/001946.png	8 отв. Ø129
+train/001947.png	R457
+train/001948.png	Ст837,8
+train/001949.png	123,3±0,1
+train/001950.png	Лист №364,5
+train/001951.png	10 отв. Ø590
+train/001952.png	11 отв. Ø236
+train/001953.png	ГОСТ 8669-73
+train/001954.png	ГОСТ 1228-96
+train/001955.png	210
+train/001956.png	Фланец 781
+train/001957.png	650*
+train/001958.png	44H7
+train/001959.png	Подпись 983
+train/001960.png	M881,2
+train/001961.png	ГОСТ 5743-88
+train/001962.png	ГОСТ 2820-77
+train/001963.png	752±0,1
+train/001964.png	Ø67
+train/001965.png	570,7
+train/001966.png	R918
+train/001967.png	ГОСТ 9499-68
+train/001968.png	Гайка 640
+train/001969.png	Лист №145,4
+train/001970.png	Масса 828
+train/001971.png	Ø413
+train/001972.png	Вал 960
+train/001973.png	Ra727
+train/001974.png	Ø360
+train/001975.png	Масса 807
+train/001976.png	7 отв. Ø560
+train/001977.png	M307
+train/001978.png	2 отв. Ø101,8
+train/001979.png	⌀987,9
+train/001980.png	2 отв. Ø903,9
+train/001981.png	342
+train/001982.png	Корпус 152,6
+train/001983.png	Ø781
+train/001984.png	Гайка 813
+train/001985.png	ГОСТ 8415-80
+train/001986.png	Ø293
+train/001987.png	899±0,1
+train/001988.png	Ø969,9
+train/001989.png	Разраб. 302,6
+train/001990.png	Лист 582
+train/001991.png	961*
+train/001992.png	673,3h14
+train/001993.png	522,9±0,1
+train/001994.png	Крышка 697
+train/001995.png	12 отв. Ø450
+train/001996.png	661±0,1
+train/001997.png	542,3°
+train/001998.png	6 отв. Ø247
+train/001999.png	952*
+train/002000.png	853±0,1
+train/002001.png	918,4+0,05
+train/002002.png	491h14
+train/002003.png	50h14
+train/002004.png	ГОСТ 7099-74
+train/002005.png	ГОСТ 382-77
+train/002006.png	11 отв. Ø777,7
+train/002007.png	ГОСТ 2746-77
+train/002008.png	10 отв. Ø27
+train/002009.png	5 отв. Ø299
+train/002010.png	Ст750,4
+train/002011.png	Лист №991
+train/002012.png	10 отв. Ø209,2
+train/002013.png	5 отв. Ø957
+train/002014.png	ГОСТ 5991-97
+train/002015.png	⌀41
+train/002016.png	8 отв. Ø569,8
+train/002017.png	5 отв. Ø732
+train/002018.png	ГОСТ 6651-98
+train/002019.png	Масса 441
+train/002020.png	Ra245,5
+train/002021.png	653±0,1
+train/002022.png	ГОСТ 8782-75
+train/002023.png	7 отв. Ø545
+train/002024.png	11 отв. Ø945
+train/002025.png	⌀127
+train/002026.png	Масса 426,2
+train/002027.png	6 отв. Ø349
+train/002028.png	974,6±0,1
+train/002029.png	317
+train/002030.png	ГОСТ 5365-74
+train/002031.png	6 отв. Ø921
+train/002032.png	4 отв. Ø885
+train/002033.png	11 отв. Ø876
+train/002034.png	3 отв. Ø148,1
+train/002035.png	ГОСТ 6064-80
+train/002036.png	514,5°
+train/002037.png	601h14
+train/002038.png	89±0,1
+train/002039.png	9 отв. Ø190
+train/002040.png	Шайба 266
+train/002041.png	R739
+train/002042.png	⌀367
+train/002043.png	ГОСТ 9365-61
+train/002044.png	859,6h14
+train/002045.png	Ø233,3
+train/002046.png	747*
+train/002047.png	674
+train/002048.png	Болт 273
+train/002049.png	M798
+train/002050.png	M68
+train/002051.png	Лист №506
+train/002052.png	4 отв. Ø627
+train/002053.png	822
+train/002054.png	M681
+train/002055.png	ГОСТ 2429-96
+train/002056.png	542,4+0,05
+train/002057.png	ГОСТ 9722-65
+train/002058.png	ГОСТ 7434-93
+train/002059.png	ГОСТ 1538-81
+train/002060.png	11 отв. Ø523,6
+train/002061.png	4 отв. Ø56
+train/002062.png	297,1+0,05
+train/002063.png	M470,9
+train/002064.png	Ra357,2
+train/002065.png	744
+train/002066.png	172h14
+train/002067.png	ГОСТ 6155-80
+train/002068.png	3 отв. Ø122,9
+train/002069.png	6 отв. Ø904
+train/002070.png	2 отв. Ø682
+train/002071.png	935,7±0,1
+train/002072.png	Ra178
+train/002073.png	10 отв. Ø205
+train/002074.png	Ra623,3
+train/002075.png	5 отв. Ø878,6
+train/002076.png	Масштаб 216,8
+train/002077.png	4 отв. Ø344
+train/002078.png	Разраб. 266
+train/002079.png	M52,1
+train/002080.png	7 отв. Ø903,4
+train/002081.png	ГОСТ 5942-67
+train/002082.png	Масса 634
+train/002083.png	Лист №15,4
+train/002084.png	M863,2
+train/002085.png	3 отв. Ø913
+train/002086.png	⌀401,4
+train/002087.png	8 отв. Ø804,3
+train/002088.png	ГОСТ 1417-82
+train/002089.png	Ra937
+train/002090.png	642°
+train/002091.png	944+0,05
+train/002092.png	M435
+train/002093.png	Болт 879
+train/002094.png	Листов 580
+train/002095.png	Ст935,2
+train/002096.png	9 отв. Ø305
+train/002097.png	Вал 231,2
+train/002098.png	ГОСТ 1713-65
+train/002099.png	ГОСТ 6823-68
+train/002100.png	Масса 183,1
+train/002101.png	ГОСТ 3879-70
+train/002102.png	ГОСТ 3103-75
+train/002103.png	ГОСТ 3424-81
+train/002104.png	Ст682
+train/002105.png	241
+train/002106.png	Ст171
+train/002107.png	284,5
+train/002108.png	107°
+train/002109.png	ГОСТ 1797-86
+train/002110.png	511H7
+train/002111.png	859°
+train/002112.png	Материал 968,1
+train/002113.png	ГОСТ 8465-66
+train/002114.png	ГОСТ 9324-84
+train/002115.png	113h14
+train/002116.png	372,3
+train/002117.png	Лист №125
+train/002118.png	325h14
+train/002119.png	ГОСТ 5512-83
+train/002120.png	ГОСТ 5667-97
+train/002121.png	Фланец 144
+train/002122.png	12 отв. Ø584
+train/002123.png	⌀442,1
+train/002124.png	Ø453
+train/002125.png	Лист №406,5
+train/002126.png	ГОСТ 2001-94
+train/002127.png	Подпись 588
+train/002128.png	Фланец 807,6
+train/002129.png	⌀157
+train/002130.png	6 отв. Ø674,2
+train/002131.png	256°
+train/002132.png	Ст358
+train/002133.png	ГОСТ 1834-70
+train/002134.png	Ø641,5
+train/002135.png	Болт 538
+train/002136.png	Лист №713
+train/002137.png	ГОСТ 2680-62
+train/002138.png	Масштаб 821
+train/002139.png	R97
+train/002140.png	ГОСТ 4694-90
+train/002141.png	ГОСТ 5465-76
+train/002142.png	Масса 190
+train/002143.png	Лист №489
+train/002144.png	Корпус 789
+train/002145.png	12 отв. Ø554
+train/002146.png	11 отв. Ø734,4
+train/002147.png	R943,5
+train/002148.png	727°
+train/002149.png	Лист №152
+train/002150.png	R468
+train/002151.png	3 отв. Ø935,2
+train/002152.png	⌀869,4
+train/002153.png	M379
+train/002154.png	920,4H7
+train/002155.png	Крышка 559,6
+train/002156.png	Болт 417
+train/002157.png	Ra395
+train/002158.png	4 отв. Ø309
+train/002159.png	Лист №163,3
+train/002160.png	Ст964
+train/002161.png	8 отв. Ø534
+train/002162.png	Фланец 728
+train/002163.png	12 отв. Ø85
+train/002164.png	Корпус 355
+train/002165.png	Лист №504
+train/002166.png	Ra199,7
+train/002167.png	R265,5
+train/002168.png	M340
+train/002169.png	489°
+train/002170.png	Масштаб 606
+train/002171.png	Масса 959
+train/002172.png	R217
+train/002173.png	R931
+train/002174.png	Ст625
+train/002175.png	777°
+train/002176.png	803,8°
+train/002177.png	ГОСТ 4154-61
+train/002178.png	10 отв. Ø795,1
+train/002179.png	2 отв. Ø722
+train/002180.png	Масса 935
+train/002181.png	12 отв. Ø148,9
+train/002182.png	M912
+train/002183.png	571,8±0,1
+train/002184.png	Шайба 386
+train/002185.png	5 отв. Ø300
+train/002186.png	⌀310
+train/002187.png	Фланец 675
+train/002188.png	203*
+train/002189.png	Разраб. 649
+train/002190.png	Ø688,3
+train/002191.png	842+0,05
+train/002192.png	683+0,05
+train/002193.png	Проверил 789
+train/002194.png	Ст37
+train/002195.png	Ø307,7
+train/002196.png	862,9±0,1
+train/002197.png	Шайба 262,7
+train/002198.png	ГОСТ 4599-74
+train/002199.png	Лист №886,4
+train/002200.png	⌀317,8
+train/002201.png	755,7h14
+train/002202.png	ГОСТ 6186-78
+train/002203.png	ГОСТ 6352-72
+train/002204.png	R163
+train/002205.png	Масса 744
+train/002206.png	94±0,1
+train/002207.png	12 отв. Ø48
+train/002208.png	9 отв. Ø96
+train/002209.png	ГОСТ 1113-89
+train/002210.png	Фланец 181
+train/002211.png	902±0,1
+train/002212.png	200h14
+train/002213.png	11 отв. Ø61,6
+train/002214.png	Разраб. 77
+train/002215.png	Крышка 918
+train/002216.png	Проверил 936,2
+train/002217.png	Фланец 204
+train/002218.png	8 отв. Ø968,4
+train/002219.png	ГОСТ 6203-91
+train/002220.png	ГОСТ 414-63
+train/002221.png	Подпись 852,9
+train/002222.png	Лист №280
+train/002223.png	ГОСТ 8093-75
+train/002224.png	Фланец 615
+train/002225.png	6 отв. Ø158,6
+train/002226.png	Крышка 494
+train/002227.png	Болт 394,4
+train/002228.png	Ст666,4
+train/002229.png	Вал 958
+train/002230.png	Шайба 445
+train/002231.png	213±0,1
+train/002232.png	ГОСТ 8778-82
+train/002233.png	Гайка 319,4
+train/002234.png	289,5°
+train/002235.png	7 отв. Ø320
+train/002236.png	Гайка 361
+train/002237.png	3 отв. Ø90,7
+train/002238.png	657,1±0,1
+train/002239.png	54+0,05
+train/002240.png	ГОСТ 8188-99
+train/002241.png	Разраб. 919,7
+train/002242.png	ГОСТ 2362-80
+train/002243.png	Ст845,8
+train/002244.png	538
+train/002245.png	Ø307,3
+train/002246.png	Ø682,2
+train/002247.png	ГОСТ 3724-79
+train/002248.png	Ст499
+train/002249.png	Проверил 118,8
+train/002250.png	7 отв. Ø525
+train/002251.png	3 отв. Ø72,7
+train/002252.png	Лист №637
+train/002253.png	Материал 61,4
+train/002254.png	M881,8
+train/002255.png	M668,7
+train/002256.png	Масса 875,8
+train/002257.png	354+0,05
+train/002258.png	ГОСТ 5859-65
+train/002259.png	Шайба 756,4
+train/002260.png	380+0,05
+train/002261.png	634+0,05
+train/002262.png	ГОСТ 919-73
+train/002263.png	Лист №641
+train/002264.png	5 отв. Ø923,2
+train/002265.png	⌀253,4
+train/002266.png	5 отв. Ø528
+train/002267.png	ГОСТ 8523-63
+train/002268.png	3 отв. Ø869
+train/002269.png	Масса 579,4
+train/002270.png	4 отв. Ø379
+train/002271.png	ГОСТ 2507-84
+train/002272.png	ГОСТ 3597-72
+train/002273.png	Ø951,2
+train/002274.png	Ø413,6
+train/002275.png	3 отв. Ø996
+train/002276.png	Лист №276
+train/002277.png	ГОСТ 2250-94
+train/002278.png	ГОСТ 2805-80
+train/002279.png	Ra476
+train/002280.png	Проверил 383
+train/002281.png	Ra450
+train/002282.png	5 отв. Ø331
+train/002283.png	ГОСТ 8578-87
+train/002284.png	ГОСТ 9157-95
+train/002285.png	Фланец 225,8
+train/002286.png	ГОСТ 6893-61
+train/002287.png	Ra358
+train/002288.png	622,4*
+train/002289.png	R906
+train/002290.png	Ст308
+train/002291.png	991,2h14
+train/002292.png	R916
+train/002293.png	Корпус 852,8
+train/002294.png	Гайка 526,9
+train/002295.png	138°
+train/002296.png	Разраб. 323
+train/002297.png	Ст209,2
+train/002298.png	ГОСТ 7196-69
+train/002299.png	4 отв. Ø420,1
+train/002300.png	Ст883,8
+train/002301.png	3 отв. Ø524,7
+train/002302.png	232
+train/002303.png	ГОСТ 289-63
+train/002304.png	Масса 994,2
+train/002305.png	⌀214
+train/002306.png	148,9h14
+train/002307.png	Масштаб 781
+train/002308.png	Лист №806
+train/002309.png	Ст570
+train/002310.png	615°
+train/002311.png	R499,3
+train/002312.png	12 отв. Ø220,1
+train/002313.png	4 отв. Ø533,3
+train/002314.png	Проверил 803,9
+train/002315.png	Ст344
+train/002316.png	370h14
+train/002317.png	596+0,05
+train/002318.png	Проверил 276
+train/002319.png	ГОСТ 2262-89
+train/002320.png	Проверил 427
+train/002321.png	ГОСТ 5863-78
+train/002322.png	R136
+train/002323.png	3 отв. Ø845
+train/002324.png	Материал 228,2
+train/002325.png	337
+train/002326.png	Лист №980
+train/002327.png	5 отв. Ø879
+train/002328.png	ГОСТ 9984-66
+train/002329.png	ГОСТ 7503-79
+train/002330.png	157±0,1
+train/002331.png	Масса 877
+train/002332.png	Ø645
+train/002333.png	ГОСТ 3187-68
+train/002334.png	ГОСТ 2146-65
+train/002335.png	7 отв. Ø634,6
+train/002336.png	Крышка 865
+train/002337.png	973
+train/002338.png	Листов 690
+train/002339.png	Втулка 311
+train/002340.png	12 отв. Ø465
+train/002341.png	538*
+train/002342.png	Ст448
+train/002343.png	508+0,05
+train/002344.png	Ra957
+train/002345.png	2 отв. Ø868
+train/002346.png	Разраб. 772
+train/002347.png	226±0,1
+train/002348.png	66+0,05
+train/002349.png	ГОСТ 1403-96
+train/002350.png	411*
+train/002351.png	ГОСТ 6365-77
+train/002352.png	ГОСТ 7456-73
+train/002353.png	Ra82,4
+train/002354.png	ГОСТ 1192-81
+train/002355.png	7 отв. Ø496
+train/002356.png	ГОСТ 6472-83
+train/002357.png	M688
+train/002358.png	ГОСТ 134-60
+train/002359.png	⌀471
+train/002360.png	Ra125,5
+train/002361.png	ГОСТ 6157-89
+train/002362.png	439±0,1
+train/002363.png	Масштаб 648
+train/002364.png	M177
+train/002365.png	Втулка 969
+train/002366.png	Вал 563,9
+train/002367.png	548*
+train/002368.png	776+0,05
+train/002369.png	Ø987
+train/002370.png	ГОСТ 2195-97
+train/002371.png	641±0,1
+train/002372.png	ГОСТ 8544-63
+train/002373.png	Масса 352
+train/002374.png	Масса 355,3
+train/002375.png	ГОСТ 5280-81
+train/002376.png	ГОСТ 2501-82
+train/002377.png	Фланец 872
+train/002378.png	822,8
+train/002379.png	Ст405,2
+train/002380.png	3 отв. Ø760
+train/002381.png	87°
+train/002382.png	R376,4
+train/002383.png	ГОСТ 7147-86
+train/002384.png	Вал 921
+train/002385.png	11 отв. Ø89
+train/002386.png	ГОСТ 8859-92
+train/002387.png	ГОСТ 8880-91
+train/002388.png	Ø145
+train/002389.png	Ø952,1
+train/002390.png	M924
+train/002391.png	ГОСТ 1029-98
+train/002392.png	Ст993,1
+train/002393.png	ГОСТ 4502-85
+train/002394.png	Лист №592,6
+train/002395.png	Втулка 463,9
+train/002396.png	11 отв. Ø444
+train/002397.png	ГОСТ 1543-69
+train/002398.png	991,5°
+train/002399.png	733h14
+train/002400.png	Крышка 487
+train/002401.png	9 отв. Ø290
+train/002402.png	367h14
+train/002403.png	Шайба 767
+train/002404.png	ГОСТ 3737-74
+train/002405.png	7 отв. Ø307
+train/002406.png	256,7°
+train/002407.png	Фланец 688,8
+train/002408.png	5 отв. Ø505
+train/002409.png	184
+train/002410.png	ГОСТ 4810-67
+train/002411.png	8 отв. Ø104,4
+train/002412.png	Фланец 916
+train/002413.png	R721,4
+train/002414.png	Ø799,9
+train/002415.png	12 отв. Ø173,6
+train/002416.png	983,7H7
+train/002417.png	Масштаб 639
+train/002418.png	Материал 900
+train/002419.png	7 отв. Ø608
+train/002420.png	969
+train/002421.png	ГОСТ 1350-78
+train/002422.png	Листов 240
+train/002423.png	2 отв. Ø201,8
+train/002424.png	Ra106
+train/002425.png	Лист №708,9
+train/002426.png	⌀450
+train/002427.png	ГОСТ 7706-87
+train/002428.png	ГОСТ 3866-90
+train/002429.png	79*
+train/002430.png	M76,8
+train/002431.png	Лист №245
+train/002432.png	Фланец 826,7
+train/002433.png	46°
+train/002434.png	Ст648
+train/002435.png	3 отв. Ø371
+train/002436.png	136*
+train/002437.png	6 отв. Ø898
+train/002438.png	Материал 193
+train/002439.png	ГОСТ 6772-99
+train/002440.png	Крышка 148
+train/002441.png	727,2H7
+train/002442.png	104h14
+train/002443.png	852H7
+train/002444.png	11 отв. Ø12
+train/002445.png	ГОСТ 5513-98
+train/002446.png	Ra596
+train/002447.png	213,6+0,05
+train/002448.png	Ra649
+train/002449.png	802H7
+train/002450.png	66*
+train/002451.png	R255
+train/002452.png	R101
+train/002453.png	ГОСТ 2244-82
+train/002454.png	843H7
+train/002455.png	Крышка 965
+train/002456.png	Ra183
+train/002457.png	7 отв. Ø205
+train/002458.png	R89,5
+train/002459.png	7 отв. Ø828,3
+train/002460.png	Ст980,3
+train/002461.png	M878
+train/002462.png	936,1+0,05
+train/002463.png	718,1
+train/002464.png	5 отв. Ø407
+train/002465.png	Втулка 241
+train/002466.png	7 отв. Ø788,8
+train/002467.png	383°
+train/002468.png	244H7
+train/002469.png	ГОСТ 2395-87
+train/002470.png	Шайба 864
+train/002471.png	609H7
+train/002472.png	Ra220,8
+train/002473.png	ГОСТ 7548-94
+train/002474.png	244+0,05
+train/002475.png	299*
+train/002476.png	M539,7
+train/002477.png	M560
+train/002478.png	⌀305
+train/002479.png	ГОСТ 3802-77
+train/002480.png	Ст291
+train/002481.png	ГОСТ 3808-88
+train/002482.png	Гайка 220,6
+train/002483.png	539
+train/002484.png	613°
+train/002485.png	Листов 764
+train/002486.png	ГОСТ 3957-61
+train/002487.png	1*
+train/002488.png	ГОСТ 9873-83
+train/002489.png	Ra116,7
+train/002490.png	5 отв. Ø884,7
+train/002491.png	R468,5
+train/002492.png	6 отв. Ø323,1
+train/002493.png	2 отв. Ø743
+train/002494.png	Втулка 420,6
+train/002495.png	Проверил 364,4
+train/002496.png	585
+train/002497.png	6 отв. Ø214
+train/002498.png	Вал 247,1
+train/002499.png	11 отв. Ø248
+train/002500.png	M34
+train/002501.png	Материал 375
+train/002502.png	ГОСТ 2512-80
+train/002503.png	8 отв. Ø720,5
+train/002504.png	3 отв. Ø78,4
+train/002505.png	Вал 5,1
+train/002506.png	ГОСТ 3044-77
+train/002507.png	ГОСТ 3040-95
+train/002508.png	ГОСТ 3964-61
+train/002509.png	670,5h14
+train/002510.png	Проверил 111
+train/002511.png	960°
+train/002512.png	7 отв. Ø253
+train/002513.png	650,3*
+train/002514.png	7 отв. Ø733
+train/002515.png	159,8
+train/002516.png	5 отв. Ø861
+train/002517.png	Лист №556
+train/002518.png	7 отв. Ø887
+train/002519.png	8 отв. Ø664
+train/002520.png	7 отв. Ø172,5
+train/002521.png	Лист №335,9
+train/002522.png	283,1±0,1
+train/002523.png	2 отв. Ø776
+train/002524.png	3 отв. Ø459,7
+train/002525.png	Втулка 891
+train/002526.png	8 отв. Ø618
+train/002527.png	230+0,05
+train/002528.png	680°
+train/002529.png	Масса 377,9
+train/002530.png	Ст138,7
+train/002531.png	ГОСТ 6020-65
+train/002532.png	9 отв. Ø977
+train/002533.png	Материал 246
+train/002534.png	946*
+train/002535.png	8 отв. Ø845,1
+train/002536.png	Масштаб 162
+train/002537.png	2 отв. Ø794
+train/002538.png	408±0,1
+train/002539.png	Ст807,3
+train/002540.png	Фланец 715,5
+train/002541.png	Ø6,4
+train/002542.png	858,8
+train/002543.png	9 отв. Ø990,9
+train/002544.png	ГОСТ 4530-74
+train/002545.png	ГОСТ 1585-87
+train/002546.png	10 отв. Ø823
+train/002547.png	ГОСТ 6861-85
+train/002548.png	10 отв. Ø229
+train/002549.png	ГОСТ 4590-98
+train/002550.png	ГОСТ 9532-94
+train/002551.png	Корпус 585
+train/002552.png	60,9*
+train/002553.png	35*
+train/002554.png	2 отв. Ø309
+train/002555.png	ГОСТ 2252-65
+train/002556.png	586h14
+train/002557.png	Проверил 217,4
+train/002558.png	ГОСТ 737-64
+train/002559.png	Ø549,1
+train/002560.png	ГОСТ 2035-85
+train/002561.png	Лист №25
+train/002562.png	Гайка 530,7
+train/002563.png	R882
+train/002564.png	ГОСТ 9917-77
+train/002565.png	498,2°
+train/002566.png	356±0,1
+train/002567.png	Лист 588
+train/002568.png	ГОСТ 9744-99
+train/002569.png	5 отв. Ø555,7
+train/002570.png	7 отв. Ø318
+train/002571.png	520*
+train/002572.png	12 отв. Ø129
+train/002573.png	M335,3
+train/002574.png	4 отв. Ø167
+train/002575.png	Лист №679
+train/002576.png	6 отв. Ø365
+train/002577.png	ГОСТ 328-89
+train/002578.png	M168,8
+train/002579.png	Лист №992,3
+train/002580.png	R287,8
+train/002581.png	971°
+train/002582.png	Лист 109
+train/002583.png	Лист №593
+train/002584.png	M233,3
+train/002585.png	Масса 30,3
+train/002586.png	882,5*
+train/002587.png	ГОСТ 5610-86
+train/002588.png	8 отв. Ø451
+train/002589.png	⌀504,7
+train/002590.png	Ra577,8
+train/002591.png	4 отв. Ø123,2
+train/002592.png	ГОСТ 590-66
+train/002593.png	577°
+train/002594.png	7 отв. Ø326
+train/002595.png	Ст751,2
+train/002596.png	Ra650
+train/002597.png	714h14
+train/002598.png	132*
+train/002599.png	Шайба 3
+train/002600.png	Масса 593
+train/002601.png	R371,7
+train/002602.png	ГОСТ 4566-76
+train/002603.png	Материал 716,2
+train/002604.png	Ra110,9
+train/002605.png	7 отв. Ø156,8
+train/002606.png	855
+train/002607.png	7 отв. Ø12,6
+train/002608.png	Масса 565
+train/002609.png	ГОСТ 3991-99
+train/002610.png	Проверил 615,8
+train/002611.png	ГОСТ 1603-60
+train/002612.png	905*
+train/002613.png	Гайка 206
+train/002614.png	ГОСТ 7956-71
+train/002615.png	4 отв. Ø978,8
+train/002616.png	Ø760,8
+train/002617.png	Лист №603
+train/002618.png	Вал 615,9
+train/002619.png	5 отв. Ø67
+train/002620.png	Масса 893
+train/002621.png	Лист №252
+train/002622.png	Ra745
+train/002623.png	ГОСТ 1094-78
+train/002624.png	ГОСТ 3426-78
+train/002625.png	R758
+train/002626.png	ГОСТ 2762-80
+train/002627.png	ГОСТ 781-71
+train/002628.png	Ст894,9
+train/002629.png	3 отв. Ø406,8
+train/002630.png	ГОСТ 1562-66
+train/002631.png	⌀925
+train/002632.png	ГОСТ 7023-80
+train/002633.png	Ra195,4
+train/002634.png	2 отв. Ø443
+train/002635.png	Фланец 613
+train/002636.png	Лист 878
+train/002637.png	R484,1
+train/002638.png	418±0,1
+train/002639.png	⌀959
+train/002640.png	ГОСТ 8828-88
+train/002641.png	Ø382,3
+train/002642.png	Масса 903
+train/002643.png	Лист №265
+train/002644.png	ГОСТ 7666-84
+train/002645.png	⌀893
+train/002646.png	538°
+train/002647.png	641
+train/002648.png	370H7
+train/002649.png	Ø709
+train/002650.png	Ст920
+train/002651.png	179*
+train/002652.png	M707
+train/002653.png	ГОСТ 5493-68
+train/002654.png	Шайба 112
+train/002655.png	Подпись 636
+train/002656.png	Материал 831,3
+train/002657.png	697,4h14
+train/002658.png	ГОСТ 436-99
+train/002659.png	999*
+train/002660.png	Масса 605
+train/002661.png	Масса 695,4
+train/002662.png	Ra516,2
+train/002663.png	10 отв. Ø976,7
+train/002664.png	ГОСТ 7902-85
+train/002665.png	Корпус 35
+train/002666.png	Крышка 786
+train/002667.png	5 отв. Ø82,6
+train/002668.png	491,6*
+train/002669.png	ГОСТ 9450-65
+train/002670.png	Лист №816,8
+train/002671.png	Фланец 369
+train/002672.png	7 отв. Ø247
+train/002673.png	ГОСТ 4786-69
+train/002674.png	ГОСТ 7076-83
+train/002675.png	Ra21,9
+train/002676.png	170,5h14
+train/002677.png	933,6*
+train/002678.png	Проверил 102
+train/002679.png	271h14
+train/002680.png	Лист 612
+train/002681.png	6 отв. Ø997
+train/002682.png	Вал 356
+train/002683.png	⌀679,5
+train/002684.png	9 отв. Ø498,4
+train/002685.png	361,5±0,1
+train/002686.png	Материал 974,9
+train/002687.png	346±0,1
+train/002688.png	Масса 710
+train/002689.png	82*
+train/002690.png	Болт 177
+train/002691.png	ГОСТ 876-72
+train/002692.png	R47
+train/002693.png	Проверил 620
+train/002694.png	Ra145,5
+train/002695.png	Лист №315
+train/002696.png	⌀171
+train/002697.png	Лист №125,7
+train/002698.png	6 отв. Ø116
+train/002699.png	4 отв. Ø936,2
+train/002700.png	Втулка 252,5
+train/002701.png	Крышка 329,7
+train/002702.png	6 отв. Ø661,1
+train/002703.png	M712,9
+train/002704.png	12 отв. Ø684
+train/002705.png	9 отв. Ø108,6
+train/002706.png	ГОСТ 4731-93
+train/002707.png	Подпись 421
+train/002708.png	9 отв. Ø295
+train/002709.png	4 отв. Ø261
+train/002710.png	5 отв. Ø827
+train/002711.png	Лист 964
+train/002712.png	⌀173,4
+train/002713.png	R15,5
+train/002714.png	Масса 733
+train/002715.png	Масса 235
+train/002716.png	ГОСТ 3262-98
+train/002717.png	ГОСТ 2947-76
+train/002718.png	ГОСТ 4877-71
+train/002719.png	ГОСТ 6624-63
+train/002720.png	5 отв. Ø837
+train/002721.png	536°
+train/002722.png	6 отв. Ø550,5
+train/002723.png	7 отв. Ø950,4
+train/002724.png	⌀89
+train/002725.png	11 отв. Ø216
+train/002726.png	7 отв. Ø432,2
+train/002727.png	Ст215
+train/002728.png	396,6°
+train/002729.png	2 отв. Ø276,6
+train/002730.png	428,8°
+train/002731.png	390±0,1
+train/002732.png	4 отв. Ø439,5
+train/002733.png	Листов 661
+train/002734.png	9 отв. Ø840
+train/002735.png	263H7
+train/002736.png	Материал 823,4
+train/002737.png	Масштаб 758
+train/002738.png	ГОСТ 802-79
+train/002739.png	365H7
+train/002740.png	Втулка 405
+train/002741.png	ГОСТ 9906-84
+train/002742.png	ГОСТ 7226-77
+train/002743.png	11 отв. Ø767
+train/002744.png	358±0,1
+train/002745.png	774,2°
+train/002746.png	Ra786
+train/002747.png	2 отв. Ø999
+train/002748.png	12,3+0,05
+train/002749.png	Вал 322
+train/002750.png	ГОСТ 3924-99
+train/002751.png	Вал 501,6
+train/002752.png	7 отв. Ø991
+train/002753.png	692+0,05
+train/002754.png	8 отв. Ø446,4
+train/002755.png	6 отв. Ø958
+train/002756.png	ГОСТ 4437-62
+train/002757.png	Корпус 831,3
+train/002758.png	Листов 299
+train/002759.png	Болт 296
+train/002760.png	4 отв. Ø366
+train/002761.png	Масса 905
+train/002762.png	9 отв. Ø613,8
+train/002763.png	R201,3
+train/002764.png	84+0,05
+train/002765.png	Материал 639
+train/002766.png	Болт 363
+train/002767.png	Проверил 565
+train/002768.png	Ra423
+train/002769.png	10 отв. Ø658
+train/002770.png	844+0,05
+train/002771.png	3 отв. Ø394,3
+train/002772.png	Лист 36
+train/002773.png	Втулка 595
+train/002774.png	Ra668
+train/002775.png	Фланец 342
+train/002776.png	Подпись 282,6
+train/002777.png	Масштаб 736
+train/002778.png	Ra506,9
+train/002779.png	ГОСТ 3781-77
+train/002780.png	Разраб. 567
+train/002781.png	Фланец 889
+train/002782.png	5 отв. Ø27,7
+train/002783.png	M615
+train/002784.png	415,1*
+train/002785.png	10 отв. Ø412
+train/002786.png	ГОСТ 4824-60
+train/002787.png	8 отв. Ø757,3
+train/002788.png	ГОСТ 2621-99
+train/002789.png	Болт 296,9
+train/002790.png	23,9
+train/002791.png	⌀806
+train/002792.png	3 отв. Ø211
+train/002793.png	151°
+train/002794.png	149
+train/002795.png	⌀201
+train/002796.png	Лист №845,5
+train/002797.png	6 отв. Ø165
+train/002798.png	837,5+0,05
+train/002799.png	ГОСТ 4685-67
+train/002800.png	Ст381
+train/002801.png	Гайка 158
+train/002802.png	841,9
+train/002803.png	Ст198
+train/002804.png	796,1°
+train/002805.png	9 отв. Ø980
+train/002806.png	4 отв. Ø650,5
+train/002807.png	11 отв. Ø684
+train/002808.png	12 отв. Ø718,3
+train/002809.png	938H7
+train/002810.png	ГОСТ 5635-84
+train/002811.png	Ст339
+train/002812.png	8 отв. Ø735
+train/002813.png	780,8h14
+train/002814.png	Масса 528
+train/002815.png	263,6±0,1
+train/002816.png	ГОСТ 6697-60
+train/002817.png	Ст491,7
+train/002818.png	ГОСТ 1859-96
+train/002819.png	9 отв. Ø917
+train/002820.png	ГОСТ 6115-76
+train/002821.png	⌀514,5
+train/002822.png	Ra397
+train/002823.png	Проверил 417,2
+train/002824.png	Масса 524
+train/002825.png	8 отв. Ø602
+train/002826.png	Ø325
+train/002827.png	Проверил 352,4
+train/002828.png	3 отв. Ø157
+train/002829.png	Проверил 842,3
+train/002830.png	⌀804,9
+train/002831.png	Ст219
+train/002832.png	355,1
+train/002833.png	Ст489
+train/002834.png	Фланец 299
+train/002835.png	911,6+0,05
+train/002836.png	Материал 598
+train/002837.png	Лист №350,8
+train/002838.png	Гайка 195,8
+train/002839.png	ГОСТ 8141-76
+train/002840.png	⌀144,2
+train/002841.png	Масштаб 424
+train/002842.png	Лист №482,5
+train/002843.png	3 отв. Ø722
+train/002844.png	Ст554
+train/002845.png	9 отв. Ø971,1
+train/002846.png	Ст211,2
+train/002847.png	11 отв. Ø413
+train/002848.png	12 отв. Ø967,9
+train/002849.png	Фланец 828
+train/002850.png	Лист №840
+train/002851.png	409,6±0,1
+train/002852.png	504h14
+train/002853.png	9 отв. Ø172
+train/002854.png	R754,6
+train/002855.png	Ø231,2
+train/002856.png	946+0,05
+train/002857.png	ГОСТ 7361-79
+train/002858.png	Подпись 86,8
+train/002859.png	Масса 895
+train/002860.png	Масштаб 185,9
+train/002861.png	⌀138
+train/002862.png	6 отв. Ø66
+train/002863.png	2 отв. Ø923
+train/002864.png	499,9+0,05
+train/002865.png	Вал 146
+train/002866.png	11 отв. Ø447,7
+train/002867.png	Втулка 356
+train/002868.png	ГОСТ 2126-83
+train/002869.png	⌀949
+train/002870.png	Фланец 135,2
+train/002871.png	Лист №886
+train/002872.png	Ø514
+train/002873.png	Крышка 309,9
+train/002874.png	450,2°
+train/002875.png	50,3°
+train/002876.png	ГОСТ 7121-64
+train/002877.png	4 отв. Ø73
+train/002878.png	5 отв. Ø553,4
+train/002879.png	ГОСТ 4352-73
+train/002880.png	ГОСТ 6652-90
+train/002881.png	Разраб. 519,7
+train/002882.png	Масштаб 981
+train/002883.png	Крышка 109,2
+train/002884.png	9 отв. Ø964,4
+train/002885.png	M893
+train/002886.png	711°
+train/002887.png	Лист №950
+train/002888.png	10 отв. Ø784,6
+train/002889.png	2 отв. Ø269
+train/002890.png	Листов 34
+train/002891.png	⌀920
+train/002892.png	Крышка 656,3
+train/002893.png	511±0,1
+train/002894.png	ГОСТ 9617-65
+train/002895.png	Масса 577
+train/002896.png	ГОСТ 1711-71
+train/002897.png	Болт 421
+train/002898.png	ГОСТ 8857-78
+train/002899.png	429H7
+train/002900.png	Масса 329,6
+train/002901.png	M75
+train/002902.png	114H7
+train/002903.png	Ø829
+train/002904.png	Масса 363,3
+train/002905.png	ГОСТ 2440-89
+train/002906.png	ГОСТ 468-67
+train/002907.png	Материал 406
+train/002908.png	774,6°
+train/002909.png	Крышка 588,9
+train/002910.png	Листов 830
+train/002911.png	Масса 454
+train/002912.png	Ø62,2
+train/002913.png	7h14
+train/002914.png	8 отв. Ø782
+train/002915.png	972,9*
+train/002916.png	523,9H7
+train/002917.png	38,1±0,1
+train/002918.png	7 отв. Ø680,5
+train/002919.png	Листов 901
+train/002920.png	Ст577
+train/002921.png	Масса 600
+train/002922.png	ГОСТ 8547-64
+train/002923.png	M271,4
+train/002924.png	668±0,1
+train/002925.png	Ra263
+train/002926.png	Масса 606
+train/002927.png	Листов 411,9
+train/002928.png	Масса 406
+train/002929.png	Лист №876,1
+train/002930.png	Ra175
+train/002931.png	Листов 211
+train/002932.png	ГОСТ 2411-69
+train/002933.png	R271,7
+train/002934.png	Листов 63
+train/002935.png	Крышка 13,9
+train/002936.png	ГОСТ 9215-60
+train/002937.png	ГОСТ 154-77
+train/002938.png	Корпус 382
+train/002939.png	Лист №250
+train/002940.png	498h14
+train/002941.png	⌀97
+train/002942.png	R389
+train/002943.png	Фланец 509
+train/002944.png	747
+train/002945.png	⌀221
+train/002946.png	8 отв. Ø994,2
+train/002947.png	ГОСТ 1110-60
+train/002948.png	Ст892,2
+train/002949.png	Гайка 743
+train/002950.png	76,8*
+train/002951.png	Листов 513,1
+train/002952.png	⌀52
+train/002953.png	ГОСТ 9362-80
+train/002954.png	Лист №993,5
+train/002955.png	ГОСТ 5389-67
+train/002956.png	Втулка 799
+train/002957.png	481H7
+train/002958.png	11 отв. Ø576,2
+train/002959.png	Ra466,1
+train/002960.png	Ø754
+train/002961.png	⌀943
+train/002962.png	Лист №196,1
+train/002963.png	ГОСТ 2945-72
+train/002964.png	⌀966
+train/002965.png	426,2
+train/002966.png	ГОСТ 8977-70
+train/002967.png	391,3°
+train/002968.png	Втулка 993
+train/002969.png	Втулка 348
+train/002970.png	Листов 512
+train/002971.png	Вал 12
+train/002972.png	5 отв. Ø576
+train/002973.png	9 отв. Ø13,6
+train/002974.png	ГОСТ 3827-80
+train/002975.png	Вал 505
+train/002976.png	673+0,05
+train/002977.png	Материал 341,7
+train/002978.png	Масса 588,9
+train/002979.png	ГОСТ 6752-90
+train/002980.png	4 отв. Ø977,6
+train/002981.png	721
+train/002982.png	Лист №731
+train/002983.png	832,7°
+train/002984.png	822,9H7
+train/002985.png	3 отв. Ø779
+train/002986.png	5 отв. Ø243
+train/002987.png	390,4+0,05
+train/002988.png	Вал 521,9
+train/002989.png	Гайка 853
+train/002990.png	ГОСТ 7539-67
+train/002991.png	Ø580
+train/002992.png	619+0,05
+train/002993.png	927±0,1
+train/002994.png	Ст789
+train/002995.png	6 отв. Ø664
+train/002996.png	ГОСТ 6743-89
+train/002997.png	Ra642
+train/002998.png	371,8
+train/002999.png	899,3°
+train/003000.png	ГОСТ 4598-80
+train/003001.png	ГОСТ 889-69
+train/003002.png	10 отв. Ø181
+train/003003.png	Листов 774
+train/003004.png	Ø948
+train/003005.png	3 отв. Ø436
+train/003006.png	9 отв. Ø703
+train/003007.png	⌀148
+train/003008.png	Ra784,5
+train/003009.png	⌀300
+train/003010.png	ГОСТ 1838-69
+train/003011.png	M854
+train/003012.png	Ст127
+train/003013.png	109h14
+train/003014.png	Ra770
+train/003015.png	Лист №553
+train/003016.png	8 отв. Ø842
+train/003017.png	Ст65
+train/003018.png	M93,7
+train/003019.png	Ст849,2
+train/003020.png	Листов 784
+train/003021.png	ГОСТ 8772-82
+train/003022.png	4 отв. Ø792
+train/003023.png	Листов 618,4
+train/003024.png	533,2±0,1
+train/003025.png	ГОСТ 8285-99
+train/003026.png	101+0,05
+train/003027.png	4 отв. Ø156
+train/003028.png	Лист №349,7
+train/003029.png	6 отв. Ø266
+train/003030.png	ГОСТ 6957-69
+train/003031.png	149h14
+train/003032.png	674°
+train/003033.png	Листов 110,6
+train/003034.png	2 отв. Ø467
+train/003035.png	953+0,05
+train/003036.png	Ø191,1
+train/003037.png	ГОСТ 2742-82
+train/003038.png	7 отв. Ø684
+train/003039.png	10 отв. Ø548
+train/003040.png	R624
+train/003041.png	Масса 60,7
+train/003042.png	ГОСТ 4325-67
+train/003043.png	⌀229,5
+train/003044.png	820,8+0,05
+train/003045.png	691°
+train/003046.png	12 отв. Ø283
+train/003047.png	ГОСТ 2980-76
+train/003048.png	Материал 431
+train/003049.png	Ra420
+train/003050.png	3 отв. Ø758,6
+train/003051.png	12 отв. Ø410,4
+train/003052.png	Ст519
+train/003053.png	Лист №663
+train/003054.png	Лист №336,8
+train/003055.png	Ra598,2
+train/003056.png	Лист №874
+train/003057.png	M93
+train/003058.png	Лист 126
+train/003059.png	⌀939
+train/003060.png	Гайка 962
+train/003061.png	ГОСТ 2074-85
+train/003062.png	515
+train/003063.png	ГОСТ 5670-78
+train/003064.png	625H7
+train/003065.png	Крышка 986
+train/003066.png	Лист №862,2
+train/003067.png	444H7
+train/003068.png	5 отв. Ø973
+train/003069.png	Гайка 687,8
+train/003070.png	ГОСТ 421-75
+train/003071.png	ГОСТ 2698-80
+train/003072.png	242,1*
+train/003073.png	153,9
+train/003074.png	899°
+train/003075.png	Разраб. 904
+train/003076.png	Ra613,4
+train/003077.png	3 отв. Ø130
+train/003078.png	983
+train/003079.png	7 отв. Ø720
+train/003080.png	328H7
+train/003081.png	6 отв. Ø879
+train/003082.png	⌀131
+train/003083.png	9 отв. Ø278,1
+train/003084.png	M899,8
+train/003085.png	Ra450,9
+train/003086.png	ГОСТ 9254-85
+train/003087.png	11 отв. Ø994,1
+train/003088.png	M491,3
+train/003089.png	6 отв. Ø597,8
+train/003090.png	Ст36,8
+train/003091.png	9 отв. Ø483,7
+train/003092.png	M737
+train/003093.png	Фланец 608
+train/003094.png	Подпись 606
+train/003095.png	R381
+train/003096.png	ГОСТ 619-93
+train/003097.png	Листов 615
+train/003098.png	ГОСТ 2797-72
+train/003099.png	ГОСТ 1722-78
+train/003100.png	Ст240,3
+train/003101.png	336,8+0,05
+train/003102.png	Ø19
+train/003103.png	11 отв. Ø88
+train/003104.png	Болт 595
+train/003105.png	ГОСТ 1137-60
+train/003106.png	M448
+train/003107.png	ГОСТ 4810-87
+train/003108.png	⌀775,2
+train/003109.png	7 отв. Ø385
+train/003110.png	ГОСТ 2363-88
+train/003111.png	Ст135,3
+train/003112.png	Фланец 48
+train/003113.png	10 отв. Ø779
+train/003114.png	ГОСТ 1594-97
+train/003115.png	821,7*
+train/003116.png	R602
+train/003117.png	Лист №780
+train/003118.png	Лист №424
+train/003119.png	Разраб. 148
+train/003120.png	11 отв. Ø643
+train/003121.png	ГОСТ 6953-76
+train/003122.png	ГОСТ 6916-93
+train/003123.png	Вал 805
+train/003124.png	Подпись 844
+train/003125.png	Ra852
+train/003126.png	Масса 87,7
+train/003127.png	53±0,1
+train/003128.png	⌀719,6
+train/003129.png	4 отв. Ø543,5
+train/003130.png	Втулка 489,5
+train/003131.png	888H7
+train/003132.png	Корпус 73
+train/003133.png	179+0,05
+train/003134.png	ГОСТ 9466-63
+train/003135.png	904,7*
+train/003136.png	Масса 722,5
+train/003137.png	ГОСТ 6330-88
+train/003138.png	6 отв. Ø51,3
+train/003139.png	210,6+0,05
+train/003140.png	522
+train/003141.png	7 отв. Ø474,3
+train/003142.png	Масса 681
+train/003143.png	Гайка 718,2
+train/003144.png	Ra720,3
+train/003145.png	Шайба 914,8
+train/003146.png	305
+train/003147.png	Шайба 974
+train/003148.png	ГОСТ 9389-69
+train/003149.png	338*
+train/003150.png	434h14
+train/003151.png	Ст2
+train/003152.png	4 отв. Ø513
+train/003153.png	ГОСТ 7426-90
+train/003154.png	71±0,1
+train/003155.png	ГОСТ 3177-90
+train/003156.png	ГОСТ 5933-62
+train/003157.png	9 отв. Ø33
+train/003158.png	Ø617
+train/003159.png	Лист №803
+train/003160.png	ГОСТ 7767-83
+train/003161.png	⌀398,8
+train/003162.png	⌀37
+train/003163.png	M698
+train/003164.png	2 отв. Ø888
+train/003165.png	828,9H7
+train/003166.png	Ra797
+train/003167.png	ГОСТ 7348-89
+train/003168.png	Гайка 317,5
+train/003169.png	ГОСТ 270-80
+train/003170.png	ГОСТ 3043-68
+train/003171.png	3 отв. Ø233
+train/003172.png	549°
+train/003173.png	Ст572
+train/003174.png	12 отв. Ø260
+train/003175.png	Листов 340
+train/003176.png	Ст105
+train/003177.png	Корпус 778,1
+train/003178.png	ГОСТ 5086-94
+train/003179.png	Материал 858,5
+train/003180.png	Ст487
+train/003181.png	Втулка 965
+train/003182.png	Гайка 220,3
+train/003183.png	Фланец 574,9
+train/003184.png	Подпись 291
+train/003185.png	Ra590
+train/003186.png	ГОСТ 8426-68
+train/003187.png	ГОСТ 4039-80
+train/003188.png	Втулка 721
+train/003189.png	M119
+train/003190.png	M258,5
+train/003191.png	ГОСТ 5166-81
+train/003192.png	R390,2
+train/003193.png	Корпус 755
+train/003194.png	Ra210
+train/003195.png	ГОСТ 8076-63
+train/003196.png	919,8h14
+train/003197.png	332*
+train/003198.png	R894,3
+train/003199.png	R102
+train/003200.png	Разраб. 84,1
+train/003201.png	9 отв. Ø306,7
+train/003202.png	795
+train/003203.png	Ra554,4
+train/003204.png	Ra591
+train/003205.png	8 отв. Ø19
+train/003206.png	Лист №551
+train/003207.png	Ra177,4
+train/003208.png	ГОСТ 2164-65
+train/003209.png	Корпус 992,3
+train/003210.png	2 отв. Ø294
+train/003211.png	Материал 612
+train/003212.png	12 отв. Ø787
+train/003213.png	9 отв. Ø919
+train/003214.png	890H7
+train/003215.png	M23
+train/003216.png	ГОСТ 8254-72
+train/003217.png	Масса 437
+train/003218.png	2 отв. Ø844
+train/003219.png	Проверил 499,2
+train/003220.png	R409
+train/003221.png	Ст54
+train/003222.png	Масса 969,6
+train/003223.png	ГОСТ 3772-68
+train/003224.png	Листов 932
+train/003225.png	ГОСТ 3984-83
+train/003226.png	Лист №177,3
+train/003227.png	Проверил 726,8
+train/003228.png	Проверил 174
+train/003229.png	Крышка 360,2
+train/003230.png	Листов 822
+train/003231.png	R742
+train/003232.png	Ст727
+train/003233.png	Ø362,4
+train/003234.png	Ra17
+train/003235.png	3 отв. Ø380
+train/003236.png	Проверил 49
+train/003237.png	R803
+train/003238.png	ГОСТ 1675-87
+train/003239.png	Масса 273
+train/003240.png	Лист №980,3
+train/003241.png	467*
+train/003242.png	Ст216
+train/003243.png	Ст674,7
+train/003244.png	Масса 629
+train/003245.png	816±0,1
+train/003246.png	ГОСТ 6307-81
+train/003247.png	Листов 370,7
+train/003248.png	619,1±0,1
+train/003249.png	Шайба 599,2
+train/003250.png	Масса 407
+train/003251.png	325±0,1
+train/003252.png	9 отв. Ø25,8
+train/003253.png	473H7
+train/003254.png	Масса 941,1
+train/003255.png	⌀637,1
+train/003256.png	455,5H7
+train/003257.png	438
+train/003258.png	2 отв. Ø656
+train/003259.png	2 отв. Ø916
+train/003260.png	ГОСТ 1075-70
+train/003261.png	Корпус 444
+train/003262.png	4 отв. Ø660
+train/003263.png	453*
+train/003264.png	Лист №845,8
+train/003265.png	Ст733,9
+train/003266.png	Ст262
+train/003267.png	Ø57
+train/003268.png	7 отв. Ø495,4
+train/003269.png	980±0,1
+train/003270.png	631°
+train/003271.png	533°
+train/003272.png	5 отв. Ø834,1
+train/003273.png	ГОСТ 6467-78
+train/003274.png	M251,2
+train/003275.png	Ra303,3
+train/003276.png	Подпись 10,5
+train/003277.png	Масса 887
+train/003278.png	8 отв. Ø769
+train/003279.png	10 отв. Ø237
+train/003280.png	150,2h14
+train/003281.png	7 отв. Ø333
+train/003282.png	12 отв. Ø173
+train/003283.png	ГОСТ 2088-87
+train/003284.png	Ст237,3
+train/003285.png	Втулка 523
+train/003286.png	Ø233,6
+train/003287.png	Втулка 130
+train/003288.png	3 отв. Ø21
+train/003289.png	Масса 542
+train/003290.png	Ст104
+train/003291.png	R919
+train/003292.png	Масштаб 624
+train/003293.png	ГОСТ 5931-85
+train/003294.png	392,9±0,1
+train/003295.png	Вал 21
+train/003296.png	Листов 362
+train/003297.png	ГОСТ 4702-73
+train/003298.png	12 отв. Ø608
+train/003299.png	Лист №165
+train/003300.png	9 отв. Ø749
+train/003301.png	Ст936
+train/003302.png	Шайба 835
+train/003303.png	Подпись 715
+train/003304.png	R714
+train/003305.png	ГОСТ 9446-91
+train/003306.png	6 отв. Ø586,2
+train/003307.png	Болт 596,1
+train/003308.png	280
+train/003309.png	221°
+train/003310.png	47H7
+train/003311.png	Материал 552
+train/003312.png	349,8
+train/003313.png	M883
+train/003314.png	ГОСТ 8366-72
+train/003315.png	4 отв. Ø439
+train/003316.png	Подпись 130
+train/003317.png	10 отв. Ø858,7
+train/003318.png	Ø644,2
+train/003319.png	R643,2
+train/003320.png	Вал 830,6
+train/003321.png	Ø466
+train/003322.png	ГОСТ 8729-81
+train/003323.png	12 отв. Ø270
+train/003324.png	ГОСТ 2440-94
+train/003325.png	ГОСТ 5670-81
+train/003326.png	⌀517,4
+train/003327.png	Листов 57,1
+train/003328.png	ГОСТ 1401-74
+train/003329.png	Лист №412,9
+train/003330.png	ГОСТ 8862-82
+train/003331.png	Ø397,1
+train/003332.png	Втулка 413
+train/003333.png	140,3±0,1
+train/003334.png	Болт 755
+train/003335.png	Лист 55
+train/003336.png	Ra235
+train/003337.png	Материал 643
+train/003338.png	12 отв. Ø129,7
+train/003339.png	40°
+train/003340.png	389°
+train/003341.png	⌀345
+train/003342.png	ГОСТ 5058-73
+train/003343.png	809
+train/003344.png	Ст518
+train/003345.png	R940,5
+train/003346.png	11 отв. Ø69
+train/003347.png	897,2*
+train/003348.png	Масса 772
+train/003349.png	Материал 480
+train/003350.png	M248
+train/003351.png	M831,1
+train/003352.png	ГОСТ 3087-89
+train/003353.png	Болт 654
+train/003354.png	205,1h14
+train/003355.png	3 отв. Ø343,5
+train/003356.png	ГОСТ 3863-79
+train/003357.png	Масса 403
+train/003358.png	Гайка 883,7
+train/003359.png	Лист 670
+train/003360.png	963°
+train/003361.png	⌀86,7
+train/003362.png	935h14
+train/003363.png	6 отв. Ø859,3
+train/003364.png	632
+train/003365.png	Ra698,8
+train/003366.png	Проверил 257
+train/003367.png	10 отв. Ø424,1
+train/003368.png	⌀835,3
+train/003369.png	Ст194
+train/003370.png	ГОСТ 4873-74
+train/003371.png	881,8
+train/003372.png	4 отв. Ø167,2
+train/003373.png	Лист №936
+train/003374.png	880h14
+train/003375.png	907
+train/003376.png	ГОСТ 2161-86
+train/003377.png	Корпус 708
+train/003378.png	M962
+train/003379.png	Ø646,2
+train/003380.png	ГОСТ 8392-86
+train/003381.png	ГОСТ 2983-72
+train/003382.png	Материал 993
+train/003383.png	979°
+train/003384.png	178h14
+train/003385.png	770,6h14
+train/003386.png	631±0,1
+train/003387.png	Ст741,4
+train/003388.png	3 отв. Ø670,7
+train/003389.png	R627
+train/003390.png	8 отв. Ø596,6
+train/003391.png	867H7
+train/003392.png	Лист 691
+train/003393.png	M668
+train/003394.png	6 отв. Ø386,8
+train/003395.png	ГОСТ 8369-90
+train/003396.png	ГОСТ 8380-73
+train/003397.png	Масса 17,4
+train/003398.png	213,7°
+train/003399.png	10 отв. Ø405
+train/003400.png	11 отв. Ø108,3
+train/003401.png	7 отв. Ø172
+train/003402.png	475±0,1
+train/003403.png	47h14
+train/003404.png	630h14
+train/003405.png	Листов 277
+train/003406.png	443h14
+train/003407.png	Подпись 69
+train/003408.png	Втулка 643
+train/003409.png	Проверил 333,7
+train/003410.png	Масштаб 691
+train/003411.png	ГОСТ 1648-61
+train/003412.png	Ст662,3
+train/003413.png	779,5±0,1
+train/003414.png	887,3°
+train/003415.png	⌀970
+train/003416.png	Масса 54
+train/003417.png	614,7±0,1
+train/003418.png	Лист 914
+train/003419.png	Масса 612,2
+train/003420.png	273,5*
+train/003421.png	ГОСТ 881-97
+train/003422.png	Гайка 558
+train/003423.png	9 отв. Ø591
+train/003424.png	4 отв. Ø692,8
+train/003425.png	ГОСТ 9090-84
+train/003426.png	Шайба 49,8
+train/003427.png	Лист 637,9
+train/003428.png	R586
+train/003429.png	Гайка 124,2
+train/003430.png	ГОСТ 613-87
+train/003431.png	ГОСТ 5018-65
+train/003432.png	2 отв. Ø806
+train/003433.png	⌀438
+train/003434.png	R111
+train/003435.png	Масштаб 113
+train/003436.png	132
+train/003437.png	2 отв. Ø145,2
+train/003438.png	Ra315
+train/003439.png	Втулка 142,9
+train/003440.png	7 отв. Ø125
+train/003441.png	R256,7
+train/003442.png	ГОСТ 5210-67
+train/003443.png	Ст360
+train/003444.png	450+0,05
+train/003445.png	7 отв. Ø853,3
+train/003446.png	ГОСТ 7225-67
+train/003447.png	Ra526,6
+train/003448.png	ГОСТ 2399-71
+train/003449.png	870
+train/003450.png	ГОСТ 4127-82
+train/003451.png	Ø431
+train/003452.png	Масса 737
+train/003453.png	344,4°
+train/003454.png	Вал 125,1
+train/003455.png	Лист 111,6
+train/003456.png	779h14
+train/003457.png	10 отв. Ø331
+train/003458.png	ГОСТ 3307-99
+train/003459.png	ГОСТ 1013-98
+train/003460.png	ГОСТ 5984-76
+train/003461.png	ГОСТ 596-95
+train/003462.png	Ø447
+train/003463.png	7 отв. Ø60,5
+train/003464.png	Лист №532,1
+train/003465.png	947,4
+train/003466.png	931H7
+train/003467.png	3 отв. Ø369
+train/003468.png	ГОСТ 1905-69
+train/003469.png	ГОСТ 1121-65
+train/003470.png	915h14
+train/003471.png	ГОСТ 7833-88
+train/003472.png	ГОСТ 6203-71
+train/003473.png	ГОСТ 5710-87
+train/003474.png	Корпус 343
+train/003475.png	M178
+train/003476.png	803±0,1
+train/003477.png	ГОСТ 9880-99
+train/003478.png	2 отв. Ø887,8
+train/003479.png	Ø934
+train/003480.png	824H7
+train/003481.png	6 отв. Ø527
+train/003482.png	3 отв. Ø100,4
+train/003483.png	ГОСТ 9019-89
+train/003484.png	ГОСТ 7203-94
+train/003485.png	ГОСТ 8522-80
+train/003486.png	M410,2
+train/003487.png	Втулка 909
+train/003488.png	764,3°
+train/003489.png	2 отв. Ø727,1
+train/003490.png	11 отв. Ø582,2
+train/003491.png	11 отв. Ø649,9
+train/003492.png	Болт 49
+train/003493.png	Масса 12
+train/003494.png	139*
+train/003495.png	ГОСТ 4631-93
+train/003496.png	2 отв. Ø629,8
+train/003497.png	Листов 881
+train/003498.png	4 отв. Ø694
+train/003499.png	8 отв. Ø908
+train/003500.png	676,7+0,05
+train/003501.png	Лист №544
+train/003502.png	M130,6
+train/003503.png	R364,4
+train/003504.png	9 отв. Ø953,1
+train/003505.png	Втулка 597
+train/003506.png	935H7
+train/003507.png	ГОСТ 238-60
+train/003508.png	ГОСТ 6736-95
+train/003509.png	Лист №33
+train/003510.png	Материал 858,1
+train/003511.png	299,6*
+train/003512.png	ГОСТ 7941-92
+train/003513.png	352,1H7
+train/003514.png	743h14
+train/003515.png	4 отв. Ø655
+train/003516.png	Крышка 484,5
+train/003517.png	10 отв. Ø292,1
+train/003518.png	Втулка 943,9
+train/003519.png	Фланец 133
+train/003520.png	Крышка 130,3
+train/003521.png	Масса 68,3
+train/003522.png	Лист №746,6
+train/003523.png	Крышка 160
+train/003524.png	Лист 733
+train/003525.png	534±0,1
+train/003526.png	471+0,05
+train/003527.png	⌀660,8
+train/003528.png	ГОСТ 2462-79
+train/003529.png	Ra959,9
+train/003530.png	ГОСТ 269-95
+train/003531.png	10 отв. Ø574
+train/003532.png	542±0,1
+train/003533.png	795°
+train/003534.png	Ст523
+train/003535.png	6 отв. Ø752,6
+train/003536.png	ГОСТ 448-94
+train/003537.png	282
+train/003538.png	ГОСТ 7557-81
+train/003539.png	895°
+train/003540.png	9 отв. Ø405
+train/003541.png	8 отв. Ø876
+train/003542.png	599H7
+train/003543.png	222°
+train/003544.png	8 отв. Ø629
+train/003545.png	R23,8
+train/003546.png	3 отв. Ø803
+train/003547.png	6 отв. Ø901
+train/003548.png	Подпись 448,7
+train/003549.png	⌀393
+train/003550.png	⌀225,3
+train/003551.png	588±0,1
+train/003552.png	R533
+train/003553.png	R836
+train/003554.png	Болт 203
+train/003555.png	7 отв. Ø525,7
+train/003556.png	Масса 410
+train/003557.png	Лист №602
+train/003558.png	Ra999,6
+train/003559.png	11 отв. Ø991
+train/003560.png	2 отв. Ø277,4
+train/003561.png	ГОСТ 5304-84
+train/003562.png	27,8h14
+train/003563.png	Масса 332
+train/003564.png	Болт 983
+train/003565.png	ГОСТ 7121-87
+train/003566.png	M196
+train/003567.png	Ø855
+train/003568.png	244,2°
+train/003569.png	569,2h14
+train/003570.png	4 отв. Ø269,5
+train/003571.png	ГОСТ 5263-70
+train/003572.png	122,6
+train/003573.png	ГОСТ 415-90
+train/003574.png	ГОСТ 951-88
+train/003575.png	10 отв. Ø591
+train/003576.png	Разраб. 708
+train/003577.png	46,1°
+train/003578.png	357°
+train/003579.png	Лист №132
+train/003580.png	Корпус 843,8
+train/003581.png	Ra22
+train/003582.png	4 отв. Ø701,8
+train/003583.png	Разраб. 458
+train/003584.png	Подпись 927,6
+train/003585.png	3 отв. Ø264
+train/003586.png	R81
+train/003587.png	Ст624
+train/003588.png	ГОСТ 7943-75
+train/003589.png	7 отв. Ø605,9
+train/003590.png	ГОСТ 5621-88
+train/003591.png	777,2h14
+train/003592.png	Болт 210,1
+train/003593.png	Лист №968
+train/003594.png	M634
+train/003595.png	Ст39,5
+train/003596.png	ГОСТ 4703-82
+train/003597.png	ГОСТ 2944-68
+train/003598.png	⌀793
+train/003599.png	Ø781,7
+train/003600.png	470H7
+train/003601.png	7 отв. Ø50
+train/003602.png	Вал 438,8
+train/003603.png	328°
+train/003604.png	770
+train/003605.png	5 отв. Ø153
+train/003606.png	Гайка 594
+train/003607.png	Вал 745
+train/003608.png	6 отв. Ø319
+train/003609.png	10 отв. Ø467
+train/003610.png	7 отв. Ø517,4
+train/003611.png	40,3°
+train/003612.png	Ст914,3
+train/003613.png	13°
+train/003614.png	Ø974
+train/003615.png	Фланец 900
+train/003616.png	9 отв. Ø656
+train/003617.png	ГОСТ 7583-63
+train/003618.png	Фланец 294
+train/003619.png	Лист №222
+train/003620.png	451,8
+train/003621.png	291°
+train/003622.png	ГОСТ 5123-86
+train/003623.png	Ст307,4
+train/003624.png	485+0,05
+train/003625.png	Ra920,3
+train/003626.png	6 отв. Ø767
+train/003627.png	9 отв. Ø793,6
+train/003628.png	938h14
+train/003629.png	4 отв. Ø730,1
+train/003630.png	Масса 603,1
+train/003631.png	7 отв. Ø117
+train/003632.png	Ø632
+train/003633.png	Ст174,4
+train/003634.png	9 отв. Ø672
+train/003635.png	ГОСТ 3214-99
+train/003636.png	567,7
+train/003637.png	ГОСТ 3508-90
+train/003638.png	78,5*
+train/003639.png	ГОСТ 4458-76
+train/003640.png	201,8
+train/003641.png	Ст765,3
+train/003642.png	681h14
+train/003643.png	Лист №795,2
+train/003644.png	Разраб. 394
+train/003645.png	Гайка 55
+train/003646.png	Проверил 306
+train/003647.png	Болт 13,6
+train/003648.png	Гайка 596
+train/003649.png	⌀815
+train/003650.png	931,6
+train/003651.png	324,2+0,05
+train/003652.png	Ø103,8
+train/003653.png	ГОСТ 4845-73
+train/003654.png	546,7±0,1
+train/003655.png	Ra296
+train/003656.png	ГОСТ 4463-68
+train/003657.png	Лист №131,5
+train/003658.png	ГОСТ 6058-98
+train/003659.png	Шайба 206
+train/003660.png	ГОСТ 5882-91
+train/003661.png	5 отв. Ø929
+train/003662.png	M451
+train/003663.png	Ø600
+train/003664.png	ГОСТ 8365-95
+train/003665.png	9 отв. Ø367
+train/003666.png	Ra291,1
+train/003667.png	ГОСТ 6918-70
+train/003668.png	9 отв. Ø586
+train/003669.png	8 отв. Ø183,7
+train/003670.png	M408,9
+train/003671.png	616,8H7
+train/003672.png	212,5
+train/003673.png	894,5h14
+train/003674.png	ГОСТ 7298-92
+train/003675.png	7 отв. Ø960
+train/003676.png	Ra898
+train/003677.png	839H7
+train/003678.png	ГОСТ 4165-77
+train/003679.png	Ø994
+train/003680.png	ГОСТ 3776-70
+train/003681.png	Лист №636,3
+train/003682.png	Разраб. 982
+train/003683.png	ГОСТ 4510-84
+train/003684.png	⌀444
+train/003685.png	Ra685
+train/003686.png	673,6h14
+train/003687.png	Масса 769
+train/003688.png	Ø565
+train/003689.png	Лист №58,7
+train/003690.png	Лист №303
+train/003691.png	2 отв. Ø989
+train/003692.png	⌀62
+train/003693.png	ГОСТ 7460-85
+train/003694.png	Лист №818,7
+train/003695.png	Листов 538,8
+train/003696.png	ГОСТ 3616-94
+train/003697.png	Листов 447
+train/003698.png	6 отв. Ø936
+train/003699.png	634H7
+train/003700.png	ГОСТ 4438-74
+train/003701.png	4 отв. Ø787
+train/003702.png	Материал 167,7
+train/003703.png	⌀8,7
+train/003704.png	ГОСТ 2521-93
+train/003705.png	⌀864
+train/003706.png	614,5h14
+train/003707.png	188,2+0,05
+train/003708.png	Масса 453
+train/003709.png	ГОСТ 9672-64
+train/003710.png	229h14
+train/003711.png	Масса 245,6
+train/003712.png	Ст530
+train/003713.png	ГОСТ 9109-86
+train/003714.png	Ø306,3
+train/003715.png	6 отв. Ø635,6
+train/003716.png	ГОСТ 6310-81
+train/003717.png	7 отв. Ø142
+train/003718.png	4 отв. Ø809,5
+train/003719.png	Ra818,3
+train/003720.png	2 отв. Ø815,4
+train/003721.png	Ra993
+train/003722.png	967+0,05
+train/003723.png	11 отв. Ø105
+train/003724.png	Гайка 495
+train/003725.png	Лист №420
+train/003726.png	ГОСТ 9331-67
+train/003727.png	254*
+train/003728.png	Материал 383
+train/003729.png	552°
+train/003730.png	ГОСТ 6241-91
+train/003731.png	710,6+0,05
+train/003732.png	377,1°
+train/003733.png	6 отв. Ø650
+train/003734.png	M738,1
+train/003735.png	206,6+0,05
+train/003736.png	974+0,05
+train/003737.png	Масса 903,2
+train/003738.png	430,9H7
+train/003739.png	ГОСТ 8046-94
+train/003740.png	690±0,1
+train/003741.png	2 отв. Ø201,4
+train/003742.png	Листов 843,1
+train/003743.png	Ст4
+train/003744.png	733*
+train/003745.png	Гайка 635
+train/003746.png	Лист №162,8
+train/003747.png	Вал 790
+train/003748.png	ГОСТ 4387-72
+train/003749.png	ГОСТ 6070-62
+train/003750.png	ГОСТ 5516-77
+train/003751.png	Ra30
+train/003752.png	733H7
+train/003753.png	12 отв. Ø74
+train/003754.png	Разраб. 786,8
+train/003755.png	631,9±0,1
+train/003756.png	7 отв. Ø847,5
+train/003757.png	Ст246,1
+train/003758.png	Разраб. 451
+train/003759.png	Гайка 8,9
+train/003760.png	2 отв. Ø429
+train/003761.png	296,8h14
+train/003762.png	929h14
+train/003763.png	6 отв. Ø132,7
+train/003764.png	ГОСТ 1260-97
+train/003765.png	Ra972
+train/003766.png	Масса 155,1
+train/003767.png	694,8h14
+train/003768.png	ГОСТ 4044-63
+train/003769.png	521+0,05
+train/003770.png	ГОСТ 2322-95
+train/003771.png	825h14
+train/003772.png	Ст734,5
+train/003773.png	ГОСТ 7963-77
+train/003774.png	2 отв. Ø778
+train/003775.png	232,1*
+train/003776.png	ГОСТ 7655-78
+train/003777.png	307,3*
+train/003778.png	3 отв. Ø227
+train/003779.png	ГОСТ 8032-75
+train/003780.png	645+0,05
+train/003781.png	4 отв. Ø681
+train/003782.png	143,2
+train/003783.png	ГОСТ 4000-73
+train/003784.png	8 отв. Ø562,5
+train/003785.png	Масса 170,5
+train/003786.png	Болт 290
+train/003787.png	ГОСТ 6390-90
+train/003788.png	157,8±0,1
+train/003789.png	381,3*
+train/003790.png	ГОСТ 5678-61
+train/003791.png	8 отв. Ø905
+train/003792.png	Крышка 176,3
+train/003793.png	469°
+train/003794.png	ГОСТ 4087-60
+train/003795.png	ГОСТ 2491-67
+train/003796.png	ГОСТ 4142-79
+train/003797.png	Ra13,6
+train/003798.png	Разраб. 810,2
+train/003799.png	Ст290
+train/003800.png	4 отв. Ø402
+train/003801.png	5 отв. Ø604,1
+train/003802.png	Шайба 689,8
+train/003803.png	9 отв. Ø891
+train/003804.png	⌀799
+train/003805.png	Ra633
+train/003806.png	Лист №198
+train/003807.png	954
+train/003808.png	3 отв. Ø214
+train/003809.png	7 отв. Ø2
+train/003810.png	2 отв. Ø86
+train/003811.png	Гайка 534
+train/003812.png	Ст722,2
+train/003813.png	4 отв. Ø44,3
+train/003814.png	Масса 28
+train/003815.png	ГОСТ 5903-85
+train/003816.png	8 отв. Ø971,2
+train/003817.png	Ø712
+train/003818.png	ГОСТ 2900-80
+train/003819.png	Корпус 71
+train/003820.png	648,6*
+train/003821.png	10 отв. Ø207
+train/003822.png	12 отв. Ø900
+train/003823.png	Ra49
+train/003824.png	ГОСТ 3819-64
+train/003825.png	Подпись 985
+train/003826.png	ГОСТ 6066-80
+train/003827.png	Разраб. 572,4
+train/003828.png	7 отв. Ø735
+train/003829.png	ГОСТ 3099-64
+train/003830.png	8 отв. Ø639
+train/003831.png	R585,9
+train/003832.png	407,6+0,05
+train/003833.png	Ø429
+train/003834.png	Масса 518
+train/003835.png	6 отв. Ø473,1
+train/003836.png	Масса 880,2
+train/003837.png	727,5+0,05
+train/003838.png	Разраб. 460,3
+train/003839.png	Крышка 994,9
+train/003840.png	Масса 305
+train/003841.png	9 отв. Ø157
+train/003842.png	M52
+train/003843.png	Масса 338
+train/003844.png	823°
+train/003845.png	⌀360,8
+train/003846.png	984,3H7
+train/003847.png	4 отв. Ø612
+train/003848.png	9 отв. Ø118
+train/003849.png	345,7±0,1
+train/003850.png	Гайка 325
+train/003851.png	2 отв. Ø386
+train/003852.png	71,1°
+train/003853.png	224±0,1
+train/003854.png	262h14
+train/003855.png	5 отв. Ø214,7
+train/003856.png	Ra916,9
+train/003857.png	ГОСТ 1866-64
+train/003858.png	344,3
+train/003859.png	ГОСТ 3271-60
+train/003860.png	10 отв. Ø808
+train/003861.png	ГОСТ 5388-82
+train/003862.png	Масса 633
+train/003863.png	Лист №626
+train/003864.png	Масса 666
+train/003865.png	Ст612
+train/003866.png	936,7+0,05
+train/003867.png	R800
+train/003868.png	Крышка 971
+train/003869.png	R785,9
+train/003870.png	⌀952
+train/003871.png	⌀111,6
+train/003872.png	ГОСТ 9409-69
+train/003873.png	6 отв. Ø29
+train/003874.png	Ст750,7
+train/003875.png	Корпус 711,6
+train/003876.png	873
+train/003877.png	⌀42,4
+train/003878.png	ГОСТ 1315-94
+train/003879.png	11 отв. Ø92,3
+train/003880.png	481
+train/003881.png	Шайба 530,8
+train/003882.png	Масса 374,1
+train/003883.png	R397,4
+train/003884.png	896,1°
+train/003885.png	923,2±0,1
+train/003886.png	Разраб. 919
+train/003887.png	ГОСТ 7757-80
+train/003888.png	3 отв. Ø589,7
+train/003889.png	5 отв. Ø87
+train/003890.png	310,3±0,1
+train/003891.png	M115
+train/003892.png	6 отв. Ø368
+train/003893.png	ГОСТ 4673-70
+train/003894.png	8 отв. Ø246
+train/003895.png	351H7
+train/003896.png	M58,5
+train/003897.png	Болт 67,8
+train/003898.png	4 отв. Ø521
+train/003899.png	Лист №630,2
+train/003900.png	12 отв. Ø623
+train/003901.png	11 отв. Ø789,2
+train/003902.png	Разраб. 888,3
+train/003903.png	Шайба 750
+train/003904.png	Ra8,2
+train/003905.png	978±0,1
+train/003906.png	983±0,1
+train/003907.png	Ст284,9
+train/003908.png	R575
+train/003909.png	404±0,1
+train/003910.png	ГОСТ 959-81
+train/003911.png	222h14
+train/003912.png	Материал 368
+train/003913.png	857
+train/003914.png	Ra380
+train/003915.png	6
+train/003916.png	Масштаб 57,1
+train/003917.png	Материал 392,2
+train/003918.png	⌀319
+train/003919.png	388,4H7
+train/003920.png	807
+train/003921.png	3 отв. Ø474
+train/003922.png	R924
+train/003923.png	659°
+train/003924.png	104±0,1
+train/003925.png	58,6±0,1
+train/003926.png	9 отв. Ø50,9
+train/003927.png	Ra209
+train/003928.png	Масса 497
+train/003929.png	Болт 139
+train/003930.png	⌀406
+train/003931.png	Ø612,2
+train/003932.png	279h14
+train/003933.png	12 отв. Ø224
+train/003934.png	Лист 400
+train/003935.png	ГОСТ 2938-91
+train/003936.png	Ra227,2
+train/003937.png	ГОСТ 5938-79
+train/003938.png	Масштаб 103
+train/003939.png	Листов 95
+train/003940.png	ГОСТ 6313-74
+train/003941.png	394H7
+train/003942.png	6 отв. Ø873
+train/003943.png	Крышка 336,2
+train/003944.png	Материал 452,9
+train/003945.png	882+0,05
+train/003946.png	Крышка 224
+train/003947.png	Ra409,9
+train/003948.png	⌀230,8
+train/003949.png	ГОСТ 9567-97
+train/003950.png	ГОСТ 8477-87
+train/003951.png	Масштаб 583,7
+train/003952.png	Лист №684
+train/003953.png	393*
+train/003954.png	ГОСТ 6398-65
+train/003955.png	7 отв. Ø897
+train/003956.png	717,7+0,05
+train/003957.png	Ø884,2
+train/003958.png	Масса 527,2
+train/003959.png	ГОСТ 1532-78
+train/003960.png	Масса 361
+train/003961.png	Масштаб 355
+train/003962.png	ГОСТ 1478-72
+train/003963.png	Проверил 475,4
+train/003964.png	Ra699,3
+train/003965.png	Крышка 40
+train/003966.png	12 отв. Ø750,7
+train/003967.png	652*
+train/003968.png	Гайка 329,7
+train/003969.png	Ø676,9
+train/003970.png	12 отв. Ø109,6
+train/003971.png	6 отв. Ø277,2
+train/003972.png	12 отв. Ø821,7
+train/003973.png	ГОСТ 3133-68
+train/003974.png	Ø900
+train/003975.png	Лист №447
+train/003976.png	ГОСТ 3851-96
+train/003977.png	Листов 233
+train/003978.png	ГОСТ 1493-81
+train/003979.png	8 отв. Ø846
+train/003980.png	Болт 364
+train/003981.png	Масса 379
+train/003982.png	785,2+0,05
+train/003983.png	Лист №651
+train/003984.png	ГОСТ 6549-64
+train/003985.png	Ст518,7
+train/003986.png	67*
+train/003987.png	2 отв. Ø600
+train/003988.png	ГОСТ 7136-64
+train/003989.png	10 отв. Ø916,2
+train/003990.png	8 отв. Ø718
+train/003991.png	Лист №692
+train/003992.png	ГОСТ 7687-73
+train/003993.png	186,1H7
+train/003994.png	664,9
+train/003995.png	ГОСТ 5644-67
+train/003996.png	445h14
+train/003997.png	M780
+train/003998.png	ГОСТ 6726-77
+train/003999.png	Фланец 288
+train/004000.png	286,6+0,05
+train/004001.png	M33
+train/004002.png	ГОСТ 4734-98
+train/004003.png	Масса 902,3
+train/004004.png	296H7
+train/004005.png	Лист №914
+train/004006.png	Подпись 912
+train/004007.png	ГОСТ 6901-64
+train/004008.png	R139,5
+train/004009.png	ГОСТ 8302-71
+train/004010.png	566h14
+train/004011.png	519°
+train/004012.png	Ø94
+train/004013.png	R334,9
+train/004014.png	12 отв. Ø155,9
+train/004015.png	Ra512,1
+train/004016.png	ГОСТ 1401-61
+train/004017.png	557
+train/004018.png	Крышка 748
+train/004019.png	Ra693,7
+train/004020.png	Масштаб 372,7
+train/004021.png	9 отв. Ø822
+train/004022.png	Масса 137
+train/004023.png	⌀48
+train/004024.png	Вал 875,7
+train/004025.png	11 отв. Ø504,8
+train/004026.png	236h14
+train/004027.png	7 отв. Ø134,2
+train/004028.png	Вал 614
+train/004029.png	Вал 990
+train/004030.png	8 отв. Ø385
+train/004031.png	973,2±0,1
+train/004032.png	ГОСТ 2869-92
+train/004033.png	310,7+0,05
+train/004034.png	⌀701
+train/004035.png	Втулка 958,9
+train/004036.png	11 отв. Ø814
+train/004037.png	⌀291
+train/004038.png	2 отв. Ø594,9
+train/004039.png	17
+train/004040.png	Ст192
+train/004041.png	M17
+train/004042.png	691,5H7
+train/004043.png	7 отв. Ø469
+train/004044.png	Лист №875,5
+train/004045.png	M863
+train/004046.png	Листов 461
+train/004047.png	Масштаб 477
+train/004048.png	389,2*
+train/004049.png	ГОСТ 4658-68
+train/004050.png	ГОСТ 2371-99
+train/004051.png	11 отв. Ø978
+train/004052.png	Крышка 630,7
+train/004053.png	784
+train/004054.png	Материал 143
+train/004055.png	6 отв. Ø503
+train/004056.png	108+0,05
+train/004057.png	Масса 37
+train/004058.png	ГОСТ 9107-64
+train/004059.png	ГОСТ 424-97
+train/004060.png	Масса 962
+train/004061.png	107+0,05
+train/004062.png	Корпус 697,3
+train/004063.png	34,1h14
+train/004064.png	Подпись 294
+train/004065.png	Ra69
+train/004066.png	Втулка 150
+train/004067.png	4 отв. Ø984
+train/004068.png	Ст904
+train/004069.png	10 отв. Ø32
+train/004070.png	Корпус 240
+train/004071.png	683H7
+train/004072.png	Подпись 904
+train/004073.png	659,9+0,05
+train/004074.png	ГОСТ 6720-73
+train/004075.png	ГОСТ 9779-62
+train/004076.png	ГОСТ 5316-73
+train/004077.png	249h14
+train/004078.png	Ст418
+train/004079.png	Масса 217
+train/004080.png	Листов 741
+train/004081.png	Ra664,5
+train/004082.png	R131,6
+train/004083.png	ГОСТ 6487-65
+train/004084.png	ГОСТ 9806-98
+train/004085.png	ГОСТ 4389-73
+train/004086.png	9 отв. Ø386
+train/004087.png	9 отв. Ø278
+train/004088.png	Ст794,5
+train/004089.png	ГОСТ 767-79
+train/004090.png	Лист №156
+train/004091.png	Лист №392
+train/004092.png	Фланец 18
+train/004093.png	356H7
+train/004094.png	ГОСТ 2524-87
+train/004095.png	11 отв. Ø832
+train/004096.png	ГОСТ 5336-63
+train/004097.png	Втулка 532,3
+train/004098.png	Подпись 944,8
+train/004099.png	ГОСТ 2014-82
+train/004100.png	576H7
+train/004101.png	ГОСТ 6491-91
+train/004102.png	Материал 763,9
+train/004103.png	300h14
+train/004104.png	Ст535
+train/004105.png	4 отв. Ø756
+train/004106.png	Ст494,6
+train/004107.png	598
+train/004108.png	Масса 413
+train/004109.png	ГОСТ 9004-83
+train/004110.png	Лист №742
+train/004111.png	Ст790
+train/004112.png	Ст175,5
+train/004113.png	6 отв. Ø733,7
+train/004114.png	Ø290,6
+train/004115.png	Проверил 490
+train/004116.png	ГОСТ 4100-81
+train/004117.png	Вал 45
+train/004118.png	Лист №857
+train/004119.png	ГОСТ 428-73
+train/004120.png	Масса 463,1
+train/004121.png	553,7°
+train/004122.png	ГОСТ 8227-76
+train/004123.png	Лист 548
+train/004124.png	Листов 459
+train/004125.png	ГОСТ 6472-65
+train/004126.png	8 отв. Ø848
+train/004127.png	Вал 129,7
+train/004128.png	⌀629
+train/004129.png	Масса 82,1
+train/004130.png	Лист №7
+train/004131.png	Корпус 867
+train/004132.png	Масштаб 275
+train/004133.png	ГОСТ 3706-77
+train/004134.png	Проверил 546
+train/004135.png	12 отв. Ø142
+train/004136.png	12 отв. Ø121,2
+train/004137.png	124°
+train/004138.png	Проверил 827
+train/004139.png	ГОСТ 278-71
+train/004140.png	420,2±0,1
+train/004141.png	Ra609,5
+train/004142.png	Шайба 351
+train/004143.png	M612
+train/004144.png	876+0,05
+train/004145.png	Ø79
+train/004146.png	Лист №102
+train/004147.png	Ø515,1
+train/004148.png	7 отв. Ø448
+train/004149.png	M995
+train/004150.png	Масштаб 749
+train/004151.png	2 отв. Ø347,4
+train/004152.png	7 отв. Ø450
+train/004153.png	Лист №562,3
+train/004154.png	Ø324
+train/004155.png	5 отв. Ø552
+train/004156.png	71+0,05
+train/004157.png	Лист 48
+train/004158.png	Болт 65,9
+train/004159.png	Корпус 997
+train/004160.png	Ст306
+train/004161.png	590,7
+train/004162.png	Корпус 686,7
+train/004163.png	12 отв. Ø107
+train/004164.png	Подпись 817,6
+train/004165.png	589°
+train/004166.png	Лист 374
+train/004167.png	Ra327
+train/004168.png	98,9H7
+train/004169.png	ГОСТ 3341-94
+train/004170.png	Лист №913
+train/004171.png	Болт 658
+train/004172.png	8 отв. Ø837
+train/004173.png	⌀167
+train/004174.png	Ст564
+train/004175.png	R683
+train/004176.png	Проверил 168
+train/004177.png	5 отв. Ø382,6
+train/004178.png	Масса 947
+train/004179.png	292,2
+train/004180.png	8 отв. Ø541,8
+train/004181.png	Ø477
+train/004182.png	11 отв. Ø528
+train/004183.png	Ra797,7
+train/004184.png	354H7
+train/004185.png	R702,9
+train/004186.png	10 отв. Ø8,1
+train/004187.png	10 отв. Ø204
+train/004188.png	696
+train/004189.png	M221
+train/004190.png	96,8h14
+train/004191.png	⌀34
+train/004192.png	Лист №322
+train/004193.png	Разраб. 845,4
+train/004194.png	Лист №429,9
+train/004195.png	11 отв. Ø304,1
+train/004196.png	M183
+train/004197.png	9 отв. Ø201
+train/004198.png	Лист №346
+train/004199.png	15+0,05
+train/004200.png	ГОСТ 7911-78
+train/004201.png	Ra528,6
+train/004202.png	ГОСТ 3647-92
+train/004203.png	6 отв. Ø759,7
+train/004204.png	Листов 385
+train/004205.png	⌀723
+train/004206.png	R204
+train/004207.png	318,5h14
+train/004208.png	Лист №515
+train/004209.png	ГОСТ 4161-92
+train/004210.png	Ст791
+train/004211.png	R179
+train/004212.png	7 отв. Ø453
+train/004213.png	Болт 171,5
+train/004214.png	ГОСТ 2540-88
+train/004215.png	Масса 926,4
+train/004216.png	Ø156
+train/004217.png	701,6*
+train/004218.png	Вал 462
+train/004219.png	Вал 848
+train/004220.png	ГОСТ 7275-74
+train/004221.png	393+0,05
+train/004222.png	778,5h14
+train/004223.png	ГОСТ 502-60
+train/004224.png	7 отв. Ø496,5
+train/004225.png	ГОСТ 7789-68
+train/004226.png	Ø798,8
+train/004227.png	Лист №876,3
+train/004228.png	ГОСТ 6640-92
+train/004229.png	Корпус 32,5
+train/004230.png	6 отв. Ø196
+train/004231.png	Ø537,3
+train/004232.png	ГОСТ 7282-70
+train/004233.png	925*
+train/004234.png	6 отв. Ø501
+train/004235.png	27+0,05
+train/004236.png	7 отв. Ø637,9
+train/004237.png	Масса 532,8
+train/004238.png	334H7
+train/004239.png	985°
+train/004240.png	ГОСТ 2327-83
+train/004241.png	ГОСТ 1651-97
+train/004242.png	Разраб. 984,7
+train/004243.png	488H7
+train/004244.png	Лист 407,1
+train/004245.png	678,6°
+train/004246.png	158H7
+train/004247.png	Корпус 853
+train/004248.png	727,4*
+train/004249.png	8 отв. Ø64
+train/004250.png	9 отв. Ø352,9
+train/004251.png	Ст978
+train/004252.png	Листов 67
+train/004253.png	M901
+train/004254.png	842,3H7
+train/004255.png	Материал 15
+train/004256.png	153+0,05
+train/004257.png	M318
+train/004258.png	8 отв. Ø565
+train/004259.png	173,8h14
+train/004260.png	172±0,1
+train/004261.png	R851
+train/004262.png	313,4+0,05
+train/004263.png	R605,7
+train/004264.png	314,9
+train/004265.png	Шайба 479,1
+train/004266.png	ГОСТ 6783-72
+train/004267.png	Болт 591
+train/004268.png	ГОСТ 9385-82
+train/004269.png	Подпись 165
+train/004270.png	Ra453
+train/004271.png	ГОСТ 7650-86
+train/004272.png	ГОСТ 5996-73
+train/004273.png	Масса 288
+train/004274.png	Ra345
+train/004275.png	Масса 575,1
+train/004276.png	12 отв. Ø60,6
+train/004277.png	M568,7
+train/004278.png	12 отв. Ø817
+train/004279.png	Ø82,6
+train/004280.png	6 отв. Ø772
+train/004281.png	9
+train/004282.png	12 отв. Ø894,1
+train/004283.png	Ra336
+train/004284.png	⌀150
+train/004285.png	Корпус 139,7
+train/004286.png	783,8h14
+train/004287.png	Подпись 518
+train/004288.png	426H7
+train/004289.png	ГОСТ 3485-77
+train/004290.png	474°
+train/004291.png	Ø659
+train/004292.png	10 отв. Ø866,7
+train/004293.png	Разраб. 974
+train/004294.png	ГОСТ 1769-65
+train/004295.png	Болт 608
+train/004296.png	535,7*
+train/004297.png	Разраб. 281,2
+train/004298.png	⌀616,1
+train/004299.png	ГОСТ 2999-76
+train/004300.png	ГОСТ 1538-70
+train/004301.png	4 отв. Ø209
+train/004302.png	Лист 71
+train/004303.png	574
+train/004304.png	5 отв. Ø348
+train/004305.png	ГОСТ 557-84
+train/004306.png	612+0,05
+train/004307.png	Листов 75
+train/004308.png	Ст340
+train/004309.png	R180
+train/004310.png	5 отв. Ø403
+train/004311.png	7 отв. Ø231
+train/004312.png	Масса 339
+train/004313.png	ГОСТ 9107-73
+train/004314.png	Ø755
+train/004315.png	ГОСТ 3860-83
+train/004316.png	ГОСТ 3484-73
+train/004317.png	429,4+0,05
+train/004318.png	370±0,1
+train/004319.png	9 отв. Ø266
+train/004320.png	Ra341,3
+train/004321.png	11 отв. Ø645,2
+train/004322.png	R272,6
+train/004323.png	11 отв. Ø748
+train/004324.png	Ra255
+train/004325.png	ГОСТ 4019-90
+train/004326.png	ГОСТ 221-72
+train/004327.png	Болт 311
+train/004328.png	Масштаб 158
+train/004329.png	ГОСТ 2941-97
+train/004330.png	Масштаб 11
+train/004331.png	698°
+train/004332.png	816,3*
+train/004333.png	ГОСТ 2239-80
+train/004334.png	Вал 927
+train/004335.png	Лист №948,4
+train/004336.png	Ra466
+train/004337.png	Лист №592,2
+train/004338.png	237,5°
+train/004339.png	ГОСТ 428-84
+train/004340.png	Втулка 273
+train/004341.png	7 отв. Ø82
+train/004342.png	Лист 597,4
+train/004343.png	Подпись 946,1
+train/004344.png	534*
+train/004345.png	7 отв. Ø148,5
+train/004346.png	609h14
+train/004347.png	595h14
+train/004348.png	ГОСТ 2682-66
+train/004349.png	5 отв. Ø108
+train/004350.png	41,2h14
+train/004351.png	921,1h14
+train/004352.png	Листов 980
+train/004353.png	764,3
+train/004354.png	72H7
+train/004355.png	Корпус 168
+train/004356.png	Ст440
+train/004357.png	965°
+train/004358.png	ГОСТ 5328-74
+train/004359.png	M766
+train/004360.png	ГОСТ 5790-67
+train/004361.png	351,1H7
+train/004362.png	4 отв. Ø728
+train/004363.png	⌀575,2
+train/004364.png	ГОСТ 2927-61
+train/004365.png	9 отв. Ø662
+train/004366.png	3 отв. Ø555
+train/004367.png	ГОСТ 3997-98
+train/004368.png	5 отв. Ø834
+train/004369.png	11 отв. Ø499
+train/004370.png	11 отв. Ø246
+train/004371.png	Масса 556
+train/004372.png	Масса 398,9
+train/004373.png	12 отв. Ø700
+train/004374.png	ГОСТ 3760-80
+train/004375.png	Лист №534,5
+train/004376.png	Масштаб 578,7
+train/004377.png	571*
+train/004378.png	9 отв. Ø741
+train/004379.png	ГОСТ 2322-93
+train/004380.png	ГОСТ 8566-73
+train/004381.png	ГОСТ 5599-67
+train/004382.png	Ra837,6
+train/004383.png	442h14
+train/004384.png	Лист №28
+train/004385.png	Ст345
+train/004386.png	⌀54
+train/004387.png	Ra619
+train/004388.png	R562,1
+train/004389.png	320h14
+train/004390.png	62,3H7
+train/004391.png	6 отв. Ø312
+train/004392.png	882,2+0,05
+train/004393.png	ГОСТ 5095-91
+train/004394.png	3 отв. Ø322
+train/004395.png	748h14
+train/004396.png	Разраб. 143
+train/004397.png	5 отв. Ø577
+train/004398.png	ГОСТ 184-71
+train/004399.png	6 отв. Ø73
+train/004400.png	Фланец 614
+train/004401.png	7 отв. Ø282,8
+train/004402.png	M487
+train/004403.png	555H7
+train/004404.png	878
+train/004405.png	Ra546
+train/004406.png	Масштаб 420
+train/004407.png	5 отв. Ø181,3
+train/004408.png	Подпись 370,6
+train/004409.png	⌀1,3
+train/004410.png	Ra192,2
+train/004411.png	6 отв. Ø908,5
+train/004412.png	Шайба 69
+train/004413.png	293°
+train/004414.png	781,3*
+train/004415.png	Листов 48,9
+train/004416.png	99°
+train/004417.png	Лист №553,8
+train/004418.png	Ø639
+train/004419.png	Подпись 700
+train/004420.png	Ra266
+train/004421.png	9 отв. Ø342
+train/004422.png	Ø331
+train/004423.png	Корпус 174
+train/004424.png	Крышка 707
+train/004425.png	Масса 681,8
+train/004426.png	ГОСТ 4707-96
+train/004427.png	Фланец 132
+train/004428.png	Масса 68,1
+train/004429.png	Подпись 761
+train/004430.png	Ra906,3
+train/004431.png	672°
+train/004432.png	Вал 990,3
+train/004433.png	176,6*
+train/004434.png	ГОСТ 3580-95
+train/004435.png	ГОСТ 3128-90
+train/004436.png	9 отв. Ø145
+train/004437.png	M310,9
+train/004438.png	Ra115
+train/004439.png	Ст378
+train/004440.png	R176
+train/004441.png	10 отв. Ø239
+train/004442.png	2 отв. Ø482
+train/004443.png	10 отв. Ø409
+train/004444.png	ГОСТ 8562-93
+train/004445.png	M888
+train/004446.png	ГОСТ 3929-78
+train/004447.png	R312
+train/004448.png	⌀142,2
+train/004449.png	ГОСТ 8756-69
+train/004450.png	⌀831
+train/004451.png	Материал 567
+train/004452.png	933H7
+train/004453.png	916H7
+train/004454.png	801,4
+train/004455.png	Проверил 151
+train/004456.png	ГОСТ 6931-83
+train/004457.png	Проверил 205
+train/004458.png	987H7
+train/004459.png	Масса 644
+train/004460.png	5 отв. Ø383
+train/004461.png	623,1°
+train/004462.png	Разраб. 999
+train/004463.png	Лист №111,4
+train/004464.png	Разраб. 486
+train/004465.png	Ra803
+train/004466.png	Корпус 975
+train/004467.png	7 отв. Ø404
+train/004468.png	Материал 41,4
+train/004469.png	Шайба 248
+train/004470.png	Ra775
+train/004471.png	Лист №761,3
+train/004472.png	Вал 19
+train/004473.png	Лист №357
+train/004474.png	Корпус 275,6
+train/004475.png	Лист №165,6
+train/004476.png	12 отв. Ø938
+train/004477.png	762H7
+train/004478.png	M650
+train/004479.png	ГОСТ 909-86
+train/004480.png	R406
+train/004481.png	Ra609,2
+train/004482.png	4 отв. Ø370
+train/004483.png	Гайка 520
+train/004484.png	56,2+0,05
+train/004485.png	2 отв. Ø911
+train/004486.png	Лист №989
+train/004487.png	⌀725
+train/004488.png	Шайба 715
+train/004489.png	R720,4
+train/004490.png	5 отв. Ø532
+train/004491.png	Крышка 382,3
+train/004492.png	Ø223,7
+train/004493.png	Проверил 249
+train/004494.png	Разраб. 574
+train/004495.png	9 отв. Ø325,3
+train/004496.png	Масса 781
+train/004497.png	11 отв. Ø30
+train/004498.png	595±0,1
+train/004499.png	4 отв. Ø143
+train/004500.png	Масса 219,3
+train/004501.png	Масса 983
+train/004502.png	4 отв. Ø747,7
+train/004503.png	Ø700,2
+train/004504.png	Масса 370
+train/004505.png	ГОСТ 1203-63
+train/004506.png	ГОСТ 7452-76
+train/004507.png	6 отв. Ø617
+train/004508.png	965,5H7
+train/004509.png	Масса 199,9
+train/004510.png	ГОСТ 3626-82
+train/004511.png	Масса 514,7
+train/004512.png	Масштаб 904
+train/004513.png	M406
+train/004514.png	Ст59,9
+train/004515.png	4 отв. Ø289,2
+train/004516.png	ГОСТ 9495-83
+train/004517.png	4 отв. Ø554
+train/004518.png	Болт 232
+train/004519.png	9 отв. Ø30
+train/004520.png	Ст708
+train/004521.png	Ra930,5
+train/004522.png	4 отв. Ø199,3
+train/004523.png	4 отв. Ø409
+train/004524.png	Ø231,6
+train/004525.png	713°
+train/004526.png	ГОСТ 3173-80
+train/004527.png	Масштаб 642
+train/004528.png	Вал 376
+train/004529.png	Ø683
+train/004530.png	Проверил 278
+train/004531.png	ГОСТ 6635-67
+train/004532.png	599,2H7
+train/004533.png	R597
+train/004534.png	Подпись 527
+train/004535.png	Материал 214
+train/004536.png	ГОСТ 487-83
+train/004537.png	429,2h14
+train/004538.png	ГОСТ 4853-71
+train/004539.png	Крышка 984,5
+train/004540.png	Втулка 513
+train/004541.png	Ra801
+train/004542.png	3 отв. Ø980
+train/004543.png	9 отв. Ø307
+train/004544.png	ГОСТ 4137-78
+train/004545.png	Ø377
+train/004546.png	663°
+train/004547.png	Лист 854
+train/004548.png	Ra6
+train/004549.png	ГОСТ 5295-71
+train/004550.png	Болт 365
+train/004551.png	ГОСТ 7994-86
+train/004552.png	7 отв. Ø804
+train/004553.png	ГОСТ 1687-68
+train/004554.png	M524
+train/004555.png	870±0,1
+train/004556.png	M109,1
+train/004557.png	Гайка 37
+train/004558.png	ГОСТ 4902-78
+train/004559.png	Лист №703
+train/004560.png	672+0,05
+train/004561.png	4 отв. Ø87
+train/004562.png	ГОСТ 5964-84
+train/004563.png	Вал 278,1
+train/004564.png	Ø815
+train/004565.png	ГОСТ 6414-96
+train/004566.png	R593
+train/004567.png	ГОСТ 7248-78
+train/004568.png	Подпись 593
+train/004569.png	Фланец 503
+train/004570.png	Лист №976
+train/004571.png	869,6±0,1
+train/004572.png	Разраб. 628,5
+train/004573.png	Лист №755
+train/004574.png	Крышка 565
+train/004575.png	Втулка 713
+train/004576.png	Гайка 985
+train/004577.png	Ст375
+train/004578.png	Ra518,1
+train/004579.png	R843
+train/004580.png	ГОСТ 8532-94
+train/004581.png	ГОСТ 4043-75
+train/004582.png	Гайка 95
+train/004583.png	709h14
+train/004584.png	Фланец 336,8
+train/004585.png	Ra962,7
+train/004586.png	ГОСТ 7049-79
+train/004587.png	7 отв. Ø267,6
+train/004588.png	ГОСТ 7618-74
+train/004589.png	Ст151
+train/004590.png	7 отв. Ø349,9
+train/004591.png	R485,8
+train/004592.png	ГОСТ 129-66
+train/004593.png	ГОСТ 6021-96
+train/004594.png	M824
+train/004595.png	ГОСТ 1900-88
+train/004596.png	Ст580
+train/004597.png	M836,4
+train/004598.png	Масса 657
+train/004599.png	R659
+train/004600.png	Лист №487
+train/004601.png	965,7h14
+train/004602.png	Лист №861
+train/004603.png	617±0,1
+train/004604.png	Масштаб 788
+train/004605.png	Ø334
+train/004606.png	Лист 642
+train/004607.png	ГОСТ 8959-68
+train/004608.png	R842
+train/004609.png	5 отв. Ø722
+train/004610.png	Лист №752
+train/004611.png	Масса 63
+train/004612.png	11 отв. Ø631
+train/004613.png	12 отв. Ø366
+train/004614.png	ГОСТ 8421-74
+train/004615.png	12 отв. Ø805,8
+train/004616.png	Масса 850
+train/004617.png	Ст392,9
+train/004618.png	Болт 161
+train/004619.png	Ra853
+train/004620.png	M959
+train/004621.png	310,7°
+train/004622.png	712,5H7
+train/004623.png	498
+train/004624.png	ГОСТ 3735-93
+train/004625.png	Разраб. 942
+train/004626.png	595,8H7
+train/004627.png	Ст685
+train/004628.png	3 отв. Ø753
+train/004629.png	463h14
+train/004630.png	6 отв. Ø804,1
+train/004631.png	902
+train/004632.png	2 отв. Ø201
+train/004633.png	Ст893
+train/004634.png	R636
+train/004635.png	Лист №615,9
+train/004636.png	Ra221,6
+train/004637.png	⌀791
+train/004638.png	678,1+0,05
+train/004639.png	Шайба 344
+train/004640.png	Болт 708
+train/004641.png	Гайка 786,1
+train/004642.png	Масса 426
+train/004643.png	Ra704
+train/004644.png	760±0,1
+train/004645.png	ГОСТ 1047-84
+train/004646.png	211,2h14
+train/004647.png	5 отв. Ø47,5
+train/004648.png	175±0,1
+train/004649.png	⌀111,8
+train/004650.png	ГОСТ 4152-64
+train/004651.png	Крышка 953,8
+train/004652.png	542H7
+train/004653.png	5 отв. Ø334,1
+train/004654.png	ГОСТ 2620-64
+train/004655.png	Масса 601,3
+train/004656.png	⌀817,3
+train/004657.png	7 отв. Ø4
+train/004658.png	Лист №370
+train/004659.png	⌀889,6
+train/004660.png	ГОСТ 9842-68
+train/004661.png	244°
+train/004662.png	8 отв. Ø185,9
+train/004663.png	872H7
+train/004664.png	8 отв. Ø103,9
+train/004665.png	Лист №241
+train/004666.png	5 отв. Ø155
+train/004667.png	Фланец 535
+train/004668.png	ГОСТ 409-98
+train/004669.png	Ø82
+train/004670.png	Вал 777
+train/004671.png	Лист №829,7
+train/004672.png	Ст123,6
+train/004673.png	8 отв. Ø143
+train/004674.png	Втулка 913
+train/004675.png	299±0,1
+train/004676.png	2 отв. Ø697,9
+train/004677.png	Подпись 56,8
+train/004678.png	531,9
+train/004679.png	Листов 86
+train/004680.png	101,8+0,05
+train/004681.png	10 отв. Ø747,5
+train/004682.png	5 отв. Ø724
+train/004683.png	⌀923,3
+train/004684.png	⌀623
+train/004685.png	Ra805
+train/004686.png	Вал 242,3
+train/004687.png	Ra241,2
+train/004688.png	418°
+train/004689.png	Ст200
+train/004690.png	Ra461
+train/004691.png	ГОСТ 6946-90
+train/004692.png	ГОСТ 8937-81
+train/004693.png	Ø725
+train/004694.png	373,2°
+train/004695.png	779,1
+train/004696.png	ГОСТ 7899-87
+train/004697.png	797,8+0,05
+train/004698.png	Гайка 531,2
+train/004699.png	ГОСТ 3233-63
+train/004700.png	Ø89,6
+train/004701.png	60,3h14
+train/004702.png	644H7
+train/004703.png	318,6*
+train/004704.png	ГОСТ 9758-99
+train/004705.png	12 отв. Ø638
+train/004706.png	862°
+train/004707.png	⌀426
+train/004708.png	Крышка 332,5
+train/004709.png	ГОСТ 2410-95
+train/004710.png	11 отв. Ø855,3
+train/004711.png	Ø248,1
+train/004712.png	12 отв. Ø118
+train/004713.png	5 отв. Ø790
+train/004714.png	ГОСТ 5802-77
+train/004715.png	878,3±0,1
+train/004716.png	2 отв. Ø216
+train/004717.png	414,3°
+train/004718.png	Листов 381
+train/004719.png	Материал 746,3
+train/004720.png	243*
+train/004721.png	2 отв. Ø29
+train/004722.png	12 отв. Ø896
+train/004723.png	ГОСТ 1106-78
+train/004724.png	ГОСТ 490-95
+train/004725.png	Болт 746,9
+train/004726.png	Проверил 171
+train/004727.png	Ст830,7
+train/004728.png	ГОСТ 2179-73
+train/004729.png	264,6
+train/004730.png	917,8°
+train/004731.png	ГОСТ 6581-79
+train/004732.png	Лист №191
+train/004733.png	Масса 472
+train/004734.png	ГОСТ 8455-78
+train/004735.png	4 отв. Ø406,2
+train/004736.png	Ra228
+train/004737.png	875*
+train/004738.png	666H7
+train/004739.png	901,5
+train/004740.png	Фланец 948,7
+train/004741.png	ГОСТ 7886-96
+train/004742.png	ГОСТ 4149-73
+train/004743.png	7 отв. Ø548
+train/004744.png	Гайка 382,2
+train/004745.png	808*
+train/004746.png	11 отв. Ø57,4
+train/004747.png	8 отв. Ø675,1
+train/004748.png	ГОСТ 4361-69
+train/004749.png	7 отв. Ø652
+train/004750.png	5 отв. Ø274
+train/004751.png	10 отв. Ø981
+train/004752.png	ГОСТ 2082-65
+train/004753.png	R158
+train/004754.png	M602
+train/004755.png	873,7±0,1
+train/004756.png	Лист №204,6
+train/004757.png	2 отв. Ø562
+train/004758.png	Ст16
+train/004759.png	679,7±0,1
+train/004760.png	274+0,05
+train/004761.png	M43
+train/004762.png	Болт 479
+train/004763.png	Проверил 267,2
+train/004764.png	8 отв. Ø877
+train/004765.png	260+0,05
+train/004766.png	Подпись 501
+train/004767.png	811°
+train/004768.png	Лист №816
+train/004769.png	543*
+train/004770.png	12 отв. Ø311,4
+train/004771.png	Втулка 468
+train/004772.png	Масштаб 118
+train/004773.png	⌀472
+train/004774.png	Вал 158
+train/004775.png	ГОСТ 1632-72
+train/004776.png	Крышка 517,1
+train/004777.png	Листов 901,6
+train/004778.png	ГОСТ 453-88
+train/004779.png	Болт 556,3
+train/004780.png	ГОСТ 6211-88
+train/004781.png	ГОСТ 5986-70
+train/004782.png	ГОСТ 4510-60
+train/004783.png	R913,5
+train/004784.png	ГОСТ 993-67
+train/004785.png	Гайка 846
+train/004786.png	Ra588,9
+train/004787.png	Масса 663
+train/004788.png	R561,3
+train/004789.png	Ø522
+train/004790.png	R332
+train/004791.png	221
+train/004792.png	Ст469
+train/004793.png	306
+train/004794.png	Корпус 977
+train/004795.png	Масса 299
+train/004796.png	Подпись 957
+train/004797.png	Ст863,4
+train/004798.png	Ø621
+train/004799.png	ГОСТ 323-60
+train/004800.png	ГОСТ 6361-88
+train/004801.png	Лист №725
+train/004802.png	ГОСТ 8542-93
+train/004803.png	Гайка 126
+train/004804.png	989H7
+train/004805.png	Ø722,4
+train/004806.png	⌀123,6
+train/004807.png	Ra248,4
+train/004808.png	5 отв. Ø238
+train/004809.png	ГОСТ 167-61
+train/004810.png	9 отв. Ø989
+train/004811.png	Ст740,1
+train/004812.png	917
+train/004813.png	⌀632,7
+train/004814.png	⌀283
+train/004815.png	7 отв. Ø180
+train/004816.png	8 отв. Ø41
+train/004817.png	ГОСТ 2872-60
+train/004818.png	ГОСТ 7728-86
+train/004819.png	ГОСТ 6353-86
+train/004820.png	⌀569,2
+train/004821.png	2 отв. Ø757,7
+train/004822.png	Ø205,1
+train/004823.png	⌀109,8
+train/004824.png	11 отв. Ø20,9
+train/004825.png	ГОСТ 4114-65
+train/004826.png	8 отв. Ø305
+train/004827.png	2 отв. Ø439
+train/004828.png	Фланец 41,9
+train/004829.png	Ст728,8
+train/004830.png	3 отв. Ø624
+train/004831.png	Масса 159,2
+train/004832.png	ГОСТ 6534-91
+train/004833.png	Ст191
+train/004834.png	Корпус 928
+train/004835.png	ГОСТ 6825-81
+train/004836.png	Шайба 931,3
+train/004837.png	4 отв. Ø2,6
+train/004838.png	ГОСТ 2910-86
+train/004839.png	10 отв. Ø533
+train/004840.png	Ra819
+train/004841.png	Шайба 291
+train/004842.png	31+0,05
+train/004843.png	Подпись 984
+train/004844.png	8 отв. Ø159
+train/004845.png	Ø937,1
+train/004846.png	ГОСТ 4537-78
+train/004847.png	Ст121,9
+train/004848.png	3 отв. Ø523
+train/004849.png	ГОСТ 7166-89
+train/004850.png	ГОСТ 5664-68
+train/004851.png	Материал 56
+train/004852.png	Крышка 834
+train/004853.png	839,7*
+train/004854.png	10 отв. Ø262,9
+train/004855.png	790+0,05
+train/004856.png	9 отв. Ø311
+train/004857.png	ГОСТ 659-93
+train/004858.png	Втулка 889
+train/004859.png	Ra659
+train/004860.png	ГОСТ 2624-60
+train/004861.png	Вал 974
+train/004862.png	ГОСТ 8188-86
+train/004863.png	10 отв. Ø876
+train/004864.png	ГОСТ 1759-92
+train/004865.png	⌀28
+train/004866.png	Корпус 631
+train/004867.png	Корпус 641,1
+train/004868.png	10 отв. Ø685,1
+train/004869.png	ГОСТ 5368-68
+train/004870.png	Ст346,3
+train/004871.png	Лист №400,3
+train/004872.png	Вал 800
+train/004873.png	Ra643
+train/004874.png	614,9H7
+train/004875.png	Лист №219
+train/004876.png	Корпус 991,1
+train/004877.png	316,4
+train/004878.png	M916,8
+train/004879.png	Лист 613
+train/004880.png	ГОСТ 699-66
+train/004881.png	Крышка 402
+train/004882.png	ГОСТ 5949-98
+train/004883.png	Разраб. 13,3
+train/004884.png	5 отв. Ø563,1
+train/004885.png	Ст439
+train/004886.png	⌀250
+train/004887.png	791,2*
+train/004888.png	Проверил 631
+train/004889.png	417°
+train/004890.png	586°
+train/004891.png	293,9*
+train/004892.png	Лист №157
+train/004893.png	ГОСТ 6244-70
+train/004894.png	Масса 687
+train/004895.png	628±0,1
+train/004896.png	880,8h14
+train/004897.png	Крышка 572,5
+train/004898.png	M55
+train/004899.png	254,7*
+train/004900.png	447h14
+train/004901.png	372*
+train/004902.png	ГОСТ 3582-91
+train/004903.png	ГОСТ 1448-71
+train/004904.png	3 отв. Ø47
+train/004905.png	R93
+train/004906.png	ГОСТ 9308-70
+train/004907.png	ГОСТ 4850-70
+train/004908.png	337+0,05
+train/004909.png	ГОСТ 5643-64
+train/004910.png	230
+train/004911.png	30H7
+train/004912.png	Листов 966
+train/004913.png	12 отв. Ø722,7
+train/004914.png	4 отв. Ø35,2
+train/004915.png	250H7
+train/004916.png	Втулка 433
+train/004917.png	ГОСТ 6151-88
+train/004918.png	Ra999
+train/004919.png	Болт 875,9
+train/004920.png	R827,3
+train/004921.png	Лист №795,1
+train/004922.png	3 отв. Ø379
+train/004923.png	528+0,05
+train/004924.png	346h14
+train/004925.png	7 отв. Ø599
+train/004926.png	Масштаб 260
+train/004927.png	Ст757
+train/004928.png	Ст990
+train/004929.png	Шайба 898
+train/004930.png	805±0,1
+train/004931.png	321±0,1
+train/004932.png	12 отв. Ø613
+train/004933.png	Лист №905
+train/004934.png	Масштаб 687
+train/004935.png	396,8h14
+train/004936.png	479*
+train/004937.png	Материал 674,2
+train/004938.png	⌀676
+train/004939.png	992+0,05
+train/004940.png	Болт 7,3
+train/004941.png	10 отв. Ø416,4
+train/004942.png	⌀238
+train/004943.png	Втулка 163
+train/004944.png	ГОСТ 6316-68
+train/004945.png	ГОСТ 1148-80
+train/004946.png	11 отв. Ø719
+train/004947.png	M76,2
+train/004948.png	88,4
+train/004949.png	Лист 766,7
+train/004950.png	Листов 736
+train/004951.png	Масса 545,1
+train/004952.png	ГОСТ 6248-91
+train/004953.png	4 отв. Ø234
+train/004954.png	Лист 636,9
+train/004955.png	⌀101,9
+train/004956.png	Ra202
+train/004957.png	9 отв. Ø827
+train/004958.png	10 отв. Ø233,6
+train/004959.png	5 отв. Ø976
+train/004960.png	Разраб. 973
+train/004961.png	Лист №833
+train/004962.png	Ст170,2
+train/004963.png	ГОСТ 6765-79
+train/004964.png	Ст244
+train/004965.png	⌀659
+train/004966.png	ГОСТ 4475-65
+train/004967.png	209±0,1
+train/004968.png	3 отв. Ø697
+train/004969.png	⌀953,5
+train/004970.png	Втулка 102,1
+train/004971.png	⌀646
+train/004972.png	Шайба 887,4
+train/004973.png	⌀123
+train/004974.png	Лист №567
+train/004975.png	Ст696,7
+train/004976.png	⌀392,3
+train/004977.png	ГОСТ 3285-73
+train/004978.png	Проверил 734
+train/004979.png	Масштаб 598,4
+train/004980.png	4 отв. Ø119
+train/004981.png	8 отв. Ø517
+train/004982.png	Болт 672,5
+train/004983.png	Лист 624
+train/004984.png	326,4
+train/004985.png	874H7
+train/004986.png	R568,5
+train/004987.png	11 отв. Ø451
+train/004988.png	923
+train/004989.png	M395
+train/004990.png	ГОСТ 7100-80
+train/004991.png	Масса 805
+train/004992.png	ГОСТ 1819-78
+train/004993.png	⌀915
+train/004994.png	ГОСТ 5254-96
+train/004995.png	3 отв. Ø320
+train/004996.png	Материал 453,2
+train/004997.png	ГОСТ 9093-74
+train/004998.png	ГОСТ 9716-92
+train/004999.png	495h14

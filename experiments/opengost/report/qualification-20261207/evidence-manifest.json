@@ -1,0 +1,77 @@
+[
+  {
+    "path": "admission.json",
+    "sha256": "d05f66495043ca4286fecde0e8d0dfddd1674c5f889ebc9738db0714e2fe79ce",
+    "bytes": 2573
+  },
+  {
+    "path": "completion.json",
+    "sha256": "9eca67345ef7c5b92a44ff13a93e9915821a53a2619444a4ee79d1c91a6a1628",
+    "bytes": 134
+  },
+  {
+    "path": "plan.json",
+    "sha256": "d76f0320934aac731fd0e7effce835240fdb205df4f78a964274a72987d44326",
+    "bytes": 2017
+  },
+  {
+    "path": "qa-baseline/metrics.json",
+    "sha256": "074dcea11a20a450ebd267b78d5203b188946b9f034b9f8666d2825714f6e451",
+    "bytes": 189640
+  },
+  {
+    "path": "qa-candidate/metrics.json",
+    "sha256": "ba918fbaf5645d1091bfcb1303cff8b71dc6c6a71ea5967e3ca8e2d1c70062f1",
+    "bytes": 190148
+  },
+  {
+    "path": "qa-paired.json",
+    "sha256": "e2d289047b5e742e36e0ea3ef984d6a095baff8f9486a86e97048d503d5cc078",
+    "bytes": 78252
+  },
+  {
+    "path": "qa-revised-paired.json",
+    "sha256": "e7ef698b1274505848fdfd345002e405c954b05b51909518d40e0415f3808a36",
+    "bytes": 78366
+  },
+  {
+    "path": "qa-v2.json",
+    "sha256": "916bc8c5edb9cd983e3d73ab5fa9c8485e17a279b0bd8262c7ba014fa070566d",
+    "bytes": 61629
+  },
+  {
+    "path": "synthetic/manifest.json",
+    "sha256": "48e132575809ba5b27389c70ac97c249d5f7f0ac249fb2964526d64df052e394",
+    "bytes": 1829
+  },
+  {
+    "path": "synthetic/samples.jsonl",
+    "sha256": "b5f748620cbcaf7d7d20d346e5865dfe60cb9353f4578bf4cf908e0f29aa2520",
+    "bytes": 1103368
+  },
+  {
+    "path": "synthetic/train.txt",
+    "sha256": "0775e67fd89a54ac33f00fdde34f938a0c5dd9d8c6b1e39aca513a4d826e6c97",
+    "bytes": 150254
+  },
+  {
+    "path": "synthetic/val.txt",
+    "sha256": "ad08cb1cefc3a6c244dfd88d0f06dc5d9ae9dd5388611ca7e65f0a704b7c8161",
+    "bytes": 13977
+  },
+  {
+    "path": "synthetic-baseline/metrics.json",
+    "sha256": "0a4459ae6eb78ec637c45a293b8311ec0e02dce67c7e28fa90d1a65450e97c23",
+    "bytes": 185413
+  },
+  {
+    "path": "synthetic-candidate/metrics.json",
+    "sha256": "f214a0a7b970814e767973dde6f671949260c9da81b5a630219b5c68f209e7cb",
+    "bytes": 186867
+  },
+  {
+    "path": "synthetic-paired.json",
+    "sha256": "dad1fda384871f6dc19bd8fb5c165c2d52cbf2a01b20c66fb2f52bafae7b5c10",
+    "bytes": 134057
+  }
+]

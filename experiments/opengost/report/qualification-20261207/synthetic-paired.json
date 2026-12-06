@@ -1,0 +1,5397 @@
+{
+  "baseline": {
+    "cases": 500,
+    "exact": 226,
+    "characters": 4470,
+    "errors": 792,
+    "cer": 0.17718120805369128
+  },
+  "candidate": {
+    "cases": 500,
+    "exact": 442,
+    "characters": 4470,
+    "errors": 60,
+    "cer": 0.013422818791946308
+  },
+  "gains": [
+    {
+      "id": "val/000001.png",
+      "expected": "ГОСТ 469-87",
+      "source_sha256": "171e2d53505d9dded6fdcacd7ae841a889ac48205e0bb444b93fbc2e0d9c0d3a",
+      "actual": "FOCT 469-87",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 469-87",
+          "confidence": 0.85654
+        }
+      ],
+      "baseline": "FOCT 469-87",
+      "candidate": "ГОСТ 469-87",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 469-87",
+          "confidence": 0.98857
+        }
+      ]
+    },
+    {
+      "id": "val/000002.png",
+      "expected": "Ø245,7",
+      "source_sha256": "8c0568abccfc7a347a84548bbbeb556a0872e6439a02cefb6574ba0917620899",
+      "actual": "0245,7",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0245,7",
+          "confidence": 0.91851
+        }
+      ],
+      "baseline": "0245,7",
+      "candidate": "Ø245,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø245,7",
+          "confidence": 0.97684
+        }
+      ]
+    },
+    {
+      "id": "val/000006.png",
+      "expected": "ГОСТ 3771-80",
+      "source_sha256": "cf16909ae3781c25594db48054f8fe5906e5a04ae3e618de15b8148ca1d087f6",
+      "actual": "FОСТ 3771-80",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 3771-80",
+          "confidence": 0.88082
+        }
+      ],
+      "baseline": "FОСТ 3771-80",
+      "candidate": "ГОСТ 3771-80",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3771-80",
+          "confidence": 0.93248
+        }
+      ]
+    },
+    {
+      "id": "val/000009.png",
+      "expected": "Лист №583",
+      "source_sha256": "52338b5c74821d1d0dd7f99c655f8a0c611d361b16c6877421d0cf66ad6751c7",
+      "actual": "Лист №°583",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°583",
+          "confidence": 0.9001
+        }
+      ],
+      "baseline": "Лист №°583",
+      "candidate": "Лист №583",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №583",
+          "confidence": 0.99559
+        }
+      ]
+    },
+    {
+      "id": "val/000010.png",
+      "expected": "6 отв. Ø146",
+      "source_sha256": "34d093953e09a5d47aadff438bd807102d4af54994057a1dfb0f6d20f1719505",
+      "actual": "6 0mb.0146",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 0mb.0146",
+          "confidence": 0.78524
+        }
+      ],
+      "baseline": "6 0mb.0146",
+      "candidate": "6 отв. Ø146",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø146",
+          "confidence": 0.93822
+        }
+      ]
+    },
+    {
+      "id": "val/000012.png",
+      "expected": "3 отв. Ø374",
+      "source_sha256": "2a190fbaba4af9752bd723859a29258b9ce4568d5df32d0c24f4ef9fb39f9824",
+      "actual": "3 оmв. 0374",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 оmв. 0374",
+          "confidence": 0.80542
+        }
+      ],
+      "baseline": "3 оmв. 0374",
+      "candidate": "3 отв. Ø374",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø374",
+          "confidence": 0.87723
+        }
+      ]
+    },
+    {
+      "id": "val/000017.png",
+      "expected": "ГОСТ 4359-98",
+      "source_sha256": "39428e3bb63717b1923299b07c1a9a1d3660771c6e0d0df7bb8cc51e9ec67e81",
+      "actual": "FOCТ 4359-98",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCТ 4359-98",
+          "confidence": 0.827
+        }
+      ],
+      "baseline": "FOCТ 4359-98",
+      "candidate": "ГОСТ 4359-98",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4359-98",
+          "confidence": 0.96436
+        }
+      ]
+    },
+    {
+      "id": "val/000021.png",
+      "expected": "ГОСТ 4671-85",
+      "source_sha256": "55eb2ae8521b12afa887126888d80eba39a57d5fafd24d26b15a42f752491376",
+      "actual": "FОСТ 4671-85",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 4671-85",
+          "confidence": 0.85866
+        }
+      ],
+      "baseline": "FОСТ 4671-85",
+      "candidate": "ГОСТ 4671-85",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4671-85",
+          "confidence": 0.99292
+        }
+      ]
+    },
+    {
+      "id": "val/000022.png",
+      "expected": "ГОСТ 3456-96",
+      "source_sha256": "251789ffec40139a7c773a1f92d102c732bb4ada44a1a8376a370b2ac681dd38",
+      "actual": "FОCT 3456-96",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 3456-96",
+          "confidence": 0.84899
+        }
+      ],
+      "baseline": "FОCT 3456-96",
+      "candidate": "ГОСТ 3456-96",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3456-96",
+          "confidence": 0.98911
+        }
+      ]
+    },
+    {
+      "id": "val/000023.png",
+      "expected": "Масса 455",
+      "source_sha256": "b749e327b2474cc24327850f423358211c4913c4dc3294ce067c8bd836ecbe09",
+      "actual": "Macca 455",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 455",
+          "confidence": 0.94335
+        }
+      ],
+      "baseline": "Macca 455",
+      "candidate": "Масса 455",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 455",
+          "confidence": 0.92884
+        }
+      ]
+    },
+    {
+      "id": "val/000024.png",
+      "expected": "10 отв. Ø157",
+      "source_sha256": "43e192227c01af9bb713891e5a12de4e1fbe959cb128e685ce69636c54349f5c",
+      "actual": "10 omb.0157",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 omb.0157",
+          "confidence": 0.91256
+        }
+      ],
+      "baseline": "10 omb.0157",
+      "candidate": "10 отв. Ø157",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø157",
+          "confidence": 0.87988
+        }
+      ]
+    },
+    {
+      "id": "val/000026.png",
+      "expected": "ГОСТ 6753-82",
+      "source_sha256": "0e991250d5f6db1e8dc6a44c34a98d761db2a5c9be385cb54db5435ab88512b8",
+      "actual": "FОСТ 6753-82",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 6753-82",
+          "confidence": 0.8824
+        }
+      ],
+      "baseline": "FОСТ 6753-82",
+      "candidate": "ГОСТ 6753-82",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6753-82",
+          "confidence": 0.99404
+        }
+      ]
+    },
+    {
+      "id": "val/000028.png",
+      "expected": "Лист №99,7",
+      "source_sha256": "d23682d0d7864aa4d262023222f2b01aa302cfad34addbf1aa811303a5e065f5",
+      "actual": "Лист №°99,7",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°99,7",
+          "confidence": 0.87371
+        }
+      ],
+      "baseline": "Лист №°99,7",
+      "candidate": "Лист №99,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №99,7",
+          "confidence": 0.99135
+        }
+      ]
+    },
+    {
+      "id": "val/000033.png",
+      "expected": "Подпись 361,8",
+      "source_sha256": "5dfb852103db8f79eb0590c935b05dc03e60bb848ee63411a3f5c6e96517e871",
+      "actual": "Подпись 3618",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Подпись 3618",
+          "confidence": 0.97159
+        }
+      ],
+      "baseline": "Подпись 3618",
+      "candidate": "Подпись 361,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Подпись 361,8",
+          "confidence": 0.98031
+        }
+      ]
+    },
+    {
+      "id": "val/000038.png",
+      "expected": "Лист №249",
+      "source_sha256": "54bd1670068395b1c1f4c2018a885c6eb9e985c4c33608ff2a7902b1a4ae2373",
+      "actual": "Лuст №°249",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лuст №°249",
+          "confidence": 0.77253
+        }
+      ],
+      "baseline": "Лuст №°249",
+      "candidate": "Лист №249",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №249",
+          "confidence": 0.98596
+        }
+      ]
+    },
+    {
+      "id": "val/000039.png",
+      "expected": "ГОСТ 8251-91",
+      "source_sha256": "58ec180051b0d2a8dcba02f0ea17759fd2dfc697360a4233a07b5b128efbd400",
+      "actual": "FОСТ 8251-91",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 8251-91",
+          "confidence": 0.85328
+        }
+      ],
+      "baseline": "FОСТ 8251-91",
+      "candidate": "ГОСТ 8251-91",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8251-91",
+          "confidence": 0.98728
+        }
+      ]
+    },
+    {
+      "id": "val/000040.png",
+      "expected": "9 отв. Ø913",
+      "source_sha256": "ce2c43bd7df620a43b169902fddb92d5fa668575fcbd72c94f4d7862dcd3e3c2",
+      "actual": "9 omb. 0913",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 omb. 0913",
+          "confidence": 0.87709
+        }
+      ],
+      "baseline": "9 omb. 0913",
+      "candidate": "9 отв. Ø913",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø913",
+          "confidence": 0.95009
+        }
+      ]
+    },
+    {
+      "id": "val/000043.png",
+      "expected": "ГОСТ 7853-82",
+      "source_sha256": "3e0cc2b8177a991fc9b370250022fcd561683bc3d71b34c66020bdc0616b6f66",
+      "actual": "FOCT 7853-82",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 7853-82",
+          "confidence": 0.81082
+        }
+      ],
+      "baseline": "FOCT 7853-82",
+      "candidate": "ГОСТ 7853-82",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7853-82",
+          "confidence": 0.98614
+        }
+      ]
+    },
+    {
+      "id": "val/000045.png",
+      "expected": "5 отв. Ø592,6",
+      "source_sha256": "108d58a1c3c3da0e0d6966874d0282fd9cedd1c3cc0113f85c568ab73a7ba336",
+      "actual": "5omb. 0592,6",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5omb. 0592,6",
+          "confidence": 0.83927
+        }
+      ],
+      "baseline": "5omb. 0592,6",
+      "candidate": "5 отв. Ø592,6",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø592,6",
+          "confidence": 0.92039
+        }
+      ]
+    },
+    {
+      "id": "val/000048.png",
+      "expected": "ГОСТ 4202-68",
+      "source_sha256": "4f6511adc7f48cf0351640d9f92289d581ccfddd95f4093d99cca15e2e160d22",
+      "actual": "FОСТ 4202-68",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 4202-68",
+          "confidence": 0.85648
+        }
+      ],
+      "baseline": "FОСТ 4202-68",
+      "candidate": "ГОСТ 4202-68",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4202-68",
+          "confidence": 0.97453
+        }
+      ]
+    },
+    {
+      "id": "val/000050.png",
+      "expected": "Масса 833,9",
+      "source_sha256": "6f16a03fc730b6af0fc7c87da654d5e903a92256e6b22254bd69bc2e37d52716",
+      "actual": "Macca 833,9",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 833,9",
+          "confidence": 0.95535
+        }
+      ],
+      "baseline": "Macca 833,9",
+      "candidate": "Масса 833,9",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 833,9",
+          "confidence": 0.92768
+        }
+      ]
+    },
+    {
+      "id": "val/000053.png",
+      "expected": "2 отв. Ø741",
+      "source_sha256": "f30017c71b07df874df4af9e4613922bec72f5d6469c7de0d809cbcbe3a9dd5d",
+      "actual": "2omb.0741",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2omb.0741",
+          "confidence": 0.92438
+        }
+      ],
+      "baseline": "2omb.0741",
+      "candidate": "2 отв. Ø741",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø741",
+          "confidence": 0.8772
+        }
+      ]
+    },
+    {
+      "id": "val/000055.png",
+      "expected": "Масса 290",
+      "source_sha256": "02bd9c78b0cc701a7bd2e1f774f3791d0e72fb261fefe469acfea304beabae97",
+      "actual": "Macca 290",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 290",
+          "confidence": 0.94843
+        }
+      ],
+      "baseline": "Macca 290",
+      "candidate": "Масса 290",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 290",
+          "confidence": 0.84969
+        }
+      ]
+    },
+    {
+      "id": "val/000056.png",
+      "expected": "Ø713",
+      "source_sha256": "ff3a4a7b94984cd9fadbc941e300749438af11f97a76bf2e2d1ace5909d48934",
+      "actual": "0713",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0713",
+          "confidence": 0.99766
+        }
+      ],
+      "baseline": "0713",
+      "candidate": "Ø713",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø713",
+          "confidence": 0.90932
+        }
+      ]
+    },
+    {
+      "id": "val/000061.png",
+      "expected": "Ø930",
+      "source_sha256": "ab8fda2a74f474586fbda5d4888a8ae77bcbc5d61cf860cba0fd9ad33f361a03",
+      "actual": "0930",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0930",
+          "confidence": 0.99395
+        }
+      ],
+      "baseline": "0930",
+      "candidate": "Ø930",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø930",
+          "confidence": 0.8781
+        }
+      ]
+    },
+    {
+      "id": "val/000062.png",
+      "expected": "Ст470,1",
+      "source_sha256": "23b69eaaae7ae6496ed42c0eeaab99982330c2f01861877b6899fd61fe8de91a",
+      "actual": "Cm470,1",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm470,1",
+          "confidence": 0.92134
+        }
+      ],
+      "baseline": "Cm470,1",
+      "candidate": "Ст470,1",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст470,1",
+          "confidence": 0.9964
+        }
+      ]
+    },
+    {
+      "id": "val/000063.png",
+      "expected": "ГОСТ 1128-62",
+      "source_sha256": "465ffd8671f256e43907f9dabb89074885006be72376d29d629974e87a3322d4",
+      "actual": "FОСТ 1128-62",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 1128-62",
+          "confidence": 0.83719
+        }
+      ],
+      "baseline": "FОСТ 1128-62",
+      "candidate": "ГОСТ 1128-62",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1128-62",
+          "confidence": 0.98918
+        }
+      ]
+    },
+    {
+      "id": "val/000066.png",
+      "expected": "Ø856",
+      "source_sha256": "d11fb0ca80b30285d858a845797e49340ad015569bf00404536091958bb91b18",
+      "actual": "0856",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0856",
+          "confidence": 0.99245
+        }
+      ],
+      "baseline": "0856",
+      "candidate": "Ø856",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø856",
+          "confidence": 0.9697
+        }
+      ]
+    },
+    {
+      "id": "val/000071.png",
+      "expected": "Ø588",
+      "source_sha256": "62cfa9b8fd066627ba2651896b41837ee6a4447f7c2926b71b6488fd5532dd1d",
+      "actual": "0588",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0588",
+          "confidence": 0.99122
+        }
+      ],
+      "baseline": "0588",
+      "candidate": "Ø588",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø588",
+          "confidence": 0.97075
+        }
+      ]
+    },
+    {
+      "id": "val/000072.png",
+      "expected": "Ø847",
+      "source_sha256": "595353166b168ae2d0b00a1aa446f8d76d42128ff15b45cae67bea06d34f8bfd",
+      "actual": "0847",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0847",
+          "confidence": 0.99331
+        }
+      ],
+      "baseline": "0847",
+      "candidate": "Ø847",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø847",
+          "confidence": 0.97618
+        }
+      ]
+    },
+    {
+      "id": "val/000073.png",
+      "expected": "ГОСТ 3091-60",
+      "source_sha256": "6d19c74cb8c218962ce75835a4be9d2fa1fdb2bd3a1bdefc00336a1b4548bd81",
+      "actual": "FОСТ 3091-60",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 3091-60",
+          "confidence": 0.83997
+        }
+      ],
+      "baseline": "FОСТ 3091-60",
+      "candidate": "ГОСТ 3091-60",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3091-60",
+          "confidence": 0.98073
+        }
+      ]
+    },
+    {
+      "id": "val/000074.png",
+      "expected": "ГОСТ 8384-70",
+      "source_sha256": "99bbb22db31f248d3616971bd74a7637e940c44a9ef03321e503ef1fa139a3b3",
+      "actual": "FОCТ 8384-70",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 8384-70",
+          "confidence": 0.85454
+        }
+      ],
+      "baseline": "FОCТ 8384-70",
+      "candidate": "ГОСТ 8384-70",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8384-70",
+          "confidence": 0.99302
+        }
+      ]
+    },
+    {
+      "id": "val/000076.png",
+      "expected": "ГОСТ 6643-79",
+      "source_sha256": "dc7710926c4657c142c1c09520a685fa2abe7965ea841a52fc1cd0421fdde19e",
+      "actual": "FОCT 6643-79",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 6643-79",
+          "confidence": 0.871
+        }
+      ],
+      "baseline": "FОCT 6643-79",
+      "candidate": "ГОСТ 6643-79",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6643-79",
+          "confidence": 0.9939
+        }
+      ]
+    },
+    {
+      "id": "val/000079.png",
+      "expected": "ГОСТ 1484-81",
+      "source_sha256": "9790804842912bbfaa7d6b29028c18ace8041ea80e2723585bded1e53c181491",
+      "actual": "FОCТ 1484-81",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 1484-81",
+          "confidence": 0.84941
+        }
+      ],
+      "baseline": "FОCТ 1484-81",
+      "candidate": "ГОСТ 1484-81",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1484-81",
+          "confidence": 0.98299
+        }
+      ]
+    },
+    {
+      "id": "val/000081.png",
+      "expected": "3 отв. Ø480,5",
+      "source_sha256": "3a0185ed33cf969a511aa6477e047ea592ccb3e9b1fc3b8e8dd21615413af670",
+      "actual": "3omb. 0480,5",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3omb. 0480,5",
+          "confidence": 0.85936
+        }
+      ],
+      "baseline": "3omb. 0480,5",
+      "candidate": "3 отв. Ø480,5",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø480,5",
+          "confidence": 0.94269
+        }
+      ]
+    },
+    {
+      "id": "val/000082.png",
+      "expected": "Масса 251,2",
+      "source_sha256": "68ae10054c9db011a2f168057f93776e2b088337e6438bc322113f84b2fcf3c7",
+      "actual": "Macca 251,2",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 251,2",
+          "confidence": 0.96208
+        }
+      ],
+      "baseline": "Macca 251,2",
+      "candidate": "Масса 251,2",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 251,2",
+          "confidence": 0.94022
+        }
+      ]
+    },
+    {
+      "id": "val/000084.png",
+      "expected": "5 отв. Ø421",
+      "source_sha256": "412db953b2cc7e57abac6373214fdee16ef381a632c5032b690837db7e1ebc46",
+      "actual": "5omb.0421",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5omb.0421",
+          "confidence": 0.90261
+        }
+      ],
+      "baseline": "5omb.0421",
+      "candidate": "5 отв. Ø421",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø421",
+          "confidence": 0.95077
+        }
+      ]
+    },
+    {
+      "id": "val/000086.png",
+      "expected": "Шайба 219,5",
+      "source_sha256": "a798482633505a0c82cbf3b028cd43971744fcc4bf973e2e93d2a1905253e3da",
+      "actual": "Шада 219,5",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Шада 219,5",
+          "confidence": 0.82081
+        }
+      ],
+      "baseline": "Шада 219,5",
+      "candidate": "Шайба 219,5",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Шайба 219,5",
+          "confidence": 0.95572
+        }
+      ]
+    },
+    {
+      "id": "val/000087.png",
+      "expected": "ГОСТ 3048-84",
+      "source_sha256": "bbd56802a3ce8640743c7ea3613a94d3ba236cf1480142e07935af1edb233fa1",
+      "actual": "FOCT 3048-84",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 3048-84",
+          "confidence": 0.83354
+        }
+      ],
+      "baseline": "FOCT 3048-84",
+      "candidate": "ГОСТ 3048-84",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3048-84",
+          "confidence": 0.97456
+        }
+      ]
+    },
+    {
+      "id": "val/000088.png",
+      "expected": "549,6h14",
+      "source_sha256": "67f4b2230ade9f843c8323b25e78d04131b31515229f9901bbb4a70c0e8024f7",
+      "actual": "5496h14",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5496h14",
+          "confidence": 0.99853
+        }
+      ],
+      "baseline": "5496h14",
+      "candidate": "549,6h14",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "549,6h14",
+          "confidence": 0.99404
+        }
+      ]
+    },
+    {
+      "id": "val/000089.png",
+      "expected": "Масса 183,7",
+      "source_sha256": "50843a7a0182c7645388daec75555602a3e988d5b6df8b62a39b480b055d0bca",
+      "actual": "Macca 183,7",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 183,7",
+          "confidence": 0.97856
+        }
+      ],
+      "baseline": "Macca 183,7",
+      "candidate": "Масса 183,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 183,7",
+          "confidence": 0.92345
+        }
+      ]
+    },
+    {
+      "id": "val/000091.png",
+      "expected": "ГОСТ 3570-66",
+      "source_sha256": "c93828e2e8f41b411fad10950e733ac11215fd8e5ca6497505350bc3d25584d8",
+      "actual": "FОСТ 3570-66",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 3570-66",
+          "confidence": 0.83497
+        }
+      ],
+      "baseline": "FОСТ 3570-66",
+      "candidate": "ГОСТ 3570-66",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3570-66",
+          "confidence": 0.9807
+        }
+      ]
+    },
+    {
+      "id": "val/000092.png",
+      "expected": "Лист 57,8",
+      "source_sha256": "519845f0c82bf57099fb49417d4888fe6d9141df057d8debbffb0e21f7e4bdfd",
+      "actual": "Лucт 57,8",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лucт 57,8",
+          "confidence": 0.77152
+        }
+      ],
+      "baseline": "Лucт 57,8",
+      "candidate": "Лист 57,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист 57,8",
+          "confidence": 0.98861
+        }
+      ]
+    },
+    {
+      "id": "val/000093.png",
+      "expected": "950,7*",
+      "source_sha256": "dcde02c2e961f93282ff1a8896231c717d7d9b33ea0f1faa6b601ace2f7a9a86",
+      "actual": "950.7*",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "950.7*",
+          "confidence": 0.84319
+        }
+      ],
+      "baseline": "950.7*",
+      "candidate": "950,7*",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "950,7*",
+          "confidence": 0.96361
+        }
+      ]
+    },
+    {
+      "id": "val/000095.png",
+      "expected": "Лист №975,6",
+      "source_sha256": "5f69ded45ad210e02d83aaa2059b8d1975a04ceaa5f31fb8d3563da38cfee1b5",
+      "actual": "Лuст №°975,6",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лuст №°975,6",
+          "confidence": 0.81853
+        }
+      ],
+      "baseline": "Лuст №°975,6",
+      "candidate": "Лист №975,6",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №975,6",
+          "confidence": 0.98323
+        }
+      ]
+    },
+    {
+      "id": "val/000096.png",
+      "expected": "3 отв. Ø969,6",
+      "source_sha256": "391add01075c2d791a7bac63935cb7383f5526fb2a6e6e501373f7870e8bbdc7",
+      "actual": "3 omb. 0969,6",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 omb. 0969,6",
+          "confidence": 0.86059
+        }
+      ],
+      "baseline": "3 omb. 0969,6",
+      "candidate": "3 отв. Ø969,6",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø969,6",
+          "confidence": 0.9239
+        }
+      ]
+    },
+    {
+      "id": "val/000099.png",
+      "expected": "7 отв. Ø946,4",
+      "source_sha256": "5971b38e48fdb33307bc89f2942f8b37fce56ae86f60e848da9be2074dd95cf2",
+      "actual": "7omb.0946,4",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7omb.0946,4",
+          "confidence": 0.90819
+        }
+      ],
+      "baseline": "7omb.0946,4",
+      "candidate": "7 отв. Ø946,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø946,4",
+          "confidence": 0.92995
+        }
+      ]
+    },
+    {
+      "id": "val/000103.png",
+      "expected": "2 отв. Ø296,6",
+      "source_sha256": "58eb8deb3a272f6e6290c64ccf8c1f9e009d662d4776b2e743a73cc032845f2a",
+      "actual": "2 omb. 0296,6",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 omb. 0296,6",
+          "confidence": 0.86754
+        }
+      ],
+      "baseline": "2 omb. 0296,6",
+      "candidate": "2 отв. Ø296,6",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø296,6",
+          "confidence": 0.91646
+        }
+      ]
+    },
+    {
+      "id": "val/000105.png",
+      "expected": "ГОСТ 8324-70",
+      "source_sha256": "a912fec8f855b34004c20905cd0b614e80fc765fe3c5b6d1fabe734d41536e4d",
+      "actual": "FOCT 8324-70",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 8324-70",
+          "confidence": 0.82506
+        }
+      ],
+      "baseline": "FOCT 8324-70",
+      "candidate": "ГОСТ 8324-70",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8324-70",
+          "confidence": 0.9771
+        }
+      ]
+    },
+    {
+      "id": "val/000106.png",
+      "expected": "ГОСТ 7990-95",
+      "source_sha256": "26c8d577c8d176413eb633e33fa24521d338c5959306c823b44148e7b7453897",
+      "actual": "FОСТ 7990-95",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 7990-95",
+          "confidence": 0.87246
+        }
+      ],
+      "baseline": "FОСТ 7990-95",
+      "candidate": "ГОСТ 7990-95",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7990-95",
+          "confidence": 0.98453
+        }
+      ]
+    },
+    {
+      "id": "val/000107.png",
+      "expected": "Ст626",
+      "source_sha256": "08d13ddc6adf6ec1c659fcf9efef8ee8143ce0dc6535994f8f4b1a837cce285b",
+      "actual": "Cm626",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm626",
+          "confidence": 0.97523
+        }
+      ],
+      "baseline": "Cm626",
+      "candidate": "Ст626",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст626",
+          "confidence": 0.98934
+        }
+      ]
+    },
+    {
+      "id": "val/000109.png",
+      "expected": "8 отв. Ø276",
+      "source_sha256": "68d8bbef738b4cfdc4e1df3326e851348c280d7a75af5da0ca973b8de06b72e5",
+      "actual": "8 omb. 0276",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 omb. 0276",
+          "confidence": 0.90059
+        }
+      ],
+      "baseline": "8 omb. 0276",
+      "candidate": "8 отв. Ø276",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø276",
+          "confidence": 0.93303
+        }
+      ]
+    },
+    {
+      "id": "val/000110.png",
+      "expected": "Ст772",
+      "source_sha256": "4b7e488fa0821706f4cfb095f0691277b24e23e9e9d71fb4062bd7fe9269b574",
+      "actual": "Cm772",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm772",
+          "confidence": 0.99383
+        }
+      ],
+      "baseline": "Cm772",
+      "candidate": "Ст772",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст772",
+          "confidence": 0.8594
+        }
+      ]
+    },
+    {
+      "id": "val/000112.png",
+      "expected": "ГОСТ 4227-69",
+      "source_sha256": "d3963b902d397fc63901da49977acf78a161bf19b78d2ee10f8c5142940dd52d",
+      "actual": "FOCT 4227-69",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 4227-69",
+          "confidence": 0.83987
+        }
+      ],
+      "baseline": "FOCT 4227-69",
+      "candidate": "ГОСТ 4227-69",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4227-69",
+          "confidence": 0.99002
+        }
+      ]
+    },
+    {
+      "id": "val/000114.png",
+      "expected": "ГОСТ 4757-61",
+      "source_sha256": "e3246f7bfd6898aecf5e1a38c14fdda5d58a88d3568bfcf61d2fe77e0532a6e0",
+      "actual": "FOCT 4757-61",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 4757-61",
+          "confidence": 0.85947
+        }
+      ],
+      "baseline": "FOCT 4757-61",
+      "candidate": "ГОСТ 4757-61",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4757-61",
+          "confidence": 0.94907
+        }
+      ]
+    },
+    {
+      "id": "val/000116.png",
+      "expected": "ГОСТ 1296-79",
+      "source_sha256": "1b2e7ace11ed6efe2794f9947651f93484d61cbccf6c78313cc68bde9ce99d4a",
+      "actual": "FОСТ 1296-79",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 1296-79",
+          "confidence": 0.87195
+        }
+      ],
+      "baseline": "FОСТ 1296-79",
+      "candidate": "ГОСТ 1296-79",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1296-79",
+          "confidence": 0.99564
+        }
+      ]
+    },
+    {
+      "id": "val/000121.png",
+      "expected": "Лист №360",
+      "source_sha256": "8e4cd0760e35ef85f1e2b085b7f98c9e034b8cab5fc72d409da87cd95a32f67a",
+      "actual": "Лиcт №°360",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лиcт №°360",
+          "confidence": 0.74326
+        }
+      ],
+      "baseline": "Лиcт №°360",
+      "candidate": "Лист №360",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №360",
+          "confidence": 0.92728
+        }
+      ]
+    },
+    {
+      "id": "val/000122.png",
+      "expected": "11 отв. Ø801",
+      "source_sha256": "6919c6550f21067b5d7ad5f05687051eb0fdf70a331c9625877d802f4585004f",
+      "actual": "11omb. 0801",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11omb. 0801",
+          "confidence": 0.86429
+        }
+      ],
+      "baseline": "11omb. 0801",
+      "candidate": "11 отв. Ø801",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø801",
+          "confidence": 0.94715
+        }
+      ]
+    },
+    {
+      "id": "val/000124.png",
+      "expected": "Лист №166",
+      "source_sha256": "09d85c27f01ff25dd56d0f3850f564d13819b5139205fc4228d40342bf40e83a",
+      "actual": "Лист N°166",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист N°166",
+          "confidence": 0.93091
+        }
+      ],
+      "baseline": "Лист N°166",
+      "candidate": "Лист №166",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №166",
+          "confidence": 0.99919
+        }
+      ]
+    },
+    {
+      "id": "val/000127.png",
+      "expected": "12 отв. Ø998",
+      "source_sha256": "500aea54cb04e964df982699b6a8b137a29feccc25e74566580df1ed4d80a6a0",
+      "actual": "12 omb. 0998",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 omb. 0998",
+          "confidence": 0.89319
+        }
+      ],
+      "baseline": "12 omb. 0998",
+      "candidate": "12 отв. Ø998",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø998",
+          "confidence": 0.9372
+        }
+      ]
+    },
+    {
+      "id": "val/000129.png",
+      "expected": "8 отв. Ø401",
+      "source_sha256": "3fba261d594c0855429ae52764c0b8d9f95e75e129c6f94d3684d3fc7c37725a",
+      "actual": "8 omb. 0401",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 omb. 0401",
+          "confidence": 0.78968
+        }
+      ],
+      "baseline": "8 omb. 0401",
+      "candidate": "8 отв. Ø401",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø401",
+          "confidence": 0.93222
+        }
+      ]
+    },
+    {
+      "id": "val/000134.png",
+      "expected": "2 отв. Ø860",
+      "source_sha256": "9eea901d3a0054de225deeae7a81e93ceb43432b93d7f107d0f16db915df7238",
+      "actual": "2omb. 0860",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2omb. 0860",
+          "confidence": 0.83315
+        }
+      ],
+      "baseline": "2omb. 0860",
+      "candidate": "2 отв. Ø860",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø860",
+          "confidence": 0.92316
+        }
+      ]
+    },
+    {
+      "id": "val/000135.png",
+      "expected": "ГОСТ 4252-91",
+      "source_sha256": "97d16e00f4351ade7f0cfb86fd0e43b26bb1107d44bce4dad40fc2ec41f3b0f1",
+      "actual": "FОCТ 4252-91",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 4252-91",
+          "confidence": 0.8548
+        }
+      ],
+      "baseline": "FОCТ 4252-91",
+      "candidate": "ГОСТ 4252-91",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4252-91",
+          "confidence": 0.99262
+        }
+      ]
+    },
+    {
+      "id": "val/000138.png",
+      "expected": "Масса 739",
+      "source_sha256": "fbcca5b29d48ff6341296d3cca08c197ba8109338564a62421717759b3f8d85e",
+      "actual": "Macca 739",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 739",
+          "confidence": 0.98238
+        }
+      ],
+      "baseline": "Macca 739",
+      "candidate": "Масса 739",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 739",
+          "confidence": 0.87525
+        }
+      ]
+    },
+    {
+      "id": "val/000143.png",
+      "expected": "Вал 758,3",
+      "source_sha256": "10a5595e4ab08f1339b70448436bb90d12c6c70a0321f8699c6845d718b538ed",
+      "actual": "Ban 758,3",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ban 758,3",
+          "confidence": 0.88957
+        }
+      ],
+      "baseline": "Ban 758,3",
+      "candidate": "Вал 758,3",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Вал 758,3",
+          "confidence": 0.95696
+        }
+      ]
+    },
+    {
+      "id": "val/000151.png",
+      "expected": "ГОСТ 8218-80",
+      "source_sha256": "35707334fb645d1e165440959d534fb8fd8935072f0f187611875b09c94c6d8b",
+      "actual": "FОCТ 8218-80",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 8218-80",
+          "confidence": 0.84221
+        }
+      ],
+      "baseline": "FОCТ 8218-80",
+      "candidate": "ГОСТ 8218-80",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8218-80",
+          "confidence": 0.95906
+        }
+      ]
+    },
+    {
+      "id": "val/000152.png",
+      "expected": "Масса 658,8",
+      "source_sha256": "4b289e40780ddc3028ef996b74c9f4caf94d196c413ce1780bf3abc3166dcfb8",
+      "actual": "Macca 658,8",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 658,8",
+          "confidence": 0.94519
+        }
+      ],
+      "baseline": "Macca 658,8",
+      "candidate": "Масса 658,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 658,8",
+          "confidence": 0.97502
+        }
+      ]
+    },
+    {
+      "id": "val/000153.png",
+      "expected": "Масштаб 201",
+      "source_sha256": "1d3c35dbbdf541a91b1fc13d0aecb3a80af066b3757bfe717e010aff43f7e913",
+      "actual": "Масштад 201",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштад 201",
+          "confidence": 0.83646
+        }
+      ],
+      "baseline": "Масштад 201",
+      "candidate": "Масштаб 201",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 201",
+          "confidence": 0.94647
+        }
+      ]
+    },
+    {
+      "id": "val/000154.png",
+      "expected": "ГОСТ 7291-96",
+      "source_sha256": "c5bb32444e4dd0ac58f1d5ce599ff25dd8095400d3401ebb2132c16dda3c15be",
+      "actual": "FОСТ 7291-96",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 7291-96",
+          "confidence": 0.85545
+        }
+      ],
+      "baseline": "FОСТ 7291-96",
+      "candidate": "ГОСТ 7291-96",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7291-96",
+          "confidence": 0.99181
+        }
+      ]
+    },
+    {
+      "id": "val/000156.png",
+      "expected": "Лист 128",
+      "source_sha256": "37b01f0f5f5988f301520a9e3e2edba74aecc0392a06a63a52b0d185afaef9a3",
+      "actual": "Лuст 128",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лuст 128",
+          "confidence": 0.67979
+        }
+      ],
+      "baseline": "Лuст 128",
+      "candidate": "Лист 128",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист 128",
+          "confidence": 0.89994
+        }
+      ]
+    },
+    {
+      "id": "val/000157.png",
+      "expected": "6 отв. Ø821,2",
+      "source_sha256": "28da52448d631d5aebfd3cbcbe458da26461b90c7d59429f507b05e899004cb4",
+      "actual": "6 omb. 0821,2",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 omb. 0821,2",
+          "confidence": 0.84755
+        }
+      ],
+      "baseline": "6 omb. 0821,2",
+      "candidate": "6 отв. Ø821,2",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø821,2",
+          "confidence": 0.93367
+        }
+      ]
+    },
+    {
+      "id": "val/000161.png",
+      "expected": "Ст758,8",
+      "source_sha256": "4e50973c734b86315c847a29bf20a68d472ce3583533f40201eef74708d01cb3",
+      "actual": "Cm758,8",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm758,8",
+          "confidence": 0.95051
+        }
+      ],
+      "baseline": "Cm758,8",
+      "candidate": "Ст758,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст758,8",
+          "confidence": 0.88922
+        }
+      ]
+    },
+    {
+      "id": "val/000162.png",
+      "expected": "ГОСТ 2316-74",
+      "source_sha256": "a1cef1f50bca379be187860f3192e8be20a03449759fc60c002d8e21db1a1a1e",
+      "actual": "FОСТ 2316-74",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 2316-74",
+          "confidence": 0.83167
+        }
+      ],
+      "baseline": "FОСТ 2316-74",
+      "candidate": "ГОСТ 2316-74",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2316-74",
+          "confidence": 0.9784
+        }
+      ]
+    },
+    {
+      "id": "val/000164.png",
+      "expected": "12 отв. Ø105,4",
+      "source_sha256": "ae9583bfa02ce75f9bbe2a9f221c33a7211527249305c2b44ac6a4d0cd7f6f6e",
+      "actual": "12 0mb. 0105,4",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 0mb. 0105,4",
+          "confidence": 0.85055
+        }
+      ],
+      "baseline": "12 0mb. 0105,4",
+      "candidate": "12 отв. Ø105,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø105,4",
+          "confidence": 0.93015
+        }
+      ]
+    },
+    {
+      "id": "val/000165.png",
+      "expected": "ГОСТ 5859-73",
+      "source_sha256": "0a4b5e72ad2533b8a6fac9d566a1db57d4a9b815b0a15a2344900cdaeb3c2909",
+      "actual": "FОСТ 5859-73",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 5859-73",
+          "confidence": 0.85644
+        }
+      ],
+      "baseline": "FОСТ 5859-73",
+      "candidate": "ГОСТ 5859-73",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5859-73",
+          "confidence": 0.98829
+        }
+      ]
+    },
+    {
+      "id": "val/000166.png",
+      "expected": "ГОСТ 961-75",
+      "source_sha256": "36af853f6aca1ed295a43dee90a01371b63284f2f1f50a5589e464c996c3e65d",
+      "actual": "FОCT 961-75",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 961-75",
+          "confidence": 0.8335
+        }
+      ],
+      "baseline": "FОCT 961-75",
+      "candidate": "ГОСТ 961-75",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 961-75",
+          "confidence": 0.99338
+        }
+      ]
+    },
+    {
+      "id": "val/000167.png",
+      "expected": "Лист №220",
+      "source_sha256": "19f90583f5cc4762dfaf66131d6d5f9398a83814cba8cf16256557d824a2809f",
+      "actual": "Лист №°220",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°220",
+          "confidence": 0.78367
+        }
+      ],
+      "baseline": "Лист №°220",
+      "candidate": "Лист №220",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №220",
+          "confidence": 0.94939
+        }
+      ]
+    },
+    {
+      "id": "val/000172.png",
+      "expected": "ГОСТ 1958-80",
+      "source_sha256": "76cb05d3a25952f969ab8909df1db8d0b09ca325210bc2f639d86cba1878b96c",
+      "actual": "FОСТ 1958-80",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 1958-80",
+          "confidence": 0.84481
+        }
+      ],
+      "baseline": "FОСТ 1958-80",
+      "candidate": "ГОСТ 1958-80",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1958-80",
+          "confidence": 0.99005
+        }
+      ]
+    },
+    {
+      "id": "val/000175.png",
+      "expected": "Масштаб 329",
+      "source_sha256": "344a63acacff6aa56253b321a8f3b3e473995d884a0ba2a3a96da01489019225",
+      "actual": "Масштад 329",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштад 329",
+          "confidence": 0.86717
+        }
+      ],
+      "baseline": "Масштад 329",
+      "candidate": "Масштаб 329",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 329",
+          "confidence": 0.95292
+        }
+      ]
+    },
+    {
+      "id": "val/000176.png",
+      "expected": "ГОСТ 2837-78",
+      "source_sha256": "6409ea15c3e49dd6fc661c7da55610c9d4b6773e302b40100793393d4c647f8b",
+      "actual": "FOCТ 2837-78",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCТ 2837-78",
+          "confidence": 0.84791
+        }
+      ],
+      "baseline": "FOCТ 2837-78",
+      "candidate": "ГОСТ 2837-78",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2837-78",
+          "confidence": 0.99264
+        }
+      ]
+    },
+    {
+      "id": "val/000177.png",
+      "expected": "11 отв. Ø511,4",
+      "source_sha256": "79c2078bdb6162741603f0e7e24eda977507014919972e8920714860112257e5",
+      "actual": "11 omb.0511,4",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb.0511,4",
+          "confidence": 0.8787
+        }
+      ],
+      "baseline": "11 omb.0511,4",
+      "candidate": "11 отв. Ø511,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø511,4",
+          "confidence": 0.95503
+        }
+      ]
+    },
+    {
+      "id": "val/000181.png",
+      "expected": "12 отв. Ø545",
+      "source_sha256": "30114276060ee71ec0d404ee65201f7f7de0f281abe87bf1e1135e318726a777",
+      "actual": "12omb.0545",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12omb.0545",
+          "confidence": 0.84556
+        }
+      ],
+      "baseline": "12omb.0545",
+      "candidate": "12 отв. Ø545",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø545",
+          "confidence": 0.89476
+        }
+      ]
+    },
+    {
+      "id": "val/000182.png",
+      "expected": "4 отв. Ø730",
+      "source_sha256": "fc096af533fc3c3155674ca3c30ed4a86ffcd48c8a06062ccc6927074895f1a5",
+      "actual": "4 0mb.0730",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 0mb.0730",
+          "confidence": 0.87824
+        }
+      ],
+      "baseline": "4 0mb.0730",
+      "candidate": "4 отв. Ø730",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø730",
+          "confidence": 0.90656
+        }
+      ]
+    },
+    {
+      "id": "val/000183.png",
+      "expected": "5 отв. Ø678,5",
+      "source_sha256": "75c03b15e2c2495f4d44720db1fd3cca64bb60a8a79685b049a46f62e9b448c8",
+      "actual": "5 omb. 0678,5",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 omb. 0678,5",
+          "confidence": 0.8977
+        }
+      ],
+      "baseline": "5 omb. 0678,5",
+      "candidate": "5 отв. Ø678,5",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø678,5",
+          "confidence": 0.94177
+        }
+      ]
+    },
+    {
+      "id": "val/000184.png",
+      "expected": "4 отв. Ø44",
+      "source_sha256": "e7e5cd3e97af723712e7273fdddba4777b39093da1cb9e0f1dcefb80d7863e25",
+      "actual": "4 0mb.044",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 0mb.044",
+          "confidence": 0.81912
+        }
+      ],
+      "baseline": "4 0mb.044",
+      "candidate": "4 отв. Ø44",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø44",
+          "confidence": 0.92575
+        }
+      ]
+    },
+    {
+      "id": "val/000185.png",
+      "expected": "ГОСТ 8098-73",
+      "source_sha256": "35fa7422c393e809798bae48e9b3211670a9d5705e99ce359cd31e037771b0de",
+      "actual": "FОСТ 8098-73",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 8098-73",
+          "confidence": 0.84162
+        }
+      ],
+      "baseline": "FОСТ 8098-73",
+      "candidate": "ГОСТ 8098-73",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 8098-73",
+          "confidence": 0.98705
+        }
+      ]
+    },
+    {
+      "id": "val/000188.png",
+      "expected": "Ст10,5",
+      "source_sha256": "7a06befe9969e59f8dd8f40414048dec84eadd839321b3cf839d276b06166f07",
+      "actual": "Cm10,5",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm10,5",
+          "confidence": 0.97309
+        }
+      ],
+      "baseline": "Cm10,5",
+      "candidate": "Ст10,5",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст10,5",
+          "confidence": 0.98372
+        }
+      ]
+    },
+    {
+      "id": "val/000191.png",
+      "expected": "9 отв. Ø217",
+      "source_sha256": "9b68f06c6ceef17a5bc82d30046222239b6ce70eb9f28547870f7651b87add1f",
+      "actual": "9 omb. 0217",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 omb. 0217",
+          "confidence": 0.92933
+        }
+      ],
+      "baseline": "9 omb. 0217",
+      "candidate": "9 отв. Ø217",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø217",
+          "confidence": 0.98639
+        }
+      ]
+    },
+    {
+      "id": "val/000194.png",
+      "expected": "4 отв. Ø843",
+      "source_sha256": "f41ebf636b48d2f5d6853c18bc58c0d68aea8e756a479a13f305a6e49bb2928d",
+      "actual": "4 0mb. 0843",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 0mb. 0843",
+          "confidence": 0.8318
+        }
+      ],
+      "baseline": "4 0mb. 0843",
+      "candidate": "4 отв. Ø843",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø843",
+          "confidence": 0.94843
+        }
+      ]
+    },
+    {
+      "id": "val/000195.png",
+      "expected": "Ст315",
+      "source_sha256": "6f1243ba1d90dbe5d3b9ba6cf2bd1476109b8c60f1a49705d3786e8a716fa167",
+      "actual": "Cm315",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm315",
+          "confidence": 0.98938
+        }
+      ],
+      "baseline": "Cm315",
+      "candidate": "Ст315",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст315",
+          "confidence": 0.97988
+        }
+      ]
+    },
+    {
+      "id": "val/000199.png",
+      "expected": "ГОСТ 558-88",
+      "source_sha256": "427abf0e6941ef86025260f5c2395478a4f3c9ab39ddd1bdbf87a6b0e0b85276",
+      "actual": "FOСТ 558-88",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOСТ 558-88",
+          "confidence": 0.81438
+        }
+      ],
+      "baseline": "FOСТ 558-88",
+      "candidate": "ГОСТ 558-88",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 558-88",
+          "confidence": 0.99442
+        }
+      ]
+    },
+    {
+      "id": "val/000203.png",
+      "expected": "524+0,05",
+      "source_sha256": "3656f956554ddbda49faa7a68c6d245a7108c2ca2f5b2c132b6b1fe0ac53c9fc",
+      "actual": "524+0.05",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "524+0.05",
+          "confidence": 0.94091
+        }
+      ],
+      "baseline": "524+0.05",
+      "candidate": "524+0,05",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "524+0,05",
+          "confidence": 0.94186
+        }
+      ]
+    },
+    {
+      "id": "val/000204.png",
+      "expected": "ГОСТ 9041-82",
+      "source_sha256": "b40e375668774c16c267d15c82ea58a5f61655cbba0b50131246bd1c85133c79",
+      "actual": "FОСT 9041-82",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСT 9041-82",
+          "confidence": 0.84384
+        }
+      ],
+      "baseline": "FОСT 9041-82",
+      "candidate": "ГОСТ 9041-82",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 9041-82",
+          "confidence": 0.9579
+        }
+      ]
+    },
+    {
+      "id": "val/000208.png",
+      "expected": "Ст547",
+      "source_sha256": "6f41a645c2adce80d06ca3a07aedc4b0f59984352a5f8c47db6832f0e0864662",
+      "actual": "Cm547",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm547",
+          "confidence": 0.98957
+        }
+      ],
+      "baseline": "Cm547",
+      "candidate": "Ст547",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст547",
+          "confidence": 0.98148
+        }
+      ]
+    },
+    {
+      "id": "val/000209.png",
+      "expected": "3 отв. Ø594,8",
+      "source_sha256": "2697c243bd314fff481f95a98d645fce180a0dc55d30486298b39fff6aa71229",
+      "actual": "3 omb. 0594,8",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 omb. 0594,8",
+          "confidence": 0.86097
+        }
+      ],
+      "baseline": "3 omb. 0594,8",
+      "candidate": "3 отв. Ø594,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø594,8",
+          "confidence": 0.91965
+        }
+      ]
+    },
+    {
+      "id": "val/000210.png",
+      "expected": "ГОСТ 7285-86",
+      "source_sha256": "ab6d226d84aa1131c7b4e519286d533b1921c8502b13422faa263e0051da026b",
+      "actual": "FОCT 7285-86",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 7285-86",
+          "confidence": 0.83772
+        }
+      ],
+      "baseline": "FОCT 7285-86",
+      "candidate": "ГОСТ 7285-86",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7285-86",
+          "confidence": 0.99292
+        }
+      ]
+    },
+    {
+      "id": "val/000216.png",
+      "expected": "ГОСТ 4242-62",
+      "source_sha256": "80eda09d6c2074dbfbda01b558a070200fdbb67d357c56169e21feaac84ed18e",
+      "actual": "FОCТ 4242-62",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 4242-62",
+          "confidence": 0.84593
+        }
+      ],
+      "baseline": "FОCТ 4242-62",
+      "candidate": "ГОСТ 4242-62",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4242-62",
+          "confidence": 0.99055
+        }
+      ]
+    },
+    {
+      "id": "val/000217.png",
+      "expected": "Масса 336,1",
+      "source_sha256": "3a3806259690c27711841a19a13f6d98db1f377c2f751d64437ca9d544411b19",
+      "actual": "Мacca 336,1",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Мacca 336,1",
+          "confidence": 0.82662
+        }
+      ],
+      "baseline": "Мacca 336,1",
+      "candidate": "Масса 336,1",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 336,1",
+          "confidence": 0.98177
+        }
+      ]
+    },
+    {
+      "id": "val/000219.png",
+      "expected": "ГОСТ 504-63",
+      "source_sha256": "6a3b839c53d4baafb4c9ea3e3d055b3948b33a2c8db7d45f7c640e3780aaa2aa",
+      "actual": "FОCТ 504-63",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 504-63",
+          "confidence": 0.85835
+        }
+      ],
+      "baseline": "FОCТ 504-63",
+      "candidate": "ГОСТ 504-63",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 504-63",
+          "confidence": 0.95914
+        }
+      ]
+    },
+    {
+      "id": "val/000220.png",
+      "expected": "Материал 588",
+      "source_sha256": "8b06c61557e0497755ce26a7b862d302cea126ca25eaa09c89afe6c3da555f79",
+      "actual": "Матерuaл 588",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Матерuaл 588",
+          "confidence": 0.79816
+        }
+      ],
+      "baseline": "Матерuaл 588",
+      "candidate": "Материал 588",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Материал 588",
+          "confidence": 0.99132
+        }
+      ]
+    },
+    {
+      "id": "val/000224.png",
+      "expected": "Ra797,8",
+      "source_sha256": "24c8080537d653414a72336b43d79e7487654d9418f48a96afebe3a3faf54157",
+      "actual": "Ra797.8",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Ra797.8",
+          "confidence": 0.83043
+        }
+      ],
+      "baseline": "Ra797.8",
+      "candidate": "Ra797,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ra797,8",
+          "confidence": 0.89265
+        }
+      ]
+    },
+    {
+      "id": "val/000228.png",
+      "expected": "4 отв. Ø921",
+      "source_sha256": "0fe559cf6e12ba7202dad217e6c9f1fb960f4b035522fba4971b667b639ede58",
+      "actual": "4 omb.0921",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 omb.0921",
+          "confidence": 0.90936
+        }
+      ],
+      "baseline": "4 omb.0921",
+      "candidate": "4 отв. Ø921",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø921",
+          "confidence": 0.94307
+        }
+      ]
+    },
+    {
+      "id": "val/000231.png",
+      "expected": "3 отв. Ø442",
+      "source_sha256": "1292c89fc5b8a63cc454f4053734164284982c5356350dd63060e27b71abf285",
+      "actual": "3 omb.0442",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 omb.0442",
+          "confidence": 0.77203
+        }
+      ],
+      "baseline": "3 omb.0442",
+      "candidate": "3 отв. Ø442",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø442",
+          "confidence": 0.90801
+        }
+      ]
+    },
+    {
+      "id": "val/000233.png",
+      "expected": "11 отв. Ø135,2",
+      "source_sha256": "af404ec00fa5c0f99a0d14e0557e160a0d0ab5c95cd978d7b87ac3ae5109fed0",
+      "actual": "11 omb. 0135,2",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb. 0135,2",
+          "confidence": 0.88204
+        }
+      ],
+      "baseline": "11 omb. 0135,2",
+      "candidate": "11 отв. Ø135,2",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø135,2",
+          "confidence": 0.96923
+        }
+      ]
+    },
+    {
+      "id": "val/000237.png",
+      "expected": "Разраб. 181",
+      "source_sha256": "c34d75d78c9b2c60fb42edd5b3226d4cd3f14fcf01bff32afbef44549f56f911",
+      "actual": "Разрад. 181",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад. 181",
+          "confidence": 0.87458
+        }
+      ],
+      "baseline": "Разрад. 181",
+      "candidate": "Разраб. 181",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 181",
+          "confidence": 0.98233
+        }
+      ]
+    },
+    {
+      "id": "val/000241.png",
+      "expected": "10 отв. Ø191,9",
+      "source_sha256": "b897b23a2c227f96a16b1c6e7f0fb9ebbd5ade16da57794d7e85197506958b5b",
+      "actual": "10 omb. 0191,9",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 omb. 0191,9",
+          "confidence": 0.90306
+        }
+      ],
+      "baseline": "10 omb. 0191,9",
+      "candidate": "10 отв. Ø191,9",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø191,9",
+          "confidence": 0.90116
+        }
+      ]
+    },
+    {
+      "id": "val/000242.png",
+      "expected": "Ø907,5",
+      "source_sha256": "1ae4e1505eb6acc695911f41ddbacbfc2c2819eac209ce47514c80c4705fc948",
+      "actual": "0907,5",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0907,5",
+          "confidence": 0.95631
+        }
+      ],
+      "baseline": "0907,5",
+      "candidate": "Ø907,5",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø907,5",
+          "confidence": 0.95073
+        }
+      ]
+    },
+    {
+      "id": "val/000243.png",
+      "expected": "Ст995",
+      "source_sha256": "fcfbdead6d77b9953e66fffe60cfd33d4170ce0fdb83b8e596b086801c51099a",
+      "actual": "Cm995",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm995",
+          "confidence": 0.96707
+        }
+      ],
+      "baseline": "Cm995",
+      "candidate": "Ст995",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст995",
+          "confidence": 0.99463
+        }
+      ]
+    },
+    {
+      "id": "val/000248.png",
+      "expected": "5 отв. Ø172,3",
+      "source_sha256": "f678e2d0830d8e0e419de20620319f26d25c70804ae9eff1242f9eaea5f61844",
+      "actual": "5 omb. 0172,3",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 omb. 0172,3",
+          "confidence": 0.93939
+        }
+      ],
+      "baseline": "5 omb. 0172,3",
+      "candidate": "5 отв. Ø172,3",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø172,3",
+          "confidence": 0.9749
+        }
+      ]
+    },
+    {
+      "id": "val/000253.png",
+      "expected": "Масса 202,6",
+      "source_sha256": "864986091cad361aa02235f0fc1ea0aa9e9a140c385d5caf89ae628a61818da6",
+      "actual": "Macca 202,6",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 202,6",
+          "confidence": 0.91448
+        }
+      ],
+      "baseline": "Macca 202,6",
+      "candidate": "Масса 202,6",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 202,6",
+          "confidence": 0.97929
+        }
+      ]
+    },
+    {
+      "id": "val/000256.png",
+      "expected": "Масса 112",
+      "source_sha256": "0c6308517e2a4ffa35a80314e7284a99e3cfe8a746c0d49fdb56184f003cd52b",
+      "actual": "Macca 112",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 112",
+          "confidence": 0.97515
+        }
+      ],
+      "baseline": "Macca 112",
+      "candidate": "Масса 112",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 112",
+          "confidence": 0.90093
+        }
+      ]
+    },
+    {
+      "id": "val/000257.png",
+      "expected": "2 отв. Ø426",
+      "source_sha256": "fbb60495bf65cfda778d2e29eef53943eac9783ead23629a45066b41d2a7a8dd",
+      "actual": "2omb.0426",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2omb.0426",
+          "confidence": 0.93347
+        }
+      ],
+      "baseline": "2omb.0426",
+      "candidate": "2 отв. Ø426",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø426",
+          "confidence": 0.92059
+        }
+      ]
+    },
+    {
+      "id": "val/000258.png",
+      "expected": "8 отв. Ø593",
+      "source_sha256": "0c6be89cab1e45ea4147dd5f8b9110eb25a321945e864908bf53ddfb9776e544",
+      "actual": "8 omв. 0593",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 omв. 0593",
+          "confidence": 0.80973
+        }
+      ],
+      "baseline": "8 omв. 0593",
+      "candidate": "8 отв. Ø593",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø593",
+          "confidence": 0.824
+        }
+      ]
+    },
+    {
+      "id": "val/000259.png",
+      "expected": "Шайба 532,8",
+      "source_sha256": "52fd8e51f2d15b6ea6bfbe5ca75bb0a538d67d09d6c15d701817eccde998e940",
+      "actual": "Шайда 532,8",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Шайда 532,8",
+          "confidence": 0.90187
+        }
+      ],
+      "baseline": "Шайда 532,8",
+      "candidate": "Шайба 532,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Шайба 532,8",
+          "confidence": 0.97934
+        }
+      ]
+    },
+    {
+      "id": "val/000260.png",
+      "expected": "8 отв. Ø121",
+      "source_sha256": "d9e29b85d5d8b6dc60bf677a7d6da67e407224c8e61b79f409413eaab8cf0f52",
+      "actual": "8 omb. 0121",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 omb. 0121",
+          "confidence": 0.78372
+        }
+      ],
+      "baseline": "8 omb. 0121",
+      "candidate": "8 отв. Ø121",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø121",
+          "confidence": 0.94253
+        }
+      ]
+    },
+    {
+      "id": "val/000267.png",
+      "expected": "12 отв. Ø685,5",
+      "source_sha256": "afc87c132827050f3ef9d32bdbabebc62757ec09a087ae99bc45103d0ce463bc",
+      "actual": "12omb. 0685,5",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12omb. 0685,5",
+          "confidence": 0.90305
+        }
+      ],
+      "baseline": "12omb. 0685,5",
+      "candidate": "12 отв. Ø685,5",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø685,5",
+          "confidence": 0.94184
+        }
+      ]
+    },
+    {
+      "id": "val/000268.png",
+      "expected": "3 отв. Ø334",
+      "source_sha256": "5935c1eee7934a4dab9e55dea2d8cdec0d94b26dcc07085f00b02f8616683128",
+      "actual": "3 оmв. 0334",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 оmв. 0334",
+          "confidence": 0.81018
+        }
+      ],
+      "baseline": "3 оmв. 0334",
+      "candidate": "3 отв. Ø334",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø334",
+          "confidence": 0.911
+        }
+      ]
+    },
+    {
+      "id": "val/000269.png",
+      "expected": "ГОСТ 2307-63",
+      "source_sha256": "0679f99060d1d234fd4cbbfe150e1ea08cc0dfb4647fa435a3797ff6d9c76363",
+      "actual": "FОСТ 2307-63",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 2307-63",
+          "confidence": 0.86663
+        }
+      ],
+      "baseline": "FОСТ 2307-63",
+      "candidate": "ГОСТ 2307-63",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2307-63",
+          "confidence": 0.98293
+        }
+      ]
+    },
+    {
+      "id": "val/000273.png",
+      "expected": "Масштаб 376",
+      "source_sha256": "647a696f8067b036f9bae63bee1c58c3c1680dad11f2a5da5b17cbc05ad4c106",
+      "actual": "Масштад 376",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масштад 376",
+          "confidence": 0.82065
+        }
+      ],
+      "baseline": "Масштад 376",
+      "candidate": "Масштаб 376",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 376",
+          "confidence": 0.97381
+        }
+      ]
+    },
+    {
+      "id": "val/000275.png",
+      "expected": "Масса 355",
+      "source_sha256": "1b847a67e4c8be020a48aa27dd76d56bbb4e513121c7fe7f92fde4662f1674b8",
+      "actual": "Macca 355",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 355",
+          "confidence": 0.95933
+        }
+      ],
+      "baseline": "Macca 355",
+      "candidate": "Масса 355",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 355",
+          "confidence": 0.84415
+        }
+      ]
+    },
+    {
+      "id": "val/000280.png",
+      "expected": "ГОСТ 6115-67",
+      "source_sha256": "029f0d5402be2ce8081620917acc483cd07e2fd5d9b05799c0389a38bbafb96d",
+      "actual": "FОСТ 6115-67",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 6115-67",
+          "confidence": 0.84049
+        }
+      ],
+      "baseline": "FОСТ 6115-67",
+      "candidate": "ГОСТ 6115-67",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6115-67",
+          "confidence": 0.97421
+        }
+      ]
+    },
+    {
+      "id": "val/000282.png",
+      "expected": "Лист №299,9",
+      "source_sha256": "ad278438650e15acffff8059b0349c36bdfc73d63479f00dab953788fe3f7174",
+      "actual": "Лист №°299,9",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°299,9",
+          "confidence": 0.91444
+        }
+      ],
+      "baseline": "Лист №°299,9",
+      "candidate": "Лист №299,9",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №299,9",
+          "confidence": 0.97028
+        }
+      ]
+    },
+    {
+      "id": "val/000287.png",
+      "expected": "6 отв. Ø331",
+      "source_sha256": "34b092600a8ff5df4f4c2fc35ef12c6058efa518b9dcbfc69bc7677de7fea339",
+      "actual": "6 omb.0331",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 omb.0331",
+          "confidence": 0.89453
+        }
+      ],
+      "baseline": "6 omb.0331",
+      "candidate": "6 отв. Ø331",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø331",
+          "confidence": 0.97577
+        }
+      ]
+    },
+    {
+      "id": "val/000290.png",
+      "expected": "6 отв. Ø635",
+      "source_sha256": "91d938ba049344a065171b6dfbc7d0b6d19d1feadcb3fc9d6d02a1c392f42251",
+      "actual": "6 omb.0635",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "6 omb.0635",
+          "confidence": 0.8562
+        }
+      ],
+      "baseline": "6 omb.0635",
+      "candidate": "6 отв. Ø635",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "6 отв. Ø635",
+          "confidence": 0.91951
+        }
+      ]
+    },
+    {
+      "id": "val/000294.png",
+      "expected": "Ст66",
+      "source_sha256": "a2669b9abbc64bc4549ea4ab613d3ed855ca9fde93bf9e36f4f1ddf515e6efba",
+      "actual": "Cm66",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm66",
+          "confidence": 0.96504
+        }
+      ],
+      "baseline": "Cm66",
+      "candidate": "Ст66",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст66",
+          "confidence": 0.98476
+        }
+      ]
+    },
+    {
+      "id": "val/000295.png",
+      "expected": "Ст683",
+      "source_sha256": "482bb5d6ef90e3b9025856909d647d8fd053dfe08d8f1fd26c525042a7af2ea2",
+      "actual": "Cm683",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm683",
+          "confidence": 0.93372
+        }
+      ],
+      "baseline": "Cm683",
+      "candidate": "Ст683",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст683",
+          "confidence": 0.99641
+        }
+      ]
+    },
+    {
+      "id": "val/000296.png",
+      "expected": "3 отв. Ø575",
+      "source_sha256": "6943e46370c929b2bd9b92592e0535f7085333d92a24d330a22736b1a0d723c4",
+      "actual": "3 omb. 0575",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 omb. 0575",
+          "confidence": 0.83751
+        }
+      ],
+      "baseline": "3 omb. 0575",
+      "candidate": "3 отв. Ø575",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø575",
+          "confidence": 0.93968
+        }
+      ]
+    },
+    {
+      "id": "val/000297.png",
+      "expected": "ГОСТ 7293-66",
+      "source_sha256": "74326856ec910e7887a93188c5e8b384f260312b5e96bd377a2bf49c45cde92c",
+      "actual": "FОCT 7293-66",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 7293-66",
+          "confidence": 0.8369
+        }
+      ],
+      "baseline": "FОCT 7293-66",
+      "candidate": "ГОСТ 7293-66",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7293-66",
+          "confidence": 0.95087
+        }
+      ]
+    },
+    {
+      "id": "val/000299.png",
+      "expected": "2 отв. Ø145",
+      "source_sha256": "4596f58c644c12d8a77a57afc7a0eca8b3488173a0cbe53ff09cf9295b369c01",
+      "actual": "20mb.0145",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "20mb.0145",
+          "confidence": 0.84005
+        }
+      ],
+      "baseline": "20mb.0145",
+      "candidate": "2 отв. Ø145",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø145",
+          "confidence": 0.9154
+        }
+      ]
+    },
+    {
+      "id": "val/000301.png",
+      "expected": "ГОСТ 1728-62",
+      "source_sha256": "5557115580402d2d7c6761591bc96583be857f4f8c197082e177b6e883b88a9f",
+      "actual": "FOСТ 1728-62",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOСТ 1728-62",
+          "confidence": 0.86174
+        }
+      ],
+      "baseline": "FOСТ 1728-62",
+      "candidate": "ГОСТ 1728-62",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1728-62",
+          "confidence": 0.99548
+        }
+      ]
+    },
+    {
+      "id": "val/000303.png",
+      "expected": "Масса 826",
+      "source_sha256": "038722d0c178ac29ca0ab186edb882d2ba5d1dbb1297818e93397891d88e8800",
+      "actual": "Macca 826",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 826",
+          "confidence": 0.96575
+        }
+      ],
+      "baseline": "Macca 826",
+      "candidate": "Масса 826",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 826",
+          "confidence": 0.96068
+        }
+      ]
+    },
+    {
+      "id": "val/000306.png",
+      "expected": "9 отв. Ø533",
+      "source_sha256": "fbee43cd6b1ad53ebe9200c843293f98e1283f761ffc761f759a5ce5986aa3be",
+      "actual": "9 оmb.0533",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 оmb.0533",
+          "confidence": 0.76026
+        }
+      ],
+      "baseline": "9 оmb.0533",
+      "candidate": "9 отв. Ø533",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø533",
+          "confidence": 0.93073
+        }
+      ]
+    },
+    {
+      "id": "val/000308.png",
+      "expected": "Масса 523",
+      "source_sha256": "0c3a658f21794b1214acd03f73bf406ab9170f4833946a197257697f19984a93",
+      "actual": "Macca 523",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 523",
+          "confidence": 0.94109
+        }
+      ],
+      "baseline": "Macca 523",
+      "candidate": "Масса 523",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 523",
+          "confidence": 0.93563
+        }
+      ]
+    },
+    {
+      "id": "val/000322.png",
+      "expected": "10 отв. Ø665",
+      "source_sha256": "46c06d53da201c4b6a67a2f8ce72e47c90cc052ef01086d43ace4067c3ccd4ce",
+      "actual": "10 omb. 0665",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 omb. 0665",
+          "confidence": 0.90126
+        }
+      ],
+      "baseline": "10 omb. 0665",
+      "candidate": "10 отв. Ø665",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø665",
+          "confidence": 0.86823
+        }
+      ]
+    },
+    {
+      "id": "val/000323.png",
+      "expected": "3 отв. Ø283,8",
+      "source_sha256": "ad60bed6a0f15dd7b2f8868587c143de21fb2f61d91ee216428dee2030ffa2db",
+      "actual": "3 оmb. 0283,8",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "3 оmb. 0283,8",
+          "confidence": 0.8554
+        }
+      ],
+      "baseline": "3 оmb. 0283,8",
+      "candidate": "3 отв. Ø283,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "3 отв. Ø283,8",
+          "confidence": 0.93118
+        }
+      ]
+    },
+    {
+      "id": "val/000324.png",
+      "expected": "Масса 397,9",
+      "source_sha256": "715cafbe32fcc36b6611a851c528fb525cd412fba2f62a57cad180dd74d5312c",
+      "actual": "Мacсa 397,9",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Мacсa 397,9",
+          "confidence": 0.81053
+        }
+      ],
+      "baseline": "Мacсa 397,9",
+      "candidate": "Масса 397,9",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 397,9",
+          "confidence": 0.95559
+        }
+      ]
+    },
+    {
+      "id": "val/000325.png",
+      "expected": "ГОСТ 7869-95",
+      "source_sha256": "a71b355d766960b9f4c47a7b71030f97db1243d4423e06bbc07fbf09ba89b34e",
+      "actual": "FОСТ 7869-95",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 7869-95",
+          "confidence": 0.80053
+        }
+      ],
+      "baseline": "FОСТ 7869-95",
+      "candidate": "ГОСТ 7869-95",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7869-95",
+          "confidence": 0.97879
+        }
+      ]
+    },
+    {
+      "id": "val/000326.png",
+      "expected": "11 отв. Ø637",
+      "source_sha256": "1c383a6e3a7676ccb5a69f050f4b68e51c8ddf82b5ecbeb36e44c343d783ce1f",
+      "actual": "11omb. 0637",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11omb. 0637",
+          "confidence": 0.89056
+        }
+      ],
+      "baseline": "11omb. 0637",
+      "candidate": "11 отв. Ø637",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø637",
+          "confidence": 0.92893
+        }
+      ]
+    },
+    {
+      "id": "val/000328.png",
+      "expected": "12 отв. Ø688,4",
+      "source_sha256": "81156870fc8e56b642d470171d6b7623809b52c0bd907b976ea812eab68865d3",
+      "actual": "12omb. 0688,4",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12omb. 0688,4",
+          "confidence": 0.8715
+        }
+      ],
+      "baseline": "12omb. 0688,4",
+      "candidate": "12 отв. Ø688,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø688,4",
+          "confidence": 0.95055
+        }
+      ]
+    },
+    {
+      "id": "val/000329.png",
+      "expected": "ГОСТ 7073-83",
+      "source_sha256": "8fe9b207d96d89d67004be33ad05f578ba9133111050659fd1f101384cdfa6aa",
+      "actual": "FОСТ 7073-83",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 7073-83",
+          "confidence": 0.83564
+        }
+      ],
+      "baseline": "FОСТ 7073-83",
+      "candidate": "ГОСТ 7073-83",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7073-83",
+          "confidence": 0.97988
+        }
+      ]
+    },
+    {
+      "id": "val/000330.png",
+      "expected": "ГОСТ 6138-61",
+      "source_sha256": "16dcf520c7ae0bd125a0b063c497b8397672b354092a72ff4def3ede146262b6",
+      "actual": "FОCТ 6138-61",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 6138-61",
+          "confidence": 0.81379
+        }
+      ],
+      "baseline": "FОCТ 6138-61",
+      "candidate": "ГОСТ 6138-61",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6138-61",
+          "confidence": 0.98582
+        }
+      ]
+    },
+    {
+      "id": "val/000331.png",
+      "expected": "ГОСТ 1404-97",
+      "source_sha256": "1efe9f9494d1d473db0620e9e2818257e030c69141b7bd3c864caa119c117451",
+      "actual": "FOCT 1404-97",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 1404-97",
+          "confidence": 0.81512
+        }
+      ],
+      "baseline": "FOCT 1404-97",
+      "candidate": "ГОСТ 1404-97",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 1404-97",
+          "confidence": 0.96813
+        }
+      ]
+    },
+    {
+      "id": "val/000333.png",
+      "expected": "4 отв. Ø165",
+      "source_sha256": "6e00c5989598809221e792e2b37ecfba2a175ba8a0781bfd2b52b9e6987ab350",
+      "actual": "4 0mb.0165",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 0mb.0165",
+          "confidence": 0.899
+        }
+      ],
+      "baseline": "4 0mb.0165",
+      "candidate": "4 отв. Ø165",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø165",
+          "confidence": 0.91865
+        }
+      ]
+    },
+    {
+      "id": "val/000336.png",
+      "expected": "Масса 48",
+      "source_sha256": "91b10d01b0a9fbaec033bdf39948639a42894a77270d5527714cb48d6eaec6e8",
+      "actual": "Macca 48",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 48",
+          "confidence": 0.97929
+        }
+      ],
+      "baseline": "Macca 48",
+      "candidate": "Масса 48",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 48",
+          "confidence": 0.87789
+        }
+      ]
+    },
+    {
+      "id": "val/000339.png",
+      "expected": "8 отв. Ø892",
+      "source_sha256": "2be433b4ad56524b2543bd750f15e4b73bb9f1bf39de15dd023f064ccac369dc",
+      "actual": "8 omb. 0892",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 omb. 0892",
+          "confidence": 0.8366
+        }
+      ],
+      "baseline": "8 omb. 0892",
+      "candidate": "8 отв. Ø892",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø892",
+          "confidence": 0.92449
+        }
+      ]
+    },
+    {
+      "id": "val/000341.png",
+      "expected": "ГОСТ 3160-76",
+      "source_sha256": "615f0fcada779117a599672ef105144a0006538f2a6d17d18e0fce2e8827416b",
+      "actual": "FОCT 3160-76",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 3160-76",
+          "confidence": 0.8504
+        }
+      ],
+      "baseline": "FОCT 3160-76",
+      "candidate": "ГОСТ 3160-76",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3160-76",
+          "confidence": 0.97816
+        }
+      ]
+    },
+    {
+      "id": "val/000342.png",
+      "expected": "2 отв. Ø431",
+      "source_sha256": "1f0eee86a1dc1c1215f9f1601d6ccfea2221aeac4e705521aec6b12fecb7fbeb",
+      "actual": "2 omb.0431",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 omb.0431",
+          "confidence": 0.89241
+        }
+      ],
+      "baseline": "2 omb.0431",
+      "candidate": "2 отв. Ø431",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø431",
+          "confidence": 0.95149
+        }
+      ]
+    },
+    {
+      "id": "val/000344.png",
+      "expected": "7 отв. Ø615",
+      "source_sha256": "f160267245c62c3a32fab7dd8aa830fce7e3fa8ebd96544c17a450b2ec3ae200",
+      "actual": "7 0mb.0615",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7 0mb.0615",
+          "confidence": 0.8398
+        }
+      ],
+      "baseline": "7 0mb.0615",
+      "candidate": "7 отв. Ø615",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø615",
+          "confidence": 0.92602
+        }
+      ]
+    },
+    {
+      "id": "val/000345.png",
+      "expected": "7 отв. Ø416",
+      "source_sha256": "8e49f325db28a9a08305593f8ff7aff4f77dc99302c2331882bbadf25dac78b0",
+      "actual": "7omb.0416",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7omb.0416",
+          "confidence": 0.90477
+        }
+      ],
+      "baseline": "7omb.0416",
+      "candidate": "7 отв. Ø416",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø416",
+          "confidence": 0.86928
+        }
+      ]
+    },
+    {
+      "id": "val/000346.png",
+      "expected": "11 отв. Ø590,5",
+      "source_sha256": "684d3c3112ce4002a7c717769cb963409fecdb0e81bd18b0310ad8e2bd202452",
+      "actual": "11 omb. 0590,5",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb. 0590,5",
+          "confidence": 0.85371
+        }
+      ],
+      "baseline": "11 omb. 0590,5",
+      "candidate": "11 отв. Ø590,5",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø590,5",
+          "confidence": 0.95648
+        }
+      ]
+    },
+    {
+      "id": "val/000349.png",
+      "expected": "Разраб. 26,6",
+      "source_sha256": "61902181fbb176b33b67b5b9450e833f97ea11376b789ac4c36d7325b981990c",
+      "actual": "Разрад. 26,6",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад. 26,6",
+          "confidence": 0.95261
+        }
+      ],
+      "baseline": "Разрад. 26,6",
+      "candidate": "Разраб. 26,6",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 26,6",
+          "confidence": 0.95932
+        }
+      ]
+    },
+    {
+      "id": "val/000351.png",
+      "expected": "Масса 762",
+      "source_sha256": "864bee081dc1130be9188ad58acc5758a456bf83dafa7df5bf6b226724d8db2d",
+      "actual": "Macca 762",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 762",
+          "confidence": 0.95597
+        }
+      ],
+      "baseline": "Macca 762",
+      "candidate": "Масса 762",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 762",
+          "confidence": 0.9147
+        }
+      ]
+    },
+    {
+      "id": "val/000355.png",
+      "expected": "5 отв. Ø308",
+      "source_sha256": "f5a9b8e3f920149bac4b9e0f550b982784e65cc2dc0b0287e303e0d422056263",
+      "actual": "5 оmв. 0308",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 оmв. 0308",
+          "confidence": 0.8514
+        }
+      ],
+      "baseline": "5 оmв. 0308",
+      "candidate": "5 отв. Ø308",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø308",
+          "confidence": 0.95206
+        }
+      ]
+    },
+    {
+      "id": "val/000357.png",
+      "expected": "ГОСТ 7113-61",
+      "source_sha256": "e52c254f555bc92f518d9fa9b01c9615f46fc4d3efb6045292e01b1bf3f14e4a",
+      "actual": "FОСТ 7113-61",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 7113-61",
+          "confidence": 0.83818
+        }
+      ],
+      "baseline": "FОСТ 7113-61",
+      "candidate": "ГОСТ 7113-61",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7113-61",
+          "confidence": 0.99147
+        }
+      ]
+    },
+    {
+      "id": "val/000361.png",
+      "expected": "5 отв. Ø156,4",
+      "source_sha256": "da94e83ed907bf617cc1eb275c3723d904fb110465a0f3abacf62f43cb1e5df3",
+      "actual": "5 omb. 0156,4",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5 omb. 0156,4",
+          "confidence": 0.89991
+        }
+      ],
+      "baseline": "5 omb. 0156,4",
+      "candidate": "5 отв. Ø156,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø156,4",
+          "confidence": 0.97108
+        }
+      ]
+    },
+    {
+      "id": "val/000367.png",
+      "expected": "Разраб. 220,8",
+      "source_sha256": "1a40e822bdf95a5a80bb07a877a17dc0f3ef81da3c96998e24fb41553ff52ab2",
+      "actual": "Разрад. 220,8",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад. 220,8",
+          "confidence": 0.93262
+        }
+      ],
+      "baseline": "Разрад. 220,8",
+      "candidate": "Разраб. 220,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 220,8",
+          "confidence": 0.96891
+        }
+      ]
+    },
+    {
+      "id": "val/000368.png",
+      "expected": "12 отв. Ø354",
+      "source_sha256": "762dd86b4953bdc27b46bb2fed73a365af40824db64c8298c89345781c89b86e",
+      "actual": "12omb.0354",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12omb.0354",
+          "confidence": 0.87634
+        }
+      ],
+      "baseline": "12omb.0354",
+      "candidate": "12 отв. Ø354",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø354",
+          "confidence": 0.96009
+        }
+      ]
+    },
+    {
+      "id": "val/000374.png",
+      "expected": "Масштаб 508",
+      "source_sha256": "96838d7358751f9c241e3554ac1735f45510f08faf134431a78d07269791e75a",
+      "actual": "Масшmaд 508",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масшmaд 508",
+          "confidence": 0.66969
+        }
+      ],
+      "baseline": "Масшmaд 508",
+      "candidate": "Масштаб 508",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 508",
+          "confidence": 0.9409
+        }
+      ]
+    },
+    {
+      "id": "val/000375.png",
+      "expected": "Масштаб 161",
+      "source_sha256": "3f6d86397e587356939fa909fc9fba60bc51cea427859b6e2cddfe3853225258",
+      "actual": "Масшmаб 161",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Масшmаб 161",
+          "confidence": 0.76141
+        }
+      ],
+      "baseline": "Масшmаб 161",
+      "candidate": "Масштаб 161",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 161",
+          "confidence": 0.95181
+        }
+      ]
+    },
+    {
+      "id": "val/000376.png",
+      "expected": "152,8±0,1",
+      "source_sha256": "3f9d9107dcc25b8a27ec0df9c8ca4d311215c7e2b556ae7eff91229c9e6b2f15",
+      "actual": "152.8±0.1",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "152.8±0.1",
+          "confidence": 0.92643
+        }
+      ],
+      "baseline": "152.8±0.1",
+      "candidate": "152,8±0,1",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "152,8±0,1",
+          "confidence": 0.96688
+        }
+      ]
+    },
+    {
+      "id": "val/000377.png",
+      "expected": "8 отв. Ø960,1",
+      "source_sha256": "d886ea5d2b4257628a5e9b84ac3d37a952976e6c007d51082fc7c2912ef47db3",
+      "actual": "8 omb. 0960,1",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 omb. 0960,1",
+          "confidence": 0.83549
+        }
+      ],
+      "baseline": "8 omb. 0960,1",
+      "candidate": "8 отв. Ø960,1",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø960,1",
+          "confidence": 0.94773
+        }
+      ]
+    },
+    {
+      "id": "val/000381.png",
+      "expected": "ГОСТ 5482-77",
+      "source_sha256": "ccd190c12eef256cb456cc1b306022995d5090ac098d9bc5b403e9e22c95cd08",
+      "actual": "FОСТ 5482-77",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 5482-77",
+          "confidence": 0.85589
+        }
+      ],
+      "baseline": "FОСТ 5482-77",
+      "candidate": "ГОСТ 5482-77",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5482-77",
+          "confidence": 0.9903
+        }
+      ]
+    },
+    {
+      "id": "val/000382.png",
+      "expected": "Масса 10",
+      "source_sha256": "198819834187a06fa7431913fd358805020713bfe47dd0e9a9a6c828d8d6b2b6",
+      "actual": "Macca 10",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 10",
+          "confidence": 0.93541
+        }
+      ],
+      "baseline": "Macca 10",
+      "candidate": "Масса 10",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 10",
+          "confidence": 0.9046
+        }
+      ]
+    },
+    {
+      "id": "val/000387.png",
+      "expected": "Ст310,2",
+      "source_sha256": "89f61f3398c86b30b079ca49fe1c6e30107f571c6b950c49782cad6fd73ceb2b",
+      "actual": "Cm310,2",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm310,2",
+          "confidence": 0.95037
+        }
+      ],
+      "baseline": "Cm310,2",
+      "candidate": "Ст310,2",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст310,2",
+          "confidence": 0.97739
+        }
+      ]
+    },
+    {
+      "id": "val/000389.png",
+      "expected": "ГОСТ 3436-64",
+      "source_sha256": "a6602c1efbca7288400c1eb9c26ba7a4133b99d8d39de1ebe32fcb7025667dd9",
+      "actual": "FОСТ 3436-64",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 3436-64",
+          "confidence": 0.87494
+        }
+      ],
+      "baseline": "FОСТ 3436-64",
+      "candidate": "ГОСТ 3436-64",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3436-64",
+          "confidence": 0.96222
+        }
+      ]
+    },
+    {
+      "id": "val/000396.png",
+      "expected": "Лист №946",
+      "source_sha256": "e4cfe62d9077c8c3f62ee932f070a2c14fb7c4a338c8ef290a2475390063462c",
+      "actual": "Лист №°946",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°946",
+          "confidence": 0.85215
+        }
+      ],
+      "baseline": "Лист №°946",
+      "candidate": "Лист №946",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №946",
+          "confidence": 0.93546
+        }
+      ]
+    },
+    {
+      "id": "val/000397.png",
+      "expected": "Масса 867",
+      "source_sha256": "64f3e88130420245ae36d4b4b9b38bbae59200450ad42896a9d4f777e5f33eed",
+      "actual": "Macca 867",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 867",
+          "confidence": 0.95094
+        }
+      ],
+      "baseline": "Macca 867",
+      "candidate": "Масса 867",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 867",
+          "confidence": 0.96028
+        }
+      ]
+    },
+    {
+      "id": "val/000399.png",
+      "expected": "Ø4,8",
+      "source_sha256": "c3d77c19c8c47ca61452b1ffeb9207e44360d97fa0b78653df02c50c6c316e07",
+      "actual": "04,8",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "04,8",
+          "confidence": 0.9392
+        }
+      ],
+      "baseline": "04,8",
+      "candidate": "Ø4,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø4,8",
+          "confidence": 0.99317
+        }
+      ]
+    },
+    {
+      "id": "val/000400.png",
+      "expected": "ГОСТ 4243-97",
+      "source_sha256": "6d667c7c14a954e5904195ee1661d5f0b1d628eca7e4dca56588fe3a1d83128a",
+      "actual": "FOСT 4243-97",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOСT 4243-97",
+          "confidence": 0.81981
+        }
+      ],
+      "baseline": "FOСT 4243-97",
+      "candidate": "ГОСТ 4243-97",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4243-97",
+          "confidence": 0.98503
+        }
+      ]
+    },
+    {
+      "id": "val/000401.png",
+      "expected": "ГОСТ 2615-63",
+      "source_sha256": "f769351a6f62e2882bb806629ef1cd58b8d7ab6bcf2b34a4250208ccff2c80b5",
+      "actual": "FОСТ 2615-63",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 2615-63",
+          "confidence": 0.85044
+        }
+      ],
+      "baseline": "FОСТ 2615-63",
+      "candidate": "ГОСТ 2615-63",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2615-63",
+          "confidence": 0.96743
+        }
+      ]
+    },
+    {
+      "id": "val/000404.png",
+      "expected": "ГОСТ 2576-94",
+      "source_sha256": "559d4c1e5c52e58fe28809d4a6be8eb2dca9f6d1fd556d4ab9c69c129e151d4b",
+      "actual": "FОСT 2576-94",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСT 2576-94",
+          "confidence": 0.83807
+        }
+      ],
+      "baseline": "FОСT 2576-94",
+      "candidate": "ГОСТ 2576-94",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2576-94",
+          "confidence": 0.96436
+        }
+      ]
+    },
+    {
+      "id": "val/000405.png",
+      "expected": "ГОСТ 892-76",
+      "source_sha256": "df46b08d62fdf6041e47a3909eec30d81fd5729886740fbb1443ef4f13435d0e",
+      "actual": "FОСT 892-76",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСT 892-76",
+          "confidence": 0.81821
+        }
+      ],
+      "baseline": "FОСT 892-76",
+      "candidate": "ГОСТ 892-76",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 892-76",
+          "confidence": 0.95464
+        }
+      ]
+    },
+    {
+      "id": "val/000406.png",
+      "expected": "11 отв. Ø620",
+      "source_sha256": "24e214cd8685333e2a695f9c570f82388ee7f2ea821651bc54930cef32e7cb97",
+      "actual": "11 omb. 0620",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb. 0620",
+          "confidence": 0.80501
+        }
+      ],
+      "baseline": "11 omb. 0620",
+      "candidate": "11 отв. Ø620",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø620",
+          "confidence": 0.93927
+        }
+      ]
+    },
+    {
+      "id": "val/000407.png",
+      "expected": "Ст357",
+      "source_sha256": "75f8c74fcde1ef6fa2f90585b6ff145e433dac5bd5c2c6bec2230386d4872481",
+      "actual": "Cm357",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm357",
+          "confidence": 0.98506
+        }
+      ],
+      "baseline": "Cm357",
+      "candidate": "Ст357",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст357",
+          "confidence": 0.97618
+        }
+      ]
+    },
+    {
+      "id": "val/000412.png",
+      "expected": "Лист №447,3",
+      "source_sha256": "2dbaf95d26430c26343d1438b0a4ea14e8da71390e1b11c418be28e55a677abc",
+      "actual": "Лucт №°447,3",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лucт №°447,3",
+          "confidence": 0.77148
+        }
+      ],
+      "baseline": "Лucт №°447,3",
+      "candidate": "Лист №447,3",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №447,3",
+          "confidence": 0.98444
+        }
+      ]
+    },
+    {
+      "id": "val/000414.png",
+      "expected": "4 отв. Ø957",
+      "source_sha256": "18506405c657d2ab67d4e9c568ef3ab5f56531c0bd9d9d419f80290764798b19",
+      "actual": "4 omb.0957",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 omb.0957",
+          "confidence": 0.90693
+        }
+      ],
+      "baseline": "4 omb.0957",
+      "candidate": "4 отв. Ø957",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø957",
+          "confidence": 0.93305
+        }
+      ]
+    },
+    {
+      "id": "val/000416.png",
+      "expected": "Разраб. 278",
+      "source_sha256": "44601b9b43d15c97a1995d15619809063ff228c516ed4b104de6d74e70a8fb09",
+      "actual": "Разрад. 278",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Разрад. 278",
+          "confidence": 0.9294
+        }
+      ],
+      "baseline": "Разрад. 278",
+      "candidate": "Разраб. 278",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Разраб. 278",
+          "confidence": 0.98973
+        }
+      ]
+    },
+    {
+      "id": "val/000418.png",
+      "expected": "ГОСТ 6370-81",
+      "source_sha256": "f337901754ba97e83a31e914254051dd540a25b2505d35ac09cc917d95a87490",
+      "actual": "FОСТ 6370-81",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 6370-81",
+          "confidence": 0.88126
+        }
+      ],
+      "baseline": "FОСТ 6370-81",
+      "candidate": "ГОСТ 6370-81",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6370-81",
+          "confidence": 0.9896
+        }
+      ]
+    },
+    {
+      "id": "val/000420.png",
+      "expected": "Масса 949,4",
+      "source_sha256": "770bfa3ba83378db9a61b07629e9ed6254abb24f86fa0736668da7bed2997c64",
+      "actual": "Macca 949,4",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 949,4",
+          "confidence": 0.94489
+        }
+      ],
+      "baseline": "Macca 949,4",
+      "candidate": "Масса 949,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 949,4",
+          "confidence": 0.90064
+        }
+      ]
+    },
+    {
+      "id": "val/000421.png",
+      "expected": "2 отв. Ø373,9",
+      "source_sha256": "043e1b851ee064f3194c06a8dba9ee16236b0eb627fe87133dd88b9543d5599a",
+      "actual": "2 omb. 0373,9",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "2 omb. 0373,9",
+          "confidence": 0.89721
+        }
+      ],
+      "baseline": "2 omb. 0373,9",
+      "candidate": "2 отв. Ø373,9",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "2 отв. Ø373,9",
+          "confidence": 0.94686
+        }
+      ]
+    },
+    {
+      "id": "val/000422.png",
+      "expected": "ГОСТ 6866-73",
+      "source_sha256": "15576549581cf50076f3e1ce069029e209b3969573126c2b2ec5d1124e1b27e4",
+      "actual": "FOCT 6866-73",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FOCT 6866-73",
+          "confidence": 0.89908
+        }
+      ],
+      "baseline": "FOCT 6866-73",
+      "candidate": "ГОСТ 6866-73",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6866-73",
+          "confidence": 0.96209
+        }
+      ]
+    },
+    {
+      "id": "val/000423.png",
+      "expected": "ГОСТ 4544-87",
+      "source_sha256": "80b8fe6cfcbd0fffe6f287c0e0605eaef98d73c47ef98ddad57791a01efd069b",
+      "actual": "FОСТ 4544-87",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 4544-87",
+          "confidence": 0.87206
+        }
+      ],
+      "baseline": "FОСТ 4544-87",
+      "candidate": "ГОСТ 4544-87",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4544-87",
+          "confidence": 0.95705
+        }
+      ]
+    },
+    {
+      "id": "val/000424.png",
+      "expected": "5 отв. Ø196",
+      "source_sha256": "76adf4bd9940f3a70e17caa06d1ba75ccf8c38cfa7bd2bb704a60d7cefaf8fb0",
+      "actual": "50mb.0196",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "50mb.0196",
+          "confidence": 0.87572
+        }
+      ],
+      "baseline": "50mb.0196",
+      "candidate": "5 отв. Ø196",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø196",
+          "confidence": 0.91414
+        }
+      ]
+    },
+    {
+      "id": "val/000425.png",
+      "expected": "Лист 967,1",
+      "source_sha256": "e0fe0024ea0b7f209a940727059f148e5a566eea94efb1d3b04bd46d73fe2ca9",
+      "actual": "Лucт 967,1",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лucт 967,1",
+          "confidence": 0.77968
+        }
+      ],
+      "baseline": "Лucт 967,1",
+      "candidate": "Лист 967,1",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист 967,1",
+          "confidence": 0.9864
+        }
+      ]
+    },
+    {
+      "id": "val/000426.png",
+      "expected": "ГОСТ 2043-95",
+      "source_sha256": "3e6c0e59b534716594c79dc7470e42cb2f4a82087ff29e70157f8252c5694817",
+      "actual": "FОСТ 2043-95",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 2043-95",
+          "confidence": 0.85542
+        }
+      ],
+      "baseline": "FОСТ 2043-95",
+      "candidate": "ГОСТ 2043-95",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 2043-95",
+          "confidence": 0.953
+        }
+      ]
+    },
+    {
+      "id": "val/000427.png",
+      "expected": "8 отв. Ø752",
+      "source_sha256": "5f17cf07480c5bb0ff8c86c5b5f521f43bce96f8a268b95d5625e37c78e37bb5",
+      "actual": "8 omb. 0752",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "8 omb. 0752",
+          "confidence": 0.8963
+        }
+      ],
+      "baseline": "8 omb. 0752",
+      "candidate": "8 отв. Ø752",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "8 отв. Ø752",
+          "confidence": 0.94614
+        }
+      ]
+    },
+    {
+      "id": "val/000429.png",
+      "expected": "10 отв. Ø577",
+      "source_sha256": "c118982b6a497a8d3674fb889912935ea6ac1fcf39f5b8441580e3edf31c74d9",
+      "actual": "10 omb. 0577",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "10 omb. 0577",
+          "confidence": 0.92994
+        }
+      ],
+      "baseline": "10 omb. 0577",
+      "candidate": "10 отв. Ø577",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "10 отв. Ø577",
+          "confidence": 0.88762
+        }
+      ]
+    },
+    {
+      "id": "val/000431.png",
+      "expected": "Ст227,4",
+      "source_sha256": "24eef10785a837b62e4e565ac2569ad762764686057e1e942d305157bd2c395e",
+      "actual": "Cm227,4",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm227,4",
+          "confidence": 0.98143
+        }
+      ],
+      "baseline": "Cm227,4",
+      "candidate": "Ст227,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст227,4",
+          "confidence": 0.96506
+        }
+      ]
+    },
+    {
+      "id": "val/000432.png",
+      "expected": "11 отв. Ø781",
+      "source_sha256": "36f7ce63f326ac1075db61a12316671d398f8a9ea7bf32b5836b83f53e7a72c7",
+      "actual": "11 omb. 0781",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb. 0781",
+          "confidence": 0.82182
+        }
+      ],
+      "baseline": "11 omb. 0781",
+      "candidate": "11 отв. Ø781",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø781",
+          "confidence": 0.96385
+        }
+      ]
+    },
+    {
+      "id": "val/000434.png",
+      "expected": "Лист №929",
+      "source_sha256": "14f4391c0e918026a9464738af9cfb2e7afaded3ad4e7110abe0fe3e9f5e695d",
+      "actual": "Лист №°929",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°929",
+          "confidence": 0.85753
+        }
+      ],
+      "baseline": "Лист №°929",
+      "candidate": "Лист №929",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №929",
+          "confidence": 0.98867
+        }
+      ]
+    },
+    {
+      "id": "val/000435.png",
+      "expected": "11 отв. Ø473",
+      "source_sha256": "8f701709ce8921a03df2b3eea90901572f2adc3de8260cb0f00d90948eef0ff3",
+      "actual": "11Omb. 0473",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11Omb. 0473",
+          "confidence": 0.87033
+        }
+      ],
+      "baseline": "11Omb. 0473",
+      "candidate": "11 отв. Ø473",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø473",
+          "confidence": 0.95877
+        }
+      ]
+    },
+    {
+      "id": "val/000440.png",
+      "expected": "ГОСТ 4135-84",
+      "source_sha256": "87ad77f03f2d9fd7a9d79448b7c5af54003f739ba166ac6ceafcfc6c0cef3c98",
+      "actual": "FОCT 4135-84",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 4135-84",
+          "confidence": 0.82477
+        }
+      ],
+      "baseline": "FОCT 4135-84",
+      "candidate": "ГОСТ 4135-84",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4135-84",
+          "confidence": 0.98252
+        }
+      ]
+    },
+    {
+      "id": "val/000441.png",
+      "expected": "Проверил 69",
+      "source_sha256": "ffa23f621e1d07b01ead21227988c4ac1d38d4a1fc565f720f1630314e968163",
+      "actual": "Проберил 69",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Проберил 69",
+          "confidence": 0.93781
+        }
+      ],
+      "baseline": "Проберил 69",
+      "candidate": "Проверил 69",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Проверил 69",
+          "confidence": 0.95706
+        }
+      ]
+    },
+    {
+      "id": "val/000443.png",
+      "expected": "ГОСТ 7314-82",
+      "source_sha256": "aba1a77246d004f1d2d0ade8777182c3ce51c7ce22a954148ca3a80f432d66c3",
+      "actual": "FОСТ 7314-82",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 7314-82",
+          "confidence": 0.85229
+        }
+      ],
+      "baseline": "FОСТ 7314-82",
+      "candidate": "ГОСТ 7314-82",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 7314-82",
+          "confidence": 0.98065
+        }
+      ]
+    },
+    {
+      "id": "val/000444.png",
+      "expected": "5 отв. Ø747",
+      "source_sha256": "849463127be8b2f54b679acc7d4c6b9c4adf2219f280804148b4b632fa972be1",
+      "actual": "5оmв.0747",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "5оmв.0747",
+          "confidence": 0.82254
+        }
+      ],
+      "baseline": "5оmв.0747",
+      "candidate": "5 отв. Ø747",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "5 отв. Ø747",
+          "confidence": 0.91596
+        }
+      ]
+    },
+    {
+      "id": "val/000445.png",
+      "expected": "11 отв. Ø575",
+      "source_sha256": "1eb6785b255167719d717634b2fd8ca35e88b4f006fee7b969bafc8cbb44295d",
+      "actual": "11 omb. 0575",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb. 0575",
+          "confidence": 0.90278
+        }
+      ],
+      "baseline": "11 omb. 0575",
+      "candidate": "11 отв. Ø575",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø575",
+          "confidence": 0.95503
+        }
+      ]
+    },
+    {
+      "id": "val/000446.png",
+      "expected": "11 отв. Ø957",
+      "source_sha256": "6f099da81f2c0d0bb1c7f6bf33d50e7349209ad6611c91e7e0c225d4bc1f55fb",
+      "actual": "11 omb. 0957",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb. 0957",
+          "confidence": 0.84407
+        }
+      ],
+      "baseline": "11 omb. 0957",
+      "candidate": "11 отв. Ø957",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø957",
+          "confidence": 0.92829
+        }
+      ]
+    },
+    {
+      "id": "val/000454.png",
+      "expected": "ГОСТ 9184-94",
+      "source_sha256": "57c10a4646834ebaa3a2c02f6c57b988349c7025f619ac5e08da0f26a804c0a1",
+      "actual": "FОСТ 9184-94",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 9184-94",
+          "confidence": 0.8528
+        }
+      ],
+      "baseline": "FОСТ 9184-94",
+      "candidate": "ГОСТ 9184-94",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 9184-94",
+          "confidence": 0.99238
+        }
+      ]
+    },
+    {
+      "id": "val/000455.png",
+      "expected": "Ст626,7",
+      "source_sha256": "8d8b3179ce3871eabc672ccf8ae065907bbd7804d96ef2e11862117b47c762cc",
+      "actual": "Cm626,7",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Cm626,7",
+          "confidence": 0.96764
+        }
+      ],
+      "baseline": "Cm626,7",
+      "candidate": "Ст626,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ст626,7",
+          "confidence": 0.99675
+        }
+      ]
+    },
+    {
+      "id": "val/000458.png",
+      "expected": "Корпус 983",
+      "source_sha256": "0060af4a6f1118a54f751c77caa338f7f437541e1b089eb34d1eaf6a81a39d09",
+      "actual": "Kopnyc 983",
+      "angle": 0,
+      "errors": 6,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Kopnyc 983",
+          "confidence": 0.91654
+        }
+      ],
+      "baseline": "Kopnyc 983",
+      "candidate": "Корпус 983",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Корпус 983",
+          "confidence": 0.89754
+        }
+      ]
+    },
+    {
+      "id": "val/000462.png",
+      "expected": "Ø825",
+      "source_sha256": "5e6296aaa738ddffbf21193a92ec3f462f6ed2abc7ceb962f7dfee944d0be309",
+      "actual": "0825",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "0825",
+          "confidence": 0.99612
+        }
+      ],
+      "baseline": "0825",
+      "candidate": "Ø825",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Ø825",
+          "confidence": 0.98801
+        }
+      ]
+    },
+    {
+      "id": "val/000464.png",
+      "expected": "11 отв. Ø654,8",
+      "source_sha256": "d9ab32ce3e403a38d1bfd43cbefc63225f511ba40316e15333f6c2cbfe2d74c4",
+      "actual": "11omb. 0654,8",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11omb. 0654,8",
+          "confidence": 0.88756
+        }
+      ],
+      "baseline": "11omb. 0654,8",
+      "candidate": "11 отв. Ø654,8",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø654,8",
+          "confidence": 0.92818
+        }
+      ]
+    },
+    {
+      "id": "val/000465.png",
+      "expected": "7 отв. Ø397,4",
+      "source_sha256": "61c3371c471524b80a6f07cc9b321297c88529bd84bdecdc2cd2760ce86ec7e7",
+      "actual": "7omb. 0397,4",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "7omb. 0397,4",
+          "confidence": 0.85959
+        }
+      ],
+      "baseline": "7omb. 0397,4",
+      "candidate": "7 отв. Ø397,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "7 отв. Ø397,4",
+          "confidence": 0.96439
+        }
+      ]
+    },
+    {
+      "id": "val/000471.png",
+      "expected": "317,2°",
+      "source_sha256": "ff58f1af93b720e738248135579dacf719b03112c094ee03e6e3da26423ef90a",
+      "actual": "317.2°",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "317.2°",
+          "confidence": 0.90049
+        }
+      ],
+      "baseline": "317.2°",
+      "candidate": "317,2°",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "317,2°",
+          "confidence": 0.95247
+        }
+      ]
+    },
+    {
+      "id": "val/000472.png",
+      "expected": "4 отв. Ø355,7",
+      "source_sha256": "474a8c9e2b21f93091a950d506b16bca76b885505a76ed17d6534ccf0fc94612",
+      "actual": "4 omb.0355,7",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "4 omb.0355,7",
+          "confidence": 0.9127
+        }
+      ],
+      "baseline": "4 omb.0355,7",
+      "candidate": "4 отв. Ø355,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "4 отв. Ø355,7",
+          "confidence": 0.96381
+        }
+      ]
+    },
+    {
+      "id": "val/000473.png",
+      "expected": "ГОСТ 5000-80",
+      "source_sha256": "3462536f0e3f8aceb0062dea35fcbb68c3f9093565ef3e4e0fd815a56a921d16",
+      "actual": "FОСТ 5000-80",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 5000-80",
+          "confidence": 0.8528
+        }
+      ],
+      "baseline": "FОСТ 5000-80",
+      "candidate": "ГОСТ 5000-80",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5000-80",
+          "confidence": 0.96464
+        }
+      ]
+    },
+    {
+      "id": "val/000475.png",
+      "expected": "ГОСТ 6652-87",
+      "source_sha256": "829b28079d77e79df599d869b4804a6bab0c7ca7e1651adf9accbad657192756",
+      "actual": "FОCТ 6652-87",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCТ 6652-87",
+          "confidence": 0.84414
+        }
+      ],
+      "baseline": "FОCТ 6652-87",
+      "candidate": "ГОСТ 6652-87",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 6652-87",
+          "confidence": 0.98951
+        }
+      ]
+    },
+    {
+      "id": "val/000476.png",
+      "expected": "Масса 117,7",
+      "source_sha256": "21e3acfd46f8fbc6c2399a8ee03643413a20aa524376ab01ecbaacc560ca9a9d",
+      "actual": "Macca 117,7",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 117,7",
+          "confidence": 0.9784
+        }
+      ],
+      "baseline": "Macca 117,7",
+      "candidate": "Масса 117,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 117,7",
+          "confidence": 0.91321
+        }
+      ]
+    },
+    {
+      "id": "val/000478.png",
+      "expected": "9 отв. Ø874,7",
+      "source_sha256": "1f4590f828a2c2f050f4fa319bb00f18f564633676bc65b814f307d29feec185",
+      "actual": "9 omb. 0874,7",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 omb. 0874,7",
+          "confidence": 0.87979
+        }
+      ],
+      "baseline": "9 omb. 0874,7",
+      "candidate": "9 отв. Ø874,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø874,7",
+          "confidence": 0.94997
+        }
+      ]
+    },
+    {
+      "id": "val/000479.png",
+      "expected": "12 отв. Ø607",
+      "source_sha256": "a0e1e407aa81e8fc910753dff749f20857a17549d332b226cd08a390bbe37975",
+      "actual": "12 omb. 0607",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "12 omb. 0607",
+          "confidence": 0.85407
+        }
+      ],
+      "baseline": "12 omb. 0607",
+      "candidate": "12 отв. Ø607",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "12 отв. Ø607",
+          "confidence": 0.95882
+        }
+      ]
+    },
+    {
+      "id": "val/000480.png",
+      "expected": "Лист №721,7",
+      "source_sha256": "ed046b0ddb5ef0670d34dd39caac97d00e705dd5fedab80eff96247db4cea496",
+      "actual": "Лист №°721,7",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лист №°721,7",
+          "confidence": 0.84473
+        }
+      ],
+      "baseline": "Лист №°721,7",
+      "candidate": "Лист №721,7",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист №721,7",
+          "confidence": 0.99165
+        }
+      ]
+    },
+    {
+      "id": "val/000481.png",
+      "expected": "9 отв. Ø834",
+      "source_sha256": "0373faacdbd7b3a981f6fcf2864aaf167038f4dc80561c4e5e9fa457c6248844",
+      "actual": "9 omb.0834",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "9 omb.0834",
+          "confidence": 0.91195
+        }
+      ],
+      "baseline": "9 omb.0834",
+      "candidate": "9 отв. Ø834",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "9 отв. Ø834",
+          "confidence": 0.96386
+        }
+      ]
+    },
+    {
+      "id": "val/000482.png",
+      "expected": "Масса 419",
+      "source_sha256": "c4df86f2663b66dd5285d14e3a490694474991a674dd31c0cefa9212aacd5cd3",
+      "actual": "Macca 419",
+      "angle": 0,
+      "errors": 5,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Macca 419",
+          "confidence": 0.9533
+        }
+      ],
+      "baseline": "Macca 419",
+      "candidate": "Масса 419",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масса 419",
+          "confidence": 0.93635
+        }
+      ]
+    },
+    {
+      "id": "val/000483.png",
+      "expected": "ГОСТ 4474-66",
+      "source_sha256": "4781869159200b07faf06b0a8025977322483d74e4852550318cdf89738e74f6",
+      "actual": "FОCT 4474-66",
+      "angle": 0,
+      "errors": 3,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОCT 4474-66",
+          "confidence": 0.84589
+        }
+      ],
+      "baseline": "FОCT 4474-66",
+      "candidate": "ГОСТ 4474-66",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 4474-66",
+          "confidence": 0.98384
+        }
+      ]
+    },
+    {
+      "id": "val/000485.png",
+      "expected": "195+0,05",
+      "source_sha256": "4554373bb0a0fc90ea8936118f927aa1e2c4cba7007fe5251996ccb794f3f9fe",
+      "actual": "195+0.05",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "195+0.05",
+          "confidence": 0.95149
+        }
+      ],
+      "baseline": "195+0.05",
+      "candidate": "195+0,05",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "195+0,05",
+          "confidence": 0.99123
+        }
+      ]
+    },
+    {
+      "id": "val/000492.png",
+      "expected": "Шайба 517",
+      "source_sha256": "60c3bf2bdd06e1a205e6b9d5d913d45f86fc72d94f2f86757e4708e2cd3e2ea3",
+      "actual": "Шада 517",
+      "angle": 0,
+      "errors": 2,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Шада 517",
+          "confidence": 0.72731
+        }
+      ],
+      "baseline": "Шада 517",
+      "candidate": "Шайба 517",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Шайба 517",
+          "confidence": 0.9249
+        }
+      ]
+    },
+    {
+      "id": "val/000494.png",
+      "expected": "11 отв. Ø85",
+      "source_sha256": "34f9e7822e2ee8bba9ec52b237adc7112eca0984dba2ecf65e6519f500111336",
+      "actual": "11 omb. 085",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "11 omb. 085",
+          "confidence": 0.80424
+        }
+      ],
+      "baseline": "11 omb. 085",
+      "candidate": "11 отв. Ø85",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "11 отв. Ø85",
+          "confidence": 0.93115
+        }
+      ]
+    },
+    {
+      "id": "val/000497.png",
+      "expected": "Лист 834",
+      "source_sha256": "ad4472261ed52ab86e06e4f26f92e8144291dc8ba73bf3853537db2df59d18eb",
+      "actual": "Лиcт 834",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Лиcт 834",
+          "confidence": 0.70647
+        }
+      ],
+      "baseline": "Лиcт 834",
+      "candidate": "Лист 834",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Лист 834",
+          "confidence": 0.97552
+        }
+      ]
+    },
+    {
+      "id": "val/000498.png",
+      "expected": "ГОСТ 5247-86",
+      "source_sha256": "2b3f300e8b538dc8f9746df2be90a32f0210b356745aacabd24b1efe5b0f11dc",
+      "actual": "FОСТ 5247-86",
+      "angle": 0,
+      "errors": 1,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "FОСТ 5247-86",
+          "confidence": 0.85143
+        }
+      ],
+      "baseline": "FОСТ 5247-86",
+      "candidate": "ГОСТ 5247-86",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 5247-86",
+          "confidence": 0.99346
+        }
+      ]
+    },
+    {
+      "id": "val/000499.png",
+      "expected": "Масштаб 704,4",
+      "source_sha256": "89588be4dfdf19aba1cc09ff52a49c211a4df8d0c83326fecb1533ddfcd5fff4",
+      "actual": "Маcшmad 704,4",
+      "angle": 0,
+      "errors": 4,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Маcшmad 704,4",
+          "confidence": 0.78248
+        }
+      ],
+      "baseline": "Маcшmad 704,4",
+      "candidate": "Масштаб 704,4",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Масштаб 704,4",
+          "confidence": 0.98786
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "id": "val/000027.png",
+      "expected": "925,9±0,1",
+      "source_sha256": "44d326156339228b676c76c7ab83e39a90858b57b0ea4551c3323705b5a936b5",
+      "actual": "925,9±0,1",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "925,9±0,1",
+          "confidence": 0.92306
+        }
+      ],
+      "baseline": "925,9±0,1",
+      "candidate": "925, ±Ø0,1",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "925, ±Ø0,1",
+          "confidence": 0.84963
+        }
+      ]
+    },
+    {
+      "id": "val/000119.png",
+      "expected": "ГОСТ 3510-68",
+      "source_sha256": "61be1c9dd101e0555cd9357199345e017e8d59f2a30ef158214eda98db177ac1",
+      "actual": "ГОСТ 3510-68",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 3510-68",
+          "confidence": 0.8941
+        }
+      ],
+      "baseline": "ГОСТ 3510-68",
+      "candidate": "ГОСТ 351Ø-68",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "ГОСТ 351Ø-68",
+          "confidence": 0.94859
+        }
+      ]
+    },
+    {
+      "id": "val/000246.png",
+      "expected": "Материал 777,2",
+      "source_sha256": "bba99a071fe69dcb0a4705483afed0b781ac822e00886e21fdbceaeaf68f2b29",
+      "actual": "Материал 777,2",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "Материал 777,2",
+          "confidence": 0.78455
+        }
+      ],
+      "baseline": "Материал 777,2",
+      "candidate": "Материал 77,2",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "Материал 77,2",
+          "confidence": 0.96084
+        }
+      ]
+    },
+    {
+      "id": "val/000353.png",
+      "expected": "601,4*",
+      "source_sha256": "906a77f84b0518ba29c1614c706edfdde5195d5c2e9c2d5f0718a8b6a7e9e97b",
+      "actual": "601,4*",
+      "angle": 0,
+      "errors": 0,
+      "readings": [
+        {
+          "angle": 0,
+          "text": "601,4*",
+          "confidence": 0.9148
+        }
+      ],
+      "baseline": "601,4*",
+      "candidate": "601,4 *",
+      "candidate_readings": [
+        {
+          "angle": 0,
+          "text": "601,4 *",
+          "confidence": 0.89372
+        }
+      ]
+    }
+  ],
+  "policy": "Baseline remains default. Candidate disagreements require review; no cross-model confidence arbitration."
+}

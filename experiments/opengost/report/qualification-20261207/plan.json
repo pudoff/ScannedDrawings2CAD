@@ -1,0 +1,57 @@
+{
+  "schema": "opengost-paired-plan/1",
+  "models": [
+    "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+    "6ae9ba0c3ea142b0800657e1d7d2d59149f96b67125bd58d58badb4facd633ef"
+  ],
+  "sources": [
+    {
+      "path": "260620-КМ3.18-00.00.21 - Шайба.png",
+      "sha256": "307ea59ba7695012205494fde4aaa5694a5263d757f9889c43e1232c7061d6ed"
+    },
+    {
+      "path": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png",
+      "sha256": "8ff4044694ffe929bb6c1a896862ab8091e4f00af0dcd6fea46f5f2affab97b4"
+    },
+    {
+      "path": "Вал.png",
+      "sha256": "80bfb337f9740940b06db51645787fd70ab86cd1cc491a64626bc11524808fb5"
+    },
+    {
+      "path": "Воронка.png",
+      "sha256": "515d59895a974e6605cc006e842ed63276890a92e64574f6fc9d9bc42b75cd97"
+    },
+    {
+      "path": "втулка резьбовая.png",
+      "sha256": "ea21e54c3ce1bedb4d5a23fc0a2366853e12792b1f3367ea4ecc8ef3b5823147"
+    },
+    {
+      "path": "гайка накидная4.png",
+      "sha256": "a2dbd8c0d7d529faff3f0e51011f126a12c9a3a98d31777bb6ab7a1669cc0c38"
+    }
+  ],
+  "qa_sha256": "916bc8c5edb9cd983e3d73ab5fa9c8485e17a279b0bd8262c7ba014fa070566d",
+  "search": "Fresh PR refs unchanged. Submitted report contains aggregate current-model results and old rejected per-row fit only; no current 159/500 saved predictions found in available OpenGOST evidence.",
+  "runtime": {
+    "rapidocr": "3.9.2",
+    "onnxruntime": "1.31.0",
+    "Pillow": "13.0.0",
+    "numpy": "2.5.4",
+    "fonttools": "4.67.0",
+    "opencv-python": "5.0.0.93"
+  },
+  "resources": {
+    "workers": 1,
+    "ort_threads": 2,
+    "real_rotations": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "synthetic_rotations": [
+      0
+    ]
+  },
+  "criteria": "Report exact/CER/gains/losses on all 159 legacy references and revised known subset. No tuning or training. Any critical regression prevents default promotion. Synthetic rerender is a new pixel-pinned set, not proof of historical training pixels."
+}
