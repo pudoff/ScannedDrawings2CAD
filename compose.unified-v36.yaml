@@ -1,6 +1,6 @@
 name: ${CAD_UNIFIED_PROJECT:-scanned-drawings-cad-v36-unified}
 x-app: &app
-  image: cad-v36-m7-linux:20261205
+  image: ${CAD_UNIFIED_IMAGE:-cad-v36-m7-linux:20261205}
   pull_policy: never
   platform: linux/amd64
   init: true

@@ -1,0 +1,45 @@
+{
+  "schema_version": "stage4-compact-delivery/1.0",
+  "date": "2026-12-07",
+  "scope": "Exact compact bounded working residual; recognition unchanged",
+  "windows": {
+    "package": ".unified-service/v36-compact",
+    "retained_package": ".unified-service/v36-c12",
+    "default_profile": "native_cad_unified_draft",
+    "default_profile_sha256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
+    "compact_profile": "native_cad_compact_draft",
+    "compact_profile_sha256": "460a7c5a0d39c7638a05d002c772e1dc9e00bf3ce4130eb1b1851342c72e3f9b",
+    "runtime_index_sha256": "23525aa07fff7d4f0de53403cdc82316420d5437d813213009c9facc49f7d0f7"
+  },
+  "linux": {
+    "image": "cad-v36-compact-stage4:linux-v2",
+    "image_id": "sha256:898e3aa3613dbb2ff6a2fa1c50241d009cb8aabec825f7ec66d2f6c620f92fd1",
+    "runtime_index_sha256": "53f3e74ec79e8b7638155159eedde331b949a789d1ddfd2575470e171d454a27",
+    "default_profile_sha256": "f09a0169c4707dcce8df61ab27db7b5e70b7c88b19ba0cf6afa4da736f502c79",
+    "compact_profile_sha256": "0d8be6a83e5b15e9eb53c8e8c5cccc8442a980cc9b3b319501c86444c5588b1d",
+    "archive": "release-assets/ScannedDrawings2CAD-V36-Compact-Linux-20261207.tar",
+    "archive_sha256": "0c7353950472047c24b907c7ee33a16eddff2223ea06690525b599b1e024e2e1",
+    "archive_size_bytes": 416940544,
+    "previous_Compose_default_retained": true
+  },
+  "verification": {
+    "unit_API_build_checks_passed": 325,
+    "opt_in_SQL_skipped": 16,
+    "separate_real_SQL_checks_passed": 2,
+    "component_sources": 14,
+    "component_pages": 15,
+    "Windows_fresh_full_sources": 2,
+    "Linux_fresh_full_sources": 2,
+    "actual_browser_drag_undo_redo_save": true,
+    "native_CAD_downloaded_and_edited_files": 8,
+    "native_HATCH_area_checks": 13136,
+    "native_roundtrip_audit_errors": 0,
+    "installed_backup_restore_and_retained_runtime_history_rollback": true,
+    "training_performed": false
+  },
+  "publication": {
+    "local_only": true,
+    "GitHub_push": false,
+    "quality_scope": "Representation only; not full MVP recognition acceptance"
+  }
+}
