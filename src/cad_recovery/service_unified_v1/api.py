@@ -22,7 +22,7 @@ from cad_recovery.service_profiles_v25 import api as previous
 from cad_recovery.service_profiles_v15.api import dependencies_for
 from cad_recovery.unified_result_compat_v1 import load_result
 from cad_recovery.unified_release_runtime_v1 import load_distribution
-from cad_recovery.unified_service_profile_v1 import NAME, LABEL, ProcessingOptions, resolve_profile
+from cad_recovery.unified_service_profile_v1 import NAME, LABEL, NAMES, LABELS, ProcessingOptions, resolve_profile
 from cad_recovery.web_c12_upload_v1 import Storage
 from . import assets
 from .comparison import install as install_comparison
@@ -96,7 +96,7 @@ def add_routes(api, settings, values):
     @api.get('/v1/profiles')
     def profiles():
         return dict(schema_version='processing-profile-list/unified/1.0', default=NAME,
-                    profiles=[resolve_profile(NAME)], labels={NAME: LABEL}, historical_results_readable=True)
+                    profiles=[resolve_profile(name) for name in NAMES], labels=LABELS, historical_results_readable=True)
 
     @api.get('/v1/service-runtime')
     def service_runtime():
@@ -129,7 +129,7 @@ def add_routes(api, settings, values):
         if request.headers.get('content-type', '').split(';')[0] not in (
             'application/pdf', 'image/png', 'image/jpeg', 'application/octet-stream'):
             raise HTTPException(415, 'Send a PDF, PNG or JPEG as the raw request body')
-        await run_in_threadpool(resolve_profile, NAME)
+        await run_in_threadpool(resolve_profile, options.profile)
         try:
             record = await files.upload_experimental(filename, request.stream())
         except OverflowError as error:
@@ -158,7 +158,7 @@ def add_routes(api, settings, values):
         row = repo.run(job_id, version)
         if str(document['id']) != str(job_id) or str(row['job_id']) != str(job_id) or row['version'] != version:
             raise ValueError('Stored result context differs')
-        return row, load_result(files, row, document=document, executable_profiles=[resolve_profile(NAME)])
+        return row, load_result(files, row, document=document, executable_profiles=[resolve_profile(name) for name in NAMES])
 
     @api.get('/v1/jobs/{job_id}/versions/{version}/result-info')
     def result_info(job_id: UUID, version: int = ApiPath(ge=1)):

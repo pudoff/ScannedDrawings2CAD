@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_PACKAGE = ROOT / '.unified-service' / 'v36-c12'
+DEFAULT_PACKAGE = ROOT / '.unified-service' / 'v36-compact'
 RECIPE = 'configs/unified-runtime-sources-v1.json'
 
 

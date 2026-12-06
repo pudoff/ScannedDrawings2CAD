@@ -19,8 +19,10 @@ BOOTSTRAP = (
     "import json,sys;from pathlib import Path;root=Path(sys.argv[1]).resolve();"
     "sys.path[:0]=[str(root/p) for p in ('artifacts/cv-skeleton-runtime-v1/deps',"
     "'artifacts/service-runtime-v1/deps','runtime/algorithm-deps','src','scripts')];"
-    "from cad_recovery.unified_pipeline_v2 import run_profile;"
     "r=json.loads(Path(sys.argv[2]).read_text('utf8'));"
+    "import importlib;module=importlib.import_module('cad_recovery.unified_pipeline_v3' "
+    "if r['options']['profile']=='native_cad_compact_draft' else 'cad_recovery.unified_pipeline_v2');"
+    "run_profile=module.run_profile;"
     "run_profile(r['source'],r['output'],r['options'],expected_binding=r['profile_binding'])"
 )
 
@@ -56,7 +58,7 @@ def verify_copy(output, manifest):
 
 def execute(request, progress):
     options = ProcessingOptions.model_validate(request['options'])
-    binding = validate_binding(NAME, request['profile_binding'])
+    binding = validate_binding(options.profile, request['profile_binding'])
     source = Path(request['source']).resolve()
     output = Path(request['output']).resolve()
     folder = output.parent

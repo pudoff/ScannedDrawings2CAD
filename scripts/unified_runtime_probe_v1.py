@@ -40,6 +40,17 @@ def main():
     actual = resolve_profile()
     if actual != expected:
         raise ValueError('Frozen numerical binding changed in installed runtime')
+    release = json.loads((ROOT/'configs/unified-release-v2.json').read_text('utf8'))
+    additional = {}
+    for row in release.get('additional_numerical_profiles', []):
+        if row['profile_name'] != 'native_cad_compact_draft' or row['path'] != 'configs/unified-numerical-v3.json':
+            raise ValueError('Unknown additional numerical profile')
+        from cad_recovery.unified_contract_v3 import resolve_profile as compact_binding
+        value = compact_binding()
+        if (value != json.loads((ROOT/row['path']).read_text('utf8'))
+                or value['sha256'] != row['profile_sha256'] or value['schema_version'] != row['schema_version']):
+            raise ValueError('Additional numerical binding changed in installed runtime')
+        additional[value['name']] = value['sha256']
     # Import installed service/editor code without starting applications or
     # activating compact metadata adapters. Web wiring remains the M5 step.
     for name in ('cad_recovery.cad_editor_api_v1', 'cad_recovery.cad_editor_learning_v1',
@@ -57,6 +68,7 @@ def main():
         raise ValueError('Historical metadata adapters must remain inactive')
     print(json.dumps(dict(schema_version='unified-installed-probe/1.0',
         numerical_profile_sha256=actual['sha256'], environment=environment(),
+        additional_numerical_profiles=additional,
         imported_files=files, imported_files_count=len(files),
         external_checkout_imports=0, compact_adapters_activated=False)))
 

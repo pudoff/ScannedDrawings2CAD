@@ -57,6 +57,32 @@ def source_package(tmp_path):
     return state
 
 
+@pytest.mark.parametrize('fault',[None,'omitted_code','wrong_ancestor','wrong_identity'])
+def test_additional_profile_pins_code_identity_and_retained_default(source_package,fault):
+    state=source_package
+    primary=builder.read(state.root/builder.NUMERICAL);primary['name']='retained_default'
+    write(state.root/builder.NUMERICAL,primary)
+    extra=dict(name='compact',sha256='f'*64,schema_version='unified-cad/3.0',selected_default_profile_sha256=PROFILE_SHA,
+        code={state.core:builder.sha(state.root/state.core)})
+    if fault=='omitted_code':extra['code']['src/cad_recovery/missing.py']='0'*64
+    if fault=='wrong_ancestor':extra['selected_default_profile_sha256']='0'*64
+    if fault=='wrong_identity':extra['sha256']='0'*64
+    name='configs/additional.json';write(state.root/name,extra);state.sources.append(name)
+    contract=builder.read(state.root/builder.CONTRACT)
+    contract['additional_numerical_profiles']=[dict(profile_name='compact',profile_sha256='f'*64,path=name,schema_version='unified-cad/3.0')]
+    write(state.root/builder.CONTRACT,contract);recipe(state)
+    output=state.tmp/'additional-profile'
+    if fault:
+        with pytest.raises(ValueError):builder.build(state.root,output)
+        assert not output.exists()
+    else:
+        builder.build(state.root,output)
+        from cad_recovery.unified_release_runtime_v1 import load_distribution
+        distribution,index,_=load_distribution(output)
+        assert distribution['numerical_profile_sha256']==PROFILE_SHA
+        assert distribution['additional_numerical_profiles']==index['unified_release']['additional_numerical_profiles']=={'compact':'f'*64}
+
+
 def test_two_clean_builds_have_identical_bytes_and_do_not_change_source(source_package):
     state=source_package
     before=tree(state.root)

@@ -46,7 +46,7 @@ def _version_view(report, manifest, profile):
         if 'numerical_profile_sha256' in profile:
             numerical_sha = _digest(profile['numerical_profile_sha256'], 'Numerical profile identity')
             numerical_origin = 'recorded_numerical_profile_sha256'
-        elif profile['schema_version'] in ('unified-cad/1.0', 'unified-cad/2.0'):
+        elif profile['schema_version'] in ('unified-cad/1.0', 'unified-cad/2.0', 'unified-cad/3.0'):
             numerical_sha = profile['sha256']
             numerical_origin = 'direct_unified_numerical_profile'
         if 'numerical_base_profile_sha256' in profile:

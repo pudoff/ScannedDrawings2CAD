@@ -1,4 +1,4 @@
-Самостоятельный пакет V36 / C12, runtime 2.0
+Самостоятельный пакет V36 / C12, runtime 3.0-compact
 
 py -3.14 setup_unified_runtime.py --runtime-archive "D:\Downloads\runtime-win-cp314-v31-20261125.zip"
 .\.venv\Scripts\python.exe scripts\start_profiles_v36.py --check
@@ -7,4 +7,5 @@ py -3.14 setup_unified_runtime.py --runtime-archive "D:\Downloads\runtime-win-cp
 Остановка: .\.venv\Scripts\python.exe scripts\start_profiles_v36.py --stop
 Web: http://127.0.0.1:8000
 Профиль: CAD · актуальный объединённый
+Дополнительный профиль: CAD · компактный остаток (представление краски, без прироста распознавания).
 Из Git checkout используйте run_unified.py, см. QUICKSTART.md.

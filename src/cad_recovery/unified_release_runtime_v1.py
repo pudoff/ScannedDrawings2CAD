@@ -87,6 +87,20 @@ def load_distribution(root):
         raise ValueError('Numerical identity was relabelled')
     if index['unified_release']['numerical_profile_sha256'] != numerical['sha256']:
         raise ValueError('Index identifies another numerical profile')
+    additional = {}
+    for entry in contract.get('additional_numerical_profiles', []):
+        path = inside(root, entry['path'])
+        row = rows.get(entry['path'])
+        value = read(path)
+        if (row is None or digest(path) != row['sha256'] or value['name'] != entry['profile_name']
+                or value['schema_version'] != entry['schema_version'] or value['sha256'] != entry['profile_sha256']
+                or value.get('selected_default_profile_sha256') != numerical['sha256']
+                or value['name'] in additional or value['name'] == numerical['name']):
+            raise ValueError('Additional numerical identity differs')
+        additional[value['name']] = value['sha256']
+    if (distribution.get('additional_numerical_profiles', {}) != additional
+            or index['unified_release'].get('additional_numerical_profiles', {}) != additional):
+        raise ValueError('Additional numerical catalog differs')
     environment = read(inside(root, ENVIRONMENT))
     if (environment.get('schema_version') != 'unified-environment/1.0'
             or digest(root/ENVIRONMENT) != rows[ENVIRONMENT]['sha256']

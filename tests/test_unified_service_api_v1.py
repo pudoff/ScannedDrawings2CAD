@@ -18,6 +18,7 @@ from cad_recovery.web_c12_upload_v1 import Storage
 
 
 CURRENT = dict(name=api.NAME, schema_version='unified-cad/1.0', sha256='c'*64)
+COMPACT = dict(name='native_cad_compact_draft', schema_version='unified-cad/3.0', sha256='d'*64)
 OLD = dict(name='historical_unknown', schema_version='processing-profile/12.0', sha256='a'*64,
            label='Сохранённый старый профиль')
 
@@ -46,7 +47,7 @@ class MemoryQueue:
             raise KeyError(job)
         number = 1 + max((v for j, v in self.runs if j == job), default=0)
         row = dict(id=str(uuid4()), job_id=job, version=number, status='queued', attempts=0,
-                   options={**options, '_profile_binding': deepcopy(CURRENT)}, summary=None, error=None,
+                   options={**options, '_profile_binding': deepcopy(COMPACT if options['profile']==COMPACT['name'] else CURRENT)}, summary=None, error=None,
                    created_at='2026-12-04T00:00:00Z', started_at=None, finished_at=None)
         self.runs[job, number] = row
         return row
@@ -84,7 +85,7 @@ def service(tmp_path, monkeypatch):
         return store
 
     monkeypatch.setattr(editor, 'EditorStore', editor_store)
-    monkeypatch.setattr(api, 'resolve_profile', lambda name=api.NAME: deepcopy(CURRENT))
+    monkeypatch.setattr(api, 'resolve_profile', lambda name=api.NAME: deepcopy(COMPACT if name==COMPACT['name'] else CURRENT))
     deps = dict(queue=queue, storage=storage, reviews=SimpleNamespace(list=lambda *args: []),
                 correction_store=object(), table_store=object())
     return SimpleNamespace(settings=settings, queue=queue, storage=storage, store=store,
@@ -130,7 +131,8 @@ def test_real_web_mount_initializes_editor_once_and_keeps_viewer_and_upload_asse
         javascript = client.get('/demo/assets/app.js').text
         assert f'<option value="{api.NAME}" selected>{api.LABEL}</option>' in html
         selector = html.split('<select id="profile">')[1].split('</select>')[0]
-        assert selector.count('<option') == 1
+        assert selector.count('<option') == 2
+        assert f'<option value="{COMPACT["name"]}">' in selector
         assert 'id="cad-editor"' in html and 'id="cancel-processing"' in html
         assert 'Повторная обработка таблиц здесь недоступна' in html
         assert 'e.dataTransfer.files[0]' in javascript and "$('file-input').addEventListener('change'" in javascript
@@ -153,7 +155,7 @@ def test_only_unified_can_be_submitted_old_history_is_not_relabelled(service):
     before = {p.name: sha256(p.read_bytes()).hexdigest() for p in output.iterdir()}
     with TestClient(api.create_api(service.settings, **service.dependencies), headers=service.headers) as client:
         catalog = client.get('/v1/profiles').json()
-        assert catalog['default'] == api.NAME and catalog['profiles'] == [CURRENT]
+        assert catalog['default'] == api.NAME and catalog['profiles'] == [CURRENT, COMPACT]
         assert catalog['labels'][api.NAME] == api.LABEL
         identity = client.get(f'/v1/jobs/{job}/versions/1/result-info').json()
         assert identity['processing_profile'] == OLD and identity['history_kind'] == 'historical_profile_result'
@@ -172,6 +174,20 @@ def test_only_unified_can_be_submitted_old_history_is_not_relabelled(service):
         assert client.get(f'/v1/jobs/{job}').json()['versions'][0]['options'] == old['options']
     assert service.queue.run(job, 1) == old
     assert before == {p.name: sha256(p.read_bytes()).hexdigest() for p in output.iterdir()}
+
+
+def test_additional_profile_can_be_requested_without_changing_default_or_history(service):
+    job,output,old=historical_result(service)
+    with TestClient(api.create_api(service.settings, **service.dependencies),headers=service.headers) as client:
+        candidate=client.post(f'/v1/jobs/{job}/versions',json={'profile':COMPACT['name']})
+        assert candidate.status_code==202
+        row=service.queue.run(job,candidate.json()['version'])
+        assert row['options']['profile']==COMPACT['name'] and row['options']['_profile_binding']==COMPACT
+        default=client.post(f'/v1/jobs/{job}/versions',json={})
+        assert default.status_code==202
+        row=service.queue.run(job,default.json()['version'])
+        assert row['options']['profile']==api.NAME and row['options']['_profile_binding']==CURRENT
+        assert service.queue.run(job,1)==old
 
 
 def test_service_runtime_reports_contract_identity_without_full_runtime_scan(service, monkeypatch):

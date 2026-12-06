@@ -2,7 +2,7 @@
 import re
 
 from cad_recovery import cad_editor_api_v1 as editor
-from cad_recovery.unified_service_profile_v1 import NAME, LABEL
+from cad_recovery.unified_service_profile_v1 import NAME, LABEL, COMPACT_NAME, COMPACT_LABEL
 from cad_recovery.web_response_scope_v1 import replace_once
 
 
@@ -10,7 +10,8 @@ def html(source):
     selector = '<select id="profile">'
     pattern = re.escape(selector) + r'.*?</select>'
     source, count = re.subn(pattern, lambda _: selector +
-        f'<option value="{NAME}" selected>{LABEL}</option></select>'
+        f'<option value="{NAME}" selected>{LABEL}</option>'
+        f'<option value="{COMPACT_NAME}">{COMPACT_LABEL}</option></select>'
         '<p id="unified-profile-note" class="fine-print" role="status">'
         'Новая обработка использует текущий объединённый профиль. '
         'Ранее сохранённые версии сохраняют свой результат и профиль.</p>', source, flags=re.S)

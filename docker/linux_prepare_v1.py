@@ -46,8 +46,19 @@ def patch(name, before, after):
 
 def main():
     original = read('runtime/compact/index.json')
-    if sha(ROOT/'runtime/compact/index.json') != 'b02842ff61f2d28c155159c89fc998ebb71bd905213fe0ff4ab51b89a4055767':
-        raise ValueError('Expected the M6-selected Windows C12 v2 index')
+    source_index_sha=sha(ROOT/'runtime/compact/index.json')
+    expected_index='b02842ff61f2d28c155159c89fc998ebb71bd905213fe0ff4ab51b89a4055767'
+    if (ROOT/'linux-source-pin.json').is_file():
+        pin=read('linux-source-pin.json')
+        if pin.get('schema_version')!='unified-linux-source-pin/1.0':raise ValueError('Unknown Linux source pin')
+        expected_index=pin['index_sha256']
+        if len(expected_index)!=64 or any(c not in '0123456789abcdef' for c in expected_index):raise ValueError('Invalid source index SHA')
+        if set(pin['adapter_files'])!={'docker/linux_prepare_v1.py','docker/unified_linux_service_v1.py'}:raise ValueError('Adapter pins incomplete')
+        for name,checksum in pin['adapter_files'].items():
+            if sha(ROOT/name)!=checksum:raise ValueError('Deployment adapter differs from context pin')
+    if source_index_sha!=expected_index:raise ValueError('Windows index differs from explicit release pin')
+    windows_release=read('configs/unified-release-v2.json')
+    if windows_release['numerical']['profile_sha256']!=WINDOWS_UNIFIED:raise ValueError('Retained Windows default differs')
     missing_environment = []
     for row in original['files']:
         if row['kind'] == 'environment' and not row['path'].startswith('artifacts/models/'):
@@ -96,11 +107,17 @@ def main():
           "sys.path.insert(0,str(ROOT/'runtime/algorithm-deps'))\n"+insertion+'from cad_recovery.child_lifecycle_v1 import child_main')
     patch('scripts/run_unified_candidate_v2.py', 'from cad_recovery.unified_contract_v2 import resolve_profile, ProcessingOptions',
           insertion+'from cad_recovery.unified_contract_v2 import resolve_profile, ProcessingOptions')
+    if windows_release.get('additional_numerical_profiles'):
+        patch('scripts/run_unified_candidate_v3.py', 'from cad_recovery.unified_contract_v3 import resolve_profile,ProcessingOptions',
+              insertion+'from cad_recovery.unified_contract_v3 import resolve_profile,ProcessingOptions')
     patch('scripts/service_unified_v1.py', 'from cad_recovery.child_lifecycle_v1 import child_main',
           insertion+'from cad_recovery.child_lifecycle_v1 import child_main')
-    patch('src/cad_recovery/unified_service_pipeline_v1.py',
-          '    "from cad_recovery.unified_pipeline_v2 import run_profile;"',
-          '    "from cad_recovery.compact_runtime_v1 import activate;activate();"\n    "from cad_recovery.unified_pipeline_v2 import run_profile;"')
+    service_source=(ROOT/'src/cad_recovery/unified_service_pipeline_v1.py').read_text('utf8')
+    old_bootstrap='    "from cad_recovery.unified_pipeline_v2 import run_profile;"'
+    bootstrap_marker=(old_bootstrap if old_bootstrap in service_source
+        else '    "r=json.loads(Path(sys.argv[2]).read_text(\'utf8\'));"')
+    patch('src/cad_recovery/unified_service_pipeline_v1.py',bootstrap_marker,
+          '    "from cad_recovery.compact_runtime_v1 import activate;activate();"\n'+bootstrap_marker)
     # Display imports imported_files() without activating numerical metadata.
     # The numerical probe activates only inside its own main entrypoint.
     patch('scripts/unified_runtime_probe_v1.py', 'from cad_recovery.unified_contract_v2 import resolve_profile', '')
@@ -126,8 +143,10 @@ def main():
     contract = 'src/cad_recovery/unified_contract_v2.py'
     patch(contract, "SCHEMA = 'unified-cad/2.0'", "SCHEMA = 'unified-cad/2.0-linux.1'")
     patch(contract, "'selected_numerics': 'exact_C12'", "'selected_numerics': 'C12_algorithms_Linux_metadata', 'source_windows_C12_sha256': '"+WINDOWS_C12+"'")
-    patch('src/cad_recovery/unified_result_compat_v1.py', "('unified-cad/1.0', 'unified-cad/2.0')",
-          "('unified-cad/1.0', 'unified-cad/2.0', 'unified-cad/2.0-linux.1')")
+    reader=(ROOT/'src/cad_recovery/unified_result_compat_v1.py').read_text('utf8')
+    schemas=("('unified-cad/1.0', 'unified-cad/2.0', 'unified-cad/3.0')" if "'unified-cad/3.0'" in reader
+             else "('unified-cad/1.0', 'unified-cad/2.0')")
+    patch('src/cad_recovery/unified_result_compat_v1.py',schemas,schemas[:-1]+", 'unified-cad/2.0-linux.1', 'unified-cad/3.0-linux.1')")
 
     # Fresh Linux bindings contain actual source hashes and retain Windows
     # ancestry. No Windows SHA is used as the new executable identity.
@@ -194,6 +213,21 @@ def main():
     write('configs/unified-numerical-v2.json',numerical)
     release=read('configs/unified-release-v2.json')
     release['runtime_version']='unified-runtime/2.0-linux.1'
+    additional={}
+    if release.get('additional_numerical_profiles'):
+        if len(release['additional_numerical_profiles'])!=1 or release['additional_numerical_profiles'][0]['profile_name']!='native_cad_compact_draft':
+            raise ValueError('Unsupported additional Windows profile')
+        windows_compact=read('configs/unified-numerical-v3.json')
+        patch('src/cad_recovery/unified_contract_v3.py',"SELECTED_SHA256 = '"+WINDOWS_UNIFIED+"'",
+              "SELECTED_SHA256 = '"+numerical['sha256']+"'")
+        patch('src/cad_recovery/unified_contract_v3.py',"SCHEMA = 'unified-cad/3.0'","SCHEMA = 'unified-cad/3.0-linux.1'")
+        from cad_recovery.unified_contract_v3 import resolve_profile as compact_binding
+        linux_compact=compact_binding()
+        write('configs/unified-numerical-v3.json',linux_compact)
+        release['additional_numerical_profiles']=[dict(profile_name=linux_compact['name'],path='configs/unified-numerical-v3.json',
+            schema_version=linux_compact['schema_version'],profile_sha256=linux_compact['sha256'],source_windows_profile_sha256=windows_compact['sha256'])]
+        release['runtime_version']='unified-runtime/3.0-compact-linux.1'
+        additional[linux_compact['name']]=linux_compact['sha256']
     release['host_prerequisites'].update(platform='linux',machine='x86_64',external_PostgreSQL='18.6')
     release['host_prerequisites']['pinned_font_mount']=release['host_prerequisites'].pop('Windows_font')
     release['numerical'].update(profile_sha256=numerical['sha256'],schema_version=numerical['schema_version'])
@@ -219,8 +253,9 @@ def main():
     path=ROOT/'configs/unified-environment-v1.json'
     rows.append(dict(path='configs/unified-environment-v1.json',sha256=sha(path),size_bytes=path.stat().st_size,kind='runtime'))
     index={**original,'files':sorted(rows,key=lambda row:row['path']),'dependencies':dependencies,
-        'producer':'unified-linux-c12/1.0','source_windows_index_sha256':'b02842ff61f2d28c155159c89fc998ebb71bd905213fe0ff4ab51b89a4055767',
+        'producer':'unified-linux-c12/1.0','source_windows_index_sha256':source_index_sha,
         'platform':'linux/amd64','unified_release':{**original['unified_release'],'runtime_version':release['runtime_version'],'numerical_profile_sha256':numerical['sha256']}}
+    if additional:index['unified_release']['additional_numerical_profiles']=additional
     write('runtime/compact/index.json',index)
     trust=ROOT/'src/cad_recovery/compact_trust_v1.py'
     trust.write_text('INDEX_SHA256 = '+repr(sha(ROOT/'runtime/compact/index.json'))+'\n',encoding='utf8')
@@ -228,6 +263,7 @@ def main():
     distribution.update(index_sha256=sha(ROOT/'runtime/compact/index.json'),trust_sha256=sha(trust),
         release_contract_sha256=sha(ROOT/'configs/unified-release-v2.json'),numerical_profile_sha256=numerical['sha256'],
         runtime_version=release['runtime_version'],archive=archive,archive_files=len(environment_rows),platform='linux/amd64')
+    if additional:distribution['additional_numerical_profiles']=additional
     write('unified-runtime-distribution.json',distribution)
     # Every changed source is explicitly recorded. Pure numerical algorithms
     # cannot drift without appearing in this finite adapter receipt.

@@ -29,12 +29,18 @@ docker load --input release-assets/PostgreSQL-18.6-Linux-20261206.tar
 В корне ScannedDrawings2CAD, PowerShell:
 
 ```powershell
-py -3.14 docker/build_unified_linux_context_v1.py --source . --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip" --output .unified-linux-build/v36
-docker build -f docker/Dockerfile.unified-linux-deps -t cad-v36-linux-deps:local .unified-linux-build/v36
-docker build --build-arg DEPENDENCY_IMAGE=cad-v36-linux-deps:local -t cad-v36-m7-linux:20261205 .unified-linux-build/v36
+py -3.14 scripts/build_unified_service_v1.py --output .unified-linux-build/windows-source-compact
+$linuxSourceRelease = Get-Content .unified-linux-build/windows-source-compact/unified-runtime-distribution.json -Raw | ConvertFrom-Json
+py -3.14 docker/build_unified_linux_context_v1.py --source .unified-linux-build/windows-source-compact --source-index-sha256 $linuxSourceRelease.index_sha256 --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip" --output .unified-linux-build/compact-v1
+docker build -f docker/Dockerfile.unified-linux-deps -t cad-v36-compact-linux-deps:stage4 .unified-linux-build/compact-v1
+docker build --build-arg DEPENDENCY_IMAGE=cad-v36-compact-linux-deps:stage4 -t cad-v36-compact-stage4:linux-v1 .unified-linux-build/compact-v1
+$env:CAD_UNIFIED_IMAGE = 'cad-v36-compact-stage4:linux-v1'
+$env:CAD_UNIFIED_PROJECT = 'scanned-drawings-cad-v36-compact'
 ```
 
-Первый Python-скрипт запускает штатный сборщик закреплённых исходников, проверяет индекс выбранного Windows V36/C12, создаёт контекст без сторонних исследований и проверяет модели. Существующий каталог результата не удаляется и не перезаписывается; для повторной подготовки укажите новый `--output`. Чистая установка зависимостей использует все **51** точные версии из `requirements.runtime.lock` и `pip check`. Если уже есть проверенный Linux-образ с тем же полным набором версий, его можно явно передать как `DEPENDENCY_IMAGE` для использования кэша. Новая сборка проверяет версии и создаёт собственный полный файловый индекс независимо от этого кэша.
+Штатный сборщик создаёт исходный пакет с проверяемым index SHA. Подготовка контекста принимает именно этот явно переданный SHA, проверяет исходники и модели и закрепляет deployment adapters. У старого M7-пакета без дополнительного профиля остаётся прежний pin по умолчанию. Существующий каталог результата не удаляется и не перезаписывается; для повторной подготовки укажите новый `--output`. Чистая установка зависимостей использует все **51** точные версии из `requirements.runtime.lock` и `pip check`. Проверенный Linux-образ с тем же полным набором версий можно явно передать как `DEPENDENCY_IMAGE` для использования кэша. Новая сборка создаёт собственный полный файловый индекс и отдельные Linux numerical SHA обоих профилей.
+
+Образ `cad-v36-m7-linux:20261205` и прежние архивы M7 сохраняются. Compose по умолчанию использует их; `CAD_UNIFIED_IMAGE` выбирает новый образ явно. Отдельный `CAD_UNIFIED_PROJECT` создаёт новые volumes. Старые документы не копируются автоматически: переносите согласованную пару БД+storage по инструкции резервирования/возврата. У нового образа дополнительный профиль «CAD · компактный остаток», основной C12 остаётся выбором по умолчанию. Это сокращение остаточных фрагментов, а не повышение точности распознавания.
 
 На Linux-хосте используйте `python3` вместо `py -3.14`; остальные команды подготовки те же. Python-окружение `.venv` Windows для этого не нужно.
 
