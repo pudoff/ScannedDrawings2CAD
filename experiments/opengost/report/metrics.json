@@ -1,0 +1,1074 @@
+{
+  "date": "2026-12-04",
+  "scope": "font selection and CPU training/export proof; not production model acceptance",
+  "decision": {
+    "promote": false,
+    "reason": "32 training samples are insufficient; QA exact-match count falls and the three real regressions worsen despite lower aggregate QA CER."
+  },
+  "fonts_manifest_sha256": "b8e7d0bf5199ef4484e3b56e5be5a8ac4831b058d2ebcf736d5d65095dab5a6d",
+  "training": {
+    "paddleocr_revision": "b03f46425e8ff4442b268ce449e3eef758146cd4",
+    "paddlepaddle": "3.2.0",
+    "device": "cpu",
+    "epochs": 1,
+    "batch_size": 4,
+    "steps": 8,
+    "training_seed": 1024,
+    "samples": 32,
+    "learning_rate": 1e-05,
+    "dataset_manifest_sha256": "d03b3a69a6c3fb845d40852e7b03b19eb2aa09b88ad4f1a5e07f91b762181990",
+    "checkpoint_sha256": "9e0de3b218c2e081456133eca3267244bf789246f5804b4f82ee6f9a714676a4",
+    "base_training_checkpoint_sha256": "7960917674b33127072d56e5f3e3bc9f4f819f36538d5deedeca212c96b3f45c",
+    "note": "Training evaluation was disabled for the smoke run; the full generated config evaluates each epoch."
+  },
+  "evaluation": {
+    "baseline_qa": {
+      "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+      "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+      "model_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+      "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+      "cases": 159,
+      "exact": 67,
+      "cer": 0.1842456608811749
+    },
+    "export_control_qa": {
+      "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+      "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+      "model_sha256": "f64537a78fe768a74b0ec99ca54bdbe735e4716348c4542cf8496ddf10c0bd84",
+      "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+      "rapidocr_version": "3.10.0",
+      "onnxruntime_version": "1.31.1",
+      "cases": 159,
+      "exact": 67,
+      "cer": 0.1842456608811749
+    },
+    "smoke_qa": {
+      "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+      "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+      "model_sha256": "19d22adbc014067d9c953a813c938b51f3252c676603629cb7f189d41213bb2d",
+      "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+      "rapidocr_version": "3.10.0",
+      "onnxruntime_version": "1.31.1",
+      "cases": 159,
+      "exact": 63,
+      "cer": 0.17356475300400534
+    },
+    "baseline_synthetic": {
+      "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+      "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+      "model_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+      "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+      "cases": 500,
+      "exact": 220,
+      "cer": 0.18165548098434003
+    },
+    "smoke_synthetic": {
+      "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+      "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+      "model_sha256": "19d22adbc014067d9c953a813c938b51f3252c676603629cb7f189d41213bb2d",
+      "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+      "rapidocr_version": "3.10.0",
+      "onnxruntime_version": "1.31.1",
+      "cases": 500,
+      "exact": 241,
+      "cer": 0.12885906040268458
+    },
+    "baseline_regressions": {
+      "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+      "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+      "model_sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+      "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+      "cases": 3,
+      "exact": 0,
+      "cer": 0.2962962962962963
+    },
+    "smoke_regressions": {
+      "scope": "recognition-only, supplied text crops; not full-page detection accuracy",
+      "selection": "maximum recognition confidence across fixed rotations, never the reference label",
+      "model_sha256": "19d22adbc014067d9c953a813c938b51f3252c676603629cb7f189d41213bb2d",
+      "dictionary_sha256": "3e95f1581557162870cacdba5af91a4c6be2890710d395b0c3c7578e7ee5e6eb",
+      "rapidocr_version": "3.10.0",
+      "onnxruntime_version": "1.31.1",
+      "cases": 3,
+      "exact": 0,
+      "cer": 0.4074074074074074
+    }
+  },
+  "conversion_control": "Export of the untouched training checkpoint reproduces all 159 baseline QA strings exactly.",
+  "regressions": [
+    {
+      "id": "real-1",
+      "expected": "Ø32",
+      "baseline": "032",
+      "smoke": "32"
+    },
+    {
+      "id": "real-2",
+      "expected": "8отв.Ø4",
+      "baseline": "8omb.04",
+      "smoke": "8omb.4"
+    },
+    {
+      "id": "real-3",
+      "expected": "Ст3 ГОСТ 380-2005",
+      "baseline": "Cm3 Г0СТ 380-2005",
+      "smoke": "Cm3 F0CT 380-2005"
+    }
+  ],
+  "qa_before_after": [
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0002",
+      "expected": "Ra12,5",
+      "baseline": "R12,5",
+      "smoke": "R012,5"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0004",
+      "expected": "Ø140",
+      "baseline": "$140",
+      "smoke": "Ф140"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0005",
+      "expected": "Ø300",
+      "baseline": "φ300",
+      "smoke": "ООф"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0006",
+      "expected": "Подп. и дата",
+      "baseline": "Подп. и дата",
+      "smoke": "Подп. и дата"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0008",
+      "expected": "2 фаски",
+      "baseline": "2фаски",
+      "smoke": "2 фаски"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0009",
+      "expected": "Инв. №° дубл.",
+      "baseline": "Инв. №° дудл.",
+      "smoke": "Инв. №о дудл."
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0011",
+      "expected": "Взам. инв. №o",
+      "baseline": "Взам. инв. №",
+      "smoke": "Взам. инв. №о"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0014",
+      "expected": "Подп. и дата",
+      "baseline": "Подп. и дата",
+      "smoke": "Подп. и дата"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0015",
+      "expected": "260620-KM3.18-00.00.21",
+      "baseline": "260620-KM3.18-00.00.21",
+      "smoke": "260620-KM3.18-00.00.21"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0016",
+      "expected": "Лит.",
+      "baseline": "Луm.",
+      "smoke": "Луm."
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0019",
+      "expected": "№° докум.",
+      "baseline": " ",
+      "smoke": "№o докuм."
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0021",
+      "expected": "Дата",
+      "baseline": "Дama",
+      "smoke": "Aama"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0025",
+      "expected": "Разраб.",
+      "baseline": "Разрад.",
+      "smoke": "Разрад."
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0026",
+      "expected": "Фомичев",
+      "baseline": "Фомичев",
+      "smoke": "Фомичев"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0028",
+      "expected": "Пров.",
+      "baseline": "god",
+      "smoke": "Пров."
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0035",
+      "expected": "Лист",
+      "baseline": "Луcт",
+      "smoke": "Лuст"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0038",
+      "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "baseline": "Столь 09Г2C-ГCГОСТ19281-2014",
+      "smoke": "Сталь О9Г2С-ГC ГОСТ19281-2014"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0039",
+      "expected": "H.контр.",
+      "baseline": "H.контр.",
+      "smoke": "H.контр."
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0045",
+      "expected": "Haч. oтдeлa",
+      "baseline": "Haч. omdena",
+      "smoke": "Нач. оmdелa"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0050",
+      "expected": "Формат",
+      "baseline": "Формат",
+      "smoke": "Формат"
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0052",
+      "expected": "Перв. прiмен.",
+      "baseline": "Перб. примен.",
+      "smoke": "Перв. пrimen."
+    },
+    {
+      "id": "260620-КМ3.18-00.00.21 - Шайба.png:page-1-ocr-0053",
+      "expected": "Масса",
+      "baseline": "Macca",
+      "smoke": "Macca"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0006",
+      "expected": "4 скоса",
+      "baseline": "4 CKOCa",
+      "smoke": "4 CKOCа"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0007",
+      "expected": "R10",
+      "baseline": "R10",
+      "smoke": "R10"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0009",
+      "expected": "Ø100+2",
+      "baseline": "2.006",
+      "smoke": "z.00ф"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0011",
+      "expected": "Ø118",
+      "baseline": "118",
+      "smoke": "8ф"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0012",
+      "expected": "Ø112",
+      "baseline": "$112",
+      "smoke": "φ112"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0017",
+      "expected": "Ø11",
+      "baseline": "φ11",
+      "smoke": "lф"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0022",
+      "expected": "4 отв.",
+      "baseline": "4 omb.",
+      "smoke": "4 отв."
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0026",
+      "expected": "Подп. и дата",
+      "baseline": "Подп. и дата",
+      "smoke": "Подп. и дата"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0029",
+      "expected": "R2",
+      "baseline": "R2",
+      "smoke": "R2"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0030",
+      "expected": "Инв. №° дубл.",
+      "baseline": "Инв. №° дудл.",
+      "smoke": "Инв. №о дудл."
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0031",
+      "expected": "R3",
+      "baseline": "R3",
+      "smoke": "R3"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0032",
+      "expected": "Взам. инв. №",
+      "baseline": "Взам. шнB. №O",
+      "smoke": "Взам инв. №"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0036",
+      "expected": "Подп. и дата",
+      "baseline": "Подп. и дата",
+      "smoke": "Подп. и дата"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0037",
+      "expected": "260620-KM3.18-00.07.02",
+      "baseline": "260620-KM3.18-00.07.02",
+      "smoke": "260620-KM3.18-00.07.02"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0038",
+      "expected": "Лит.",
+      "baseline": "wny",
+      "smoke": "wny"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0039",
+      "expected": "Macca Масштаб",
+      "baseline": "MaccaMacwmad",
+      "smoke": "Macca Масшmad"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0040",
+      "expected": "Фланец буфера",
+      "baseline": "Флонец дуфера",
+      "smoke": "Фланец буфера"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0041",
+      "expected": "Изм. Лист",
+      "baseline": "ИзмЛuст",
+      "smoke": "ИзмЛист"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0042",
+      "expected": "№° докум.",
+      "baseline": " ",
+      "smoke": "№oдокум."
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0043",
+      "expected": "Подп. Дата",
+      "baseline": "Подп.Дата",
+      "smoke": "Подп.Дата"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0044",
+      "expected": "0,7",
+      "baseline": "0,7",
+      "smoke": "0,7"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0046",
+      "expected": "Разраб.",
+      "baseline": "Разрад.",
+      "smoke": "Разрад."
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0047",
+      "expected": "Фомичев",
+      "baseline": "Фомичев",
+      "smoke": "Фомичев"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0057",
+      "expected": "Лист",
+      "baseline": "Лucm",
+      "smoke": "Лucт"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0058",
+      "expected": "Листов 1",
+      "baseline": "Листов",
+      "smoke": "Листов"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0060",
+      "expected": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "baseline": "Сталь 09Г2С-ГС ГОСТ19281-2014",
+      "smoke": "Сталь О9Г2С-ГС ГОСТ19281-2014"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0061",
+      "expected": "H.контр.",
+      "baseline": "H.контр.",
+      "smoke": "Hконтр."
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0067",
+      "expected": "Нач. отдела",
+      "baseline": "Haч. omdena",
+      "smoke": "Нач. оmdелa"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0068",
+      "expected": "Вишняков",
+      "baseline": "Нач. отдела Вишняков",
+      "smoke": "Нач отдела Вишняков"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0070",
+      "expected": "Формат",
+      "baseline": "Формат",
+      "smoke": "Формат"
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0072",
+      "expected": "Перв. примен.",
+      "baseline": "Пеpв. примен.",
+      "smoke": "Перв. пrimen."
+    },
+    {
+      "id": "260620-КМ3.18-00.07.02 - Фланец буфера БР-100.png:page-1-ocr-0078",
+      "expected": "Масса",
+      "baseline": "Macca",
+      "smoke": "Macca"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0001",
+      "expected": "03.XXXX.03",
+      "baseline": "03.XXXX.03",
+      "smoke": "03.XXXX.03"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0008",
+      "expected": "Ø30",
+      "baseline": "ф30",
+      "smoke": "ОЕф"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0009",
+      "expected": "Ø50",
+      "baseline": "$50",
+      "smoke": "Ф50"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0011",
+      "expected": "Ø24",
+      "baseline": "φ24",
+      "smoke": "Ф24"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0013",
+      "expected": "Ø70",
+      "baseline": "70",
+      "smoke": "$70"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0016",
+      "expected": "Ø12",
+      "baseline": "$12",
+      "smoke": "ф12"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0019",
+      "expected": "Лит.",
+      "baseline": "wn",
+      "smoke": "Лит."
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0020",
+      "expected": "Масса",
+      "baseline": "Macca Мacшmad",
+      "smoke": "Macca Масштад"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0023",
+      "expected": "Изм.Лист",
+      "baseline": "Изм. Лист",
+      "smoke": "Изм.Лист"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0024",
+      "expected": "N докум. Подп.Дата",
+      "baseline": "N докум. Подп.Дата",
+      "smoke": "№ докум. Подп. Дата"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0026",
+      "expected": "Разраб.",
+      "baseline": "Разрад.",
+      "smoke": "Разрад."
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0029",
+      "expected": "Утв.",
+      "baseline": "Yт6.",
+      "smoke": "Утв."
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0030",
+      "expected": "Лист",
+      "baseline": "Лист",
+      "smoke": "Лист"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0031",
+      "expected": "Листов 1",
+      "baseline": "Листов 1",
+      "smoke": "Листов 1"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0032",
+      "expected": "Кафедра графики",
+      "baseline": "Кафедра графики",
+      "smoke": "Кафедра графики"
+    },
+    {
+      "id": "Вал.png:page-1-ocr-0034",
+      "expected": "Формат А1",
+      "baseline": "Формат А1",
+      "smoke": "Формат A1"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0001",
+      "expected": "17.XXXX.02",
+      "baseline": "17.XXXX.02",
+      "smoke": "17.XXXX.02"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0002",
+      "expected": "R6",
+      "baseline": "R6",
+      "smoke": "9y"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0003",
+      "expected": "R14",
+      "baseline": "R14",
+      "smoke": "R14"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0004",
+      "expected": "Ø14",
+      "baseline": "φ14",
+      "smoke": "Ф14"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0005",
+      "expected": "2 отв.",
+      "baseline": "20m6.",
+      "smoke": "2отв."
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0006",
+      "expected": "R5",
+      "baseline": "R5",
+      "smoke": "R5"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0008",
+      "expected": "Ø36",
+      "baseline": "φ36",
+      "smoke": "фЗб"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0009",
+      "expected": "R20",
+      "baseline": "R20",
+      "smoke": "R20"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0012",
+      "expected": "32",
+      "baseline": "ZE",
+      "smoke": "ZE"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0013",
+      "expected": "R34",
+      "baseline": "R34",
+      "smoke": "R34"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0014",
+      "expected": "R7",
+      "baseline": "R7",
+      "smoke": "R7"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0015",
+      "expected": "R14",
+      "baseline": "R14",
+      "smoke": "R14"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0018",
+      "expected": "Лит.",
+      "baseline": "wn",
+      "smoke": "Лит."
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0019",
+      "expected": "Масса",
+      "baseline": "Мacca Маcштaд",
+      "smoke": "Мacca Масштад"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0020",
+      "expected": "Масштаб",
+      "baseline": "Macwmad",
+      "smoke": ")"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0022",
+      "expected": "Изм.Лист",
+      "baseline": "Изм. Лист",
+      "smoke": "Изм.Лист"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0023",
+      "expected": "Подп.Дата",
+      "baseline": "Подп.Дата",
+      "smoke": "Подп. Дата"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0024",
+      "expected": "N докум.",
+      "baseline": "N докум.",
+      "smoke": "N докум."
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0026",
+      "expected": "Разраб.",
+      "baseline": "Разрад.",
+      "smoke": "Разрад."
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0029",
+      "expected": "Утв.",
+      "baseline": "Утв.",
+      "smoke": "Утв."
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0030",
+      "expected": "Лист",
+      "baseline": "Луст",
+      "smoke": "Лист"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0031",
+      "expected": "Листов 1",
+      "baseline": "Листов 1",
+      "smoke": "Листов 1"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0032",
+      "expected": "Кафедра графики",
+      "baseline": "Кафедра графики",
+      "smoke": "Кафедра графики"
+    },
+    {
+      "id": "Воронка.png:page-1-ocr-0034",
+      "expected": "Формат A1",
+      "baseline": "Формат A1",
+      "smoke": "Формат A1"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0002",
+      "expected": "Первичная примен.",
+      "baseline": "Первичная примен.",
+      "smoke": "Первичная примен."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0003",
+      "expected": "M16×1,5-6H",
+      "baseline": "M16x1,5-6H",
+      "smoke": "M16x1,5-6H"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0005",
+      "expected": "M24×1,5 t1",
+      "baseline": "M24×1,5 t1",
+      "smoke": "M24x1,5 ti"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0006",
+      "expected": "32±0,5",
+      "baseline": "32±0,5",
+      "smoke": "32±0,5"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0011",
+      "expected": "4 фаски",
+      "baseline": "4фаски",
+      "smoke": "4фаски"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0014",
+      "expected": "1,5±0,031",
+      "baseline": "1,5±0,031",
+      "smoke": "1,5±0,031"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0015",
+      "expected": "Ø24-0,25",
+      "baseline": "240,25",
+      "smoke": "0240,25"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0016",
+      "expected": "Ø23,051+0,089",
+      "baseline": "023,05+0,089",
+      "smoke": "$23,05+0,089"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0017",
+      "expected": "Инв. N дубл. Подп. и дата",
+      "baseline": "ИнB. N дубл Подп. и дата",
+      "smoke": "ИнВ. N дубл Подп. и gаmа"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0018",
+      "expected": "внутренней и наружной резьб",
+      "baseline": "внутренней и наружной резьб",
+      "smoke": "внутренней и  наружной  резьб"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0020",
+      "expected": "Несоосность",
+      "baseline": "Несоосность",
+      "smoke": "Несоосность"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0021",
+      "expected": "более 0,2мм.",
+      "baseline": "более 0,2мм.",
+      "smoke": "более О,2мм."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0023",
+      "expected": ". Резьбу контролировать до покрытия.",
+      "baseline": ". Резьбу контролировать до покрытия.",
+      "smoke": ". Резьбу контролировать до покрытия."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0025",
+      "expected": "3. Покрытие:",
+      "baseline": "3. Покрытие:",
+      "smoke": "3. Покрытие:"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0028",
+      "expected": ". с удалением",
+      "baseline": "о. с удалением",
+      "smoke": "о. с удалением"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0029",
+      "expected": "хрупкости.",
+      "baseline": "хрупкости.",
+      "smoke": "хрупкости."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0030",
+      "expected": "Взам. инв.N",
+      "baseline": "Взам.инB.N",
+      "smoke": "Взам.инВ.N"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0031",
+      "expected": "4. Клеймить на",
+      "baseline": "4. Клеймить на",
+      "smoke": "4. Клеймить на"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0033",
+      "expected": "окончательную",
+      "baseline": "окончательную",
+      "smoke": "окончательную"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0034",
+      "expected": "приемку",
+      "baseline": "priemku",
+      "smoke": "priemku"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0035",
+      "expected": "для партии",
+      "baseline": "для партии",
+      "smoke": "для партии"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0036",
+      "expected": "деталей",
+      "baseline": "деталей.",
+      "smoke": "деталей."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0038",
+      "expected": "Литер.",
+      "baseline": "Литер.",
+      "smoke": "Литер."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0039",
+      "expected": "Масса",
+      "baseline": "Macca",
+      "smoke": "Macca"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0040",
+      "expected": "Maсшт.",
+      "baseline": "Macum.",
+      "smoke": "Macwm."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0041",
+      "expected": "Втулка резьбовая",
+      "baseline": "Втулка",
+      "smoke": "Втулка"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0042",
+      "expected": "Изм. Лист №докум.",
+      "baseline": "Изм. Лист N докум.",
+      "smoke": "Изм. Лист Nдокум."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0043",
+      "expected": "Подпись Дата",
+      "baseline": "Подпись Дата",
+      "smoke": "Подпись Дата"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0044",
+      "expected": "0,07",
+      "baseline": "0,07",
+      "smoke": "0,07"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0051",
+      "expected": "Лист",
+      "baseline": "Лист",
+      "smoke": "Лист"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0052",
+      "expected": "Листов 1",
+      "baseline": "Листов 1",
+      "smoke": "Листов 1"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0054",
+      "expected": "25(ч)ГОСТ 7417-57",
+      "baseline": "25(4)ГОCТ 7417-57",
+      "smoke": "25(ч)гОСТ 7417-57]"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0056",
+      "expected": "Hopмoк",
+      "baseline": "Hopмok",
+      "smoke": "Hopмok"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0058",
+      "expected": "Утв.",
+      "baseline": "Ym8.",
+      "smoke": "Ym8."
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0060",
+      "expected": "Формат A3",
+      "baseline": "Формат A3",
+      "smoke": "Формат А3"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0062",
+      "expected": "Инв.№ подл. Подпись и дата",
+      "baseline": "Инв.N подл. Пoдпись и дата",
+      "smoke": "Инв.N noдл. Пoдпись и gаma"
+    },
+    {
+      "id": "втулка резьбовая.png:page-1-ocr-0064",
+      "expected": "N докум.",
+      "baseline": "Nдoкум.",
+      "smoke": "Ngokум"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0006",
+      "expected": "Ø16",
+      "baseline": "16",
+      "smoke": " 16"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0007",
+      "expected": "Ø12",
+      "baseline": "12",
+      "smoke": "$12"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0013",
+      "expected": "M12×1,5-7H",
+      "baseline": "M12x1,5-7H",
+      "smoke": "M12x1,5-7H"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0022",
+      "expected": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+      "baseline": "1. Допускается изготавливать без внутренней проточки, с недорезом",
+      "smoke": "1. Допускается изготавливать без внутренней проточки, с недорезом"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0023",
+      "expected": "не более 3 мм.",
+      "baseline": "не более 3 мм.",
+      "smoke": "не более 3 мм."
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0024",
+      "expected": "2. Допускается изготавливать без наружной проточки по Ø14.",
+      "baseline": "2. Допускается изготавливать без наружной проточки по Ф14.",
+      "smoke": "2. Допускается изготавливать без наружной проточки по Ф14."
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0026",
+      "expected": "е - Хим. Oкс. пpм.",
+      "baseline": "е - Хим. Oкс. прм.",
+      "smoke": "е – Хuм. Okc. прм."
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0027",
+      "expected": "4. Покрытие",
+      "baseline": "4. Покрытие",
+      "smoke": "4. Покрытие"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0032",
+      "expected": "Лит.",
+      "baseline": "un",
+      "smoke": "wn"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0033",
+      "expected": "Масса",
+      "baseline": "Macca Macuma6",
+      "smoke": "Macca Macwmab"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0034",
+      "expected": "Изм Лист № докум.",
+      "baseline": "ИзмЛист № докум.",
+      "smoke": "ИзмЛист № докум."
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0035",
+      "expected": "Подп. Дата",
+      "baseline": "Подп. Дата",
+      "smoke": "Подн. Дама"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0040",
+      "expected": "0,008",
+      "baseline": "0,008",
+      "smoke": "0,008"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0045",
+      "expected": "Лист",
+      "baseline": "Лист",
+      "smoke": "Луст"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0046",
+      "expected": "Листов: 1",
+      "baseline": "Листов: 1",
+      "smoke": "Листов: 1"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0047",
+      "expected": "Сталь 35",
+      "baseline": "Сталь 35",
+      "smoke": "Сталь 35"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0049",
+      "expected": "H.контр.",
+      "baseline": "H.konmp.xxxxxxxx",
+      "smoke": "Н.контр.xxxxxxx"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0053",
+      "expected": "Утв.",
+      "baseline": "Ymb.",
+      "smoke": "YmB."
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0055",
+      "expected": "Формат A4",
+      "baseline": "формат A4",
+      "smoke": "формат A4"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0056",
+      "expected": "Инв. №° noдл.",
+      "baseline": "ИнB. № noдл.",
+      "smoke": "Инв. № noдл."
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0057",
+      "expected": "Инв. № ду6л.",
+      "baseline": "ИнB. № gу6л.",
+      "smoke": "Инв. № дубл."
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0058",
+      "expected": "Подп. и дата",
+      "baseline": "Подп. и дата",
+      "smoke": "Подн. и дата"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0059",
+      "expected": "Взам.инв. №",
+      "baseline": "Взам.инв. №",
+      "smoke": "Взам.инв.  №I"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0060",
+      "expected": "Подп. и дата",
+      "baseline": "Подп. и дата",
+      "smoke": "Подп. и дата"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0066",
+      "expected": "Ø12,5",
+      "baseline": "12,5",
+      "smoke": "$12,5"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0071",
+      "expected": "Ø7H12",
+      "baseline": "07H12",
+      "smoke": "@7H12"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0090",
+      "expected": "Ø14",
+      "baseline": "14",
+      "smoke": "14"
+    },
+    {
+      "id": "гайка накидная4.png:page-1-ocr-0101",
+      "expected": "Масштаб",
+      "baseline": "Маcumaб",
+      "smoke": "Масшmаб"
+    }
+  ]
+}

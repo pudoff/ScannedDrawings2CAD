@@ -1,0 +1,5 @@
+*.onnx binary
+fonts/*.ttf binary
+ppocrv5_eslav_dict.txt -text
+qa_review.csv -text whitespace=cr-at-eol
+cases.json -text whitespace=cr-at-eol

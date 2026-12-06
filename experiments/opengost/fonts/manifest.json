@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    {
+      "file": "OpenGOSTtypeA-Regular.ttf",
+      "sha256": "f77d96f832b7c902d42fc391fddf15b622c1eadeb263dd31b926888d72e0773a",
+      "license": "OFL-1.1",
+      "source": "https://github.com/ingenium-am/open-gost-arm/releases/tag/v0.7",
+      "source_archive_sha256": "b666e4f139d7ea2fc55334334e117ddde4139cea33a8dc6905aba01d089569dc"
+    },
+    {
+      "file": "OpenGOSTtypeB-Regular.ttf",
+      "sha256": "8307a636e921a3be10d36034581caafd8cf36cb85909b8add21d22f71fcde1f8",
+      "license": "OFL-1.1",
+      "source": "https://github.com/ingenium-am/open-gost-arm/releases/tag/v0.7",
+      "source_archive_sha256": "b666e4f139d7ea2fc55334334e117ddde4139cea33a8dc6905aba01d089569dc"
+    }
+  ]
+}
