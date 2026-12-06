@@ -1,8 +1,8 @@
 {
-  "schema_version": "M7-M8-selected-Windows-release/1.0",
-  "recorded_at": "2026-12-05T22:17:25.378367+05:00",
+  "schema_version": "M7-M8-selected-release/2.0",
+  "recorded_at": "2026-12-06T14:18:58.952731+05:00",
   "Windows_automated_acceptance": "PASS",
-  "M7_overall": "PARTIAL_LINUX_AND_MANUAL_CAD_PENDING",
+  "M7_overall": "PASS_REQUIRED_NANOCAD_SCOPE",
   "M8_local_merge": "PASS",
   "service": "V36",
   "runtime": "unified-runtime/2.0",
@@ -13,8 +13,8 @@
   "unique_regression_tests_passed": 255,
   "fresh_documents": 4,
   "fresh_pages": 5,
-  "manual_CAD_verified": false,
-  "Linux_verified": false,
+  "manual_CAD_verified": true,
+  "Linux_verified": true,
   "quality_admitted": false,
   "source_commit": "bf03735f43b326580bacdab16e7b5eb2c2fc8015",
   "research_plan_stage3": "deferred_by_user",
@@ -106,5 +106,26 @@
         }
       ]
     }
-  ]
+  ],
+  "manual_CAD_verification_scope": "NanoCAD technical compatibility only",
+  "full_MVP_quality_admitted": false,
+  "required_scenarios": 18,
+  "passed_required_scenarios": 18,
+  "TrueView": "EXCLUDED_BY_USER",
+  "scope_revision": {
+    "id": "M7-CAD-scope-20261206-NanoCAD-only",
+    "recorded_at": "2026-12-06T14:18:58.952731+05:00",
+    "authority": "explicit_user_instruction",
+    "request_quote": "обойдемся тогда NanoCADом только",
+    "required_CAD": "nanoCAD 26.0.7714.4962",
+    "excluded_scenario": "CAD-03",
+    "TrueView_licensing_evaluated": false,
+    "reason": "User selected NanoCAD-only CAD acceptance; no TrueView installation or purchase required.",
+    "historical_TrueView_evidence_preserved": true,
+    "unperformed_TrueView_UI_test_marked_PASS": false
+  },
+  "latest_acceptance": "M7_FINAL_ACCEPTANCE.json",
+  "latest_acceptance_sha256": "5088ddab39fd1eee5384a80aeb6cd8ee318aada6f6653c6bfc5321ac0a96b242",
+  "original_code_commit": "bf03735f43b326580bacdab16e7b5eb2c2fc8015",
+  "documentation_baseline_commit": "fef026b4d1c8b7389b539551a9de42d83b72f4d3"
 }

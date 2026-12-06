@@ -1,7 +1,7 @@
 {
   "schema_version": "M7-native-CAD-receipt/1.0",
   "NanoCAD_technical": "PASS",
-  "TrueView": "PENDING_EXPIRED_PRE_RELEASE",
+  "TrueView": "EXCLUDED_BY_USER",
   "full_quality_admitted": false,
   "evidence": [
     {
@@ -55,5 +55,19 @@
       "bytes": 820
     }
   ],
-  "final_TrueView_evidence": "artifacts/unified-integration-v1/m7-final/trueview-native-v2/result.json"
+  "final_TrueView_evidence": "artifacts/unified-integration-v1/m7-final/trueview-native-v2/result.json",
+  "TrueView_historical_observation": "PENDING_EXPIRED_PRE_RELEASE",
+  "scope_revision": {
+    "id": "M7-CAD-scope-20261206-NanoCAD-only",
+    "recorded_at": "2026-12-06T14:18:58.952731+05:00",
+    "authority": "explicit_user_instruction",
+    "request_quote": "обойдемся тогда NanoCADом только",
+    "required_CAD": "nanoCAD 26.0.7714.4962",
+    "excluded_scenario": "CAD-03",
+    "TrueView_licensing_evaluated": false,
+    "reason": "User selected NanoCAD-only CAD acceptance; no TrueView installation or purchase required.",
+    "historical_TrueView_evidence_preserved": true,
+    "unperformed_TrueView_UI_test_marked_PASS": false
+  },
+  "latest_technical_acceptance": "M7_FINAL_ACCEPTANCE.json"
 }

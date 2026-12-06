@@ -1,0 +1,190 @@
+{
+  "schema_version": "M7-final-technical-acceptance/1.0",
+  "recorded_at": "2026-12-06T14:18:58.952731+05:00",
+  "M7": "COMPLETE_REQUIRED_NANOCAD_SCOPE",
+  "M8": "COMPLETE_LOCAL_MERGE_AND_SYNC",
+  "scope_revision": {
+    "id": "M7-CAD-scope-20261206-NanoCAD-only",
+    "recorded_at": "2026-12-06T14:18:58.952731+05:00",
+    "authority": "explicit_user_instruction",
+    "request_quote": "обойдемся тогда NanoCADом только",
+    "required_CAD": "nanoCAD 26.0.7714.4962",
+    "excluded_scenario": "CAD-03",
+    "TrueView_licensing_evaluated": false,
+    "reason": "User selected NanoCAD-only CAD acceptance; no TrueView installation or purchase required.",
+    "historical_TrueView_evidence_preserved": true,
+    "unperformed_TrueView_UI_test_marked_PASS": false
+  },
+  "original_scenarios": 19,
+  "required_scenarios": 18,
+  "passed_required_scenarios": 18,
+  "excluded_scenarios": 1,
+  "scenarios": [
+    {
+      "id": "REL-01",
+      "title": "Freeze selected release and M6 component decisions",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "PKG-01",
+      "title": "Cold Windows installation from minimal package",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "PKG-02",
+      "title": "Docker/Compose delivery on declared supported platform",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "WEB-01",
+      "title": "PNG chooser -> selected profile -> sealed DXF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "WEB-02",
+      "title": "PNG over 100 MP drag/drop -> sealed DXF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "WEB-03",
+      "title": "Raster PDF with two pages",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "WEB-04",
+      "title": "JPEG source conversion",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "VIEW-01",
+      "title": "Actual vectors and layers in Web viewer",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "EDIT-01",
+      "title": "Real TEXT undo/redo/save/reopen and ZIP/pair",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "DATA-01",
+      "title": "Restart and exact old/new history",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "DATA-02",
+      "title": "Migration and restore of isolated old-data snapshot",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "DATA-03",
+      "title": "Executable rollback rehearsal on isolated copy",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "JOB-01",
+      "title": "Cancellation owns only selected job/process tree",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "FAULT-01",
+      "title": "Bounded input/runtime/resource failures",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "FAULT-02",
+      "title": "Lease, rollback and unknown COMMIT publication",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "LEARN-01",
+      "title": "Feedback R1/R2/R3 and no unintended activation",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "CAD-01",
+      "title": "Native DXF readback and capability inventory",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "CAD-02",
+      "title": "NanoCAD object selection, layers and copied-file editing",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "CAD-03",
+      "title": "DWG TrueView open/render/layer compatibility",
+      "status": "EXCLUDED_BY_USER",
+      "required": false
+    }
+  ],
+  "NanoCAD": {
+    "version": "26.0.7714.4962",
+    "technical": "PASS",
+    "checks": [
+      "actual native object selection",
+      "actual native display",
+      "layer visibility off/on",
+      "LINE/TEXT editing on copies",
+      "save/reopen",
+      "D03 whole CIRCLE",
+      "Linux automatic DXF and Web editor ZIP"
+    ],
+    "ordinary_Windows_pages": 5,
+    "save_reopen_ezdxf_errors": 0,
+    "save_reopen_ezdxf_fixes": 0,
+    "source_DXF_bytes_preserved": true,
+    "manual_mouse_used": false,
+    "evidence_receipt": "M7_NATIVE_CAD_RECEIPT.json",
+    "evidence_receipt_sha256": "d43f7cae1feee6a0ea728c52e5b45692fcf83cefb82a1cbb9266700b0e849c9d"
+  },
+  "Windows": {
+    "service": "V36",
+    "runtime": "unified-runtime/2.0",
+    "numerical_profile_sha256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
+    "runtime_index_sha256": "b02842ff61f2d28c155159c89fc998ebb71bd905213fe0ff4ab51b89a4055767",
+    "regressions_passed": 255,
+    "fresh_documents": 4,
+    "fresh_pages": 5
+  },
+  "Linux": {
+    "technical": "PASS",
+    "numerical_profile_sha256": "f09a0169c4707dcce8df61ab27db7b5e70b7c88b19ba0cf6afa4da736f502c79",
+    "runtime_index_sha256": "bfc7ba45c9f3a5454de1ba91b4e5ae0713a8871da82223472dd134cbd999d4da",
+    "evidence_receipt": "M7_LINUX_RECEIPT.json"
+  },
+  "acceptance_results_sha256": "0881df23ff6049c46a3b66412ae220f828588261e6a2d38e2ffb735d1b0d4780",
+  "source_acceptance": "ProjectPractice44Labs/artifacts/unified-integration-v1/m7-final/acceptance-results-v5.json",
+  "source_protocol": "M7_ACCEPTANCE.md",
+  "source_protocol_sha256": "9c5d8ef002b848a9d6939da912e1cdf8a6a23a31eb1043e860e0e5d220446d3f",
+  "historical_protocol_not_rewritten": true,
+  "full_MVP_quality_admitted": false,
+  "manual_engineering_quality_verified": false,
+  "remaining_quality": [
+    "incorrect semantic roles for some geometry",
+    "fragmented arcs and axes",
+    "residual SOLID objects",
+    "small/thin OCR and incomplete native dimension types"
+  ],
+  "new_model_training": false,
+  "numerical_pipeline_changed": false,
+  "GitHub_pushed": false,
+  "comparison_1_5": "STOPPED_BY_USER_343_OF_360; do not resume without explicit instruction"
+}

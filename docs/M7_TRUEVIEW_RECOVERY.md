@@ -1,4 +1,9 @@
-# CAD-03: TrueView открывает DXF; осталась проверка переключения слоя
+# TrueView — необязательная история проверки
+
+**06.12.2026: пользователь выбрал NanoCAD как единственную CAD-систему для приёмки. TrueView не требуется для закрытия M7/M8.** M7 завершён: 18/18 обязательных сценариев PASS; CAD-03 исключён из требований, а не засчитан как успешный. [Финальное решение](M7_FINAL_ACCEPTANCE.md). Прежние результаты, скачанные файлы и необязательные скрипты не входят в зависимости сервиса.
+
+<details>
+<summary>История диагностики и прежняя инструкция — до изменения состава приёмки</summary>
 
 Обновлено 06.12.2026. **M7: 18/19, CAD-03 частично проверен. M8 уже объединён локально.** Истёкшая установленная сборка больше не мешает чтению DXF: получен официальный релиз, выполнен отдельный запуск и просмотрены все шесть контрольных файлов. Осталось подтвердить действие переключателя слоя и состояние отображения толщин в интерфейсе TrueView.
 
@@ -46,3 +51,5 @@ Launcher проверяет подпись, релизную версию и SHA
 После фактического подтверждения переключения слоя и толщин можно закрыть CAD-03 и M7, обновить протокол. Локальный merge M8 выполнен ранее; повторно сливать ветку коллеги не требуется. Ночные сравнения и отложенные задачи качества не изменялись.
 
 История причины исходного отказа и решение производителя: [инструкция Autodesk](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Sorry-this-pre-release-product-has-expired-when-launching-DWG-TrueView-that-was-installed-by-another-Autodesk-product.html), [таблица релизных сборок](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/How-to-tie-the-Product-Version-or-Build-number-with-the-DWG-TrueView-update.html), [справка по слоям](https://help.autodesk.com/cloudhelp/2027/ENU/DWGTrueView/files/GUID-7A35DB3E-9B95-43DA-9246-BE54FD4244CE.htm).
+
+</details>
