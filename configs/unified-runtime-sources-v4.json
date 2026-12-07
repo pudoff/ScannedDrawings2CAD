@@ -1346,8 +1346,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "711b9363857e2a4cedc48b86bcd01d58216e6ff292f083ff6afe6cdadfc1610b",
-      "size_bytes": 4919
+      "sha256": "3c59273468bfdd1379f5ade0cd3cbbb268979f7ecb90cebcef2ef9e49f1b7740",
+      "size_bytes": 5278
     },
     {
       "path": "README.md",
@@ -1795,8 +1795,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "cbdaac581d4473fb4969917fc6ec4c9c5360cc76cdd1735caffdfad081b70c25",
-      "size_bytes": 3813
+      "sha256": "9dc195b311d2b376830a1b398979d2398a7e3e2986168c9cfc588519518efcdc",
+      "size_bytes": 4489
     },
     {
       "path": "requirements.runtime.lock",

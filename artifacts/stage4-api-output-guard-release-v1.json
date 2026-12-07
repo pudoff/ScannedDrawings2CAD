@@ -157,5 +157,34 @@
   "scientific_quality_admitted": false,
   "whole_stage4_complete": false,
   "main_merged_at_this_checkpoint": false,
-  "push": false
+  "push": false,
+  "windows_documentation_only_delivery": {
+    "index_sha256": "acde833b3188a81c0e3fabeb79c9697604958df975c5a3a727c794a4a9b3090e",
+    "unchanged_numerical_profile_sha256": "607592c2e3c1efeeddc34763b79fe8e5b19cfacacf99bf65e79c56d680ef8ef6",
+    "full_preflight_files": 10238,
+    "external_checkout_imports": 0,
+    "execution": {
+      "deadline_seconds": null,
+      "elapsed_seconds": 91.37125879999803,
+      "exit_code": 0,
+      "maximum_live_processes": 9,
+      "memory_metric": "maximum over samples of the sum of lifetime working-set peaks of currently live, creation-time-verified tree members; exited children not accumulated",
+      "peak_tree_MiB": 484.0703125,
+      "reason": null,
+      "sampling_limitation": "Short-lived PIDs between samples may be missed; not simultaneous RSS; matrix coordinator excluded"
+    },
+    "index_difference": {
+      "old_index_sha256": "546e43011a083b2086a9f78b7c429777f9dbead70bff49677ca2e01052ffda86",
+      "new_index_sha256": "acde833b3188a81c0e3fabeb79c9697604958df975c5a3a727c794a4a9b3090e",
+      "files": 10238,
+      "changed_indexed_payload": [
+        "QUICKSTART.md",
+        "configs/unified-runtime-sources-v4.json",
+        "docs/STAGE4_API_IO_GUARD.md"
+      ],
+      "all_other_source_environment_and_numerical_bindings_byte_equal": true,
+      "new_numerical_conversions": 0
+    },
+    "additional_numerical_conversions": 0
+  }
 }
