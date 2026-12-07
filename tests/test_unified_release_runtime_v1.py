@@ -55,8 +55,8 @@ def installed(tmp_path, monkeypatch):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(('pinned '+name).encode())
     write_json(state.root/release.CONTRACT, dict(schema_version='unified-release/1.0', runtime_version='test/1',
-        service={'version':'V36'}, numerical={'profile_sha256':NUMERICAL_SHA}))
-    write_json(state.root/release.NUMERICAL, {'sha256':NUMERICAL_SHA})
+        service={'version':'V36'}, numerical={'profile_sha256':NUMERICAL_SHA,'path':release.NUMERICAL}))
+    write_json(state.root/release.NUMERICAL, {'sha256':NUMERICAL_SHA,'schema_version':'unified-cad/2.0'})
     write_json(state.root/release.ENVIRONMENT,dict(schema_version='unified-environment/1.0',
         archive=dict(filename='runtime.zip',sha256='c'*64,size_bytes=7),dependencies={},font=None,
         files=[dict(path=name,sha256=release.digest(state.root/name),size_bytes=(state.root/name).stat().st_size)
@@ -265,6 +265,44 @@ def test_runtime_receipt_requires_verified_child_and_retains_numerical_identity(
     assert result['complete'] is True and result['Web_connected'] is False
     assert result['runtime']['numerical_profile_sha256']==NUMERICAL_SHA
     assert result==release.read(state.output.parent/'unified-runtime-result.json')
+
+
+def test_new_release_final_report_uses_selected_configuration_not_retained_v2(numerical_child,monkeypatch):
+    state=numerical_child;installed=state.release
+    # Keep both real, different old/new files, as the shipped package does.
+    old_contract=release.read(installed.root/release.CONTRACT)
+    old_numerical=release.read(installed.root/release.NUMERICAL)
+    new_numerical={**old_numerical,'schema_version':'unified-cad/4.0','retained_runtime':True}
+    new_contract=deepcopy(old_contract)
+    new_contract['numerical']['path']=release.RETAINED_NUMERICAL
+    new_contract['service']['integration_state']='stage4_retained_C12_API_IO_guard'
+    write_json(installed.root/release.RETAINED_CONTRACT,new_contract)
+    write_json(installed.root/release.RETAINED_NUMERICAL,new_numerical)
+    installed.payload.update({release.RETAINED_CONTRACT:'runtime',release.RETAINED_NUMERICAL:'runtime'})
+    distribution=publish_metadata(installed)
+    distribution.update(release_contract_path=release.RETAINED_CONTRACT,numerical_configuration_path=release.RETAINED_NUMERICAL,
+        release_contract_sha256=release.digest(installed.root/release.RETAINED_CONTRACT))
+    write_json(installed.root/release.DISTRIBUTION,distribution)
+    from cad_recovery import retained_numerical_runtime_v1 as runtime
+    monkeypatch.setattr(runtime,'prepare',lambda root:None)
+    monkeypatch.setattr(runtime,'workspace_location',lambda root,path:path)
+    child=release.subprocess.run
+    def selected_child(*args,**kwargs):
+        result=child(*args,**kwargs)
+        report=release.read(state.output/'report.json');report['processing_profile']=new_numerical
+        write_json(state.output/'report.json',report)
+        manifest=release.read(state.output.parent/'result-manifest.json')
+        row=next(r for r in manifest['inventory'] if r['path']=='output/report.json')
+        row.update(sha256=release.digest(state.output/'report.json'),size_bytes=(state.output/'report.json').stat().st_size)
+        write_json(state.output.parent/'result-manifest.json',manifest)
+        receipt=release.read(state.output.parent/'unified-result.json')
+        receipt['manifest']['sha256']=release.digest(state.output.parent/'result-manifest.json')
+        write_json(state.output.parent/'unified-result.json',receipt)
+        return result
+    monkeypatch.setattr(release.subprocess,'run',selected_child)
+    result=release.run_numerical(installed.root,state.source,state.output)
+    assert result['complete'] and state.calls[0][0][4].endswith('run_unified_candidate_v4.py')
+    assert release.read(installed.root/release.NUMERICAL)==old_numerical
 
 
 def test_changed_runtime_after_child_prevents_success_receipt(numerical_child):

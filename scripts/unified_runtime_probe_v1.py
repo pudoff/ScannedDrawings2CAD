@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEP_PATHS = ('artifacts/cv-skeleton-runtime-v1/deps',
              'artifacts/service-runtime-v1/deps', 'runtime/algorithm-deps')
 sys.path[:0] = [str(ROOT/name) for name in DEP_PATHS]+[str(ROOT/'src'), str(ROOT/'scripts')]
-from cad_recovery.unified_contract_v2 import resolve_profile
 from cad_recovery.candidate_runtime_binding_v1 import environment
+from cad_recovery.unified_release_runtime_v1 import load_distribution,read_numerical
 
 
 def imported_files():
@@ -36,16 +36,20 @@ def imported_files():
 
 
 def main():
-    expected = json.loads((ROOT/'configs/unified-numerical-v2.json').read_text('utf8'))
+    _,_,release=load_distribution(ROOT)
+    expected=read_numerical(ROOT)
+    contracts={'unified-cad/2.0':'unified_contract_v2','unified-cad/4.0':'unified_contract_v4'}
+    resolve_profile=importlib.import_module('cad_recovery.'+contracts[expected['schema_version']]).resolve_profile
     actual = resolve_profile()
     if actual != expected:
         raise ValueError('Frozen numerical binding changed in installed runtime')
-    release = json.loads((ROOT/'configs/unified-release-v2.json').read_text('utf8'))
     additional = {}
     for row in release.get('additional_numerical_profiles', []):
-        if row['profile_name'] != 'native_cad_compact_draft' or row['path'] != 'configs/unified-numerical-v3.json':
+        allowed={('configs/unified-numerical-v3.json','unified-cad/3.0'):'unified_contract_v3',
+                 ('configs/unified-numerical-v5.json','unified-cad/5.0'):'unified_contract_v5'}
+        if row['profile_name'] != 'native_cad_compact_draft' or (row['path'],row['schema_version']) not in allowed:
             raise ValueError('Unknown additional numerical profile')
-        from cad_recovery.unified_contract_v3 import resolve_profile as compact_binding
+        compact_binding=importlib.import_module('cad_recovery.'+allowed[row['path'],row['schema_version']]).resolve_profile
         value = compact_binding()
         if (value != json.loads((ROOT/row['path']).read_text('utf8'))
                 or value['sha256'] != row['profile_sha256'] or value['schema_version'] != row['schema_version']):

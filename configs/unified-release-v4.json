@@ -1,0 +1,77 @@
+{
+  "acceptance": {
+    "API_guard_component_verified": true,
+    "Web_integration_verified": false,
+    "manual_CAD_verified": false,
+    "quality_admitted": false,
+    "release_integration_verified": false,
+    "selection_decision": "retain_original_C12_numerics_separate_exclusive_public_API"
+  },
+  "additional_numerical_profiles": [
+    {
+      "path": "configs/unified-numerical-v5.json",
+      "profile_name": "native_cad_compact_draft",
+      "profile_sha256": "5e3e0181a81e4311bf1a5d9df4dc2abd0b333abce67b3ad42b53ee12429dbefc",
+      "schema_version": "unified-cad/5.0"
+    }
+  ],
+  "host_prerequisites": {
+    "OS_and_CPython_stdlib_not_bundled": true,
+    "Windows_font": {
+      "file": "cambria.ttc",
+      "glyph_coverage_verified": true,
+      "sha256": "84e70ccc1664482f4a960442c7a166c91a1b2cf98ff88c33cb73f79403f66d7b"
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "platform": "win32",
+    "python": "3.14.6"
+  },
+  "metadata": {
+    "historical_reader_schema": "unified-result-view/1.0",
+    "result_manifest_schema": "service-result/2.0",
+    "runtime_receipt_schema": "unified-runtime-execution/1.0"
+  },
+  "numerical": {
+    "path": "configs/unified-numerical-v4.json",
+    "profile_name": "native_cad_unified_draft",
+    "profile_sha256": "607592c2e3c1efeeddc34763b79fe8e5b19cfacacf99bf65e79c56d680ef8ef6",
+    "schema_version": "unified-cad/4.0"
+  },
+  "rollback": {
+    "C12_profile_sha256": "64ca4253c42ebcac4231ea08d3ecec35306c0b493a98a9a3d459fdb1355201a2",
+    "V35_source_package_sha256": "c00b49e6558e3b114dd65b269e100631ec7eec66d76d6a68a14c55186672554a",
+    "archive": {
+      "filename": "runtime-win-cp314-v31-20261125.zip",
+      "sha256": "7e9e1027a3698986f67117714a6960f7bc81d78dcf7a8e48fde1f9cee9adb938",
+      "size_bytes": 342361833
+    },
+    "main": "27c825108221a59bc7261621db134c8e882e2525",
+    "previous_compact_sha256": "460a7c5a0d39c7638a05d002c772e1dc9e00bf3ce4130eb1b1851342c72e3f9b",
+    "previous_default_sha256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
+    "previous_package_retained": true,
+    "previous_product_main": "28c6fc53ef850981ec35679738f9b2d1584f88a3",
+    "previous_runtime": "unified-runtime/3.0-compact"
+  },
+  "runtime_version": "unified-runtime/4.0-api-output-guard",
+  "schema_version": "unified-release/1.0",
+  "service": {
+    "Web_connected": true,
+    "additional_numerical_execution": "retained_original_C12_exact_compact_residual",
+    "components": [
+      "web",
+      "worker",
+      "trainer"
+    ],
+    "default_storage": "retained_workspace/artifacts/service/storage",
+    "editor_DXF_newlines": "explicit_service_adapter/1.0",
+    "entrypoint": "scripts/start_profiles_v36.py",
+    "evidence_output_budget_bytes": 2147483648,
+    "evidence_output_max_files": 8000,
+    "existing_storage_automatically_migrated": false,
+    "integration_state": "stage4_retained_C12_API_IO_guard",
+    "legacy_recompute_jobs": "retained_history_no_new_submissions",
+    "numerical_execution": "isolated_original_C12_in_verified_retained_root",
+    "version": "V36"
+  }
+}

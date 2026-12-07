@@ -44,9 +44,9 @@ def source_package(tmp_path):
     path = state.root/state.core
     path.parent.mkdir(parents=True)
     path.write_bytes(b'VALUE = 1\n')
-    write(state.root/builder.NUMERICAL,dict(sha256=PROFILE_SHA,code={state.core:builder.sha(path)}))
+    write(state.root/builder.NUMERICAL,dict(sha256=PROFILE_SHA,schema_version='unified-cad/2.0',code={state.core:builder.sha(path)}))
     write(state.root/builder.CONTRACT,dict(schema_version='unified-release/1.0',runtime_version='fixture/1.0',
-        numerical={'profile_sha256':PROFILE_SHA},service={'version':'V36'}))
+        numerical={'profile_sha256':PROFILE_SHA,'path':builder.NUMERICAL},service={'version':'V36'}))
     state.environment=dict(schema_version='unified-environment/1.0', dependencies={},font=None,
         archive=dict(filename='fixture-runtime.zip',sha256='b'*64,size_bytes=7),files=[
             dict(path='runtime/algorithm-deps/native.bin',sha256='c'*64,size_bytes=3),

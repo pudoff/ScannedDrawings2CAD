@@ -62,7 +62,8 @@ def control_root(root, environment=None):
     if not control.is_relative_to(root/'artifacts') or control == root/'artifacts':
         raise ValueError('Launcher controls must use a subdirectory of this package artifacts.')
     protected = ('artifacts/models', 'artifacts/service-runtime-v1/deps',
-                 'artifacts/cv-skeleton-runtime-v1/deps', 'artifacts/service-postgres-v1/pgsql')
+                 'artifacts/cv-skeleton-runtime-v1/deps', 'artifacts/service-postgres-v1/pgsql',
+                 'artifacts/retained-numerical-v1','artifacts/c12')
     if any(control.is_relative_to(root/name) for name in protected):
         raise ValueError('Launcher controls cannot modify the pinned runtime.')
     return control
@@ -228,8 +229,16 @@ def configure_environment(root, db_port):
     managed = not bool(os.environ.get('CAD_SERVICE_DSN', '').strip())
     if managed:
         os.environ['CAD_SERVICE_DSN'] = f'postgresql://cad_demo@127.0.0.1:{db_port}/cad_recovery_profiles_v1'
-    storage = Path(os.environ.get('CAD_SERVICE_STORAGE', str(root/'artifacts/profile-service-v1/storage')))
-    os.environ['CAD_SERVICE_STORAGE'] = str((storage if storage.is_absolute() else root/storage).resolve())
+    from .unified_release_runtime_v1 import DISTRIBUTION,read_numerical
+    retained=(root/DISTRIBUTION).exists() and read_numerical(root)['schema_version']=='unified-cad/4.0'
+    if retained:
+        from .retained_numerical_runtime_v1 import workspace_artifacts,service_storage
+        default_storage=workspace_artifacts(root)/'service/storage'
+    else:default_storage=root/'artifacts/profile-service-v1/storage'
+    storage = Path(os.environ.get('CAD_SERVICE_STORAGE', str(default_storage)))
+    storage=storage if storage.is_absolute() else root/storage
+    if retained:storage=service_storage(root,storage)
+    os.environ['CAD_SERVICE_STORAGE'] = str(storage.resolve())
     os.environ.setdefault('CAD_SERVICE_TIMEOUT_SECONDS', '900')
     os.environ['CAD_DEMO_OCR_MODELS'] = str(root/'artifacts/models/ppocr-v5')
     os.environ.setdefault('XDG_CACHE_HOME', str(root/'artifacts/.cache'))

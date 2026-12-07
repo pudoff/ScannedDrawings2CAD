@@ -1,0 +1,190 @@
+{
+  "status": "WINDOWS_LINUX_IO_COMPONENT_QUALIFIED",
+  "evidence": {
+    "windows": {
+      "receipt_source": "ProjectPractice44Labs/artifacts/stage4-api-output-guard-v1/windows-release-admission-verification-v2.json",
+      "receipt_sha256": "f91cb1d038ac16763636154e6b447957acb351d4e45fa8ce48f582f131e652c1",
+      "result": {
+        "status": "WINDOWS_CURRENT_CLI_WEB_BACKUP_RESTORE_ROLLBACK_COMPONENT_PASS",
+        "release": {
+          "schema_version": "unified-runtime-verification/1.0",
+          "runtime_index_sha256": "546e43011a083b2086a9f78b7c429777f9dbead70bff49677ca2e01052ffda86",
+          "release_contract_sha256": "a1360eb1da95aab5aa31d5ab385e07380d3772d9cba2b3454f71c16f9c49ba85",
+          "numerical_profile_sha256": "607592c2e3c1efeeddc34763b79fe8e5b19cfacacf99bf65e79c56d680ef8ef6",
+          "runtime_version": "unified-runtime/4.0-api-output-guard",
+          "service_version": "V36",
+          "files_verified": 10238,
+          "full": true,
+          "compact_profile_adapters_activated": false,
+          "Web_connected": false,
+          "quality_admitted": false
+        },
+        "original_numerical_runtime": {
+          "schema_version": "retained-runtime-verification/1.0",
+          "archive_sha256": "7c82942d4a17d7846b95cfe5e8e9b664f184d7c42c7536c647eca835cb78c561",
+          "original_index_sha256": "23525aa07fff7d4f0de53403cdc82316420d5437d813213009c9facc49f7d0f7",
+          "files_verified": 10219,
+          "full": true,
+          "original_C12_sha256": "64ca4253c42ebcac4231ea08d3ecec35306c0b493a98a9a3d459fdb1355201a2",
+          "computational_checksums_substituted": false
+        },
+        "default_payload_files_verified": 79,
+        "default_actual_DXF": [
+          {
+            "path": {
+              "path": "D:\\Studying\\URFU\\3Sem\\.stage4-api-guard-qa-v1\\artifacts\\c12\\7c82942d4a17d784\\artifacts\\stage4-api-guard-cli-v3\\attempt\\output\\page-001.dxf",
+              "sha256": "a245156b22986990a3dbd6c46570d1d0e30dc24615ce4c7f752b809574ad2003"
+            },
+            "entities": 283,
+            "units": 0,
+            "audit_errors": 0,
+            "audit_fixes": 0
+          }
+        ],
+        "compact_sealed_files_verified": 203,
+        "compact_unchanged_C12_payload_files_verified": 75,
+        "compact_actual_DXF": [
+          {
+            "path": {
+              "path": "D:\\Studying\\URFU\\3Sem\\.stage4-api-guard-qa-v1\\artifacts\\c12\\7c82942d4a17d784\\artifacts\\stage4-api-guard-web-v3\\storage\\attempts\\9159a7d0-4de1-434c-89e7-5c4e610f1dca\\adfad7c4-47a6-4cc0-8029-bf9bc9ce04d3\\output\\page-001.dxf",
+              "sha256": "bc1a0c89323efc5f7fe8b9824ab5a8e08fffc7d202418a8e5dd72ab5a1fb3c79"
+            },
+            "entities": 11,
+            "units": 0,
+            "audit_errors": 0,
+            "audit_fixes": 0,
+            "actual_pixel_XOR": 0,
+            "native_entities_verified": 7,
+            "native_blocks_verified": true,
+            "unchanged_Web_and_rollback_downloads": true
+          }
+        ],
+        "actual_Web_model_conversions": 1,
+        "actual_current_default_CLI_conversions": 1,
+        "rollback_readback": {
+          "path": "D:\\Studying\\URFU\\3Sem\\ProjectPractice44Labs\\artifacts\\stage4-api-output-guard-v1\\rollback-readback-v5\\receipt.json",
+          "sha256": "e4de34505b7793bf854476158cdae3b0741b6024a7968b4e8c585e1e4b2947ae"
+        },
+        "Web_harness_exit_code": 1,
+        "Web_harness_failure": "Post-conversion QA expectations for metadata-only endpoint; original failure retained; actual rollback completed by read-only recovery, no model replay",
+        "original_Star_proof_is_previous_parent_identity": true,
+        "new_Linux_release_qualified": false,
+        "scientific_recognition_quality_requalified": false,
+        "complete_stage4_8_1": false,
+        "main_merged": false,
+        "copyback_done": false,
+        "push": false
+      }
+    },
+    "linux": {
+      "receipt_source": "ProjectPractice44Labs/artifacts/stage4-api-output-guard-v1/linux-independent-readback-v1/receipt.json",
+      "receipt_sha256": "b230706536bf4a55536a22830b9e360f6bfeb3ed130eebea0eedccd6e72edfe7",
+      "result": {
+        "status": "LINUX_CURRENT_CLI_WEB_BACKUP_RESTORE_ROLLBACK_COMPONENT_PASS",
+        "release": {
+          "schema_version": "unified-runtime-verification/1.0",
+          "runtime_index_sha256": "b8db3ef6eb4d7f9bf54d0e718884f7cb5e4e0009dfbdb8ba329603724670780c",
+          "release_contract_sha256": "474254d92e76f8cb954d8bb0f4ca3c96b15f7447f780d94bacb3391bbb4f2c2e",
+          "numerical_profile_sha256": "0e4330d83addd3d4cccf85bbd05aade470d47e21bd2599aaf18f297c78ec188a",
+          "runtime_version": "unified-runtime/4.0-api-output-guard-linux.1",
+          "service_version": "V36",
+          "files_verified": 8332,
+          "full": true,
+          "compact_profile_adapters_activated": false,
+          "Web_connected": false,
+          "quality_admitted": false
+        },
+        "original_numerical_runtime": {
+          "schema_version": "retained-runtime-verification/1.0",
+          "archive_sha256": "3d882853a7ea95dd23d336115d5de8348e27b013655c5e992fb2728575a9abe6",
+          "original_index_sha256": "53f3e74ec79e8b7638155159eedde331b949a789d1ddfd2575470e171d454a27",
+          "files_verified": 8313,
+          "original_index_files_verified": 8312,
+          "supplemental_original_binding_code_verified": 1,
+          "full": true,
+          "original_C12_sha256": "ec6a9e5bf22419957cbf9fd9624bfeffcb8413be660eab703b93d583b813d2ae",
+          "computational_checksums_substituted": false
+        },
+        "default_payload_files_verified": 79,
+        "default_actual_DXF": [
+          {
+            "path": {
+              "path": "/app/artifacts/c12/3d882853a7ea95dd/artifacts/stage4-api-guard-linux-cli-v1/attempt/output/page-001.dxf",
+              "sha256": "ddc717d18e09cff2544a80c65e40376905b2a79ee35bfeeb2ad0cf6fbfe4225c"
+            },
+            "entities": 283,
+            "units": 0,
+            "audit_errors": 0,
+            "audit_fixes": 0
+          }
+        ],
+        "compact_sealed_files_verified": 203,
+        "compact_unchanged_C12_payload_files_verified": 75,
+        "compact_actual_DXF": [
+          {
+            "path": {
+              "path": "/app/artifacts/c12/3d882853a7ea95dd/artifacts/stage4-api-guard-linux-web-v2/storage/attempts/3d01f1ab-b319-4106-8f48-f9ba6b0dae24/a5290eb5-0773-4882-b9bd-9c314de8de6b/output/page-001.dxf",
+              "sha256": "bef960be46d00cafde6ed8525e28a8a7123318a77154f7196b73001bc7948116"
+            },
+            "entities": 11,
+            "units": 0,
+            "audit_errors": 0,
+            "audit_fixes": 0,
+            "actual_pixel_XOR": 0,
+            "native_entities_verified": 7,
+            "native_blocks_verified": true,
+            "unchanged_Web_and_rollback_downloads": true
+          }
+        ],
+        "actual_Web_model_conversions": 1,
+        "actual_current_default_CLI_conversions": 1,
+        "rollback_readback": {
+          "path": "/qa/linux-web-admission-v2/receipt.json",
+          "sha256": "5847fd534ede8cee4346f6b308c41b274cd0a8bd6cd6d21f8ccc11c144869315"
+        },
+        "Web_harness_exit_code": 0,
+        "prior_harness_failure": "Internal Docker network does not publish ports; v1 stopped before any submission; v2 uses actual internal HTTP, no product change",
+        "original_Star_proof_is_previous_parent_identity": true,
+        "new_Linux_release_qualified": true,
+        "scientific_recognition_quality_requalified": false,
+        "complete_stage4_8_1": false,
+        "main_merged": false,
+        "copyback_done": false,
+        "push": false
+      }
+    }
+  },
+  "scientific_quality_admitted": false,
+  "whole_stage4_complete": false,
+  "main_merged_at_this_checkpoint": false,
+  "push": false,
+  "windows_documentation_only_delivery": {
+    "index_sha256": "acde833b3188a81c0e3fabeb79c9697604958df975c5a3a727c794a4a9b3090e",
+    "unchanged_numerical_profile_sha256": "607592c2e3c1efeeddc34763b79fe8e5b19cfacacf99bf65e79c56d680ef8ef6",
+    "full_preflight_files": 10238,
+    "external_checkout_imports": 0,
+    "execution": {
+      "deadline_seconds": null,
+      "elapsed_seconds": 91.37125879999803,
+      "exit_code": 0,
+      "maximum_live_processes": 9,
+      "memory_metric": "maximum over samples of the sum of lifetime working-set peaks of currently live, creation-time-verified tree members; exited children not accumulated",
+      "peak_tree_MiB": 484.0703125,
+      "reason": null,
+      "sampling_limitation": "Short-lived PIDs between samples may be missed; not simultaneous RSS; matrix coordinator excluded"
+    },
+    "index_difference": {
+      "old_index_sha256": "546e43011a083b2086a9f78b7c429777f9dbead70bff49677ca2e01052ffda86",
+      "new_index_sha256": "acde833b3188a81c0e3fabeb79c9697604958df975c5a3a727c794a4a9b3090e",
+      "files": 10238,
+      "changed_indexed_payload": [
+        "QUICKSTART.md",
+        "configs/unified-runtime-sources-v4.json",
+        "docs/STAGE4_API_IO_GUARD.md"
+      ],
+      "all_other_source_environment_and_numerical_bindings_byte_equal": true,
+      "new_numerical_conversions": 0
+    },
+    "additional_numerical_conversions": 0
+  }
+}
