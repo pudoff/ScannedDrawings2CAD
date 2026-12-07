@@ -2,6 +2,7 @@
   "acceptance": {
     "API_guard_component_verified": true,
     "Web_integration_verified": false,
+    "frontend_asset_contract_component_verified": true,
     "manual_CAD_verified": false,
     "quality_admitted": false,
     "release_integration_verified": false,
@@ -28,6 +29,7 @@
     "python": "3.14.6"
   },
   "metadata": {
+    "frontend_asset_contract": "frontend-asset-contract/1.0",
     "historical_reader_schema": "unified-result-view/1.0",
     "result_manifest_schema": "service-result/2.0",
     "runtime_receipt_schema": "unified-runtime-execution/1.0"
@@ -47,13 +49,15 @@
       "size_bytes": 342361833
     },
     "main": "27c825108221a59bc7261621db134c8e882e2525",
-    "previous_compact_sha256": "460a7c5a0d39c7638a05d002c772e1dc9e00bf3ce4130eb1b1851342c72e3f9b",
-    "previous_default_sha256": "b5e9f2402f0209022dbc95fcf31b2ff39a422b1d7899e18030a0ca6fc2add561",
+    "previous_compact_sha256": "5e3e0181a81e4311bf1a5d9df4dc2abd0b333abce67b3ad42b53ee12429dbefc",
+    "previous_default_sha256": "607592c2e3c1efeeddc34763b79fe8e5b19cfacacf99bf65e79c56d680ef8ef6",
+    "previous_installation_relative_directory": ".unified-service/v36-api-output-guard",
     "previous_package_retained": true,
-    "previous_product_main": "28c6fc53ef850981ec35679738f9b2d1584f88a3",
-    "previous_runtime": "unified-runtime/3.0-compact"
+    "previous_product_main": "7c7c687c8b5b9f34b79251ce8ab6f5b38a76f9aa",
+    "previous_runtime": "unified-runtime/4.0-api-output-guard",
+    "previous_source_index_sha256": "acde833b3188a81c0e3fabeb79c9697604958df975c5a3a727c794a4a9b3090e"
   },
-  "runtime_version": "unified-runtime/4.0-api-output-guard",
+  "runtime_version": "unified-runtime/4.1-api-frontend-guard",
   "schema_version": "unified-release/1.0",
   "service": {
     "Web_connected": true,

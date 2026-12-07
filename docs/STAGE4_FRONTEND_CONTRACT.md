@@ -24,7 +24,8 @@ with -I -S -B, and repeat with -O. SQL dependencies are in-memory test doubles;
 no database, model, conversion or training runs. Native Linux used read-only
 overlays of only the two candidate Python files, not a relabelled release.
 
-This is a qualified source component, not installed-release admission. The
+This qualified source component proof is distinct from full installed-release
+admission. The
 Windows/Linux full source recipe and index must include the new helper and
 changed UI adapter before delivery. Their numerical code sets exclude these
 files, so numerical profiles and original C12 must retain their exact bytes.

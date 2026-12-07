@@ -46,6 +46,9 @@ def replace(path,before,after):
 
 
 def prepare(output,archive,configuration):
+    source_contract=json.loads(checked_path(ROOT,'configs/unified-release-v4.json').read_text('utf-8'))
+    if not isinstance(source_contract,dict) or source_contract.get('runtime_version')!='unified-runtime/4.0-api-output-guard':
+        raise ValueError('This context builder requires source release unified-runtime/4.0-api-output-guard; use its matching source checkout/builder')
     output=output.absolute();archive=archive.resolve();configuration=configuration.resolve()
     for parent in (output,*output.parents):
         if parent.is_symlink() or getattr(parent,'is_junction',lambda:False)():raise ValueError('Linked context destination')

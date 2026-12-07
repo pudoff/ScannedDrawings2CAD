@@ -1,0 +1,264 @@
+{
+  "status": "WINDOWS_LINUX_UI_FULL_SOURCE_ADMISSION_PASS",
+  "Windows": {
+    "runtime_index_sha256": "b94e64ab4cf3e4405751d41c642f9c778806b8567f6f57555b535e63d6babda9",
+    "release_contract_sha256": "52d862daab363e8bd181cf5a512fdf54931a73ef833e96f9c3301edf29d474df",
+    "numerical_profile_sha256": "607592c2e3c1efeeddc34763b79fe8e5b19cfacacf99bf65e79c56d680ef8ef6",
+    "runtime_version": "unified-runtime/4.1-api-frontend-guard",
+    "files_verified": 10240,
+    "full": true
+  },
+  "Linux": {
+    "runtime_index_sha256": "8c6685f81c9367a23b46e5cee6f455ba56dfce5206bea3e00a5ccfc43b3e5b5a",
+    "release_contract_sha256": "e50210157e8762d8a172dbcea5cc9ed1c88ce27fb690e86354e97192410ebbcf",
+    "numerical_profile_sha256": "0e4330d83addd3d4cccf85bbd05aade470d47e21bd2599aaf18f297c78ec188a",
+    "runtime_version": "unified-runtime/4.1-api-frontend-guard-linux.1",
+    "files_verified": 8334,
+    "full": true
+  },
+  "Linux_image_id": "sha256:a340280d39716f0dcb596c54ad7251825f24afda435e1e77b7b97af0dfdf5880",
+  "Windows_full_probe": {
+    "imported_files_count": 1173,
+    "external_checkout_imports": 0,
+    "compact_adapters_activated": false
+  },
+  "Linux_full_probe": {
+    "imported_files_count": 1172,
+    "external_checkout_imports": 0,
+    "compact_adapters_activated": false
+  },
+  "Windows_install": {
+    "deadline_seconds": null,
+    "elapsed_seconds": 80.70848220000335,
+    "exit_code": 0,
+    "maximum_live_processes": 9,
+    "memory_metric": "maximum over samples of the sum of lifetime working-set peaks of currently live, creation-time-verified tree members; exited children not accumulated",
+    "peak_tree_MiB": 483.9296875,
+    "reason": null,
+    "sampling_limitation": "Short-lived PIDs between samples may be missed; not simultaneous RSS; matrix coordinator excluded"
+  },
+  "source_index_deltas": {
+    "Windows": {
+      "old_index_sha256": "acde833b3188a81c0e3fabeb79c9697604958df975c5a3a727c794a4a9b3090e",
+      "new_index_sha256": "b94e64ab4cf3e4405751d41c642f9c778806b8567f6f57555b535e63d6babda9",
+      "files": 10240,
+      "added": [
+        "docs/STAGE4_FRONTEND_CONTRACT.md",
+        "src/cad_recovery/frontend_asset_contract_v1.py"
+      ],
+      "changed": [
+        "QUICKSTART.md",
+        "configs/unified-release-v4.json",
+        "configs/unified-runtime-sources-v4.json",
+        "docs/STAGE4_API_IO_GUARD.md",
+        "run_unified.py",
+        "src/cad_recovery/service_unified_v1/assets.py",
+        "tests/test_unified_git_launcher.py"
+      ],
+      "removed": [],
+      "all_other_source_environment_and_numerical_rows_equal": true,
+      "models_or_conversions": 0
+    },
+    "Linux": {
+      "old_index_sha256": "b8db3ef6eb4d7f9bf54d0e718884f7cb5e4e0009dfbdb8ba329603724670780c",
+      "new_index_sha256": "8c6685f81c9367a23b46e5cee6f455ba56dfce5206bea3e00a5ccfc43b3e5b5a",
+      "files": 8334,
+      "added": [
+        "docker/linux_frontend_guard_metadata_v1.py",
+        "docs/STAGE4_FRONTEND_CONTRACT.md",
+        "src/cad_recovery/frontend_asset_contract_v1.py"
+      ],
+      "removed": [
+        "docker/linux_io_guard_metadata_v2.py"
+      ],
+      "changed": [
+        "configs/unified-release-v4.json",
+        "configs/unified-runtime-sources-v4.json",
+        "linux-io-guard-source-inputs-v2.json",
+        "src/cad_recovery/service_unified_v1/assets.py"
+      ],
+      "native_environment_rows_unchanged": 6999,
+      "numerical_config_bytes_identical": true,
+      "all_other_source_rows_identical": true,
+      "models_or_conversions": 0
+    }
+  },
+  "Windows_native_startup": {
+    "status": "NATIVE_PYTHON_ORIGINAL_LIBRARIES_AND_TEMP_PASS",
+    "optimization": 0,
+    "temp": "D:\\Studying\\URFU\\3Sem\\ScannedDrawings2CAD\\.unified-service\\v36-api-frontend-guard\\artifacts\\c12\\7c82942d4a17d784\\artifacts\\nativeq\\storage\\attempts\\a89272cd-6a76-4a26-bd54-2ee686662d54\\1ade4180-ad95-42e9-8cc4-f978a945a2e7\\.cache\\tmp",
+    "temp_utf16_units": 232,
+    "versions": {
+      "numpy": "2.5.4",
+      "cv2": "5.0.0",
+      "onnxruntime": "1.31.0"
+    },
+    "origins": {
+      "numpy": "D:\\Studying\\URFU\\3Sem\\ScannedDrawings2CAD\\.unified-service\\v36-api-frontend-guard\\artifacts\\c12\\7c82942d4a17d784\\runtime\\algorithm-deps\\numpy\\__init__.py",
+      "cv2": "D:\\Studying\\URFU\\3Sem\\ScannedDrawings2CAD\\.unified-service\\v36-api-frontend-guard\\artifacts\\c12\\7c82942d4a17d784\\runtime\\algorithm-deps\\cv2\\__init__.py",
+      "onnxruntime": "D:\\Studying\\URFU\\3Sem\\ScannedDrawings2CAD\\.unified-service\\v36-api-frontend-guard\\artifacts\\c12\\7c82942d4a17d784\\runtime\\algorithm-deps\\onnxruntime\\__init__.py"
+    },
+    "models_or_conversions": 0
+  },
+  "UI_controls": {
+    "Windows": {
+      "rows": [
+        {
+          "mode": 0,
+          "exit_code": 0,
+          "result": {
+            "status": "FRONTEND_EXPLICIT_CONTRACT_CONTROLS_PASS",
+            "optimization": 0,
+            "source_root": "D:\\Studying\\URFU\\3Sem\\ScannedDrawings2CAD\\.unified-service\\v36-api-frontend-guard",
+            "actual_app_sha256": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+            "actual_tables_sha256": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+            "asset_sha256": {
+              "app.js": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+              "tables.js": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+              "text-review.js": "7d3c5af6eee2b52a6551d6b37467d55a49d26848fbd225ead2b99086a3ef991f",
+              "corrections.js": "0ae3efaae021d4e7a39f58ed10820325eac92a49cbe97378c5bf697cffafd328",
+              "inspector.js": "c27e5dfbfdbb5ffe59fc18b9c377a79c75ac90f252739cc4100ce20328182c13",
+              "cad-editor.js": "8cb0430214784fa18fbe5fb1993ef94550aba0bce913ae3fe1d6705672783d0d",
+              "cad-editor-shapes.js": "efa3eff8e63b2656b93a525c0c2ed8f83b73a75fa16aa3d71b42722538f9bc18",
+              "cad-editor-canvas.js": "3685b795079d6c5579a739d989e434a4d2991ca70e6ad2d43dd3bf52125d1c66",
+              "cad-editor.css": "2ea9923235eed3f7f624a4fe41594c292e2513c8c6fda85f41cd63480ab2f1d8",
+              "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+              "index.html": "0cc42dbd7874c6ce8ee12ac419516d09999c7fc024c986e5d5b8e8b9c4e63be6"
+            },
+            "cases": [
+              "actual_HTTP_and_check_assets_byte_equal",
+              "legacy_tables_producer_not_selected_HTTP_or_preflight",
+              "wrong_input_types_rejected",
+              "runtime_status_declaration_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_declaration_duplicate_pure_preflight_HTTP_rejected",
+              "runtime_status_context_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_context_duplicate_pure_preflight_HTTP_rejected",
+              "valid_output_preserved_after_negative_controls"
+            ],
+            "models_or_DB_or_conversions": 0
+          }
+        },
+        {
+          "mode": 1,
+          "exit_code": 0,
+          "result": {
+            "status": "FRONTEND_EXPLICIT_CONTRACT_CONTROLS_PASS",
+            "optimization": 1,
+            "source_root": "D:\\Studying\\URFU\\3Sem\\ScannedDrawings2CAD\\.unified-service\\v36-api-frontend-guard",
+            "actual_app_sha256": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+            "actual_tables_sha256": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+            "asset_sha256": {
+              "app.js": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+              "tables.js": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+              "text-review.js": "7d3c5af6eee2b52a6551d6b37467d55a49d26848fbd225ead2b99086a3ef991f",
+              "corrections.js": "0ae3efaae021d4e7a39f58ed10820325eac92a49cbe97378c5bf697cffafd328",
+              "inspector.js": "c27e5dfbfdbb5ffe59fc18b9c377a79c75ac90f252739cc4100ce20328182c13",
+              "cad-editor.js": "8cb0430214784fa18fbe5fb1993ef94550aba0bce913ae3fe1d6705672783d0d",
+              "cad-editor-shapes.js": "efa3eff8e63b2656b93a525c0c2ed8f83b73a75fa16aa3d71b42722538f9bc18",
+              "cad-editor-canvas.js": "3685b795079d6c5579a739d989e434a4d2991ca70e6ad2d43dd3bf52125d1c66",
+              "cad-editor.css": "2ea9923235eed3f7f624a4fe41594c292e2513c8c6fda85f41cd63480ab2f1d8",
+              "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+              "index.html": "0cc42dbd7874c6ce8ee12ac419516d09999c7fc024c986e5d5b8e8b9c4e63be6"
+            },
+            "cases": [
+              "actual_HTTP_and_check_assets_byte_equal",
+              "legacy_tables_producer_not_selected_HTTP_or_preflight",
+              "wrong_input_types_rejected",
+              "runtime_status_declaration_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_declaration_duplicate_pure_preflight_HTTP_rejected",
+              "runtime_status_context_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_context_duplicate_pure_preflight_HTTP_rejected",
+              "valid_output_preserved_after_negative_controls"
+            ],
+            "models_or_DB_or_conversions": 0
+          }
+        }
+      ],
+      "models_or_DB_or_conversions": 0
+    },
+    "Linux": {
+      "image_id": "sha256:a340280d39716f0dcb596c54ad7251825f24afda435e1e77b7b97af0dfdf5880",
+      "rows": [
+        {
+          "mode": 0,
+          "exit_code": 0,
+          "result": {
+            "status": "FRONTEND_EXPLICIT_CONTRACT_CONTROLS_PASS",
+            "optimization": 0,
+            "source_root": "/app",
+            "actual_app_sha256": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+            "actual_tables_sha256": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+            "asset_sha256": {
+              "app.js": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+              "tables.js": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+              "text-review.js": "7d3c5af6eee2b52a6551d6b37467d55a49d26848fbd225ead2b99086a3ef991f",
+              "corrections.js": "0ae3efaae021d4e7a39f58ed10820325eac92a49cbe97378c5bf697cffafd328",
+              "inspector.js": "c27e5dfbfdbb5ffe59fc18b9c377a79c75ac90f252739cc4100ce20328182c13",
+              "cad-editor.js": "8cb0430214784fa18fbe5fb1993ef94550aba0bce913ae3fe1d6705672783d0d",
+              "cad-editor-shapes.js": "efa3eff8e63b2656b93a525c0c2ed8f83b73a75fa16aa3d71b42722538f9bc18",
+              "cad-editor-canvas.js": "3685b795079d6c5579a739d989e434a4d2991ca70e6ad2d43dd3bf52125d1c66",
+              "cad-editor.css": "2ea9923235eed3f7f624a4fe41594c292e2513c8c6fda85f41cd63480ab2f1d8",
+              "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+              "index.html": "0cc42dbd7874c6ce8ee12ac419516d09999c7fc024c986e5d5b8e8b9c4e63be6"
+            },
+            "cases": [
+              "actual_HTTP_and_check_assets_byte_equal",
+              "legacy_tables_producer_not_selected_HTTP_or_preflight",
+              "wrong_input_types_rejected",
+              "runtime_status_declaration_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_declaration_duplicate_pure_preflight_HTTP_rejected",
+              "runtime_status_context_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_context_duplicate_pure_preflight_HTTP_rejected",
+              "valid_output_preserved_after_negative_controls"
+            ],
+            "models_or_DB_or_conversions": 0
+          }
+        },
+        {
+          "mode": 1,
+          "exit_code": 0,
+          "result": {
+            "status": "FRONTEND_EXPLICIT_CONTRACT_CONTROLS_PASS",
+            "optimization": 1,
+            "source_root": "/app",
+            "actual_app_sha256": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+            "actual_tables_sha256": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+            "asset_sha256": {
+              "app.js": "199693898d3acd5189834b8f8806c2a18a0bb1ccc8f34d5243b09eefdee5bbaa",
+              "tables.js": "4bde6f64c1ccf0a313dc8ffe29c5869424ce61d7add9614777c1b972361dc659",
+              "text-review.js": "7d3c5af6eee2b52a6551d6b37467d55a49d26848fbd225ead2b99086a3ef991f",
+              "corrections.js": "0ae3efaae021d4e7a39f58ed10820325eac92a49cbe97378c5bf697cffafd328",
+              "inspector.js": "c27e5dfbfdbb5ffe59fc18b9c377a79c75ac90f252739cc4100ce20328182c13",
+              "cad-editor.js": "8cb0430214784fa18fbe5fb1993ef94550aba0bce913ae3fe1d6705672783d0d",
+              "cad-editor-shapes.js": "efa3eff8e63b2656b93a525c0c2ed8f83b73a75fa16aa3d71b42722538f9bc18",
+              "cad-editor-canvas.js": "3685b795079d6c5579a739d989e434a4d2991ca70e6ad2d43dd3bf52125d1c66",
+              "cad-editor.css": "2ea9923235eed3f7f624a4fe41594c292e2513c8c6fda85f41cd63480ab2f1d8",
+              "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+              "index.html": "0cc42dbd7874c6ce8ee12ac419516d09999c7fc024c986e5d5b8e8b9c4e63be6"
+            },
+            "cases": [
+              "actual_HTTP_and_check_assets_byte_equal",
+              "legacy_tables_producer_not_selected_HTTP_or_preflight",
+              "wrong_input_types_rejected",
+              "runtime_status_declaration_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_declaration_duplicate_pure_preflight_HTTP_rejected",
+              "runtime_status_context_missing_pure_preflight_HTTP_rejected",
+              "runtime_status_context_duplicate_pure_preflight_HTTP_rejected",
+              "valid_output_preserved_after_negative_controls"
+            ],
+            "models_or_DB_or_conversions": 0
+          }
+        }
+      ],
+      "models_or_DB_or_conversions": 0
+    }
+  },
+  "inherited_numerical_evidence": "Stage4 API IO4.0 actual CLI/Web/private-C12/DXF/pixel/native/restore/old-reader receipts remain authoritative for their original inputs; all470/475 Windows numeric code hashes and actual native0e43/d3f1 bindings/environment remain byte-identical. No CV/OCR/worker conversion replay for this UI-only change.",
+  "new_models_or_conversions": 0,
+  "user_database_migrated": false,
+  "source_main_merged": false,
+  "development_copyback": false,
+  "scientific_quality_admitted": false,
+  "whole_stage4_complete": false,
+  "push": false
+}
