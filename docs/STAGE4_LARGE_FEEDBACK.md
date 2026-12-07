@@ -48,3 +48,26 @@ continued independent document requests and full release admission are still
 required. No whole-stage8.1 or engineering-quality acceptance is claimed.
 The installed4.1 packages, runtime indices, original C12 capsule and prior
 source/history remain unchanged until a separately qualified release delivery.
+
+
+Owned native PostgreSQL/real HTTP transport check also passed (`native-revision-v3`).
+The immutable historical D01 DXF (38797entities, SHA a1f5c5d…) and its real
+2000by1414 overview were imported into a new QA database, without conversion.
+Actual `source_context` selected139820868-pixel original feedback and inverted
+its historical overview chain. GET/PUT/idempotentPUT/revisedGET/DXF/feedbackZIP/
+registry passed; native source/overview/original/corrected DXF and mappings match.
+An independent document GET completed in0.02355s before large label extraction
+finished; progressGET0.00845s, cgroup peak644231168bytes, CPU1/3GiB/tmp128MiB.
+No training runs, model activation or user data mutation occurred; own containers
+were stopped and volumes/evidence retained.
+
+The fixed first64 unconfirmed existing LINE controls had no nonempty native-source
+feature. That negative result is retained; no broader search or threshold tuning
+was attempted. A separately declared QA LINE was added on the already measured
+real pixel stroke, mapped through the actual source chain. Its saved coordinates,
+confirmation, role and extracted vector survived HTTP/ZIP/SQL. Every old entity's
+type/layer/geometry fields stayed unchanged; the count increased by exactly this
+one control. This is synthetic label transport on a real scan, **not** recognized
+engineering geometry, expert truth or validation of training quality. The existing
+LINE/native-support limitation remains open. Initial owned-volume permission
+failure and the64-LINE negative attempt are preserved separately.

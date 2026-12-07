@@ -1,0 +1,19 @@
+{
+  "component_commit": "b0fc3081f0c9c24011e5d281d78173b48393bc65",
+  "cross_OS_log1p_difference": 1.1102230246251565e-16,
+  "development_evidence": "artifacts/stage4-large-feedback-v1",
+  "existing_first64_LINE_nonempty_features": 0,
+  "full_mask_sha256": "aff465bde7525e07487fb39b801b9810c61b33ac777679853522d9f5dc0b3b36",
+  "label_control_synthetic_not_GT": true,
+  "normal_checks": 36,
+  "optimized_checks": 36,
+  "quality_admitted": false,
+  "release_integration_verified": false,
+  "remaining": "Full source release/index installation/admission/delivery; scientific existingLINE/native support remains open.",
+  "same_OS_feature_vectors_exact": true,
+  "source_pixels": 139820868,
+  "source_sha256": "c5c10a6a7d976eeef4c1671e55a0fc7c1978fe8fe57da8761a3f82faa3d7925c",
+  "spool_bytes": 17485068,
+  "status": "PIXELS_FEATURES_AND_OWNED_NATIVE_HTTP_SYNTHETIC_LABEL_TRANSPORT_PASS",
+  "training_or_conversion_runs": 0
+}
