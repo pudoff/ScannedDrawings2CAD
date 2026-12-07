@@ -4,6 +4,7 @@
     "Web_integration_verified": false,
     "frontend_asset_contract_component_verified": true,
     "large_PNG_existing_LINE_quality_verified": false,
+    "large_PNG_feedback_existing_contour_transport_verified": true,
     "large_PNG_feedback_pixel_component_verified": true,
     "large_PNG_feedback_synthetic_label_transport_verified": true,
     "manual_CAD_verified": false,

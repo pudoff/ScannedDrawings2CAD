@@ -1,29 +1,66 @@
 {
   "Linux_files": 8336,
   "Linux_full_fresh_cache_preflight": true,
-  "Linux_image": "sha256:491e00f3dbbf5681399b8899ce49cb7edc61aa7aa600c53edaec4947632de52d",
-  "Linux_index": "513194fad72d4bd2af5e7dbd38c2ea150fb2395041dcb18b32f2a77b0f2a8436",
+  "Linux_image": "sha256:c886699cb92511c0f3b60e4a0dbfede8722856457ef2cc52463f8504a5cf9909",
+  "Linux_index": "4107800354630c18b3f1e719d18bb481c1f5656c4239efc08eda63d0dc2cda63",
+  "Windows_corrected_checks": {
+    "development": {
+      "MiB": 438.41015625,
+      "seconds": 15.82218859999557
+    },
+    "product": {
+      "MiB": 443.8671875,
+      "seconds": 11.68608860000677
+    }
+  },
   "Windows_files": 10242,
   "Windows_full_preflight": {
     "exit_code": 0,
     "peak_tree_MiB": 482.55859375,
     "seconds": 80.38333540000895
   },
-  "Windows_index": "66f8d95454d2d5521ae66954a591b02a5f717c7018447ed288645e9b26657bd0",
-  "actual_final_Linux_HTTP_revision_labels_other_document": true,
+  "Windows_index": "fb16a84b20dacd195b91591aad6f6847d71dc405923e5cb83fc8c5be73fe68ab",
   "actual_installed_Windows_full_source_mask_features_exact": true,
-  "actual_native_memory_peak_bytes": 646471680,
+  "actual_native_memory_peak_bytes": 1034424320,
+  "actual_production_factory": "cad_recovery.service_unified_v1.api.create_web_app",
   "all4numerical_profiles_and_bound_code_unchanged": true,
   "all6999native_environment_rows_identical": true,
+  "authoritative_geometry_receipt": "native-revision-v5/receipt.json",
   "component_tests_normal_and_optimized": 36,
   "context_generation_controls_normal_and_optimized": 12,
+  "corrected_metadata_delivery_pending": false,
+  "corrective_Git_merge_pending": true,
+  "existing_LINE_transport": {
+    "eligible": 434,
+    "handle": "99",
+    "inspected": 1
+  },
+  "false64_LINE_negative_claim_withdrawn": true,
+  "historical_entities_preserved": 38797,
   "launcher_build_tests_normal_and_optimized": 9,
-  "local_merge_and_copyback_yet": false,
+  "local_merge_and_copyback_yet": true,
+  "metadata_amendment_rollback": "metadata-correction-backup-v1/manifest.json",
+  "native_original_DLL_TEMP": {
+    "development_UTF16": 230,
+    "models_or_conversions": 0,
+    "product_UTF16": 228
+  },
   "native_original_layers_retained": true,
   "new_training_CV_OCR_worker_conversions": 0,
   "no_push": true,
+  "prior_empty_geometry_preservation_claim_withdrawn": true,
   "production_source_overlays_in_final_Linux": [],
   "scientific_quality_admitted": false,
-  "scope": "Exact allocation, coordinates and synthetic label transport on real139820868px D01; no new whole-object/role recognition/quality or trained model admission. Fixed first64 unconfirmed existingLINE controls had0nonemptyfeatures, retained separately.",
-  "status": "WINDOWS_LINUX_LARGE_FEEDBACK_FULL_SOURCE_ADMISSION_PASS"
+  "scope": "Exact allocation and real existing contour coordinate/QA-role transport on139820868px D01. No expert GT or training/whole-object quality claim. Earlier v3/v4 empty-DXF preservation and64LINE negative claims withdrawn.",
+  "source_geometry_HTTP_qualification": {
+    "actual_image": "sha256:491e00f3dbbf5681399b8899ce49cb7edc61aa7aa600c53edaec4947632de52d",
+    "actual_production_factory": true,
+    "actually_inspected_LINEs": 1,
+    "eligible_LINEs": 434,
+    "historical_entities": 38797,
+    "inherited_for_corrected_image_only_after_all_production_code_and_environment_byte_equality": "Linux-document-metadata-delta-v1.json",
+    "label_control": "Existing real LINE99; QAroleedit is not engineering GT",
+    "receipt": "native-revision-v5/receipt.json"
+  },
+  "status": "CORRECTED_WINDOWS_LINUX_METADATA_FULL_SOURCE_ADMISSION_PASS"
 }
