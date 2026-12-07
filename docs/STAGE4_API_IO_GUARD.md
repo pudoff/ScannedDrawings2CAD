@@ -50,11 +50,21 @@ and refuses a mismatched old package rather than overwriting it. Do not delete
 old packages, PostgreSQL data or process ownership records. Restore only a
 matching database/storage pair when testing rollback of migrated data.
 
-Qualification checkpoint: full Windows offline preflight and a fresh original
-Star CLI conversion passed, including84 actual payload files and DXF audit0/0.
-The existing Star DIMENSION text20 remains present; unitless CAD measurements
-are not relabelled as millimetres. Actual existing/dangling symlink API guards
-passed in Linux normal/-O using the unchanged public exporter. The full new
-Linux service release is unqualified; the prior separately qualified Linux
-release remains available. Web/worker/history/backup-restore and final local
-delivery remain pending for this candidate. No GitHub push is authorized.
+Current Windows qualification: full offline preflight, one small current default
+CLI and one compact Web conversion. Default79 payload files match the original
+private C12, DXF283 entities; compact75 unchanged files/203 sealed files,
+DXF11 entities, actual pixel XOR0, seven native entities and all native blocks
+preserved. Both actual DXFs audit0 errors/0 fixes, INSUNITS0. Distinct QA
+backup/restore, restart/history and exact old-runtime DXF/report downloads passed.
+The old runtime reports the new profile as historical/unavailable. An initial
+post-conversion QA harness failure is preserved; read-only recovery corrected
+its metadata expectations, without repeating models or changing product code.
+Current targeted tests309 pass/2 Windows symlink skips in both normal and -O;
+actual Linux symlink controls passed. Earlier Star84-file evidence belongs to
+its previous parent profile and has not been relabelled.
+
+The native [Linux runtime](STAGE4_API_IO_GUARD_LINUX.md) separately passed full
+preflight, CLI/Web/private-C12/DXF/pixel/native/restore/old-reader qualification.
+Its image, capsule and original C12 hashes differ from Windows. Scientific
+recognition quality, physical units, broader contracts/assertions and feedback
+on large pages remain open. No GitHub push is authorized.
