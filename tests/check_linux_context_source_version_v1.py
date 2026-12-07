@@ -13,7 +13,7 @@ cases=[]
 with tempfile.TemporaryDirectory() as temporary:
     parent=Path(temporary);archive=parent/'wrong.zip';archive.write_bytes(b'wrong original capsule')
     configuration=parent/'configuration.json';configuration.write_text('{}',encoding='utf-8')
-    for label,name,version in [('IO','build_linux_io_guard_context_v2.py','unified-runtime/4.0-api-output-guard'),('frontend','build_linux_frontend_guard_context_v1.py','unified-runtime/4.1-api-frontend-guard')]:
+    for label,name,version in [('IO','build_linux_io_guard_context_v2.py','unified-runtime/4.0-api-output-guard'),('frontend','build_linux_frontend_guard_context_v1.py','unified-runtime/4.1-api-frontend-guard'),('feedback','build_linux_large_feedback_context_v1.py','unified-runtime/4.2-large-feedback')]:
         spec=importlib.util.spec_from_file_location('context_builder_'+label,ROOT/'docker'/name)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         for case,value in [('matching',{'runtime_version':version}),('wrong',{'runtime_version':'another generation'}),('missing',{}),('wrong_shape',[])]:

@@ -1,0 +1,29 @@
+{
+  "Linux_files": 8336,
+  "Linux_full_fresh_cache_preflight": true,
+  "Linux_image": "sha256:491e00f3dbbf5681399b8899ce49cb7edc61aa7aa600c53edaec4947632de52d",
+  "Linux_index": "513194fad72d4bd2af5e7dbd38c2ea150fb2395041dcb18b32f2a77b0f2a8436",
+  "Windows_files": 10242,
+  "Windows_full_preflight": {
+    "exit_code": 0,
+    "peak_tree_MiB": 482.55859375,
+    "seconds": 80.38333540000895
+  },
+  "Windows_index": "66f8d95454d2d5521ae66954a591b02a5f717c7018447ed288645e9b26657bd0",
+  "actual_final_Linux_HTTP_revision_labels_other_document": true,
+  "actual_installed_Windows_full_source_mask_features_exact": true,
+  "actual_native_memory_peak_bytes": 646471680,
+  "all4numerical_profiles_and_bound_code_unchanged": true,
+  "all6999native_environment_rows_identical": true,
+  "component_tests_normal_and_optimized": 36,
+  "context_generation_controls_normal_and_optimized": 12,
+  "launcher_build_tests_normal_and_optimized": 9,
+  "local_merge_and_copyback_yet": false,
+  "native_original_layers_retained": true,
+  "new_training_CV_OCR_worker_conversions": 0,
+  "no_push": true,
+  "production_source_overlays_in_final_Linux": [],
+  "scientific_quality_admitted": false,
+  "scope": "Exact allocation, coordinates and synthetic label transport on real139820868px D01; no new whole-object/role recognition/quality or trained model admission. Fixed first64 unconfirmed existingLINE controls had0nonemptyfeatures, retained separately.",
+  "status": "WINDOWS_LINUX_LARGE_FEEDBACK_FULL_SOURCE_ADMISSION_PASS"
+}

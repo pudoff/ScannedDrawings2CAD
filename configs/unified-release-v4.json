@@ -3,6 +3,9 @@
     "API_guard_component_verified": true,
     "Web_integration_verified": false,
     "frontend_asset_contract_component_verified": true,
+    "large_PNG_existing_LINE_quality_verified": false,
+    "large_PNG_feedback_pixel_component_verified": true,
+    "large_PNG_feedback_synthetic_label_transport_verified": true,
     "manual_CAD_verified": false,
     "quality_admitted": false,
     "release_integration_verified": false,
@@ -31,6 +34,7 @@
   "metadata": {
     "frontend_asset_contract": "frontend-asset-contract/1.0",
     "historical_reader_schema": "unified-result-view/1.0",
+    "large_PNG_feedback_allocation": "authenticated-PNG-bitspool/1.0",
     "result_manifest_schema": "service-result/2.0",
     "runtime_receipt_schema": "unified-runtime-execution/1.0"
   },
@@ -51,13 +55,13 @@
     "main": "27c825108221a59bc7261621db134c8e882e2525",
     "previous_compact_sha256": "5e3e0181a81e4311bf1a5d9df4dc2abd0b333abce67b3ad42b53ee12429dbefc",
     "previous_default_sha256": "607592c2e3c1efeeddc34763b79fe8e5b19cfacacf99bf65e79c56d680ef8ef6",
-    "previous_installation_relative_directory": ".unified-service/v36-api-output-guard",
+    "previous_installation_relative_directory": ".unified-service/v36-api-frontend-guard",
     "previous_package_retained": true,
-    "previous_product_main": "7c7c687c8b5b9f34b79251ce8ab6f5b38a76f9aa",
-    "previous_runtime": "unified-runtime/4.0-api-output-guard",
-    "previous_source_index_sha256": "acde833b3188a81c0e3fabeb79c9697604958df975c5a3a727c794a4a9b3090e"
+    "previous_product_main": "9d4f7731e3ee10698b73ffde6d1a87ec2e1256f2",
+    "previous_runtime": "unified-runtime/4.1-api-frontend-guard",
+    "previous_source_index_sha256": "b94e64ab4cf3e4405751d41c642f9c778806b8567f6f57555b535e63d6babda9"
   },
-  "runtime_version": "unified-runtime/4.1-api-frontend-guard",
+  "runtime_version": "unified-runtime/4.2-large-feedback",
   "schema_version": "unified-release/1.0",
   "service": {
     "Web_connected": true,

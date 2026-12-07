@@ -1346,8 +1346,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "1e0a84e7e7e9051cb9213918f2d49469dbc70f63d37a29c5d412b909471ef9fc",
-      "size_bytes": 5536
+      "sha256": "50a993879c9d68d56d81094135387293b9e1b383d89918387b40844d989e0594",
+      "size_bytes": 6345
     },
     {
       "path": "README.md",
@@ -1680,8 +1680,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "52d862daab363e8bd181cf5a512fdf54931a73ef833e96f9c3301edf29d474df",
-      "size_bytes": 3408
+      "sha256": "263d06e5cb371a3a911310a1d2fca63f1632e9f3c37d2a03215b3cdd1fe112ae",
+      "size_bytes": 3658
     },
     {
       "path": "configs/web-c12-runtime-v1.json",
@@ -1807,6 +1807,14 @@
       "size_bytes": 2195
     },
     {
+      "path": "docs/STAGE4_LARGE_FEEDBACK.md",
+      "reasons": [
+        "explicit_large_PNG_feedback_allocation_component"
+      ],
+      "sha256": "a0d873631b421aa5de9d85d4e2f436890cf744aa6d65abef35548e8b2f596c1c",
+      "size_bytes": 4720
+    },
+    {
       "path": "requirements.runtime.lock",
       "reasons": [
         "stage4_2.4_additional_compact_profile"
@@ -1819,8 +1827,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "d92fec329caa42046e66d4eee75ad36b1d8dec4ea3f7aeacad51a248d4e7b40d",
-      "size_bytes": 3305
+      "sha256": "97e8daf758a50b1d32112f6eeeabfe388c24407f940b61d7899db93ad8d7d486",
+      "size_bytes": 3301
     },
     {
       "path": "runtime/compact/bindings.json.gz",
@@ -4478,8 +4486,8 @@
         "existing_reviewed_compact_payload",
         "existing_service_editor_trainer_static_closure"
       ],
-      "sha256": "67faf1dd260bd2e948fe74d4e5dcbe1242e665dfd8d6b3f53e9d2011800d2f58",
-      "size_bytes": 29290
+      "sha256": "d89b2db25133d74615a1d04e2b6a1e37a93a99552efa946d62265f13ece87eb0",
+      "size_bytes": 29524
     },
     {
       "path": "src/cad_recovery/cad_editor_service_geometry_v1.py",
@@ -11508,6 +11516,14 @@
       "size_bytes": 11368
     },
     {
+      "path": "src/cad_recovery/raster_bitspool_v1.py",
+      "reasons": [
+        "explicit_large_PNG_feedback_allocation_component"
+      ],
+      "sha256": "5bade785c1de635e5b0d8cf191909039177e0bde7f3c20a123c7ee348119e633",
+      "size_bytes": 4796
+    },
+    {
       "path": "src/cad_recovery/raster_compatibility_pipeline_v1.py",
       "reasons": [
         "V35_observed_preflight_or_frozen_binding_witness",
@@ -16605,8 +16621,8 @@
       "reasons": [
         "stage4_2.4_additional_compact_profile"
       ],
-      "sha256": "501b56a15cb53fe2413add685a850bb7611db06b5541fc91c3720fddf03de1c2",
-      "size_bytes": 3785
+      "sha256": "73c16034b78697b592cb24b3517bc6deebc9c87791b5a7685f76b7086246382f",
+      "size_bytes": 3781
     },
     {
       "path": "tests/test_unified_linux_context.py",

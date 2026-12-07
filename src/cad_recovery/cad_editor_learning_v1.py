@@ -15,6 +15,7 @@ from PIL import Image
 from .cad_editor_geometry_v1 import DXF_LIMIT, fields, paths, read_dxf
 from .cad_editor_store_v1 import SCHEMA, revision_dxf, verified
 from .raster_stream_v2 import PNGReader, RasterInputError
+from .raster_bitspool_v1 import packed_png_ink, InkSpoolResourceError
 
 SCHEMA_VERSION = 'cad-stroke-role/1.0'
 PROTOCOL_VERSION = 'cad-stroke-role-training/3.0'
@@ -139,12 +140,13 @@ def page_ink(files, reference, size):
     width, height = reader.meta['size_px']
     if [width, height] != list(size) or reader.meta['bytes'] != reference['size_bytes']:
         raise ValueError('Размер растра для проверки ролей изменился.')
-    histogram = np.zeros(256, dtype=np.int64)
-    with TemporaryFile() as stream:
-        for _, strip in reader.iter_gray():
-            stream.write(strip.tobytes())
-            histogram += np.bincount(strip.ravel(), minlength=256)
-        yield StripInk(stream, (height, width), otsu_threshold(histogram))
+    def same_source():
+        return PNGReader(files.path(reference['path']), expected_sha=reference['sha256'])
+    try:
+        with packed_png_ink(reader, same_source, otsu_threshold, spool_factory=TemporaryFile) as ink:
+            yield ink
+    except InkSpoolResourceError as error:
+        raise RasterUnavailable('Недостаточно временного места для проверки ролей; исходный растр сохранён.') from error
 
 
 def features(points, mapping, ink):
