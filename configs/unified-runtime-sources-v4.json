@@ -1680,8 +1680,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "263d06e5cb371a3a911310a1d2fca63f1632e9f3c37d2a03215b3cdd1fe112ae",
-      "size_bytes": 3658
+      "sha256": "264ddce32dd1508a64dc5548c2aacc68ebede7fd0677ea2bd16938fc7df20436",
+      "size_bytes": 3726
     },
     {
       "path": "configs/web-c12-runtime-v1.json",
@@ -1811,8 +1811,8 @@
       "reasons": [
         "explicit_large_PNG_feedback_allocation_component"
       ],
-      "sha256": "a0d873631b421aa5de9d85d4e2f436890cf744aa6d65abef35548e8b2f596c1c",
-      "size_bytes": 4720
+      "sha256": "6bf257ae22a6aef7046f169ba2af5ebc1c2c170111b6b269a102e1862a03d2ca",
+      "size_bytes": 4791
     },
     {
       "path": "requirements.runtime.lock",

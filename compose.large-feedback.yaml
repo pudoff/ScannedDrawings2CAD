@@ -1,6 +1,6 @@
 name: cad-v36-large-feedback
 x-app: &app
-  image: sha256:491e00f3dbbf5681399b8899ce49cb7edc61aa7aa600c53edaec4947632de52d
+  image: sha256:c886699cb92511c0f3b60e4a0dbfede8722856457ef2cc52463f8504a5cf9909
   pull_policy: never
   platform: linux/amd64
   init: true
