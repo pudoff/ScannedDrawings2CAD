@@ -1,0 +1,393 @@
+{
+  "status": "QA_ONLY_COMPONENT_PASS",
+  "source_main_before_QA": "2bb4cae4f0981bcec96f2aaea92142a73996d0c0",
+  "sources": {
+    "scripts/m7_database_rollback_v2.py": "8a3e1d93a7143b4de9650403dbd6bdeb859618553b870e8131123afebd219daa",
+    "tests/check_m7_qa_v2.py": "3d5cbe203efc7b92963b477a7c5115cc6c35fc9da0773a0f1958559bf7453de8",
+    "docs/STAGE4_RUNTIME_CONTRACT_QA.md": "56afc085110f2dc16eabe4ef72271b86066bb3de8f6984a248f0f42bbf8c3787"
+  },
+  "progress_controls": {
+    "rows": [
+      {
+        "mode": 0,
+        "exit_code": 0,
+        "result": {
+          "status": "EXISTING_PROGRESS_V4_COMPONENT_PASS",
+          "optimization": 0,
+          "cases": [
+            "40_sequential_phases_durable_stack_empty",
+            "nested_accounting",
+            "primary_body_exception_identity_preserved",
+            "foreign_phase_preserved_success_fails_closed",
+            "foreign_phase_preserved_primary_exception",
+            "entry_persist_failure_rolls_back_own_stack",
+            "exit_persist_failure_success_fails_closed",
+            "exit_persist_failure_primary_exception",
+            "nesting_limit_16_preserves_and_unwinds",
+            "64_name_budget_fails_closed"
+          ],
+          "actual_module_sha256": "5b05321e659faae8e8a2b37264ec1e9c6730d220724af6dc88586e9cdb552e2c",
+          "legacy_controls": [
+            {
+              "version": 1,
+              "leaked_active_phases": 0,
+              "phase_implementation": "cad_recovery.runtime_progress_v1"
+            },
+            {
+              "version": 2,
+              "leaked_active_phases": 0,
+              "phase_implementation": "cad_recovery.runtime_progress_v2"
+            },
+            {
+              "version": 3,
+              "leaked_active_phases": 0,
+              "phase_implementation": "cad_recovery.runtime_progress_v2"
+            }
+          ],
+          "new_models_or_conversions": 0,
+          "source_files_changed": false
+        }
+      },
+      {
+        "mode": 1,
+        "exit_code": 0,
+        "result": {
+          "status": "EXISTING_PROGRESS_V4_COMPONENT_PASS",
+          "optimization": 1,
+          "cases": [
+            "40_sequential_phases_durable_stack_empty",
+            "nested_accounting",
+            "primary_body_exception_identity_preserved",
+            "foreign_phase_preserved_success_fails_closed",
+            "foreign_phase_preserved_primary_exception",
+            "entry_persist_failure_rolls_back_own_stack",
+            "exit_persist_failure_success_fails_closed",
+            "exit_persist_failure_primary_exception",
+            "nesting_limit_16_preserves_and_unwinds",
+            "64_name_budget_fails_closed"
+          ],
+          "actual_module_sha256": "5b05321e659faae8e8a2b37264ec1e9c6730d220724af6dc88586e9cdb552e2c",
+          "legacy_controls": [
+            {
+              "version": 1,
+              "leaked_active_phases": 1,
+              "phase_implementation": "cad_recovery.runtime_progress_v1"
+            },
+            {
+              "version": 2,
+              "leaked_active_phases": 1,
+              "phase_implementation": "cad_recovery.runtime_progress_v2"
+            },
+            {
+              "version": 3,
+              "leaked_active_phases": 1,
+              "phase_implementation": "cad_recovery.runtime_progress_v2"
+            }
+          ],
+          "new_models_or_conversions": 0,
+          "source_files_changed": false
+        }
+      }
+    ],
+    "actual_installed_package": "D:\\Studying\\URFU\\3Sem\\ScannedDrawings2CAD\\.unified-service\\v36-api-output-guard",
+    "new_numerical_conversions": 0
+  },
+  "M7_QA_rehearsals": {
+    "models_or_conversions": 0,
+    "rows": [
+      {
+        "execution": {
+          "deadline_seconds": null,
+          "elapsed_seconds": 46.80927050000173,
+          "exit_code": 0,
+          "maximum_live_processes": 17,
+          "memory_metric": "maximum over samples of the sum of lifetime working-set peaks of currently live, creation-time-verified tree members; exited children not accumulated",
+          "peak_tree_MiB": 463.63671875,
+          "reason": null,
+          "sampling_limitation": "Short-lived PIDs between samples may be missed; not simultaneous RSS; matrix coordinator excluded"
+        },
+        "mode": 0,
+        "owned_stop": {
+          "data_retained": true,
+          "exit_code": 0,
+          "only_owned_cluster_stopped": true,
+          "pid": 37728,
+          "postmaster_pid_removed": true
+        },
+        "result": {
+          "after_upgrade_dump_sha256": "b665671145c1978fc236da97b4fcfa2ed510203a78cdd677c24b3933f0b54bb8",
+          "automatic_artifacts_unchanged": true,
+          "direct_same_queue_rollback_safe": false,
+          "legacy_claims_unified": true,
+          "linux_qualified": false,
+          "migrate_twice_unchanged": true,
+          "models_trained": false,
+          "new_revision_preserved_separately": true,
+          "old_reader_after_migration": true,
+          "optimization": 0,
+          "phase_modes": [
+            {
+              "optimization": 0,
+              "phase": "seed"
+            },
+            {
+              "optimization": 0,
+              "phase": "read-restored"
+            },
+            {
+              "optimization": 0,
+              "phase": "migrate"
+            },
+            {
+              "optimization": 0,
+              "phase": "read-old-after-migration"
+            },
+            {
+              "optimization": 0,
+              "phase": "post_edit"
+            },
+            {
+              "optimization": 0,
+              "phase": "read-rollback"
+            },
+            {
+              "optimization": 0,
+              "phase": "read-new-preserved"
+            },
+            {
+              "optimization": 0,
+              "phase": "queue_boundary"
+            },
+            {
+              "optimization": 0,
+              "phase": "old_claim"
+            }
+          ],
+          "postgres_version": "18.6",
+          "production_data": false,
+          "rehearsal_version": "m7-QA/2.0-explicit-checks",
+          "retained_databases": [
+            "m7_seed",
+            "m7_migrated",
+            "m7_rollback",
+            "m7_boundary"
+          ],
+          "rollback_backup_verified": true,
+          "scope": "synthetic M2/M5 schema and storage migration/restore; no inference",
+          "seed_tables": {
+            "cad_corrections_v1.proposals": {
+              "count": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "cad_editor_v1.revisions": {
+              "count": 1,
+              "sha256": "a46b8a58510a02a0c00e4f623a5f36d3e4c1bf7362af5cd2334595f9178953f2"
+            },
+            "cad_editor_v1.training_runs": {
+              "count": 1,
+              "sha256": "4f867d58679dde311c10287cd48fa9405ffb8dc8337353bd242f84cb84084943"
+            },
+            "cad_service_v1.documents": {
+              "count": 1,
+              "sha256": "86ad30e328222c33b2acac2b35103d47878955ade64990709b25b73b0b4c7160"
+            },
+            "cad_service_v1.runs": {
+              "count": 1,
+              "sha256": "1c2086b5303f9f3c4b6516365262ebf7d1ace9d5236e8e46523d50bbead0a1bd"
+            },
+            "cad_service_v1.schema_version": {
+              "count": 1,
+              "sha256": "2430f1a2ad2982d0067885488a4c89e21ad1d7c83b115ba8f1b20acc88dfaea8"
+            },
+            "cad_service_v1.storage_binding": {
+              "count": 1,
+              "sha256": "08b7e37ba1b986e6b8ec275cbe8f22a272606ea2588eb3ccd00c5deb659acddb"
+            },
+            "cad_service_web_v1.reviews": {
+              "count": 1,
+              "sha256": "17be2372bc0f67516321a86208c3a4b2a54a2a587f3e46d222a346d18bf5b7d2"
+            },
+            "cad_tables_v1.proposals": {
+              "count": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "sequence_restore": true,
+          "status": "PASS",
+          "storage_bytes": 19504,
+          "storage_files": 7,
+          "unified_ignores_legacy_jobs": true
+        }
+      },
+      {
+        "execution": {
+          "deadline_seconds": null,
+          "elapsed_seconds": 45.85253550000198,
+          "exit_code": 0,
+          "maximum_live_processes": 17,
+          "memory_metric": "maximum over samples of the sum of lifetime working-set peaks of currently live, creation-time-verified tree members; exited children not accumulated",
+          "peak_tree_MiB": 460.734375,
+          "reason": null,
+          "sampling_limitation": "Short-lived PIDs between samples may be missed; not simultaneous RSS; matrix coordinator excluded"
+        },
+        "mode": 1,
+        "owned_stop": {
+          "data_retained": true,
+          "exit_code": 0,
+          "only_owned_cluster_stopped": true,
+          "pid": 26480,
+          "postmaster_pid_removed": true
+        },
+        "result": {
+          "after_upgrade_dump_sha256": "b158d99104eb4a5a4e47e4fdcf1d15820000bd3f5c2c7f051a8b74012e0e5d44",
+          "automatic_artifacts_unchanged": true,
+          "direct_same_queue_rollback_safe": false,
+          "legacy_claims_unified": true,
+          "linux_qualified": false,
+          "migrate_twice_unchanged": true,
+          "models_trained": false,
+          "new_revision_preserved_separately": true,
+          "old_reader_after_migration": true,
+          "optimization": 1,
+          "phase_modes": [
+            {
+              "optimization": 1,
+              "phase": "seed"
+            },
+            {
+              "optimization": 1,
+              "phase": "read-restored"
+            },
+            {
+              "optimization": 1,
+              "phase": "migrate"
+            },
+            {
+              "optimization": 1,
+              "phase": "read-old-after-migration"
+            },
+            {
+              "optimization": 1,
+              "phase": "post_edit"
+            },
+            {
+              "optimization": 1,
+              "phase": "read-rollback"
+            },
+            {
+              "optimization": 1,
+              "phase": "read-new-preserved"
+            },
+            {
+              "optimization": 1,
+              "phase": "queue_boundary"
+            },
+            {
+              "optimization": 1,
+              "phase": "old_claim"
+            }
+          ],
+          "postgres_version": "18.6",
+          "production_data": false,
+          "rehearsal_version": "m7-QA/2.0-explicit-checks",
+          "retained_databases": [
+            "m7_seed",
+            "m7_migrated",
+            "m7_rollback",
+            "m7_boundary"
+          ],
+          "rollback_backup_verified": true,
+          "scope": "synthetic M2/M5 schema and storage migration/restore; no inference",
+          "seed_tables": {
+            "cad_corrections_v1.proposals": {
+              "count": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "cad_editor_v1.revisions": {
+              "count": 1,
+              "sha256": "a5f80e7b0a7962fbaed283522ce8155080eac3d4150bf97dbd40bef748973c09"
+            },
+            "cad_editor_v1.training_runs": {
+              "count": 1,
+              "sha256": "a59be20e856a68b845f0429bae9ff93ce88ead72be6001232a9c7a4cb28e51fb"
+            },
+            "cad_service_v1.documents": {
+              "count": 1,
+              "sha256": "bc72532a5d55c27fdadb27bb5a8baf7314ef2527d8ac8f22c4a5e1e9d39a5b24"
+            },
+            "cad_service_v1.runs": {
+              "count": 1,
+              "sha256": "399c252a156c0e0abf460cd74dda6d0138649dc4a6440e6ba6d6d8b416ba49c7"
+            },
+            "cad_service_v1.schema_version": {
+              "count": 1,
+              "sha256": "2430f1a2ad2982d0067885488a4c89e21ad1d7c83b115ba8f1b20acc88dfaea8"
+            },
+            "cad_service_v1.storage_binding": {
+              "count": 1,
+              "sha256": "daea8c5b404060577da69cfef538e30ff2ad2e53c42cea46b2d358da35cd5ced"
+            },
+            "cad_service_web_v1.reviews": {
+              "count": 1,
+              "sha256": "dec5409ac635bec7e1bbc66f73dc405a47b9032d89ef3fd59f151713b7c637b0"
+            },
+            "cad_tables_v1.proposals": {
+              "count": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "sequence_restore": true,
+          "status": "PASS",
+          "storage_bytes": 19506,
+          "storage_files": 7,
+          "unified_ignores_legacy_jobs": true
+        }
+      }
+    ],
+    "script_sha256": "8a3e1d93a7143b4de9650403dbd6bdeb859618553b870e8131123afebd219daa",
+    "status": "PASS"
+  },
+  "source_controls": {
+    "rows": [
+      {
+        "mode": 0,
+        "exit_code": 0,
+        "result": {
+          "status": "M7_EXPLICIT_CHECK_SOURCE_CONTROLS_PASS",
+          "optimization": 0,
+          "actual_source_sha256": "8a3e1d93a7143b4de9650403dbd6bdeb859618553b870e8131123afebd219daa",
+          "assert_nodes": 0,
+          "predicate_evaluations": [
+            true,
+            false
+          ],
+          "false_check_rejected": true,
+          "runpy_did_not_execute_QA_main": true,
+          "new_models_or_DB": 0
+        }
+      },
+      {
+        "mode": 1,
+        "exit_code": 0,
+        "result": {
+          "status": "M7_EXPLICIT_CHECK_SOURCE_CONTROLS_PASS",
+          "optimization": 1,
+          "actual_source_sha256": "8a3e1d93a7143b4de9650403dbd6bdeb859618553b870e8131123afebd219daa",
+          "assert_nodes": 0,
+          "predicate_evaluations": [
+            true,
+            false
+          ],
+          "false_check_rejected": true,
+          "runpy_did_not_execute_QA_main": true,
+          "new_models_or_DB": 0
+        }
+      }
+    ]
+  },
+  "production_recipe_and_profile_source_unchanged": true,
+  "original_v1_preserved": true,
+  "models_or_conversions": 0,
+  "whole_stage4_complete": false,
+  "push": false
+}
