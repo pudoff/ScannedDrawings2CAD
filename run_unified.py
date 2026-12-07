@@ -8,8 +8,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_PACKAGE = ROOT / '.unified-service' / 'v36-compact'
-RECIPE = 'configs/unified-runtime-sources-v1.json'
+DEFAULT_PACKAGE = ROOT / '.unified-service' / 'v36-api-output-guard'
+RECIPE = 'configs/unified-runtime-sources-v4.json'
 
 
 def sha(path):
@@ -21,6 +21,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--install', action='store_true')
     parser.add_argument('--runtime-archive', type=Path)
+    parser.add_argument('--retained-runtime-archive',type=Path)
     parser.add_argument('--package', type=Path, default=DEFAULT_PACKAGE)
     args, launch_args = parser.parse_known_args(argv)
     package = args.package.resolve()
@@ -42,8 +43,12 @@ def main(argv=None):
         if not archive.is_file():
             parser.error('Provide the runtime ZIP with --runtime-archive; see QUICKSTART.md.')
         if not package.exists():
+            retained=args.retained_runtime_archive or ROOT/'release-assets/retained-c12-runtime-v1.zip'
+            if not retained.is_file():
+                parser.error('Provide retained-c12-runtime-v1.zip with --retained-runtime-archive; see QUICKSTART.md.')
             code = run([sys.executable, '-I', '-S', '-B',
-                        str(ROOT/'scripts/build_unified_service_v1.py'), '--output', str(package)], ROOT)
+                        str(ROOT/'scripts/build_unified_service_v2.py'), '--output', str(package),
+                        '--retained-runtime-archive',str(retained.resolve())], ROOT)
             if code:
                 return code
         if not (package/RECIPE).is_file() or sha(package/RECIPE) != sha(ROOT/RECIPE):

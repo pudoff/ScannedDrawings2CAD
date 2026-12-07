@@ -24,3 +24,8 @@ cad-storage.tar.gz
 .unified-service/
 
 .unified-linux-build/
+
+# Retained numerical capsule is an offline release asset, indexed by SHA.
+runtime/retained-c12-runtime-v1.zip
+artifacts/retained-numerical-v1/
+artifacts/c12/

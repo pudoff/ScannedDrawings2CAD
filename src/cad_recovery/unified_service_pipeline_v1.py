@@ -20,8 +20,10 @@ BOOTSTRAP = (
     "sys.path[:0]=[str(root/p) for p in ('artifacts/cv-skeleton-runtime-v1/deps',"
     "'artifacts/service-runtime-v1/deps','runtime/algorithm-deps','src','scripts')];"
     "r=json.loads(Path(sys.argv[2]).read_text('utf8'));"
-    "import importlib;module=importlib.import_module('cad_recovery.unified_pipeline_v3' "
-    "if r['options']['profile']=='native_cad_compact_draft' else 'cad_recovery.unified_pipeline_v2');"
+    "import importlib;schema=r['profile_binding']['schema_version'];"
+    "pipelines={'unified-cad/2.0':'unified_pipeline_v2','unified-cad/3.0':'unified_pipeline_v3',"
+    "'unified-cad/4.0':'unified_pipeline_v4','unified-cad/5.0':'unified_pipeline_v5'};"
+    "module=importlib.import_module('cad_recovery.'+pipelines[schema]);"
     "run_profile=module.run_profile;"
     "run_profile(r['source'],r['output'],r['options'],expected_binding=r['profile_binding'])"
 )

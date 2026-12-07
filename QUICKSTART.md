@@ -1,15 +1,16 @@
 # Запуск актуального Web V36
 
-Выбранный по M6 профиль: `native_cad_unified_draft`, `unified-cad/2.0`, численная основа C12. Точность распознавания остаётся экспериментальной.
+Выбранный по M6 профиль: `native_cad_unified_draft`, `unified-cad/4.0`, численная основа C12. Точность распознавания остаётся экспериментальной.
 
 Дополнительно доступен **«CAD · компактный остаток»**: та же основа C12, остаточная краска объединена в выбираемые заполненные области. Это уменьшает число фрагментов, сохраняя маску; правильность распознавания текста и инженерных объектов от этого не повышается. По умолчанию выбран прежний объединённый профиль.
 
 1. Установите CPython **3.14.6 x64 (AMD64)**. Команда `py -3.14 --version` должна показать `3.14.6`.
 2. Получите у сопровождающего архив `runtime-win-cp314-v31-20261125.zip` (342 361 833 байта; SHA-256 `7e9e1027a3698986f67117714a6960f7bc81d78dcf7a8e48fde1f9cee9adb938`). В Git его нет. Он содержит библиотеки, OCR-модели и PostgreSQL. Интернет-загрузка в установщике не предусмотрена.
-3. Из корня репозитория выполните:
+3. Получите также `retained-c12-runtime-v1.zip` (281 707 955 байт; SHA-256 `7c82942d4a17d7846b95cfe5e8e9b664f184d7c42c7536c647eca835cb78c561`). Это отдельный закреплённый C12 для нового Windows-кандидата. Оба ZIP остаются вне Git. Web-приёмка этого кандидата ещё не завершена.
+4. Из корня репозитория выполните:
 
 ```powershell
-py -3.14 run_unified.py --install --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip"
+py -3.14 run_unified.py --install --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip" --retained-runtime-archive "$env:USERPROFILE\Downloads\retained-c12-runtime-v1.zip"
 py -3.14 run_unified.py --check
 py -3.14 run_unified.py --open
 ```
@@ -18,7 +19,7 @@ py -3.14 run_unified.py --open
 
 Для остановки во втором PowerShell: `py -3.14 run_unified.py --stop`. Для другого порта: `py -3.14 run_unified.py --port 8001 --db-port 55446 --open`.
 
-Новая установка и её документы находятся в `.unified-service/v36-compact`. Прежняя `.unified-service/v36-c12` сохраняется целиком. Новый каталог имеет собственные данные: существующую историю переносят согласованной парой БД+storage после проверки резервной копии и восстановления. Для возврата к сохранённой установке используйте её собственные `.venv/Scripts/python.exe` и `scripts/start_profiles_v36.py`; новый Git launcher проверяет рецепт нового пакета. Не удаляйте каталог PostgreSQL или `postmaster.pid`. Если архив или Cambria не совпадает, сохраните диагностику; инструкции: [Windows](docs/M7_WINDOWS_INSTALL.md), [возврат и данные](docs/M7_DOCKER_AND_ROLLBACK.md).
+Новая установка и её документы находятся в `.unified-service/v36-api-output-guard`. Прежние `.unified-service/v36-compact` и `.unified-service/v36-c12` сохраняются целиком. Новый каталог имеет собственные данные: существующую историю переносят согласованной парой БД+storage после проверки резервной копии и восстановления. Для возврата к сохранённой установке используйте её собственные `.venv/Scripts/python.exe` и `scripts/start_profiles_v36.py`; новый Git launcher проверяет рецепт нового пакета. Не удаляйте каталог PostgreSQL или `postmaster.pid`. Если архив или Cambria не совпадает, сохраните диагностику; инструкции: [Windows](docs/M7_WINDOWS_INSTALL.md), [возврат и данные](docs/M7_DOCKER_AND_ROLLBACK.md).
 
 `run_service.py` и прежний Compose относятся к исторической поставке. Старые результаты не пересчитываются автоматически.
 

@@ -16,6 +16,8 @@ INDEX = 'runtime/compact/index.json'
 TRUST = 'src/cad_recovery/compact_trust_v1.py'
 CONTRACT = 'configs/unified-release-v2.json'
 NUMERICAL = 'configs/unified-numerical-v2.json'
+RETAINED_CONTRACT = 'configs/unified-release-v4.json'
+RETAINED_NUMERICAL = 'configs/unified-numerical-v4.json'
 ENVIRONMENT = 'configs/unified-environment-v1.json'
 PYTHON_VERSION = '3.14.6'
 DEP_PATHS = ('artifacts/cv-skeleton-runtime-v1/deps',
@@ -29,6 +31,19 @@ def digest(path):
 
 def read(path):
     return json.loads(Path(path).read_text('utf8'))
+
+
+def release_paths(distribution):
+    pair=(distribution.get('release_contract_path',CONTRACT),
+          distribution.get('numerical_configuration_path',NUMERICAL))
+    if pair not in ((CONTRACT,NUMERICAL),(RETAINED_CONTRACT,RETAINED_NUMERICAL)):
+        raise ValueError('Unknown or mixed release configuration paths')
+    return pair
+
+
+def read_numerical(root):
+    distribution,_,_=load_distribution(root)
+    return read(inside(Path(root).resolve(),release_paths(distribution)[1]))
 
 
 def require_python():
@@ -75,13 +90,16 @@ def load_distribution(root):
             or digest(root/TRUST) != distribution['trust_sha256']):
         raise ValueError('Unified index/trust identity differs')
     rows = {r['path']: r for r in index['files']}
-    contract = read(inside(root, CONTRACT))
+    contract_path,numerical_path=release_paths(distribution)
+    contract = read(inside(root, contract_path))
     if (contract.get('schema_version') != 'unified-release/1.0'
-            or digest(root/CONTRACT) != rows[CONTRACT]['sha256']
-            or digest(root/CONTRACT) != distribution['release_contract_sha256']):
+            or digest(root/contract_path) != rows[contract_path]['sha256']
+            or digest(root/contract_path) != distribution['release_contract_sha256']):
         raise ValueError('Unified release contract differs')
-    numerical = read(inside(root, NUMERICAL))
-    if (digest(root/NUMERICAL) != rows[NUMERICAL]['sha256']
+    numerical = read(inside(root, numerical_path))
+    expected_schema='unified-cad/4.0' if numerical_path==RETAINED_NUMERICAL else 'unified-cad/2.0'
+    if (digest(root/numerical_path) != rows[numerical_path]['sha256']
+            or contract['numerical'].get('path')!=numerical_path or numerical.get('schema_version')!=expected_schema
             or numerical['sha256'] != contract['numerical']['profile_sha256']
             or numerical['sha256'] != distribution['numerical_profile_sha256']):
         raise ValueError('Numerical identity was relabelled')
@@ -89,6 +107,9 @@ def load_distribution(root):
         raise ValueError('Index identifies another numerical profile')
     additional = {}
     for entry in contract.get('additional_numerical_profiles', []):
+        if numerical_path==RETAINED_NUMERICAL and (entry['profile_name'],entry['path'],entry['schema_version'])!=(
+                'native_cad_compact_draft','configs/unified-numerical-v5.json','unified-cad/5.0'):
+            raise ValueError('Unknown retained-release additional profile')
         path = inside(root, entry['path'])
         row = rows.get(entry['path'])
         value = read(path)
@@ -101,6 +122,8 @@ def load_distribution(root):
     if (distribution.get('additional_numerical_profiles', {}) != additional
             or index['unified_release'].get('additional_numerical_profiles', {}) != additional):
         raise ValueError('Additional numerical catalog differs')
+    if numerical_path==RETAINED_NUMERICAL and contract['service'].get('integration_state')!='stage4_retained_C12_API_IO_guard':
+        raise ValueError('Retained numerical release has no matching service integration')
     environment = read(inside(root, ENVIRONMENT))
     if (environment.get('schema_version') != 'unified-environment/1.0'
             or digest(root/ENVIRONMENT) != rows[ENVIRONMENT]['sha256']
@@ -156,6 +179,10 @@ def check(root):
     """Verify installed bytes, actual imports and PostgreSQL without starting services."""
     root = Path(root).resolve()
     before = verify_release(root)
+    distribution,_,_=load_distribution(root)
+    if release_paths(distribution)[1]==RETAINED_NUMERICAL:
+        from .retained_numerical_runtime_v1 import prepare
+        prepare(root)
     child = subprocess.run([sys.executable, '-I', '-S', '-B',
         str(root/'scripts/unified_runtime_probe_v1.py')], cwd=root, env=child_environment(),
         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf8')
@@ -183,7 +210,13 @@ def run_numerical(root, source, output):
     source = Path(source).resolve()
     source_sha = digest(source)
     before = verify_release(root)
-    subprocess.run([sys.executable, '-I', '-S', '-B', str(root/'scripts/run_unified_candidate_v2.py'),
+    distribution,_,_=load_distribution(root)
+    retained=release_paths(distribution)[1]==RETAINED_NUMERICAL
+    if retained:
+        from .retained_numerical_runtime_v1 import prepare,workspace_location
+        prepare(root);workspace_location(root,output)
+    script='scripts/run_unified_candidate_v4.py' if retained else 'scripts/run_unified_candidate_v2.py'
+    subprocess.run([sys.executable, '-I', '-S', '-B', str(root/script),
                     '--source', str(source), '--output', str(output)],
                    cwd=root, env=child_environment(), check=True)
     if verify_release(root) != before:
@@ -216,7 +249,7 @@ def run_numerical(root, source, output):
         if path.stat().st_size != row['size_bytes'] or digest(path) != row['sha256']:
             raise ValueError('Sealed numerical artifact changed: '+name)
     report = read(output/'report.json')
-    if report['source_sha256'] != source_sha or report['processing_profile'] != read(root/NUMERICAL):
+    if report['source_sha256'] != source_sha or report['processing_profile'] != read_numerical(root):
         raise ValueError('Numerical report identity differs')
     if digest(source) != source_sha or digest(manifest) != result['manifest']['sha256']:
         raise ValueError('Source or manifest changed during runtime verification')

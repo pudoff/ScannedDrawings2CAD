@@ -190,9 +190,10 @@ def test_additional_profile_can_be_requested_without_changing_default_or_history
         assert service.queue.run(job,1)==old
 
 
-def test_service_runtime_reports_contract_identity_without_full_runtime_scan(service, monkeypatch):
+@pytest.mark.parametrize('integration_state',['M6_selected_C12','stage4_retained_C12_API_IO_guard'])
+def test_service_runtime_reports_contract_identity_without_full_runtime_scan(service, monkeypatch,integration_state):
     calls = []
-    contract = dict(service=dict(version='V36', Web_connected=True, integration_state='M6_selected_C12'),
+    contract = dict(service=dict(version='V36', Web_connected=True, integration_state=integration_state),
                     numerical=dict(profile_sha256=CURRENT['sha256']), runtime_version='test-installed-runtime')
 
     def catalogs(root):

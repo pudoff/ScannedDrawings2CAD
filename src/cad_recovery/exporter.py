@@ -141,6 +141,10 @@ def export_dxf(graph: DrawingGraph, output: Path) -> dict:
     try:
         if output.resolve() == Path(graph.source.path).resolve():
             raise ValueError("Output path must differ from the original source path")
+        # Intake graphs may retain only the source basename. Never rely on
+        # reconstructing its directory to protect an existing source/result.
+        if output.exists() or output.is_symlink():
+            raise FileExistsError("DXF output already exists; choose a new filename")
         doc = ezdxf.new("R2007", setup=True)
         doc.units = ezdxf.units.MM
         doc.header["$MEASUREMENT"] = 1
@@ -230,7 +234,11 @@ def export_dxf(graph: DrawingGraph, output: Path) -> dict:
                            view_center_point=(width * viewport_scale / 2, height * viewport_scale / 2),
                            view_height=height * viewport_scale)
         output.parent.mkdir(parents=True, exist_ok=True)
-        doc.saveas(output, encoding="utf-8")
+        # A preflight exists() check alone races with another API caller.
+        # Exclusive creation is the final authority; never truncate a rival.
+        doc.filename = str(output)
+        with output.open("x", encoding="utf-8", errors="dxfreplace") as stream:
+            doc.write(stream)
         saved = ezdxf.readfile(output)
         auditor = saved.audit()
         report["audit"].update(readable=True, errors=_audit_entries(auditor.errors), fixes=_audit_entries(auditor.fixes))
