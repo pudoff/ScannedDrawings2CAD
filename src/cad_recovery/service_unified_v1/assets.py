@@ -4,6 +4,7 @@ import re
 from cad_recovery import cad_editor_api_v1 as editor
 from cad_recovery.unified_service_profile_v1 import NAME, LABEL, COMPACT_NAME, COMPACT_LABEL
 from cad_recovery.web_response_scope_v1 import replace_once
+from cad_recovery.frontend_asset_contract_v1 import validate_app_template
 
 
 def html(source):
@@ -55,6 +56,7 @@ def html(source):
 
 
 def javascript(source):
+    source = validate_app_template(source)
     # Historical result options remain untouched. Only the next run selection is reset.
     source = replace_once(source, "$('profile').value = o.profile;", f"$('profile').value = '{NAME}';")
     source = replace_once(source, '  function chooseFile(file) {', '''  function unifiedLimit(file) {

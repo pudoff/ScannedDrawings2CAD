@@ -1,6 +1,6 @@
 # Windows API output guard candidate
 
-This separate V36 candidate uses `unified-runtime/4.0-api-output-guard`.
+This separate V36 candidate uses `unified-runtime/4.1-api-frontend-guard`.
 The public library exporter refuses existing outputs, including dangling links,
 and exclusively creates a new DXF. Partial failed writes remain for diagnosis;
 retry with a new destination. Original inputs and prior outputs are retained.
@@ -26,7 +26,8 @@ Windows DLL path compatibility; full hashes authenticate the complete archive
 and every indexed source/environment file. Changed or partial caches fail
 closed and are retained for diagnosis. Do not repair them by bypassing checks.
 
-The new installation directory is `.unified-service/v36-api-output-guard`.
+The new installation directory is `.unified-service/v36-api-frontend-guard`.
+Keep `.unified-service/v36-api-output-guard` intact as the preceding IO release.
 Keep `.unified-service/v36-compact` and `.unified-service/v36-c12` intact.
 New installations have separate data. Before moving existing history, stop
 the owning service, retain a matching PostgreSQL backup and full storage copy,
@@ -68,3 +69,8 @@ preflight, CLI/Web/private-C12/DXF/pixel/native/restore/old-reader qualification
 Its image, capsule and original C12 hashes differ from Windows. Scientific
 recognition quality, physical units, broader contracts/assertions and feedback
 on large pages remain open. No GitHub push is authorized.
+
+The [frontend producer contract](STAGE4_FRONTEND_CONTRACT.md) adds explicit UI
+postconditions in both normal and optimized Python. Actual generated asset
+bytes remain unchanged in Windows and native Linux controls. Numerical code,
+models and profiles remain identical to the preceding qualified IO release.

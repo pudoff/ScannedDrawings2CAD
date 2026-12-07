@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_PACKAGE = ROOT / '.unified-service' / 'v36-api-output-guard'
+DEFAULT_PACKAGE = ROOT / '.unified-service' / 'v36-api-frontend-guard'
 RECIPE = 'configs/unified-runtime-sources-v4.json'
 
 

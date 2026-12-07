@@ -1,5 +1,10 @@
 # Linux API output guard
 
+This document retains the qualified4.0 IO checkpoint. Reproduce it from the
+matching source generation (main7c7c687c or its retained source snapshot).
+The current4.1 source uses the [frontend release](STAGE4_FRONTEND_LINUX.md)
+and its separate context builder; cross-generation source roots are rejected.
+
 This separate V36 runtime uses the qualified native Linux C12, with the public
 IO boundary in a new outer source root. The outer process does not activate
 historical profile adapters. Only the original retained numerical child does.

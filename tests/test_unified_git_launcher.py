@@ -10,7 +10,7 @@ launcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(launcher)
 
 
 def test_default_package_is_new_side_by_side_directory():
-    assert launcher.DEFAULT_PACKAGE==launcher.ROOT/'.unified-service/v36-api-output-guard'
+    assert launcher.DEFAULT_PACKAGE==launcher.ROOT/'.unified-service/v36-api-frontend-guard'
 
 
 def test_old_package_recipe_mismatch_never_launches_or_overwrites(tmp_path,monkeypatch):

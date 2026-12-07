@@ -1346,8 +1346,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "3c59273468bfdd1379f5ade0cd3cbbb268979f7ecb90cebcef2ef9e49f1b7740",
-      "size_bytes": 5278
+      "sha256": "1e0a84e7e7e9051cb9213918f2d49469dbc70f63d37a29c5d412b909471ef9fc",
+      "size_bytes": 5536
     },
     {
       "path": "README.md",
@@ -1680,8 +1680,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "a1360eb1da95aab5aa31d5ab385e07380d3772d9cba2b3454f71c16f9c49ba85",
-      "size_bytes": 3086
+      "sha256": "52d862daab363e8bd181cf5a512fdf54931a73ef833e96f9c3301edf29d474df",
+      "size_bytes": 3408
     },
     {
       "path": "configs/web-c12-runtime-v1.json",
@@ -1795,8 +1795,16 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "9dc195b311d2b376830a1b398979d2398a7e3e2986168c9cfc588519518efcdc",
-      "size_bytes": 4489
+      "sha256": "6d701b36b6b0c45d294517483851991edf673ae122cdb233b876d56affa0d0d8",
+      "size_bytes": 4882
+    },
+    {
+      "path": "docs/STAGE4_FRONTEND_CONTRACT.md",
+      "reasons": [
+        "stage4_explicit_frontend_contract_source"
+      ],
+      "sha256": "854e622be1033b5ff1bd9c345116839d72d3c337c63d58629c008248d8739239",
+      "size_bytes": 2195
     },
     {
       "path": "requirements.runtime.lock",
@@ -1811,8 +1819,8 @@
       "reasons": [
         "stage4_explicit_retained_C12_public_IO_release"
       ],
-      "sha256": "ebb76710065691792b1fa6808672ed1b2e48a6425b30e4bbb24fea4c0efcd224",
-      "size_bytes": 3303
+      "sha256": "d92fec329caa42046e66d4eee75ad36b1d8dec4ea3f7aeacad51a248d4e7b40d",
+      "size_bytes": 3305
     },
     {
       "path": "runtime/compact/bindings.json.gz",
@@ -7314,6 +7322,14 @@
       ],
       "sha256": "b84249d1cab4a821c42c789dbce8bc030b081b4196b97b10dc9dd51e15d2471a",
       "size_bytes": 1191
+    },
+    {
+      "path": "src/cad_recovery/frontend_asset_contract_v1.py",
+      "reasons": [
+        "stage4_explicit_frontend_contract_source"
+      ],
+      "sha256": "83b410feca33da00518311b4d0e08d99ea5a9420e72e5b86b28a4a1c02f33f55",
+      "size_bytes": 846
     },
     {
       "path": "src/cad_recovery/full_role_recovery_v1.py",
@@ -13694,8 +13710,8 @@
       "reasons": [
         "explicit_M5_service_or_regression"
       ],
-      "sha256": "27595b0c7909f495ca36a22e3d20bc5851ac3bdcbc91052f8045628b525f8e29",
-      "size_bytes": 8302
+      "sha256": "bda731c4b92f4264c8ba118e11d6910fd75eae41d570aa55d6f265a9dbaefc48",
+      "size_bytes": 8419
     },
     {
       "path": "src/cad_recovery/service_unified_v1/comparison.py",
@@ -16589,8 +16605,8 @@
       "reasons": [
         "stage4_2.4_additional_compact_profile"
       ],
-      "sha256": "2ceebe84272a054c698fecba68bac1791b3b683e238d3752ad553549d08d49f2",
-      "size_bytes": 3783
+      "sha256": "501b56a15cb53fe2413add685a850bb7611db06b5541fc91c3720fddf03de1c2",
+      "size_bytes": 3785
     },
     {
       "path": "tests/test_unified_linux_context.py",
