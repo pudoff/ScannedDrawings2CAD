@@ -1,40 +1,28 @@
+# Temporary default: reuse the installed Web V32 image and its existing storage.
+# No build section: `up --build` must not rebuild it from current V36 sources.
+# V36 / 4.2 is available separately via compose.v36.yaml after loading its base.
 name: scanned-drawings-to-cad
 
 x-app: &app
-  image: scanned-drawings-to-cad:v36-4.2-local
+  image: scanned-drawings-to-cad:local
   pull_policy: never
   platform: linux/amd64
   init: true
   restart: unless-stopped
-  read_only: true
-  cpus: 1
-  mem_limit: 3g
-  memswap_limit: 3g
-  tmpfs:
-    - /tmp:rw,size=128m
   environment: &environment
     CAD_SERVICE_DSN: postgresql://cad_demo:cad_local@db:5432/cad_recovery
     CAD_SERVICE_TIMEOUT_SECONDS: ${CAD_SERVICE_TIMEOUT_SECONDS:-1800}
     CAD_EDITOR_TRAIN_MIN_PAIRS: ${CAD_EDITOR_TRAIN_MIN_PAIRS:-64}
-    CAD_SERVICE_STORAGE: ""
-    XDG_CACHE_HOME: /tmp/cad-startup-cache
   volumes:
-    # Existing volume; old storage/ remains available for rollback.
-    - documents:/app/artifacts/c12
-    - type: bind
-      source: ${CAD_CAMBRIA_TTC:-C:/Windows/Fonts/cambria.ttc}
-      target: /font/Fonts/cambria.ttc
-      read_only: true
-      bind:
-        create_host_path: false
-  stop_grace_period: 60s
+    - documents:/app/artifacts/profile-service-v1
+  stop_grace_period: 30s
   depends_on:
     setup:
       condition: service_completed_successfully
 
 services:
   db:
-    image: postgres:18.6-bookworm@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5
+    image: postgres:18.6-bookworm
     pull_policy: never
     restart: unless-stopped
     environment:
@@ -60,9 +48,6 @@ services:
 
   web:
     <<: *app
-    build:
-      context: .
-      network: none
     command: [web]
     environment:
       <<: *environment
@@ -70,19 +55,31 @@ services:
     ports:
       - "127.0.0.1:${CAD_HTTP_PORT:-8000}:8000"
     healthcheck:
-      test: [CMD, python, -I, -S, -B, /opt/cad/v36_healthcheck.py]
+      test: [CMD, python, /app/docker/healthcheck.py]
       interval: 15s
       timeout: 10s
-      start_period: 180s
+      start_period: 120s
       retries: 5
 
   worker:
     <<: *app
     command: [worker]
+    mem_limit: 4g
+
+  corrections:
+    <<: *app
+    command: [corrections]
+    mem_limit: 4g
+
+  tables:
+    <<: *app
+    command: [tables]
+    mem_limit: 4g
 
   trainer:
     <<: *app
     command: [trainer]
+    mem_limit: 4g
     profiles: [training]
 
 volumes:

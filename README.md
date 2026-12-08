@@ -1,6 +1,6 @@
 # ScannedDrawings2CAD
 
-> **Стандартный Docker: V36 / 4.2.** Обычный compose.yaml теперь запускает актуальную Linux-поставку с профилями **«CAD · актуальный объединённый»** и **«CAD · компактный остаток»**. Команда: docker compose up -d --build --remove-orphans --wait --wait-timeout 240. [Установка, история и возврат](docs/DOCKER_V36.md).
+> **Временно стандартный Docker: прежний Web V32.** Обычный `compose.yaml` использует уже установленный `scanned-drawings-to-cad:local` и прежние тома БД/документов. Команда: `docker compose up --build -d --wait --wait-timeout 300`; пересборки нет, поэтому `--build` можно опустить. Порт задаёт `CAD_HTTP_PORT` в `.env` (в этой установке — http://127.0.0.1:8001). Для V36 / 4.2 сохранён `compose.v36.yaml`, которому нужен отдельный базовый образ. [Установка, история и переход](docs/DOCKER_V36.md).
 
 > Windows запускается через run_unified.py; [инструкция](QUICKSTART.md). Прежний Web V32 сохранён в compose.legacy.yaml / Dockerfile.legacy. Linux и Windows имеют разные платформенные численные SHA. Компактный профиль меняет представление остаточной краски; точность распознавания от этого не повышается.
 
