@@ -9,6 +9,8 @@ import pytest
 from cad_recovery import defense_postprocess_v1 as composition
 from cad_recovery import unified_service_profile_v1 as service
 from cad_recovery.unified_contract_v6 import ProcessingOptions, NAME
+from cad_recovery.nested_source_text_claims_v1 import Incomplete
+from cad_recovery.digital_text_ruling_v1 import BudgetExceeded
 
 
 def test_three_profiles_keep_default_and_have_distinct_explicit_names():
@@ -54,7 +56,18 @@ def test_defense_cannot_relabel_compact_profile(tmp_path, monkeypatch, change):
         service.resolve_profile(NAME)
 
 
-def test_component_hold_retains_baseline_and_later_components_run_in_order(tmp_path, monkeypatch):
+@pytest.mark.parametrize('error,held', [
+    (ValueError('unsupported source ownership'), True),
+    (Incomplete('Source observation pair budget'), True),
+    (Incomplete('Nested source group budget'), True),
+    (BudgetExceeded('additional_source_query_budget'), True),
+    (Incomplete('Cancelled'), False),
+    (Incomplete('unexpected incomplete state'), False),
+    (InterruptedError('Cancelled source text publication'), False),
+    (RuntimeError('Source observation pair budget'), False),
+    (RuntimeError('unexpected runtime failure'), False),
+])
+def test_component_hold_retains_baseline_and_later_components_run_in_order(tmp_path, monkeypatch, error, held):
     packet_dir = tmp_path/'base/private/page-001'
     (packet_dir/'native-cad-v5').mkdir(parents=True)
     source = tmp_path/'scan.png'
@@ -72,7 +85,7 @@ def test_component_hold_retains_baseline_and_later_components_run_in_order(tmp_p
     events = []
     def text(*args):
         events.append('text')
-        raise ValueError('unsupported source ownership')
+        raise error
     def propose(packet, annotations, doc):
         events.append('arc')
         assert len(doc.modelspace()) == 1
@@ -93,9 +106,17 @@ def test_component_hold_retains_baseline_and_later_components_run_in_order(tmp_p
     monkeypatch.setattr(composition, 'export_axes', axes)
     binding = dict(sha256='f'*64, definition={'postprocess': deepcopy(composition.POLICY)})
     output = tmp_path/'candidate/final.dxf'
+    if not held:
+        with pytest.raises(type(error)) as raised:
+            composition.apply_page(original, output, packet_dir, source, binding)
+        assert raised.value is error
+        assert events == ['text'] and not output.exists()
+        assert original.read_bytes() == original_bytes
+        return
     receipt = composition.apply_page(original, output, packet_dir, source, binding)
     assert events == ['text', 'arc', 'axes']
     assert receipt['components'][0]['result']['status'] == 'HOLD'
+    assert receipt['components'][0]['result']['reason'] == str(error)
     assert receipt['statistics']['whole_CENTER_added'] == receipt['statistics']['ARC_pair_joins'] == 1
     assert receipt['statistics']['visible_TEXT_added'] == 0
     assert receipt['recognition_gain'] and receipt['baseline_unchanged']

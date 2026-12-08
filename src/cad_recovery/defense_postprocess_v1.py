@@ -11,6 +11,7 @@ from .dataset_layout_v1 import digest, read
 from .native_annotation_inputs_v1 import load_inputs
 from .retained_numerical_runtime_v1 import cache_relative
 from .source_text_publication_v1 import publish_file, MAXIMUM_PIXELS, MAXIMUM_TEXTS, MAXIMUM_ENTITIES
+from .nested_source_text_claims_v1 import Incomplete
 from .text_publication_native_v1 import NativeRereader
 from .ocr_engine import LocalOCREngine
 from .arc_crossing_recovery_v1 import propose as propose_arcs, apply_checked as apply_arcs
@@ -69,6 +70,13 @@ def apply_page(source_dxf, target_dxf, packet_dir, source_path, profile_binding)
                 current = text_target
                 statistics['visible_TEXT_added'] = len(text['accepted'])
                 statistics['annotation_pixels_transferred'] = text['glyph_pixels']
+    except Incomplete as error:
+        # This type also represents cancellation; only its two finite search
+        # budget refusals are ordinary component holds. Unknown runtime errors
+        # and cancellation must propagate to the supervising worker.
+        if str(error) not in ('Source observation pair budget', 'Nested source group budget'):
+            raise
+        text = dict(status='HOLD', reason=str(error), accepted=[])
     except ValueError as error:
         text = dict(status='HOLD', reason=str(error), accepted=[])
     finally:
