@@ -58,6 +58,8 @@ def html(source):
 
 def javascript(source):
     source = validate_app_template(source)
+    from cad_recovery.cv_failure_diagnostics_v1 import upgrade_javascript
+    source = upgrade_javascript(source)
     # Historical result options remain untouched. Only the next run selection is reset.
     source = replace_once(source, "$('profile').value = o.profile;", f"$('profile').value = '{NAME}';")
     source = replace_once(source, '  function chooseFile(file) {', '''  function unifiedLimit(file) {

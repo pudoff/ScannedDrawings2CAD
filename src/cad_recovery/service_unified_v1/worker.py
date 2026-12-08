@@ -6,7 +6,8 @@ from cad_recovery.dataset_layout_v1 import digest
 from cad_recovery.unified_service_profile_v1 import ProcessingOptions, validate_binding, ProfileError
 from cad_recovery.web_c12_upload_v1 import Storage
 from cad_recovery.runtime_cache_v1 import reap_dead_attempts
-from cad_recovery.worker_contract_v1 import identity_for_run, public_failure_code
+from cad_recovery.worker_contract_v1 import identity_for_run
+from cad_recovery.cv_failure_diagnostics_v1 import public_failure_code
 from cad_recovery.worker_attempt_v1 import record_failure
 from cad_recovery.worker_attempt_v4 import execute_attempt
 from cad_recovery.lease_keeper_v2 import LeaseKeeper
