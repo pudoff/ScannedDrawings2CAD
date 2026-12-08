@@ -107,8 +107,9 @@ def load_distribution(root):
         raise ValueError('Index identifies another numerical profile')
     additional = {}
     for entry in contract.get('additional_numerical_profiles', []):
-        if numerical_path==RETAINED_NUMERICAL and (entry['profile_name'],entry['path'],entry['schema_version'])!=(
-                'native_cad_compact_draft','configs/unified-numerical-v5.json','unified-cad/5.0'):
+        retained_profiles={('native_cad_compact_draft','configs/unified-numerical-v5.json','unified-cad/5.0'),
+                           ('native_cad_defense_draft','configs/unified-numerical-v6.json','unified-cad/6.0')}
+        if numerical_path==RETAINED_NUMERICAL and (entry['profile_name'],entry['path'],entry['schema_version']) not in retained_profiles:
             raise ValueError('Unknown retained-release additional profile')
         path = inside(root, entry['path'])
         row = rows.get(entry['path'])

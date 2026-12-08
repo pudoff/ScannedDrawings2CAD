@@ -45,11 +45,13 @@ def main():
         raise ValueError('Frozen numerical binding changed in installed runtime')
     additional = {}
     for row in release.get('additional_numerical_profiles', []):
-        allowed={('configs/unified-numerical-v3.json','unified-cad/3.0'):'unified_contract_v3',
-                 ('configs/unified-numerical-v5.json','unified-cad/5.0'):'unified_contract_v5'}
-        if row['profile_name'] != 'native_cad_compact_draft' or (row['path'],row['schema_version']) not in allowed:
+        allowed={('native_cad_compact_draft','configs/unified-numerical-v3.json','unified-cad/3.0'):'unified_contract_v3',
+                 ('native_cad_compact_draft','configs/unified-numerical-v5.json','unified-cad/5.0'):'unified_contract_v5',
+                 ('native_cad_defense_draft','configs/unified-numerical-v6.json','unified-cad/6.0'):'unified_contract_v6'}
+        key=(row['profile_name'],row['path'],row['schema_version'])
+        if key not in allowed:
             raise ValueError('Unknown additional numerical profile')
-        compact_binding=importlib.import_module('cad_recovery.'+allowed[row['path'],row['schema_version']]).resolve_profile
+        compact_binding=importlib.import_module('cad_recovery.'+allowed[key]).resolve_profile
         value = compact_binding()
         if (value != json.loads((ROOT/row['path']).read_text('utf8'))
                 or value['sha256'] != row['profile_sha256'] or value['schema_version'] != row['schema_version']):
