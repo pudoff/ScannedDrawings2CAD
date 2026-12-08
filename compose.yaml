@@ -1,7 +1,7 @@
 name: scanned-drawings-to-cad
 
 x-app: &app
-  image: scanned-drawings-to-cad:v36-6.0-local
+  image: scanned-drawings-to-cad:v36-6.0-ui1-local
   pull_policy: never
   platform: linux/amd64
   init: true

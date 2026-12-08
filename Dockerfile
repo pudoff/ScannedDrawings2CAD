@@ -1,7 +1,7 @@
 # Qualified offline Linux defense release; load this image before building.
 # Retained C12 is unchanged; source-bound recovery is an explicit third profile.
-FROM cad-stage4-defense:linux-candidate-v2@sha256:9c38bad0c206b482628bfe3efdcc0e4738e57575813e9d98c571d9865faaec2a
-RUN python -I -S -B -c "import hashlib,pathlib; p=pathlib.Path('/app/runtime/compact/index.json'); expected='6ee2dc97ad3fc56552d73411e11193b6d66333eb594ffb166c7ac65e7e772a2f'; actual=hashlib.sha256(p.read_bytes()).hexdigest(); actual == expected or exit('Wrong defense release index: '+actual)"
+FROM cad-stage4-defense:linux-ui-candidate-v1@sha256:7a16dd58586743d09718c27c191ed069fdd00713a35e34637aac2a257f1e96f1
+RUN python -I -S -B -c "import hashlib,pathlib; p=pathlib.Path('/app/runtime/compact/index.json'); expected='e8a2ed37fa8d2256478af0b5788b673c07c0096197d17b3e13efe5c6289dd982'; actual=hashlib.sha256(p.read_bytes()).hexdigest(); actual == expected or exit('Wrong defense release index: '+actual)"
 # Deployment adapters stay outside the sealed /app runtime.
 COPY docker/v36_entrypoint.py docker/v36_storage_migration.py docker/defense_healthcheck.py /opt/cad/
 ENTRYPOINT ["python", "-I", "-S", "-B", "/opt/cad/v36_entrypoint.py"]
