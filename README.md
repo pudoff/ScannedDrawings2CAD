@@ -1,6 +1,6 @@
 # ScannedDrawings2CAD
 
-> **Временно стандартный Docker: прежний Web V32.** Обычный `compose.yaml` использует уже установленный `scanned-drawings-to-cad:local` и прежние тома БД/документов. Команда: `docker compose up --build -d --wait --wait-timeout 300`; пересборки нет, поэтому `--build` можно опустить. Порт задаёт `CAD_HTTP_PORT` в `.env` (в этой установке — http://127.0.0.1:8001). Для V36 / 4.2 сохранён `compose.v36.yaml`, которому нужен отдельный базовый образ. [Установка, история и переход](docs/DOCKER_V36.md).
+> **Стандартный Docker: Web V32, сборка из репозитория.** После `git clone` запустите Docker Desktop в режиме Linux containers и выполните `docker compose up --build -d --wait --wait-timeout 300`. Docker скачает Python, зависимости и PostgreSQL и соберёт приложение; отдельно передавать Docker-образы или Windows runtime-архив не нужно. Три OCR-модели включены в Git. Первый запуск требует интернета. Без `.env` адрес — http://127.0.0.1:8000; `CAD_HTTP_PORT` меняет порт (в этой установке — 8001). БД и документы сохраняются в именованных томах. V36 / 4.2 остаётся отдельной поставкой в `compose.v36.yaml`. [Установка, история и переход](docs/DOCKER_V36.md).
 
 > Windows запускается через run_unified.py; [инструкция](QUICKSTART.md). Прежний Web V32 сохранён в compose.legacy.yaml / Dockerfile.legacy. Linux и Windows имеют разные платформенные численные SHA. Компактный профиль меняет представление остаточной краски; точность распознавания от этого не повышается.
 

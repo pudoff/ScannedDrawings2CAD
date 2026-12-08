@@ -23,6 +23,20 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + '\n').encode()
 
 
+def pinned_source_bytes(path, expected_sha, frozen_path):
+    """Use checkout bytes or the exact historical bytes of the selected V32 release."""
+    for candidate in (path, frozen_path):
+        if not candidate.is_file():
+            continue
+        data = candidate.read_bytes()
+        # Git checkouts may use LF or CRLF. Recover the exact inventoried bytes.
+        lf = data.replace(b'\r\n', b'\n')
+        for variant in (data, lf, lf.replace(b'\n', b'\r\n')):
+            if hashlib.sha256(variant).hexdigest() == expected_sha:
+                return variant, candidate == frozen_path
+    raise ValueError('Source differs from compact index: ' + str(path))
+
+
 def main(source, target):
     source, target = Path(source), Path(target)
     index = json.loads((source / 'runtime/compact/index.json').read_text())
@@ -36,16 +50,15 @@ def main(source, target):
     sources = {p.relative_to(source).as_posix().casefold(): p
                for folder in ('src', 'scripts', 'configs', 'runtime/compact', 'artifacts/models')
                for p in (source / folder).rglob('*') if p.is_file()}
+    frozen_sources = []
     for row in index['files']:
         if row['kind'] == 'environment':
             continue
         path = sources[row['path'].casefold()]
-        data = path.read_bytes()
-        # Git checkouts may use LF or CRLF. Recover the exact inventoried bytes.
-        variants = [data, data.replace(b'\r\n', b'\n'), data.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')]
-        data = next((v for v in variants if hashlib.sha256(v).hexdigest() == row['sha256']), None)
-        if data is None:
-            raise ValueError('Source differs from compact index: ' + row['path'])
+        data, frozen = pinned_source_bytes(path, row['sha256'],
+                                          source / 'docker/legacy-source' / row['path'])
+        if frozen:
+            frozen_sources.append(row['path'])
         destination = target / path.relative_to(source)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
@@ -133,6 +146,7 @@ def main(source, target):
                               kind='environment' if name.startswith('runtime/algorithm-deps/') else 'runtime'))
     linux_index = {**index, 'files': files, 'dependencies': dependencies, 'font': font,
                    'producer': 'docker-linux-v1', 'source_windows_index_sha256': original_index_sha,
+                   'legacy_source_snapshots': frozen_sources,
                    'platform': 'linux/amd64', 'python': sys.version,
                    'policy': {**index['policy'], 'compatibility': 'Linux bindings; Windows results require explicit reprocessing',
                               'font_substitution': 'Cambria -> DejaVu Sans; text metrics may differ'}}
@@ -140,6 +154,8 @@ def main(source, target):
     index_path.write_bytes(encoded(linux_index))
     (target / trust).write_text("INDEX_SHA256 = " + repr(digest(index_path)) + '\n')
     print(f'Prepared Linux inventory: {len(files)} files, {len(dependencies)} packages.')
+    if frozen_sources:
+        print('Used SHA-verified V32 source snapshots: ' + ', '.join(frozen_sources))
 
 
 if __name__ == '__main__':
