@@ -1,7 +1,7 @@
 name: scanned-drawings-to-cad
 
 x-app: &app
-  image: scanned-drawings-to-cad:v36-4.2-local
+  image: scanned-drawings-to-cad:v36-6.0-local
   pull_policy: never
   platform: linux/amd64
   init: true
@@ -70,9 +70,9 @@ services:
     ports:
       - "127.0.0.1:${CAD_HTTP_PORT:-8000}:8000"
     healthcheck:
-      test: [CMD, python, -I, -S, -B, /opt/cad/v36_healthcheck.py]
+      test: [CMD, python, -I, -S, -B, /opt/cad/defense_healthcheck.py]
       interval: 15s
-      timeout: 10s
+      timeout: 12s
       start_period: 180s
       retries: 5
 
