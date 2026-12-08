@@ -13,6 +13,19 @@ docker compose up --build -d --wait --wait-timeout 300
 ```
 
 Параметр `--build` допустим, но у временной конфигурации нет секций `build`.
+PostgreSQL `postgres:18.6-bookworm` скачивается автоматически, если его нет
+локально (`pull_policy: missing`). Для первого скачивания нужен доступ к
+Docker Hub. Образ приложения `scanned-drawings-to-cad:local` остаётся локальным:
+он не опубликован в реестре и после `git pull` сам не появится. Для нового
+компьютера передайте его отдельно:
+
+```powershell
+# На компьютере с рабочим образом:
+docker save -o release-assets/cad-web-v32.tar scanned-drawings-to-cad:local
+# На новом компьютере после передачи архива:
+docker load -i release-assets/cad-web-v32.tar
+```
+
 БД и файлы используют прежние именованные тома. Фоновый тренер включается
 отдельно: `docker compose --profile training up -d trainer`.
 Сборка прежнего сервиса из исходников остаётся в `compose.legacy.yaml` /
