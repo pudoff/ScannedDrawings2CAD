@@ -1,8 +1,8 @@
 # Source text publication candidate, 8 December 2026
 
 This candidate adds visible editable TEXT from existing, unchanged OCR observations.
-It combines the previously tested digital margin ruling and unique nested claim
-proofs, then requires one exact original-resolution OCR confirmation. It is a
+It combines digital margin ruling, unique nested claim, and separately certified
+polygon boundary contact proofs, then requires one exact original-resolution OCR confirmation. It is a
 postprocess over the completed, un-compacted C12 result. It does not change the
 retained numerical runtime, the source OCR bank, geometry, fonts, or raw strings.
 
@@ -51,7 +51,7 @@ were not modified. The candidate then processed the completed C12 DXFs.
 
 | Source SHA prefix | Observed addition | Visible TEXT | Own pixels archived | Foreign entitydb objects exact |
 |---|---|---:|---:|---:|
-| `00d52e50491c8d2f` | `360` | 12 → 13 | 325 | 20,499 |
+| `00d52e50491c8d2f` | `360`, `(290±0,5)` | 12 → 14 | 1,158 | 20,332 |
 | `3588cac419b6711b` | `Колесо зубчатое` | 8 → 9 | 1,718 | 35,586 |
 
 Both outputs have source partition XOR0, unchanged raw/layout/font, and DXF
@@ -59,18 +59,38 @@ audit0/0. Three other source rereadings on the second sheet were refused; foreig
 CAD/OCR ownership also rejected proposals before OCR. Existing fragments stay
 hidden. The evaluation strings in this table are not inference inputs.
 
-The current working-resolution `(290±0,5)` observation still stays hidden. Its
-partial component touches the rasterized OCR polygon, but fewer than three pixel
-centres lie inside the continuous quadrilateral. The historical long-margin
-ruling proof therefore does not apply; its thresholds were not weakened.
+The initial old ruling mechanism could not admit the current working-resolution
+`(290±0,5)`: rasterization included 40 component pixels, although their centres
+were outside or exactly on the continuous lower polygon edge. A new mechanism
+was specified before code and OCR in `qa/boundary-design-v1/design-before-code.json`.
+Exact rational half-plane tests prove the centre relation; each unit pixel cell
+intersects at most half its area with the original polygon. The total intersection
+is 9.9393796455 pixel units out of an 11,853-pixel source component.
+
+A single witness quadrilateral shifted exactly two working pixels outward lets
+the **unchanged** digital-stroke test certify the same separate straight ruling,
+including full source-cell agreement, common slope, original 20% margin/60% span,
+parallelism, centre residual, and uninterrupted source continuation guards. The
+original OCR polygon, all role/ownership guards, and whole-glyph consume mask
+remain unchanged. The new proposal uses the same fixed whole-glyph crop rule and
+exact native source confirmation. Its additional 833 glyph pixels are the only
+newly consumed source cells. The partial ruling is untouched.
+
+The final first-sheet pass reused the existing `360` native receipt only after
+exact source/working/raw/polygon/crop matching. It made two new one-shot source
+queries: `(290±0,5)` agreed; a different existing observation `(2×45)` disagreed
+with the native reading `(2×45°)` and stayed hidden. No reading was corrected.
+The second fixed sheet's candidate list, original bank and baseline plan are
+exactly the same after the boundary extension; it needed no new OCR.
 
 Evidence lives in the development repository under
 `artifacts/stage4-defense-text-v1/qa/{ruling,nested}-current-v1` and
-`{ruling,nested}-eval-v1`. The ruling output has an additional independent
-`independent-readback-v2.json`; the nested `result.json` includes its complete
-readback. `scripts/check_source_text_publication_v1.py` reproduces the candidate
+`{ruling,nested}-eval-v1`. The final first-sheet two-text candidate is
+`boundary-eval-v1/candidate.dxf`; its `result.json` includes the complete saved
+graph readback. The nested `result.json` likewise includes its readback.
+`scripts/check_source_text_publication_v1.py` reproduces the candidate
 pass over a newly completed C12 output, using the actual Linux implementation
-for all existing modules and only five explicitly added candidate modules.
+for all existing modules and only six explicitly added candidate modules.
 
 The first ruling QA used the product sources for existing modules. Eleven of
 twelve direct dependencies were byte-identical to Linux; the remaining
@@ -79,7 +99,8 @@ QA bootstrap overlays only candidate modules. A failed initial font-bootstrap
 attempt occurred before source/OCR/CAD operations. Earlier container mount and
 missing-test-dependency setup failures likewise did not count as numerical runs.
 
-Validation: 85 inherited predicate/claim tests and 21 new integration tests pass.
-The two QA candidates are not a new Web release, NanoCAD acceptance, or a claim
-that the third text target is delivered. Runtime/profile manifests, Web delivery,
+Validation: 85 inherited predicate/claim tests, 21 new integration tests, and 12
+boundary predicate tests pass (118 total). The two final QA candidates contain
+three new visible TEXT objects. They are not a new Web release or NanoCAD acceptance.
+Runtime/profile manifests, Web delivery,
 compaction integration, and final CAD checks belong to the combined release.

@@ -17,6 +17,8 @@ from ezdxf import bbox
 from ezdxf.lldxf.tagwriter import TagCollector
 
 from .digital_text_ruling_v1 import compile_annotations as ruling_plan
+from .digital_text_ruling_v1 import Budget
+from .quantized_text_boundary_v1 import boundary_margin
 from .nested_source_text_claims_v1 import analyze, context_sha, projection
 from .native_annotation_plan_v1 import compile_annotations, polygon_mask
 from .native_annotation_export_v1 import APPID, provenance, snapshot
@@ -89,11 +91,38 @@ def proposals(packet, annotations, ownership, metadata, *, cancelled=lambda: Fal
         if group['parent_id'] in nested['qualified_parent_ids']:
             candidates.append(dict(ocr_line_id=group['parent_id'], mechanism='nested_source_claim',
                                    exempt_fragment_ids=group['fragment_ids'], evidence=group))
+    # Independent boundary-only evidence; the old digital margin predicate and
+    # every whole-glyph ownership guard remain unchanged.
+    selected = {r['ocr_line_id'] for r in candidates}
+    claims = Counter(c for r in before['text'] for c in r['full_components'])
+    _, raw = cv2.threshold(packet['gray'], 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
+    _, labels, component_stats, _ = cv2.connectedComponentsWithStats(raw, connectivity=8)
+    boundary_budget = Budget(cancelled=cancelled)
+    for identity in sorted(old):
+        row = old[identity]
+        if (identity in selected or row['visible'] or row['conflict'] or row['orientation_uncertain']
+                or row['consumed_by_dimension'] or not row['full_components'] or not row['partial_components']
+                or not all(claims[c] == 1 for c in row['full_components'])):
+            continue
+        proofs = []
+        for component in row['partial_components']:
+            evidence = boundary_margin(labels, component, row['line']['polygon_px'], boundary_budget)
+            if evidence is None:
+                break
+            pixels = int(component_stats[component, cv2.CC_STAT_AREA])
+            evidence.update(source_component_pixels=pixels,
+                            raster_contact_source_fraction=evidence['raster_contact_pixels']/pixels,
+                            continuous_contact_source_fraction=evidence['total_contact_cell_area_px']/pixels)
+            proofs.append(evidence)
+        else:
+            candidates.append(dict(ocr_line_id=identity, mechanism='quantized_polygon_boundary_ruling',
+                                   exempt_fragment_ids=[], evidence=dict(rulings=proofs)))
     ids = [r['ocr_line_id'] for r in candidates]
     need(len(ids) == len(set(ids)), 'Two proposal mechanisms claim one observation')
     return dict(schema=SCHEMA, input_context_sha256=context_sha(packet, annotations, ownership, metadata),
                 before_plan=projection(before), candidates=candidates,
                 digital_proof=after['publication_proof'], nested_proof=nested,
+                boundary_source_budget=boundary_budget.stats(),
                 source_bank=deepcopy(annotations['lines']))
 
 
@@ -199,7 +228,7 @@ def prepare(doc, packet, annotations, ownership, metadata, protected, source_sha
                          'Foreign or decorated residual object')
             # Keep each proven mechanism's original one-crop policy. Margin
             # rulings stay outside the whole-glyph crop; no recrop on refusal.
-            if proposal['mechanism'] == 'digital_margin_ruling':
+            if proposal['mechanism'] in {'digital_margin_ruling', 'quantized_polygon_boundary_ruling'}:
                 glyph_points = np.concatenate(points_by_component)
                 low = np.floor(glyph_points.min(0)).astype(int)-2
                 high = np.ceil(glyph_points.max(0)).astype(int)+3

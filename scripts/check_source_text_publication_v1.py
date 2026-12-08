@@ -14,6 +14,8 @@ def main():
     parser.add_argument('--base-output', type=Path, required=True)
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--output-folder', type=Path, required=True)
+    parser.add_argument('--reuse-native-receipts', type=Path)
+    parser.add_argument('--proposals-only', action='store_true')
     args = parser.parse_args()
     root = args.runtime_root.resolve()
     sys.path[:0] = [str(root/p) for p in ('runtime/algorithm-deps', 'artifacts/service-runtime-v1/deps',
@@ -23,7 +25,7 @@ def main():
     import importlib.util
     import cad_recovery
     candidate = Path(__file__).resolve().parents[1]/'src/cad_recovery'
-    for name in ('text_digital_edges_v1', 'native_text_publication_v1', 'digital_text_ruling_v1',
+    for name in ('text_digital_edges_v1', 'native_text_publication_v1', 'digital_text_ruling_v1', 'quantized_text_boundary_v1',
                  'nested_source_text_claims_v1', 'source_text_publication_v1'):
         full = 'cad_recovery.'+name
         spec = importlib.util.spec_from_file_location(full, candidate/(name+'.py'))
@@ -61,9 +63,23 @@ def main():
                candidate_module_sha256=digest(Path(__file__).resolve().parents[1]/'src/cad_recovery/source_text_publication_v1.py')))
     print('Bound working frame', packet['gray'].shape, 'OCR observations', len(annotations['lines']),
           'proposals', len(before['candidates']), flush=True)
+    if args.proposals_only:
+        print([(r['ocr_line_id'], r['mechanism']) for r in before['candidates']], flush=True)
+        return
     reader = None
+    cache = read(args.reuse_native_receipts) if args.reuse_native_receipts else None
+    cache_count = 0
+    if cache is not None:
+        assert cache['source_sha256'] == digest(args.source)
+        cache_lines = {r['id']: r for r in cache['certificate']['source_bank']}
+        cache_crops = {r['ocr_line_id']: r['native_crop_working'] for r in cache['accepted']}
     def native(line, box, working_sha):
-        nonlocal reader
+        nonlocal reader, cache_count
+        if cache is not None and line['id'] in cache_crops:
+            assert cache_lines[line['id']] == line
+            assert box == cache_crops[line['id']] and working_sha == cache['working_source_sha256']
+            cache_count += 1
+            return cache['native_readings'][line['id']]
         if reader is None:
             engine = LocalOCREngine(root/'artifacts/models/ppocr-v5')
             reader = NativeRereader(args.source, args.output_folder/'native-reading', digest(args.source), packet,
@@ -77,6 +93,11 @@ def main():
             reader.close()
     result['elapsed_seconds'] = time.perf_counter()-start
     result['base_profile_schema'] = report['processing_profile']['schema_version']
+    result['QA_native_receipt_reuse_count'] = cache_count
+    result['QA_additional_native_queries'] = len(reader.queries) if reader is not None else 0
+    if cache is not None:
+        result['QA_exact_prior_native_receipt_source'] = dict(path=str(args.reuse_native_receipts),
+                                                           sha256=digest(args.reuse_native_receipts))
     write_json(args.output_folder/'result.json', result)
     lines = {r['id']: r for r in annotations['lines']}
     print(result['status'], 'queries', result['native_queries'],
