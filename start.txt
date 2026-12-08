@@ -1,3 +1,11 @@
+Docker V36 / 4.2, из корня ScannedDrawings2CAD:
+docker compose up -d --build --remove-orphans --wait --wait-timeout 240
+http://127.0.0.1:8000 — обновить Ctrl+F5.
+Выбрать «CAD · компактный остаток» перед загрузкой / новой обработкой.
+Остановка: docker compose stop
+Установка образов, перенос и возврат: docs/DOCKER_V36.md
+
+Альтернативный запуск Windows:
 Актуальный Web V36 / C12. PowerShell, из корня репозитория:
 
 py -3.14 run_unified.py --install --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip"
