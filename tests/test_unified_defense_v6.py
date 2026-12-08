@@ -109,3 +109,35 @@ def test_changed_component_policy_fails_before_reading_source(tmp_path):
     with pytest.raises(ValueError, match='policy differs'):
         composition.apply_page(tmp_path/'base.dxf', tmp_path/'new.dxf', tmp_path/'packet',
                                tmp_path/'source.png', {'definition': {'postprocess': {}}})
+
+
+def test_refresh_preserves_annotation_identity_and_reports_actual_text_and_pixels(tmp_path, monkeypatch):
+    from cad_recovery import unified_pipeline_v6 as pipeline
+    from cad_recovery.native_annotation_export_v1 import APPID, attach
+    def save(name, value):
+        path=tmp_path/name;path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(json.dumps(value),encoding='utf8')
+    doc=ezdxf.new('R2010');doc.units=0;doc.appids.new(APPID)
+    text=doc.modelspace().add_text('360',dxfattribs={'height':1})
+    proof=dict(id='ocr-text/line1',ocr_line_id='line1',raw='360',visible=True,reason=None)
+    attach(text,proof);doc.saveas(tmp_path/'page.dxf')
+    old={**proof,'visible':False,'reason':'old guard','handle':text.dxf.handle,'type':'TEXT','ledger_only':'keep'}
+    save('annotations.json',dict(annotations=[old],source_pixels=10,geometry_replaced_pixels=6,
+        annotation_replaced_pixels=2,residual_pixels=2,visible_text_count=0,review_text_count=1))
+    component=dict(components=[dict(name='text',result=dict(written=True,accepted=[{'ocr_line_id':'line1'}]))],
+                   statistics=dict(annotation_pixels_transferred=1,visible_TEXT_added=1))
+    save('private/component.json',component)
+    artifacts=dict(dxf='page.dxf',dxf_preview='preview.png',demo_export='demo.json',native_annotations='annotations.json')
+    page=dict(artifacts=artifacts,demo_export=dict(visible_text_count=0,review_text_count=1,
+               annotation_replaced_pixels=2,residual_pixels=2))
+    receipt=dict(diagnostic_original={'path':'private/original.dxf'},postprocess_receipt={'path':'private/component.json'})
+    monkeypatch.setattr(pipeline,'render_review_dxf',lambda path,target: target.write_bytes(b'preview'))
+    pipeline._refresh(tmp_path,page,receipt)
+    annotations=json.loads((tmp_path/'annotations.json').read_text('utf8'))
+    summary=json.loads((tmp_path/'demo.json').read_text('utf8'))
+    assert annotations['annotations'][0] == {**old,**proof}
+    assert annotations['annotations'][0]['handle']==text.dxf.handle
+    assert annotations['annotations'][0]['type']=='TEXT'
+    for key, value in dict(visible_text_count=1,review_text_count=0,annotation_replaced_pixels=3,residual_pixels=1).items():
+        assert annotations[key]==summary[key]==value
+    assert page['demo_export']==summary

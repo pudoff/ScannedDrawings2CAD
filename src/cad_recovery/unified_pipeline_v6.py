@@ -46,20 +46,36 @@ def _refresh(output,page,receipt):
         for entity in ezdxf.readfile(dxf).modelspace().query('TEXT MTEXT'):
             if entity.has_xdata(ANNOTATION_APPID):
                 proof=provenance(entity)
-                if proof.get('ocr_line_id') in promoted:published[proof['ocr_line_id']]=proof
+                if proof.get('ocr_line_id') in promoted:
+                    identity=proof['ocr_line_id']
+                    if identity in published:raise ValueError('Duplicate published native OCR identity')
+                    published[identity]={**proof,'handle':entity.dxf.handle,'type':entity.dxftype()}
         if set(published)!=promoted:raise ValueError('Published text evidence missing from final CAD')
         changed=set()
         for index,row in enumerate(ann['annotations']):
             identity=row.get('ocr_line_id')
             if identity in promoted:
                 if row.get('visible') or identity in changed:raise ValueError('Annotation publication was not unique')
-                ann['annotations'][index]=published[identity];changed.add(identity)
+                if (row.get('handle')!=published[identity]['handle']
+                    or row.get('type')!=published[identity]['type']):
+                    raise ValueError('Published annotation handle/type changed')
+                ann['annotations'][index]={**row,**published[identity]};changed.add(identity)
         if changed!=promoted:raise ValueError('Published text absent from baseline annotation ledger')
         pixels=component['statistics']['annotation_pixels_transferred']
         if pixels>ann['residual_pixels']:raise ValueError('Text transferred more than the residual pixel count')
         ann['annotation_replaced_pixels']+=pixels
         ann['residual_pixels']-=pixels
-        ann['visible_text_count']+=len(promoted)
+    all_counts=counts['modelspace_counts'];shown=counts['visible_modelspace_counts']
+    ann['native_text_count']=all_counts.get('TEXT',0)
+    ann['native_mtext_count']=all_counts.get('MTEXT',0)
+    ann['visible_text_count']=shown.get('TEXT',0)+shown.get('MTEXT',0)
+    review_text_count=ann['native_text_count']+ann['native_mtext_count']-ann['visible_text_count']
+    if 'review_text_count' in ann:ann['review_text_count']=review_text_count
+    partitions=tuple(ann[key] for key in ('geometry_replaced_pixels','annotation_replaced_pixels','residual_pixels'))
+    if min(partitions)<0 or sum(partitions)!=ann['source_pixels']:
+        raise ValueError('Postprocess annotation pixel partition differs')
+    summary.update(visible_text_count=ann['visible_text_count'],review_text_count=review_text_count,
+                   annotation_replaced_pixels=ann['annotation_replaced_pixels'],residual_pixels=ann['residual_pixels'])
     ann['defense_postprocess']=dict(receipt=receipt['postprocess_receipt'],statistics=component['statistics'],
                                     original_annotation_evidence_retained_in_C12=True)
     summary['defense_postprocess']=ann['defense_postprocess']
@@ -124,6 +140,9 @@ def _postprocess_and_compact(base_output,output,report,binding,source_path):
 
 
 def validate_public(output,report,binding):
+    import ezdxf
+    from .native_annotation_export_v1 import provenance
+    from .paired_dimension_integration_v1 import visible
     output=Path(output);validate_c12_public(output,report,binding)
     record=report['defense_recovery_integration']['proof'];path=_inside(output,record['path'])
     if digest(path)!=record['sha256']:raise ValueError('Compact proof changed')
@@ -152,6 +171,26 @@ def validate_public(output,report,binding):
         if (receipt['source_pixel_XOR']!=0 or receipt['remaining_pixel_SOLID']!=0 or not receipt['native_blocks_unchanged']
             or receipt['source_sha256']!=page['diagnostic_original']['sha256']
             or receipt['working_sha256']!=page['published_dxf']['sha256']):raise ValueError('Compact invariants differ')
+        published=next(row for row in report['pages'] if row['page_index']==page['page_index'])
+        ann=read(_inside(output,published['artifacts']['native_annotations']))
+        doc=ezdxf.readfile(_inside(output,published['artifacts']['dxf']))
+        counts=cad_counts(doc);shown=counts['visible_modelspace_counts'];all_counts=counts['modelspace_counts']
+        visible_text=shown.get('TEXT',0)+shown.get('MTEXT',0)
+        review_text=all_counts.get('TEXT',0)+all_counts.get('MTEXT',0)-visible_text
+        summary=published['demo_export']
+        if (ann['visible_text_count']!=visible_text or summary['visible_text_count']!=visible_text
+            or summary['review_text_count']!=review_text
+            or ('review_text_count' in ann and ann['review_text_count']!=review_text)
+            or any(summary[key]!=ann[key] for key in ('annotation_replaced_pixels','residual_pixels'))):
+            raise ValueError('Public annotation counts or pixel partition metadata differ')
+        for row in ann['annotations']:
+            if 'source_text_publication' not in row:continue
+            entity=doc.entitydb.get(row.get('handle'))
+            if entity is None or entity.dxftype()!=row.get('type') or not visible(doc,entity):
+                raise ValueError('Published annotation handle/type/visibility differs from actual CAD')
+            actual=provenance(entity)
+            if any(row.get(key)!=value for key,value in actual.items()):
+                raise ValueError('Published annotation ledger differs from actual CAD provenance')
     return True
 
 
