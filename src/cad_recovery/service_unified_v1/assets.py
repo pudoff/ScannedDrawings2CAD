@@ -15,7 +15,7 @@ def html(source):
         f'<option value="{COMPACT_NAME}">{COMPACT_LABEL}</option>'
         f'<option value="{DEFENSE_NAME}">{DEFENSE_LABEL}</option></select>'
         '<p id="unified-profile-note" class="fine-print" role="status">'
-        'Новая обработка использует текущий объединённый профиль. '
+        'Для новой обработки используется профиль, выбранный выше. '
         'Ранее сохранённые версии сохраняют свой результат и профиль.</p>', source, flags=re.S)
     if count != 1:
         raise ValueError('Unified profile selector changed')
@@ -72,7 +72,9 @@ def javascript(source):
     source = replace_once(source, '  function renderState() {', '''  function renderUnifiedState() {
     const r = run(), binding = r?.options?._profile_binding || r?.summary?.processing_profile;
     const note = $('unified-profile-note');
-    note.textContent = r ? `Открыта версия v${r.version}: ${binding?.label || binding?.name || r.options?.profile || 'исторический профиль'}. Новая обработка — текущий объединённый профиль.` : 'Новая обработка использует текущий объединённый профиль.';
+    const profile = $('profile'), label = profile.selectedOptions[0]?.textContent.trim() || profile.value;
+    const next = `Новая обработка — ${label}.`;
+    note.textContent = r ? `Открыта версия v${r.version}: ${binding?.label || binding?.name || r.options?.profile || 'исторический профиль'}. ${next}` : next;
     note.title = binding?.sha256 || '';
     const cancel = $('cancel-processing');
     cancel.hidden = !['queued', 'running'].includes(r?.status);
@@ -93,7 +95,8 @@ def javascript(source):
   function renderState() {
     renderUnifiedState();''')
     source = replace_once(source, "  $('document-search').addEventListener",
-        "  $('cancel-processing').addEventListener('click', cancelProcessing);\n  $('document-search').addEventListener")
+        "  $('cancel-processing').addEventListener('click', cancelProcessing);\n"
+        "  $('profile').addEventListener('change', renderUnifiedState);\n  $('document-search').addEventListener")
     source = replace_once(source, '  const errorLabels = {',
         "  const errorLabels = { user_cancelled: 'Обработка отменена. Исходник сохранён.',")
     source = replace_once(source, "result.lastElementChild.textContent = statusLabels[status] || 'Ожидаем ваш файл';",
