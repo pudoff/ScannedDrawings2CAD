@@ -13,6 +13,7 @@ FILES = ('src/cad_recovery/unified_contract_v6.py', 'src/cad_recovery/unified_pi
          'src/cad_recovery/defense_postprocess_v1.py', 'scripts/run_unified_candidate_v6.py',
          'src/cad_recovery/unified_service_profile_v1.py', 'src/cad_recovery/unified_service_pipeline_v1.py',
          'src/cad_recovery/unified_release_runtime_v1.py', 'src/cad_recovery/unified_result_compat_v1.py',
+         'src/cad_recovery/service_unified_v1/assets.py',
          'scripts/unified_runtime_probe_v1.py', 'docker/linux_defense_metadata_v1.py')
 
 

@@ -133,8 +133,9 @@ def test_real_web_mount_initializes_editor_once_and_keeps_viewer_and_upload_asse
         javascript = client.get('/demo/assets/app.js').text
         assert f'<option value="{api.NAME}" selected>{api.LABEL}</option>' in html
         selector = html.split('<select id="profile">')[1].split('</select>')[0]
-        assert selector.count('<option') == 2
+        assert selector.count('<option') == 3
         assert f'<option value="{COMPACT["name"]}">' in selector
+        assert f'<option value="{DEFENSE["name"]}">' in selector
         assert 'id="cad-editor"' in html and 'id="cancel-processing"' in html
         assert 'Повторная обработка таблиц здесь недоступна' in html
         assert 'e.dataTransfer.files[0]' in javascript and "$('file-input').addEventListener('change'" in javascript
