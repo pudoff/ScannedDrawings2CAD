@@ -10,8 +10,8 @@
 
 ## Быстрый запуск
 
-Web V32 можно запустить из корня репозитория любым из двух способов. Нужен Docker
-в режиме Linux-контейнеров с поддержкой `include` в Compose.
+Для запуска из корня репозитория нужен Docker в режиме Linux-контейнеров
+с поддержкой `include` в Compose. По умолчанию запускается Web V32.
 
 **Напрямую через Docker Compose** в Linux, macOS и PowerShell:
 
@@ -22,12 +22,14 @@ docker compose up --build
 **Через CLI проекта** в Linux и macOS:
 
 ```text
-python3 cli.py docker v32 up
+python3 cli.py run
 ```
 
-Для того же запуска через CLI в PowerShell используйте `py cli.py docker v32 up`.
-Оба способа запускают один и тот же стек. CLI запускает его в фоне и ждёт
-готовности сервисов. Интерфейс доступен по адресу http://127.0.0.1:8000.
+Для явного выбора версии используйте `python3 cli.py run v32` или
+`python3 cli.py run v36`. Для V36 сначала подготовьте образы и Cambria
+по [инструкции V36](docs/DOCKER_V36.md#запуск). В PowerShell используйте `py`
+вместо `python3`. CLI запускает сервисы в фоне и ждёт их готовности.
+Интерфейс по умолчанию доступен по адресу http://127.0.0.1:8000.
 
 Команды для V36, GPU и стендов приёмки перечислены в `python3 cli.py docker --help`.
 В PowerShell используйте `py cli.py docker --help`, для нативных Windows-поставок —

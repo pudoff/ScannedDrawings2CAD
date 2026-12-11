@@ -20,26 +20,48 @@ class CliTests(unittest.TestCase):
         self.assertEqual(cwd, cli.ROOT)
         self.assertEqual(command, [
             "docker", "compose", "--project-directory", str(cli.ROOT),
+            "-f", str(cli.ROOT / "compose.yaml"),
             "up", "-d", "--build", "--wait", "--wait-timeout", "300",
         ])
 
+    def test_run_defaults_to_v32(self):
+        self.assertEqual(self.command("run"), self.command("run", "v32"))
+        self.assertEqual(self.command("run", "v32"), self.command("docker", "v32", "up"))
+
+    def test_run_uses_requested_version_with_foreign_compose_file(self):
+        v32 = cli.ROOT / "compose.yaml"
+        v36 = cli.ROOT / "infra/compose/compose.v36.yaml"
+        for stack, expected, foreign, timeout in (("v32", v32, v36, "300"), ("v36", v36, v32, "240")):
+            with self.subTest(stack=stack), patch.dict(os.environ, {"COMPOSE_FILE": str(foreign)}):
+                command, cwd, _ = self.command("run", stack)
+                self.assertEqual(cwd, cli.ROOT)
+                self.assertEqual(command, [
+                    "docker", "compose", "--project-directory", str(cli.ROOT),
+                    "-f", str(expected), "up", "-d", "--build", "--wait", "--wait-timeout", timeout,
+                ])
+
+    def test_run_v36_uses_same_docker_options_as_up(self):
+        options = ("--font", "font dir/cambria.ttc", "--project", "cad-test", "--port", "18099",
+                   "--env-file", "test.env", "--profile", "training")
+        self.assertEqual(self.command("run", "v36", *options), self.command("docker", "v36", *options, "up"))
+
     def test_each_docker_stack_uses_its_compose_files(self):
         expected = {
-            "v32": (),
-            "v36": ("compose.v36.yaml",),
-            "legacy": ("compose.legacy.yaml",),
-            "gpu": ("compose.yaml", "compose.gpu.yaml"),
-            "legacy-gpu": ("compose.legacy.yaml", "compose.gpu.yaml"),
-            "m7": ("qualification/compose.unified-v36.yaml",),
-            "api-output-guard": ("qualification/compose.api-output-guard.yaml",),
-            "api-frontend-guard": ("qualification/compose.api-frontend-guard.yaml",),
-            "large-feedback": ("qualification/compose.large-feedback.yaml",),
+            "v32": ("compose.yaml",),
+            "v36": ("infra/compose/compose.v36.yaml",),
+            "legacy": ("infra/compose/compose.legacy.yaml",),
+            "gpu": ("infra/compose/compose.yaml", "infra/compose/compose.gpu.yaml"),
+            "legacy-gpu": ("infra/compose/compose.legacy.yaml", "infra/compose/compose.gpu.yaml"),
+            "m7": ("infra/compose/qualification/compose.unified-v36.yaml",),
+            "api-output-guard": ("infra/compose/qualification/compose.api-output-guard.yaml",),
+            "api-frontend-guard": ("infra/compose/qualification/compose.api-frontend-guard.yaml",),
+            "large-feedback": ("infra/compose/qualification/compose.large-feedback.yaml",),
         }
         for stack, files in expected.items():
             with self.subTest(stack=stack):
                 command, _, _ = self.command("docker", stack, "config", "--services")
                 paths = [Path(command[index + 1]) for index, value in enumerate(command) if value == "-f"]
-                self.assertEqual(paths, [cli.ROOT / "infra/compose" / name for name in files])
+                self.assertEqual(paths, [cli.ROOT / name for name in files])
                 self.assertTrue(all(path.is_file() for path in paths))
                 self.assertEqual(command[-2:], ["config", "--services"])
                 self.assertEqual("--profile" in command, stack in {"gpu", "legacy-gpu"})
