@@ -1,6 +1,6 @@
-name: cad-v36-api-frontend-guard
+name: ${CAD_QUALIFICATION_PROJECT:?Select a Stage 4 qualification stack with cli.py docker}
 x-app: &app
-  image: sha256:a340280d39716f0dcb596c54ad7251825f24afda435e1e77b7b97af0dfdf5880
+  image: ${CAD_QUALIFICATION_IMAGE:?Select a Stage 4 qualification stack with cli.py docker}
   pull_policy: never
   platform: linux/amd64
   init: true

@@ -18,8 +18,8 @@ Scientific quality and the whole Stage4 acceptance remain open.
 | Retained Linux capsule | `3d882853a7ea95dd23d336115d5de8348e27b013655c5e992fb2728575a9abe6` |
 | External Cambria TTC | `84e70ccc1664482f4a960442c7a166c91a1b2cf98ff88c33cb73f79403f66d7b` |
 
-The image is local, not published to a registry. Set CAD_CAMBRIA_TTC to the exact
-host font path and use `infra/compose/qualification/compose.api-frontend-guard.yaml` explicitly:
+The image is local. Set `CAD_CAMBRIA_TTC` to the exact host font path and
+select the release with the CLI:
 
 ```text
 python3 cli.py docker api-frontend-guard config --quiet
@@ -27,9 +27,9 @@ python3 cli.py docker api-frontend-guard up
 python3 cli.py docker api-frontend-guard stop
 ```
 
-This is a new Compose project with separate database/documents volumes and a
-loopback-only Web port. The preceding IO image5b66d8f4… and
-`infra/compose/qualification/compose.api-output-guard.yaml` are retained, as are earlier installations.
+This Compose project uses separate database and document volumes and a
+loopback-only Web port. Use `cli.py docker api-output-guard` for the preceding
+IO release with its original image and project name.
 Do not delete old volumes, replace existing history with empty storage or start
 an older worker against new-profile queued jobs. Use a matching retained
 database/storage snapshot and an explicit queue policy for rollback.

@@ -49,13 +49,13 @@ class CliTests(unittest.TestCase):
         expected = {
             "v32": ("compose.yaml",),
             "v36": ("infra/compose/compose.v36.yaml",),
-            "legacy": ("infra/compose/compose.legacy.yaml",),
+            "legacy": ("compose.yaml",),
             "gpu": ("infra/compose/compose.yaml", "infra/compose/compose.gpu.yaml"),
-            "legacy-gpu": ("infra/compose/compose.legacy.yaml", "infra/compose/compose.gpu.yaml"),
+            "legacy-gpu": ("infra/compose/compose.yaml", "infra/compose/compose.gpu.yaml"),
             "m7": ("infra/compose/qualification/compose.unified-v36.yaml",),
-            "api-output-guard": ("infra/compose/qualification/compose.api-output-guard.yaml",),
-            "api-frontend-guard": ("infra/compose/qualification/compose.api-frontend-guard.yaml",),
-            "large-feedback": ("infra/compose/qualification/compose.large-feedback.yaml",),
+            "api-output-guard": ("infra/compose/qualification/compose.stage4.yaml",),
+            "api-frontend-guard": ("infra/compose/qualification/compose.stage4.yaml",),
+            "large-feedback": ("infra/compose/qualification/compose.stage4.yaml",),
         }
         for stack, files in expected.items():
             with self.subTest(stack=stack):
@@ -64,7 +64,7 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(paths, [cli.ROOT / name for name in files])
                 self.assertTrue(all(path.is_file() for path in paths))
                 self.assertEqual(command[-2:], ["config", "--services"])
-                self.assertEqual("--profile" in command, stack in {"gpu", "legacy-gpu"})
+                self.assertEqual("--profile" in command, stack in {"legacy", "gpu", "legacy-gpu"})
 
     def test_m7_uses_its_own_environment_variables(self):
         command, _, env = self.command(

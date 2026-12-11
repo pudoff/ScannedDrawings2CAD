@@ -28,8 +28,8 @@ Docker Hub. `pull_policy: never` у приложения означает, чт�
 
 БД и файлы используют прежние именованные тома. Фоновый тренер V32 включается
 профилем `training`.
-`infra/compose/compose.legacy.yaml` / `infra/docker/Dockerfile.legacy` сохраняют явный прежний вариант
-сборки того же Web V32. Существующие БД и документы не удаляются.
+Режим `legacy` использует тот же Compose-стек и Dockerfile Web V32
+и включает профиль `training` при запуске через CLI.
 
 Конфигурация V36 находится в `infra/compose/compose.v36.yaml` / `infra/docker/Dockerfile.v36`.
 Она запускает Linux V36,
@@ -139,7 +139,7 @@ Web и worker используют один образ; исходные сло�
 
 ## Возврат и отдельные возможности
 
-`infra/docker/Dockerfile.legacy` и `infra/compose/compose.legacy.yaml` сохраняют прежний Web V32.
+Для запуска прежнего режима Web V32 используйте `cli.py docker legacy up`.
 Для GPU-тренера Web V32 используйте [инструкцию по CUDA](DOCKER.md#обучение-на-nvidia-gpu).
 CI проверяет стандартную сборку из Git, целостность исторических исходников,
 конвертацию, редактор и сохранность данных после перезапуска.

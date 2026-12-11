@@ -12,20 +12,26 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 COMPOSE = Path("infra/compose")
-GPU = COMPOSE / "compose.gpu.yaml"
+V32_FILES = (Path("compose.yaml"),)
+GPU_FILES = (COMPOSE / "compose.yaml", COMPOSE / "compose.gpu.yaml")
+QUALIFICATION_FILES = (COMPOSE / "qualification/compose.stage4.yaml",)
+QUALIFICATION_IMAGES = {
+    "api-output-guard": "sha256:5b66d8f49d73f63faba4ff0936999219c0a68e63fa26ddfb6a6fce277ce9e456",
+    "api-frontend-guard": "sha256:a340280d39716f0dcb596c54ad7251825f24afda435e1e77b7b97af0dfdf5880",
+    "large-feedback": "sha256:c886699cb92511c0f3b60e4a0dbfede8722856457ef2cc52463f8504a5cf9909",
+}
 DEFAULT_DOCKER_STACK = "v32"
 DOCKER_STACKS = {
-    "v32": (Path("compose.yaml"),),
+    "v32": V32_FILES,
     "v36": (COMPOSE / "compose.v36.yaml",),
-    "legacy": (COMPOSE / "compose.legacy.yaml",),
-    "gpu": (COMPOSE / "compose.yaml", GPU),
-    "legacy-gpu": (COMPOSE / "compose.legacy.yaml", GPU),
+    "legacy": V32_FILES,
+    "gpu": GPU_FILES,
+    "legacy-gpu": GPU_FILES,
     "m7": (COMPOSE / "qualification/compose.unified-v36.yaml",),
-    "api-output-guard": (COMPOSE / "qualification/compose.api-output-guard.yaml",),
-    "api-frontend-guard": (COMPOSE / "qualification/compose.api-frontend-guard.yaml",),
-    "large-feedback": (COMPOSE / "qualification/compose.large-feedback.yaml",),
+    **dict.fromkeys(QUALIFICATION_IMAGES, QUALIFICATION_FILES),
 }
-LOCAL_BUILDS = {"v32", "v36", "legacy", "gpu", "legacy-gpu"}
+TRAINING_STACKS = {"legacy", "gpu", "legacy-gpu"}
+LOCAL_BUILDS = {"v32", "v36"} | TRAINING_STACKS
 V36_SOURCE = "515c072"
 LEGACY_SOURCE = "bd1c394"
 V36_PACKAGE = ROOT / ".unified-service/v36-large-feedback"
@@ -35,8 +41,8 @@ RETAINED_ZIP = "retained-c12-runtime-v1.zip"
 DOCKER_HELP = """Стек
   v32                 Web V32 из Git. Первый запуск скачивает зависимости и PostgreSQL.
   v36                 V36 / 4.2. Нужны локальные образы и закреплённый Cambria.
-  legacy              Прежний V32. Тренер запускается вместе со стеком.
-  gpu / legacy-gpu    NVIDIA GPU для тренера основного / прежнего V32.
+  legacy              V32 с автоматически включённым профилем training.
+  gpu / legacy-gpu    V32 с профилем training и NVIDIA GPU для тренера.
   m7                  Изолированный V36/C12. По умолчанию порт 8136.
   api-output-guard    Изолированная поставка V36 с защитой выдачи.
   api-frontend-guard  Изолированная поставка V36 с защитой фронтенда.
@@ -122,6 +128,9 @@ CPython 3.14 (для V36 — 3.14.6), Cambria и архивы выпуска. Е
 def docker_command(args):
     env = os.environ.copy()
     files = DOCKER_STACKS[args.stack]
+    if args.stack in QUALIFICATION_IMAGES:
+        env["CAD_QUALIFICATION_PROJECT"] = f"cad-v36-{args.stack}"
+        env["CAD_QUALIFICATION_IMAGE"] = QUALIFICATION_IMAGES[args.stack]
     command = ["docker", "compose", "--project-directory", str(ROOT)]
     for path in files:
         command.extend(["-f", str(ROOT / path)])
@@ -130,7 +139,7 @@ def docker_command(args):
     if args.env_file:
         command.extend(["--env-file", str(args.env_file.resolve())])
     profiles = list(args.profile)
-    if GPU in files and "training" not in profiles:
+    if args.stack in TRAINING_STACKS and "training" not in profiles:
         profiles.append("training")
     for profile in profiles:
         command.extend(["--profile", profile])

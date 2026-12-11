@@ -1,6 +1,6 @@
 # Docker: запуск и обслуживание
 
-Пошаговый первый запуск, переход с Python-сервиса и диагностика — [QUICKSTART.md](QUICKSTART.md). Из корня клонированного репозитория: `docker compose up --build -d --wait --wait-timeout 300`. Требуются Docker с Linux containers и Compose с поддержкой `include`. Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Обработка использует локальные модели и CPU.
+Команды первого запуска приведены в [README](../README.md#быстрый-запуск), диагностика — в [QUICKSTART.md](QUICKSTART.md). Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Web V32 обрабатывает документы на CPU с локальными моделями.
 
 ## Сервисы и данные
 

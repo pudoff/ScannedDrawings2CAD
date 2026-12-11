@@ -19,17 +19,13 @@ jobs:
       - name: Test launch CLI
         run: python3 -B -m unittest discover -s tests -p test_cli.py
       - name: Validate Compose entry points
-        run: |
-          docker compose config --quiet
-          docker compose --project-directory . -f infra/compose/compose.legacy.yaml config --quiet
-          docker compose --project-directory . -f infra/compose/compose.v36.yaml config --quiet
-          docker compose --project-directory . -f infra/compose/compose.yaml -f infra/compose/compose.gpu.yaml --profile training config --quiet
+        run: python3 -B -m unittest discover -s tests -p test_compose_config.py
       - name: Build Linux runtime
         run: docker compose build web
       - name: Check frozen source integrity
         run: docker compose run --rm --no-deps -v "$GITHUB_WORKSPACE:/qa:ro" --entrypoint python web -I -S -B /qa/tests/test_docker_legacy_source.py
       - name: Start services
-        run: docker compose --profile training up -d --wait --wait-timeout 300
+        run: python3 -B cli.py run v32 --profile training
       - name: Convert and audit DXF
         run: docker compose exec -T web python /app/docker/smoke_test.py
       - name: Check editor, feedback pairs and trainer
