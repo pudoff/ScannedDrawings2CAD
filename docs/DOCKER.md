@@ -1,6 +1,6 @@
 # Docker: запуск и обслуживание
 
-Пошаговый первый запуск, переход с Python-сервиса и диагностика — [QUICKSTART.md](QUICKSTART.md). Из корня клонированного репозитория: `docker compose up --build -d --wait --wait-timeout 300`. Требуются Docker с Linux containers и Compose v2. Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Обработка использует локальные модели и CPU.
+Пошаговый первый запуск, переход с Python-сервиса и диагностика — [QUICKSTART.md](QUICKSTART.md). Из корня клонированного репозитория: `docker compose up --build -d --wait --wait-timeout 300`. Требуются Docker с Linux containers и Compose с поддержкой `include`. Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Обработка использует локальные модели и CPU.
 
 ## Сервисы и данные
 
@@ -76,12 +76,12 @@ docker compose -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
 Конфигурация CUDA выделяет видеокарту только тренеру. Используйте драйвер и Docker с доступом к NVIDIA GPU, совместимым с CUDA 13.5. Построение модели выполняется в CuPy. [Требования CuPy](https://docs.cupy.dev/en/stable/install.html).
 
 ```bash
-docker compose -f compose.yaml -f compose.gpu.yaml build web trainer
-docker compose -f compose.yaml -f compose.gpu.yaml up -d --wait --wait-timeout 300
-docker compose -f compose.yaml -f compose.gpu.yaml exec -T trainer nvidia-smi
+python3 cli.py docker gpu build web trainer
+python3 cli.py docker gpu up
+python3 cli.py docker gpu exec -T trainer nvidia-smi
 ```
 
-Используйте оба Compose-файла при управлении GPU-стеком. В изолированном тестовом проекте передайте `--exercise-training cuda`, чтобы проверка потребовала GPU в отчёте обучения.
+Для управления GPU-стеком используйте режим `docker gpu`. В изолированном тестовом проекте передайте `--exercise-training cuda`, чтобы проверка потребовала GPU в отчёте обучения.
 
 ## Лимит обработки
 
@@ -114,7 +114,7 @@ git pull --ff-only
 docker compose up --build -d --wait --wait-timeout 300
 ```
 
-Для GPU-установки выполните `docker compose -f compose.yaml -f compose.gpu.yaml build web trainer`, затем `docker compose -f compose.yaml -f compose.gpu.yaml up -d --wait --wait-timeout 300`. Чтобы восстановить полки диаметров профилем `processing-profile/12.0` на уже загруженном документе, нажмите **«Новая версия»** и запустите профиль по умолчанию. Существующую версию и её правки можно открыть из истории. Распознавание полок и текста выполняется внутри worker на CPU. CUDA используется фоновым тренером ролей.
+Для GPU-установки используйте [команды запуска GPU-стека](#обучение-на-nvidia-gpu). Чтобы восстановить полки диаметров профилем `processing-profile/12.0` на уже загруженном документе, нажмите **«Новая версия»** и запустите профиль по умолчанию. Существующую версию и её правки можно открыть из истории. Распознавание полок и текста выполняется внутри worker на CPU. CUDA используется фоновым тренером ролей.
 
 `docker compose down` сохраняет данные. `docker compose down -v` удаляет тома вместе с документами и БД; эта команда для обычной остановки не нужна.
 
@@ -137,7 +137,7 @@ docker compose start web worker corrections tables trainer
 
 ## Linux runtime
 
-Сборщик `docker/prepare_runtime.py` проверяет исходные SHA из Windows compact index, переносит только исполняемые исходники/модели и устанавливает Linux-пакеты версий из `requirements.runtime.lock`. Windows DLL и PostgreSQL.exe в образ не попадают. Затем формируется отдельный Linux-инвентарь с SHA всех файлов и новым trust anchor. Проверки не отключаются.
+Сборщик `infra/scripts/build/prepare_runtime.py` проверяет исходные SHA из Windows compact index, переносит только исполняемые исходники/модели и устанавливает Linux-пакеты версий из `requirements.runtime.lock`. Windows DLL и PostgreSQL.exe в образ не попадают. Затем формируется отдельный Linux-инвентарь с SHA всех файлов и новым trust anchor. Проверки не отключаются.
 
 В Linux применяется свободный DejaVu Sans с проверкой кириллицы и инженерных символов. В DXF записывается `DejaVuSans.ttf`; Cambria не распространяется. Ширина и внешний вид текста могут отличаться. Linux-профили получают отдельные идентификаторы; перенос Windows-базы с её bindings не поддерживается автоматически. Геометрические алгоритмы и ONNX-модели сохраняются, но полное равенство численных результатов между платформами не заявляется.
 

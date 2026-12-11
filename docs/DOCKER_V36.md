@@ -5,14 +5,8 @@
 До него использовался локальный образ `scanned-drawings-to-cad:local`,
 команды из `/app/docker/service.py` и хранилище `/app/artifacts/profile-service-v1`.
 
-Пока базовый образ V36 отсутствует, обычный `compose.yaml` собирает
-Web V32 из исходников через корневой Dockerfile. На новом компьютере нужны
-только Git, Docker с Linux Engine и интернет для первой сборки. После
-`git clone` / `git pull` из корня проекта:
-
-```powershell
-docker compose up --build -d --wait --wait-timeout 300
-```
+Корневой `compose.yaml` собирает Web V32 из исходников через `infra/docker/Dockerfile`.
+Для V32 доступны оба способа из [быстрого старта](../README.md#быстрый-запуск).
 
 Приложение собирается в `scanned-drawings-to-cad:local`; заранее создавать
 или передавать этот образ не требуется. Python, системные библиотеки и
@@ -23,7 +17,7 @@ OCR уже включены в Git, несмотря на общее прави�
 
 Сборка сохраняет проверку каждого исходного файла по индексу выбранного Web V32.
 Два общих модуля, изменённых позднее для V36, восстанавливаются из включённых
-в Git копий `docker/legacy-source/` с проверкой исходных SHA-256. Индекс runtime
+в Git копий `infra/docker/legacy-source/` с проверкой исходных SHA-256. Индекс runtime
 не переподписывается под изменённые исходники, проверки не отключаются.
 Сведения об использованных копиях записываются в собранный Linux-индекс.
 
@@ -32,12 +26,12 @@ PostgreSQL `postgres:18.6-bookworm` скачивается автоматиче�
 Docker Hub. `pull_policy: never` у приложения означает, что оно собирается
 локально вместо обращения к неопубликованному образу в Docker Hub.
 
-БД и файлы используют прежние именованные тома. Фоновый тренер включается
-отдельно: `docker compose --profile training up -d trainer`.
-`compose.legacy.yaml` / `Dockerfile.legacy` сохраняют явный прежний вариант
+БД и файлы используют прежние именованные тома. Фоновый тренер V32 включается
+профилем `training`.
+`infra/compose/compose.legacy.yaml` / `infra/docker/Dockerfile.legacy` сохраняют явный прежний вариант
 сборки того же Web V32. Существующие БД и документы не удаляются.
 
-Конфигурация V36 находится в `compose.v36.yaml` / `docker/Dockerfile.v36`.
+Конфигурация V36 находится в `infra/compose/compose.v36.yaml` / `infra/docker/Dockerfile.v36`.
 Она запускает Linux V36,
 unified-runtime/4.2-large-feedback-linux.1. В форме загрузки доступны
 «CAD · актуальный объединённый» и «CAD · компактный остаток».
@@ -46,13 +40,16 @@ unified-runtime/4.2-large-feedback-linux.1. В форме загрузки до�
 
 ## Запуск
 
-Сначала подготовьте локальный базовый образ (см. ниже). Затем из корня
-ScannedDrawings2CAD:
+Команды с `py` приведены для PowerShell. В Linux используйте `python3`.
 
-    docker compose -f compose.v36.yaml up -d --build --remove-orphans --wait --wait-timeout 240
+Подготовьте локальный базовый образ, PostgreSQL и Cambria по инструкции ниже.
+Для чистой установки V36 выполните из корня ScannedDrawings2CAD:
 
-Открыть http://127.0.0.1:8000 и обновить страницу Ctrl+F5.
-Остановка: `docker compose -f compose.v36.yaml stop`.
+    py cli.py docker v36 up
+
+Если V32 уже использует тома проекта, сначала выполните [переход с V32](#переход-со-старого-docker).
+Интерфейс доступен по адресу http://127.0.0.1:8000.
+Остановка: `py cli.py docker v36 stop`.
 Повторный запуск использует ту же БД и файлы.
 
 Сборка использует готовый локальный образ
@@ -78,7 +75,7 @@ $v36BaseId = docker image inspect cad-stage4-large-feedback:linux-candidate-v2 -
 if ($LASTEXITCODE -ne 0 -or $v36BaseId -ne 'sha256:c886699cb92511c0f3b60e4a0dbfede8722856457ef2cc52463f8504a5cf9909') {
     throw 'Нужен исходный базовый образ V36 / 4.2 с указанным Image ID'
 }
-docker compose -f compose.v36.yaml build --pull=false web
+py cli.py docker v36 build --pull=false web
 ```
 
 Имя архива здесь — пример для экспорта, а не файл, поставляемый в Git.
@@ -86,7 +83,7 @@ docker compose -f compose.v36.yaml build --pull=false web
 `docker login` и повторный запуск сборки его не создадут.
 
 Image ID нельзя подставлять после `@sha256:` в `FROM`: там нужен digest
-манифеста реестра. Для этой офлайн-поставки `docker/Dockerfile.v36` использует локальный
+манифеста реестра. Для этой офлайн-поставки `infra/docker/Dockerfile.v36` использует локальный
 тег, проверяет SHA-256 индекса runtime при сборке, а численный runtime —
 при запуске. Сборка добавляет только адаптеры развёртывания в `/opt/cad`,
 вне запечатанного `/app`.
@@ -106,10 +103,16 @@ HTTP-порт меняется через CAD_HTTP_PORT, по умолчанию
 
 ## Переход со старого Docker
 
-Перед первым переходом остановите приложения старого комплекта, завершите
-очередь и сохраните согласованную копию БД и тома документов:
+Перед первым переходом завершите очередь, остановите приложения старого
+комплекта и [сохраните согласованную копию БД и тома документов](DOCKER.md#резервная-копия).
+Для остановки приложений V32 выполните:
 
-    docker compose stop web worker corrections tables trainer
+    docker compose --profile training stop web worker corrections tables trainer
+
+После получения копий базы и файлов запустите V36 с удалением контейнеров
+прежних сервисов:
+
+    py cli.py docker v36 up --remove-orphans
 
 БД и именованные тома scanned-drawings-to-cad_database и
 scanned-drawings-to-cad_documents сохраняются. Setup проверяет UUID связи
@@ -136,13 +139,13 @@ Web и worker используют один образ; исходные сло�
 
 ## Возврат и отдельные возможности
 
-Dockerfile.legacy и compose.legacy.yaml сохраняют прежний Web V32;
-compose.gpu.yaml применяется только вместе с compose.legacy.yaml.
+`infra/docker/Dockerfile.legacy` и `infra/compose/compose.legacy.yaml` сохраняют прежний Web V32.
+Для GPU-тренера Web V32 используйте [инструкцию по CUDA](DOCKER.md#обучение-на-nvidia-gpu).
 CI проверяет стандартную сборку из Git, целостность исторических исходников,
 конвертацию, редактор и сохранность данных после перезапуска.
 Обычный V36 запускает web и worker; trainer включается явно:
 
-    docker compose -f compose.v36.yaml --profile training up -d trainer
+    py cli.py docker v36 --profile training compose up -d trainer
 
 Сохранённые старые результаты доступны для чтения. Старые операции повторной
 обработки таблиц и прежних исправлений требуют legacy-сервиса;

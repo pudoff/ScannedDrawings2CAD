@@ -19,22 +19,22 @@ Scientific quality and the whole Stage4 acceptance remain open.
 | External Cambria TTC | `84e70ccc1664482f4a960442c7a166c91a1b2cf98ff88c33cb73f79403f66d7b` |
 
 The image is local, not published to a registry. Set CAD_CAMBRIA_TTC to the exact
-host font path and use `compose.api-frontend-guard.yaml` explicitly:
+host font path and use `infra/compose/qualification/compose.api-frontend-guard.yaml` explicitly:
 
 ```text
-docker compose -f compose.api-frontend-guard.yaml config --quiet
-docker compose -f compose.api-frontend-guard.yaml up -d
-docker compose -f compose.api-frontend-guard.yaml stop
+python3 cli.py docker api-frontend-guard config --quiet
+python3 cli.py docker api-frontend-guard up
+python3 cli.py docker api-frontend-guard stop
 ```
 
 This is a new Compose project with separate database/documents volumes and a
 loopback-only Web port. The preceding IO image5b66d8f4… and
-`compose.api-output-guard.yaml` are retained, as are earlier installations.
+`infra/compose/qualification/compose.api-output-guard.yaml` are retained, as are earlier installations.
 Do not delete old volumes, replace existing history with empty storage or start
 an older worker against new-profile queued jobs. Use a matching retained
 database/storage snapshot and an explicit queue policy for rollback.
 
-Reproduction uses `docker/build_linux_frontend_guard_context_v1.py` with the
+Reproduction uses `infra/scripts/build/build_linux_frontend_guard_context_v1.py` with the
 original local native base898e3aa3…, the exact Linux capsule and its JSON
 configuration. Build Dockerfile.prep with --network none --pull=false; run
 `docker/linux_frontend_guard_metadata_v1.py --output /out` in that prepared

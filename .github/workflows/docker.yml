@@ -16,6 +16,8 @@ jobs:
       CAD_EDITOR_TRAIN_MIN_PAIRS: 4
     steps:
       - uses: actions/checkout@v4
+      - name: Test launch CLI
+        run: python3 -B -m unittest discover -s tests -p test_cli.py
       - name: Validate Compose entry points
         run: |
           docker compose config --quiet

@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Launch ScannedDrawings2CAD using only the Python standard library."""
+
+import argparse
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parent
+COMPOSE = Path("infra/compose")
+GPU = COMPOSE / "compose.gpu.yaml"
+DOCKER_STACKS = {
+    "v32": (),
+    "v36": (COMPOSE / "compose.v36.yaml",),
+    "legacy": (COMPOSE / "compose.legacy.yaml",),
+    "gpu": (COMPOSE / "compose.yaml", GPU),
+    "legacy-gpu": (COMPOSE / "compose.legacy.yaml", GPU),
+    "m7": (COMPOSE / "qualification/compose.unified-v36.yaml",),
+    "api-output-guard": (COMPOSE / "qualification/compose.api-output-guard.yaml",),
+    "api-frontend-guard": (COMPOSE / "qualification/compose.api-frontend-guard.yaml",),
+    "large-feedback": (COMPOSE / "qualification/compose.large-feedback.yaml",),
+}
+LOCAL_BUILDS = {"v32", "v36", "legacy", "gpu", "legacy-gpu"}
+V36_SOURCE = "515c072"
+LEGACY_SOURCE = "bd1c394"
+V36_PACKAGE = ROOT / ".unified-service/v36-large-feedback"
+RUNTIME_ZIP = "runtime-win-cp314-v31-20261125.zip"
+RETAINED_ZIP = "retained-c12-runtime-v1.zip"
+
+DOCKER_HELP = """Стек
+  v32                 Web V32 из Git. Первый запуск скачивает зависимости и PostgreSQL.
+  v36                 V36 / 4.2. Нужны локальные образы и закреплённый Cambria.
+  legacy              Прежний V32. Тренер запускается вместе со стеком.
+  gpu / legacy-gpu    NVIDIA GPU для тренера основного / прежнего V32.
+  m7                  Изолированный V36/C12. По умолчанию порт 8136.
+  api-output-guard    Изолированная поставка V36 с защитой выдачи.
+  api-frontend-guard  Изолированная поставка V36 с защитой фронтенда.
+  large-feedback      Изолированная поставка V36 для больших PNG.
+
+Действия
+  up                 Запуск с обычными для стека параметрами.
+  check              Проверка runtime в одноразовом контейнере `web`.
+  load-image FILE    Загрузка локального Docker-архива.
+  compose ...        Любая команда Compose с исходными параметрами.
+  Любое другое действие передаётся Compose, например ps, logs, stop, build, config.
+
+Примеры
+  python cli.py docker v32 up
+  python cli.py docker v32 --profile training up
+  python cli.py docker gpu up
+  python cli.py docker v32 logs -f web worker
+  python cli.py docker v32 stop
+  python cli.py docker v32 compose up -d --wait --wait-timeout 300
+  python cli.py docker v32 --project cad-test --port 18095 up
+  python cli.py docker m7 --font /path/to/cambria.ttc check
+  python cli.py docker v36 load-image ScannedDrawings2CAD-V36-4.2-base.tar
+  python cli.py docker v36 --font /path/to/cambria.ttc up
+
+Docker работает в режиме Linux containers с Compose, поддерживающим include.
+Приложение рассчитано на linux/amd64. Для Docker Desktop выделите от 6 ГБ памяти.
+Файлы Compose используют корневой .env. Web по умолчанию на http://127.0.0.1:8000.
+Для GPU нужен доступ Docker к NVIDIA. Для M7 образ можно выбрать через CAD_UNIFIED_IMAGE.
+Готовые образы M7 и трёх стендов приёмки загрузите до запуска. Точные выпуски
+описаны в docs/M7_LINUX_INSTALL.md и соответствующих docs/STAGE4_*.md.
+
+V36 / 4.2
+  Пример up выше относится к чистой установке. Подготовьте базовый образ,
+  PostgreSQL и Cambria по docs/DOCKER_V36.md. --font задаёт CAD_FONT_FILE для
+  M7 или CAD_CAMBRIA_TTC для остальных Docker-поставок V36.
+  V32 и V36 / 4.2 по умолчанию используют общие имена томов. Для перехода
+  с V32 используйте раздел «Переход со старого Docker» в docs/DOCKER_V36.md.
+"""
+
+WINDOWS_HELP = f"""Режимы
+  unified  Нативный V36 из репозитория, по умолчанию .unified-service/v36-large-feedback.
+  legacy   Прежний V32, установка через setup_repository.py.
+  package  Распакованный Windows-пакет V36. Укажите --package PATH.
+
+Действия
+  install [параметры]  Установка из архивов выпуска.
+  check / open / stop Проверка, запуск и остановка выбранной установки.
+  run [параметры]     Передача аргументов исходному лаунчеру.
+
+CLI работает из системного Python. Нативной поставке нужны Windows x64,
+CPython 3.14 (для V36 — 3.14.6), Cambria и архивы выпуска. Её установщик
+сам создаёт изолированное окружение приложения.
+
+Новая установка V36
+  git worktree add --detach ../ScannedDrawings2CAD-v36 {V36_SOURCE}
+  py cli.py windows unified --source-checkout ../ScannedDrawings2CAD-v36 install
+  Поместите архивы в release-assets/ текущего репозитория или укажите их после
+  install через --runtime-archive и --retained-runtime-archive.
+  Имена архивов: {RUNTIME_ZIP} и {RETAINED_ZIP}.
+  Контрольные суммы хранятся в configs/unified-environment-v1.json
+  и configs/retained-c12-runtime-v1.json, в разделе archive.
+  Установка сохраняется в --package или .unified-service/v36-large-feedback.
+
+Прежний Windows V32
+  Для существующей установки используйте py cli.py windows legacy open.
+  Для новой установки из закреплённых исходников выполните:
+  git worktree add --detach ../ScannedDrawings2CAD-v32 {LEGACY_SOURCE}
+  py cli.py windows legacy --source-checkout ../ScannedDrawings2CAD-v32 install --runtime-archive PATH
+  Для запуска из этого каталога повторите --source-checkout. Установщик legacy
+  также поддерживает --runtime-url с HTTPS URL архива.
+
+Другие примеры
+  py cli.py windows unified check
+  py cli.py windows unified open --port 8001 --db-port 55446
+  py cli.py windows unified stop
+  py cli.py windows legacy open
+  py cli.py windows package --package D:\\ScannedDrawings2CAD-v36 install --runtime-archive PATH/{RUNTIME_ZIP}
+  py cli.py windows package --package D:\\ScannedDrawings2CAD-v36 open
+  py cli.py windows package --package D:\\ScannedDrawings2CAD-v36 stop
+"""
+
+
+def docker_command(args):
+    env = os.environ.copy()
+    files = DOCKER_STACKS[args.stack]
+    command = ["docker", "compose", "--project-directory", str(ROOT)]
+    for path in files:
+        command.extend(["-f", str(ROOT / path)])
+    if args.project:
+        command.extend(["--project-name", args.project])
+    if args.env_file:
+        command.extend(["--env-file", str(args.env_file.resolve())])
+    profiles = list(args.profile)
+    if GPU in files and "training" not in profiles:
+        profiles.append("training")
+    for profile in profiles:
+        command.extend(["--profile", profile])
+    if args.port is not None:
+        if args.stack not in LOCAL_BUILDS | {"m7"}:
+            raise ValueError(f"{args.stack} использует фиксированный порт 8000.")
+        env["CAD_UNIFIED_HTTP_PORT" if args.stack == "m7" else "CAD_HTTP_PORT"] = str(args.port)
+    if args.font:
+        if args.stack in LOCAL_BUILDS - {"v36"}:
+            raise ValueError(f"Стек {args.stack} использует шрифт из образа.")
+        key = "CAD_FONT_FILE" if args.stack == "m7" else "CAD_CAMBRIA_TTC"
+        env[key] = str(args.font.resolve())
+
+    action, tail = args.action, args.arguments
+    if action == "load-image":
+        if len(tail) != 1:
+            raise ValueError("Укажите один файл Docker-архива после load-image.")
+        command = ["docker", "image", "load", "--input", str(Path(tail[0]).resolve())]
+    elif action == "check":
+        command.extend(["run", "--rm", "--no-deps", "web", "check", *tail])
+    elif action == "compose":
+        if not tail:
+            raise ValueError("После compose укажите действие и параметры Docker Compose.")
+        command.extend(tail)
+    elif action == "up":
+        command.extend(["up", "-d"])
+        if args.stack in LOCAL_BUILDS:
+            command.extend(["--build", "--wait", "--wait-timeout",
+                            "240" if args.stack == "v36" else "300"])
+        command.extend(tail)
+    else:
+        command.extend([action, *tail])
+    return command, ROOT, env
+
+
+def python314():
+    if (sys.version_info[:2] == (3, 14) and sys.maxsize > 2**32
+            and platform.python_implementation() == "CPython"):
+        return [sys.executable]
+    if shutil.which("py"):
+        return ["py", "-3.14"]
+    raise ValueError("Для установки нативного runtime нужен CPython 3.14 x64.")
+
+
+def windows_command(args):
+    if os.name != "nt":
+        raise ValueError("Нативный запуск доступен на Windows. Для контейнеров используйте docker.")
+    if args.source_checkout and (args.mode == "package"
+                                 or (args.mode == "unified" and args.action != "install")):
+        raise ValueError("--source-checkout используется для legacy и unified install.")
+    if args.mode == "legacy" and args.package:
+        raise ValueError("Legacy устанавливается в корне своего checkout и не принимает --package.")
+    if args.mode == "package" and not args.package:
+        raise ValueError("Укажите каталог распакованного пакета через --package.")
+
+    package = args.package.absolute() if args.package else V36_PACKAGE
+    source = args.source_checkout.resolve() if args.source_checkout else ROOT
+    action, tail = args.action, args.arguments
+    flags = [] if action == "run" else [f"--{action}"]
+    if args.mode == "unified":
+        interpreter = python314() if action == "install" else [sys.executable]
+        if action == "install" and not package.exists():
+            if source == ROOT:
+                raise ValueError(f"Для новой установки укажите --source-checkout с исходниками {V36_SOURCE}. "
+                                 "См. windows --help.")
+            if not (source / "run_unified.py").is_file():
+                raise ValueError(f"В каталоге исходников отсутствует run_unified.py: {source}")
+        if args.source_checkout and action == "install":
+            defaults = []
+            for flag, archive in (("--runtime-archive", RUNTIME_ZIP),
+                                  ("--retained-runtime-archive", RETAINED_ZIP)):
+                if not any(value == flag or value.startswith(flag + "=") for value in tail):
+                    defaults.extend([flag, str(ROOT / "release-assets" / archive)])
+            tail = [*defaults, *tail]
+        command = [*interpreter, "-B", str(source / "run_unified.py"),
+                   "--package", str(package), *flags, *tail]
+    elif action == "install":
+        installer = (source / "setup_repository.py" if args.mode == "legacy"
+                     else package / "setup_unified_runtime.py")
+        command = [*python314(), "-B", str(installer), *tail]
+    else:
+        root = source if args.mode == "legacy" else package
+        interpreter = root / ".venv/Scripts/python.exe"
+        if not interpreter.is_file():
+            raise ValueError(f"Сначала выполните windows {args.mode} install для этой установки.")
+        launcher = "run_service.py" if args.mode == "legacy" else "scripts/start_profiles_v36.py"
+        command = [str(interpreter), "-B", str(root / launcher), *flags, *tail]
+    return command, None, None
+
+
+def port_number(text):
+    value = int(text)
+    if not 1 <= value <= 65535:
+        raise argparse.ArgumentTypeError("Порт должен быть в диапазоне 1–65535.")
+    return value
+
+
+def run_child(command, cwd, env):
+    with subprocess.Popen(command, cwd=cwd, env=env) as process:
+        while True:
+            try:
+                status = process.wait()
+                return status if status >= 0 else 128 - status
+            except KeyboardInterrupt:
+                # The child receives terminal Ctrl+C too. Let its launcher stop the service.
+                continue
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Единая точка запуска ScannedDrawings2CAD.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="Для CLI достаточно системного Python 3.8+. Pip и .venv не нужны.\n"
+               "В PowerShell используйте py вместо python, в Unix — python3.\n\n"
+               "Первый запуск: python cli.py docker v32 up\n"
+               "Справка:      python cli.py docker --help\n"
+               "              python cli.py windows --help",
+    )
+    commands = parser.add_subparsers(dest="command")
+    docker = commands.add_parser(
+        "docker", help="Docker Compose на Linux, Windows и macOS",
+        description="Выберите стек. Параметры CLI задаются перед действием, параметры Compose — после.",
+        epilog=DOCKER_HELP, formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    docker.add_argument("stack", choices=DOCKER_STACKS, metavar="STACK")
+    docker.add_argument("--project", help="имя Compose-проекта")
+    docker.add_argument("--env-file", type=Path, help="явный путь к файлу настроек")
+    docker.add_argument("--profile", action="append", default=[], help="профиль Compose, например training")
+    docker.add_argument("--port", type=port_number, help="HTTP-порт стека")
+    docker.add_argument("--font", type=Path, help="путь к закреплённому Cambria TTC")
+    docker.add_argument("action", metavar="ACTION")
+    docker.add_argument("arguments", nargs=argparse.REMAINDER, metavar="ARGS")
+    docker.set_defaults(handler=docker_command)
+
+    windows = commands.add_parser(
+        "windows", help="Нативные Windows-поставки",
+        description="Выберите поставку. Параметры CLI задаются перед действием, параметры лаунчера — после.",
+        epilog=WINDOWS_HELP, formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    windows.add_argument("mode", choices=("unified", "legacy", "package"))
+    windows.add_argument("--package", type=Path, help="каталог установки V36")
+    windows.add_argument("--source-checkout", type=Path, help="checkout точного релиза для legacy или unified install")
+    windows.add_argument("action", choices=("install", "check", "open", "stop", "run"))
+    windows.add_argument("arguments", nargs=argparse.REMAINDER, metavar="ARGS")
+    windows.set_defaults(handler=windows_command)
+
+    args = parser.parse_args(argv)
+    if args.command is None:
+        parser.print_help()
+        return 0
+    try:
+        command, cwd, env = args.handler(args)
+        return run_child(command, cwd, env)
+    except (OSError, ValueError) as error:
+        print(f"cli: {error}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        return 130
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

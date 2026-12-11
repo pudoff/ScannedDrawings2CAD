@@ -8,7 +8,7 @@
 
 | Комплект | Что в нём есть | Что можно запускать |
 |---|---|---|
-| Полный Git checkout интеграционной ветки | `Dockerfile`, `compose.yaml`, `compose.gpu.yaml`, `docker/`, исходники и прежний compact index | Существующие Docker-команды относятся к **прежнему Linux стеку с Web V32**, а не к V36 |
+| Полный Git checkout интеграционной ветки | `compose.yaml`, `infra/`, исходники и прежний compact index | Существующие Docker-команды относятся к **прежнему Linux стеку с Web V32**, а не к V36 |
 | Распакованный минимальный Windows unified package | `setup_unified_runtime.py`, `UNIFIED_RUNTIME.md`, `UNIFIED_WEB.md`, закреплённые исходники и конфигурации V36 | Установка закреплённого Windows runtime и `scripts/start_profiles_v36.py` |
 
 В Windows package нет полного `Dockerfile`/Compose-комплекта. Наличие отдельного исторического `docker/service.py` среди закреплённых исходников не делает его точкой входа unified. **Не копировать туда старый Dockerfile и не запускать старые `setup_repository.py`, `run_service.py` или compact activation как обход проверки V36.**
@@ -32,7 +32,7 @@ py -3.14 -I -S -B setup_unified_runtime.py --runtime-archive 'D:\Downloads\runti
 docker version
 docker compose version
 docker compose -p cad-m7-config-audit -f compose.yaml config --quiet
-docker compose -p cad-m7-config-audit -f compose.yaml -f compose.gpu.yaml config --quiet
+docker compose --project-directory . -p cad-m7-config-audit -f infra/compose/compose.yaml -f infra/compose/compose.gpu.yaml --profile training config --quiet
 ```
 
 CPU и GPU конфигурации разбираются без ошибок. Docker Client/Engine: **29.9.3**; Docker Desktop: **4.99.0**; сервер: **linux/amd64**, WSL2; Compose: **5.7.0**. Первый запрос Engine из ограниченной среды получил отказ доступа к Docker pipe; повторный разрешённый запрос чтения подтвердил доступность Engine. Это не ошибка сервиса.
@@ -65,7 +65,7 @@ CPU и GPU конфигурации разбираются без ошибок. 
 | M7-L5 | Windows launcher использует `msvcrt` и Job Objects; `ChildGuard` на Linux пустой. При этом у численного worker уже есть `start_new_session` и `killpg`, поэтому утверждать отсутствие любой Linux очистки неверно. Windows Web привязан к `127.0.0.1` внутри процесса | Для контейнера — отдельный запуск web/worker/trainer, Web слушает `0.0.0.0`, опубликованный host port только `127.0.0.1`. Проверить авторизацию редактора за Docker NAT, отмену, SIGTERM, падение worker, завершение потомков и fencing публикации. Проверить лимит памяти дерева через контейнер; Linux telemetry сейчас измеряет только root VmHWM |
 | M7-L6 | Compose применяет общий image tag, старые worker лимиты и healthcheck только `/health`; smoke требует Web32 и `native_cad_layers_draft` | Отдельные image tag/digest, project/volumes/network/port и новый smoke по `/v1/service-runtime` с фактическим index/profile SHA. Перенести договорённые V36 бюджеты: 2 GiB/8000 output files, lease90s; сохранить PDF512 MiB/raster50 MiB, поддержку больших растров. Timeout не является критерием качества. Старые smoke не подтверждают V36 |
 
-В `requirements.runtime.lock` версии закреплены, но hashes Linux wheel-артефактов и Linux inventory этим файлом не подтверждаются. Теги `python:3.14.6-slim-bookworm` и `postgres:18.6-bookworm` тоже требуется записать по фактическим image digest при квалификации. `compose.gpu.yaml` включает GPU только trainer ролей; оно не доказывает GPU-инференс CV/OCR. GPU не нужен для первой CPU проверки поставки.
+В `requirements.runtime.lock` версии закреплены, но hashes Linux wheel-артефактов и Linux inventory этим файлом не подтверждаются. Теги `python:3.14.6-slim-bookworm` и `postgres:18.6-bookworm` тоже требуется записать по фактическим image digest при квалификации. `infra/compose/compose.gpu.yaml` включает GPU только trainer ролей; оно не доказывает GPU-инференс CV/OCR. GPU не нужен для первой CPU проверки поставки.
 
 ## 4. Будущая изолированная Docker проверка
 
@@ -96,7 +96,7 @@ docker compose -p $trial -f $compose up -d web worker trainer
 docker compose -p $trial -f $compose stop web worker trainer
 ```
 
-Не использовать текущие `docker/smoke_test.py`, `smoke_edits.py`, `smoke_cad_editor.py` и `check_persistence.py` на рабочем сервисе для этой проверки. Они создают/изменяют документы, а часть ожидает старый профиль и старые Queue/Storage. Их сценарии полезны как перечень проверок; M5 browser/restart proofs уже подтверждают соответствующую цепочку в Windows, но не заменяют Linux испытание.
+Не используйте скрипты из `infra/scripts/smoke/` на рабочем сервисе для этой проверки. Они создают и меняют документы, а некоторые ожидают прежний профиль, очередь и хранилище. Используйте их сценарии как перечень проверок. M5 browser/restart proofs подтверждают эту цепочку в Windows, а Linux требуется проверить отдельно.
 
 ## 5. Backup: что сохранять и что уже проверено
 

@@ -9,12 +9,12 @@
 | `scripts/container/` | Точки входа, проверки готовности и миграция хранилища |
 | `scripts/smoke/` | Проверки конвертации, редактора и сохранности данных |
 
-Команды выполняются из корня репозитория. Корневой `compose.yaml` подключает
-основной стек, поэтому обычный запуск — `docker compose up --build -d --wait`.
-Нужен Docker Compose с поддержкой [`include`](https://docs.docker.com/reference/compose-file/include/).
-При явном выборе файла из `infra/compose/` указывайте `--project-directory .`,
-чтобы Compose взял настройки из корневого `.env` и разрешал пути от корня проекта.
-Для GPU объединяйте основной файл и дополнение из `infra/compose/`.
+Сценарии запуска и параметры перечислены в `python3 cli.py docker --help`.
+Корневой `compose.yaml` подключает основной стек. Ему нужен Docker Compose
+с поддержкой [`include`](https://docs.docker.com/reference/compose-file/include/).
+CLI передаёт Compose каталог проекта, поэтому настройки берутся из корневого `.env`.
+При прямом запуске с `-f infra/compose/…` указывайте `--project-directory .`
+из корня репозитория.
 Подготовка V36 и порядок перехода с V32 описаны в [инструкции V36](../docs/DOCKER_V36.md).
 
 Контекст сборки и `.dockerignore` находятся в корне. Внутри собранных образов

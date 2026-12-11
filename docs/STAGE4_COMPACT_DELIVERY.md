@@ -12,8 +12,8 @@ Linux имеет отдельные platform bindings. Для готового �
 docker load --input release-assets/ScannedDrawings2CAD-V36-Compact-Linux-20261207.tar
 $env:CAD_UNIFIED_IMAGE = 'cad-v36-compact-stage4:linux-v2'
 $env:CAD_UNIFIED_PROJECT = 'scanned-drawings-cad-v36-compact'
-docker compose -f compose.unified-v36.yaml run --rm --no-deps web check
-docker compose -f compose.unified-v36.yaml up -d
+py cli.py docker m7 check
+py cli.py docker m7 up
 ```
 
 Подключите закреплённый Cambria по [Linux-инструкции](M7_LINUX_INSTALL.md). Прежний Compose image и его project/volumes не заменяются. Новый project получает отдельные данные; для существующей истории требуется согласованная пара DB+storage и проверка восстановления. Не используйте `down -v` для возврата.

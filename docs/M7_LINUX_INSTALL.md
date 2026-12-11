@@ -4,7 +4,7 @@
 
 **Техническая приёмка 06.12.2026 пройдена:** четыре документа / пять страниц, браузер, NanoCAD, согласованное backup/restore и restart. M7 закрыт в согласованном пользователем составе: 18/18 обязательных сценариев, CAD-приёмка по NanoCAD; TrueView исключён как обязательное требование. [Финальное решение](M7_FINAL_ACCEPTANCE.md). [Квитанция Linux](M7_LINUX_RECEIPT.json).
 
-Статус конечной приёмки и точные идентификаторы фиксируются в [итогах M7/M8](unified-cad-m7-m8-results-2026-12-05.md). Обычные `Dockerfile` / `compose.yaml` остаются прежним Web V32. Для нового сервиса используется **`compose.unified-v36.yaml`** с отдельными БД и хранилищем.
+Статус конечной приёмки и точные идентификаторы фиксируются в [итогах M7/M8](unified-cad-m7-m8-results-2026-12-05.md). Корневой `compose.yaml` запускает Web V32. Для нового сервиса используется **`infra/compose/qualification/compose.unified-v36.yaml`** с отдельными БД и хранилищем.
 
 ## Установка из готовых образов
 
@@ -26,13 +26,16 @@ docker load --input release-assets/PostgreSQL-18.6-Linux-20261206.tar
 
 `7e9e1027a3698986f67117714a6960f7bc81d78dcf7a8e48fde1f9cee9adb938`.
 
-В корне ScannedDrawings2CAD, PowerShell:
+Используйте готовый исходный пакет Web V36 для M7 или соберите его в PowerShell
+из коммита `28c6fc5`, который соответствует закреплённому списку файлов.
+Из корня текущего репозитория:
 
 ```powershell
-py -3.14 scripts/build_unified_service_v1.py --output .unified-linux-build/windows-source-compact
+git worktree add --detach ../ScannedDrawings2CAD-m7 28c6fc5
+py -3.14 ../ScannedDrawings2CAD-m7/scripts/build_unified_service_v1.py --output .unified-linux-build/windows-source-compact
 $linuxSourceRelease = Get-Content .unified-linux-build/windows-source-compact/unified-runtime-distribution.json -Raw | ConvertFrom-Json
-py -3.14 docker/build_unified_linux_context_v1.py --source .unified-linux-build/windows-source-compact --source-index-sha256 $linuxSourceRelease.index_sha256 --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip" --output .unified-linux-build/compact-v1
-docker build -f docker/Dockerfile.unified-linux-deps -t cad-v36-compact-linux-deps:stage4 .unified-linux-build/compact-v1
+py -3.14 infra/scripts/build/build_unified_linux_context_v1.py --source .unified-linux-build/windows-source-compact --source-index-sha256 $linuxSourceRelease.index_sha256 --runtime-archive "$env:USERPROFILE\Downloads\runtime-win-cp314-v31-20261125.zip" --output .unified-linux-build/compact-v1
+docker build -f infra/docker/Dockerfile.unified-linux-deps -t cad-v36-compact-linux-deps:stage4 .unified-linux-build/compact-v1
 docker build --build-arg DEPENDENCY_IMAGE=cad-v36-compact-linux-deps:stage4 -t cad-v36-compact-stage4:linux-v1 .unified-linux-build/compact-v1
 $env:CAD_UNIFIED_IMAGE = 'cad-v36-compact-stage4:linux-v1'
 $env:CAD_UNIFIED_PROJECT = 'scanned-drawings-cad-v36-compact'
@@ -60,12 +63,12 @@ export CAD_FONT_FILE=/absolute/path/to/cambria.ttc
 
 ```powershell
 # Полная проверка файлов, библиотек, моделей, шрифта и импортов без запуска БД/Web.
-docker compose -f compose.unified-v36.yaml run --rm --no-deps web check
+py cli.py docker m7 check
 
 # Отдельные БД, Web, worker и trainer.
-docker compose -f compose.unified-v36.yaml up -d
-docker compose -f compose.unified-v36.yaml ps
-docker compose -f compose.unified-v36.yaml logs --tail 60 web worker
+py cli.py docker m7 up
+py cli.py docker m7 ps
+py cli.py docker m7 logs --tail 60 web worker
 ```
 
 Открыть **http://127.0.0.1:8136**, выбрать «CAD · актуальный объединённый». Порт доступен только на localhost; прокси-заголовки не доверяются. Порт можно изменить переменной `CAD_UNIFIED_HTTP_PORT`. Фоновый тренер сохраняет прежний порог 64 пригодных уникальных документов и отдельную валидацию; тестирование поставки не включает обучение ради проверки.
@@ -73,7 +76,7 @@ docker compose -f compose.unified-v36.yaml logs --tail 60 web worker
 Остановка с сохранением документов:
 
 ```powershell
-docker compose -f compose.unified-v36.yaml stop
+py cli.py docker m7 stop
 ```
 
 Не используйте `down -v` для обычной остановки. Новый проект Compose использует собственные volumes; данные прежнего Linux/Windows-сервиса автоматически в него не переносятся. Возврат к прежнему приложению выполняется с согласованной копией БД и файлового хранилища, а не подключением старого worker к новой очереди.

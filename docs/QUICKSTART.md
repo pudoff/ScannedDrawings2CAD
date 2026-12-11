@@ -1,66 +1,14 @@
-# Запуск ScannedDrawings2CAD через Docker
+# Работа с Web V32 и диагностика Docker
 
-> Эта инструкция относится к существующему Docker-маршруту. **Для объединённого V36 сейчас подготовлена отдельная Windows-установка:** [M7_WINDOWS_INSTALL.md](M7_WINDOWS_INSTALL.md). Перенос V36 в Linux, проверка Docker и возврата описаны в [M7_DOCKER_AND_ROLLBACK.md](M7_DOCKER_AND_ROLLBACK.md); текущий Compose не получает новый профиль автоматически. Приёмка M6/M7 ещё не завершена.
+Сценарии установки и запуска описаны в `python3 cli.py docker --help`.
+В PowerShell используйте `py` вместо `python3`.
 
-Docker Compose запускает PostgreSQL, веб-интерфейс с исправленным просмотрщиком Web V32 и редактором DXF, обработчики конверсии и правок, а также фоновый тренер. Python, `.venv`, установка пакетов через `pip` и Windows runtime ZIP на компьютере не требуются.
+После старта `db` и `web` должны быть в состоянии `healthy`. Для `worker`,
+`corrections` и `tables` ожидается `Up`. Одноразовый `setup`
+завершается со статусом `Exited (0)`. Тренер запускается с профилем `training`.
+Проверить Web можно по адресу http://127.0.0.1:8000/health.
 
-## 1. Подготовить Docker
-
-- На Windows/macOS установите и запустите Docker Desktop. На Windows используйте режим **Linux containers**.
-- На Linux нужны работающий Docker Engine и Docker Compose v2.
-- Docker должно быть доступно не менее **6 ГБ оперативной памяти**; одновременная обработка нескольких задач может потребовать больше. GPU не нужен. Образ предназначен для `linux/amd64`.
-- Для получения репозитория нужен Git. Первая сборка скачивает образы и зависимости из Docker Hub, Debian и PyPI.
-
-Откройте PowerShell или терминал и проверьте:
-
-```bash
-docker version
-docker compose version
-```
-
-В выводе `docker version` должны быть разделы `Client` и `Server`. Если Docker Engine недоступен, сначала запустите Docker Desktop и дождитесь его готовности.
-
-## 2. Получить проект
-
-Если репозитория ещё нет:
-
-```bash
-git clone https://github.com/pudoff/ScannedDrawings2CAD.git
-cd ScannedDrawings2CAD
-```
-
-Если репозиторий уже есть, откройте терминал **в его корне**, где лежит `compose.yaml`, и обновите код:
-
-```bash
-git pull --ff-only
-```
-
-Если Git сообщает о конфликте с локальными изменениями, сохраните их перед обновлением. Не нужно заново клонировать проект поверх существующей папки.
-
-Если ранее запускали сервис через Python, дождитесь завершения обработки и остановите его через **Ctrl+C в терминале запуска**. Docker создаёт собственные БД и хранилище; документы из прежней Windows-установки автоматически не переносятся. Старую `.venv` для Docker чинить или удалять не требуется.
-
-## 3. Собрать и запустить
-
-Из корня проекта выполните:
-
-```bash
-docker compose up --build -d --wait --wait-timeout 300
-docker compose ps -a
-```
-
-Первая сборка может занять несколько минут. `--wait` ждёт готовности сервисов; `300` — время ожидания запуска, а не лимит загрузки зависимостей или конвертации чертежа. После запуска терминал можно закрыть, Docker должен продолжать работать.
-
-Ожидаемые состояния в `docker compose ps -a`:
-
-| Сервис | Состояние |
-|---|---|
-| `db`, `web` | `Up … (healthy)` |
-| `worker`, `corrections`, `tables`, `trainer` | `Up` |
-| `setup` | `Exited (0)` — штатное завершение одноразовой подготовки БД |
-
-Откройте **http://127.0.0.1:8000**. Дополнительная проверка доступности: **http://127.0.0.1:8000/health**, ответ содержит `"status":"ok"`.
-
-## 4. Преобразовать чертёж
+## Преобразовать чертёж
 
 1. Загрузите PNG, JPEG или скан-PDF через веб-интерфейс.
 2. Оставьте выбранный профиль **«CAD · целые объекты и рамка (эксперимент)»** (`native_cad_layers_draft`).
@@ -72,38 +20,13 @@ docker compose ps -a
 
 В текущем Web V32 выполняйте **табличные правки до ручных правок метаданных**: табличный редактор не принимает версию, уже содержащую такую ручную правку. Docker использует **DejaVu Sans** вместо Cambria, поэтому внешний вид и метрики текста могут отличаться от Windows-сборки. Для одинакового отображения DXF установите DejaVu Sans на компьютере с CAD.
 
-## Остановка, повторный запуск и обновление
-
-Перед остановкой дождитесь завершения текущих задач. Остановить сервис:
-
-```bash
-docker compose down
-```
-
-Повторно запустить уже собранную версию:
-
-```bash
-docker compose up -d --wait --wait-timeout 300
-```
-
-Обновить код и пересобрать сервис после завершения текущих задач:
-
-```bash
-git pull --ff-only
-docker compose up --build -d --wait --wait-timeout 300
-```
-
-Одного `git pull` недостаточно: код находится внутри образа и применяется после пересборки. База и документы сохраняются в Docker volumes `database` и `documents`. Обычный `docker compose down` их сохраняет; **`docker compose down -v` удаляет данные**.
-
-Чтобы пересчитать ранее загруженный лист после обновления, нажмите **«Новая версия»** и выберите профиль **«CAD · целые объекты и рамка (эксперимент)»**. Дождитесь публикации и откройте лист в редакторе. Профиль 12.0 восстанавливает горизонтальные полки диаметров по скану. Сохранённые правки прежнего результата доступны из истории. Для сборки с NVIDIA используйте команды из [инструкции Docker](DOCKER.md#обучение-на-nvidia-gpu).
-
 ## Если запуск или обработка не удаются
 
 Сначала проверьте состояния и последние сообщения:
 
 ```bash
-docker compose ps -a
-docker compose logs --tail 100 db setup web worker corrections tables trainer
+python3 cli.py docker v32 ps -a
+python3 cli.py docker v32 logs --tail 100
 ```
 
 | Проблема | Что сделать |
@@ -127,12 +50,12 @@ docker compose logs --tail 100 db setup web worker corrections tables trainer
 CAD_HTTP_PORT=8001
 ```
 
-Затем выполните `docker compose up -d --wait --wait-timeout 300` и откройте **http://127.0.0.1:8001**. Внутренний порт контейнера менять не нужно.
+Затем выполните `python3 cli.py docker v32 compose up -d --wait --wait-timeout 300` и откройте **http://127.0.0.1:8001**. Внутренний порт контейнера менять не нужно.
 
 Наблюдать сообщения во время обработки:
 
 ```bash
-docker compose logs -f --tail 100 web worker corrections tables trainer
+python3 cli.py docker v32 logs -f --tail 100 web worker corrections tables
 ```
 
 **Ctrl+C здесь прекращает просмотр логов, сервис продолжает работать.**
@@ -142,9 +65,9 @@ docker compose logs -f --tail 100 web worker corrections tables trainer
 После успешного запуска можно проверить компоненты и выполнить сквозные тесты:
 
 ```bash
-docker compose run --rm --no-deps web check
-docker compose exec -T web python /app/docker/smoke_test.py
-docker compose exec -T web python /app/docker/smoke_edits.py
+python3 cli.py docker v32 check
+python3 cli.py docker v32 exec -T web python /app/docker/smoke_test.py
+python3 cli.py docker v32 exec -T web python /app/docker/smoke_edits.py
 ```
 
 `smoke_test.py` создаёт тестовый документ и проверяет загрузку, преобразование, скачивание и структуру DXF. Следующая команда проверяет табличную и ручную правки именно этого документа. Выполняйте их по порядку; для повторной проверки обеих очередей сначала снова запустите `smoke_test.py`. Тестовые документы и версии остаются в интерфейсе.
