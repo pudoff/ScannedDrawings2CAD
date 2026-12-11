@@ -105,7 +105,7 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(release.DEFAULT_PROJECT, command)
             self.assertEqual(env["CAD_V36_RELEASE_APP"], images["web"])
             self.assertEqual(env["CAD_V36_RELEASE_PORT"], "18037")
-            self.assertEqual(command[-8:], ["up", "-d", "--no-build", "--pull", "never", "--wait", "--wait-timeout", "300"])
+            self.assertEqual(command[-8:], ["up", "-d", "--no-build", "--pull", "never", "--wait", "--wait-timeout", "600"])
             args.project = release.LEGACY_PROJECT
             with self.assertRaisesRegex(ValueError, "выберите проект"):
                 cli.docker_command(args)

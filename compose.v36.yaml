@@ -1,0 +1,4 @@
+# Compatibility alias for the source-built V36 stack.
+name: scanned-drawings-to-cad-source
+include:
+  - compose.yaml

@@ -166,7 +166,7 @@ def preflight(project, stack, build):
     required = {service["image"] for service in project.services.values() if service.get("pull_policy") == "never"}
     if build:
         required.difference_update(service["image"] for service in project.services.values() if "build" in service)
-        if stack == "v36":
+        if stack == "v36-offline":
             recipe = project.root / project.services["web"]["build"]["dockerfile"]
             base = next(line.split()[1] for line in recipe.read_text(encoding="utf-8").splitlines()
                         if line.startswith("FROM "))
@@ -363,6 +363,9 @@ def smoke(command, root, env, edition, build, timeout):
     original = ComposeProject([*command, "--project-name", name], root, env)
     original.check_empty()
     config = original.config
+    source_release = "/opt/cad/source_healthcheck_v1.py" in config["services"]["web"].get("healthcheck", {}).get("test", [])
+    if timeout is None:
+        timeout = 2100 if source_release else 900
     config["services"]["web"].pop("ports", None)
     images = {service["image"]: f"scanned-drawings-to-cad:{name}-{key}"
               for key, service in config["services"].items() if build and "build" in service}
@@ -379,8 +382,14 @@ def smoke(command, root, env, edition, build, timeout):
         isolated = ComposeProject(["docker", "compose", "--project-directory", str(root), "-f", str(path),
                                    "--project-name", name], root, env)
         try:
-            isolated.compose("up", "-d", "--build" if build else "--no-build", *WAIT)
+            wait = ("--wait", "--wait-timeout", "600") if source_release else WAIT
+            isolated.compose("up", "-d", "--build" if build else "--no-build", *wait)
             healthcheck(isolated, edition)
+            if source_release:
+                isolated.compose("exec", "-T", "web", "python", "-I", "-S", "-B",
+                                 "/app/docker/smoke_source_release_v1.py", "--output", "/app/artifacts/c12/cli-smoke",
+                                 "--timeout", str(timeout))
+                return
             script = root / "infra/scripts/smoke/smoke_test.py"
             with script.open("rb") as stream:
                 isolated.compose("exec", "-T", "-e", "PYTHONPATH=/app/src:/app/scripts:/app/runtime/algorithm-deps",
@@ -401,7 +410,7 @@ def operate(args, command, root, env, build):
     action, tail = args.action, args.arguments
     edition = "v32" if args.stack in {"v32", "legacy", "gpu", "legacy-gpu"} else "v36"
     if action == "smoke":
-        timeout = 900
+        timeout = None
         if len(tail) == 2 and tail[0] == "--timeout" and tail[1].isdigit() and int(tail[1]) > 0:
             timeout = int(tail[1])
         elif tail:

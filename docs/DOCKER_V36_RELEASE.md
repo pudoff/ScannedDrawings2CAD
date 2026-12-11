@@ -1,53 +1,53 @@
-# Офлайн-комплект V36 / 4.2
+# Готовый офлайн-комплект V36
 
-`v36-release` запускает готовый Linux-образ на `127.0.0.1:8137`. Проект
-`scanned-drawings-to-cad-v36-release` использует собственные тома PostgreSQL и
-документов. Для существующей установки и перехода с V32 используется
-[текущий запуск V36](DOCKER_V36.md).
+Актуальный комплект содержит V36 / 6.2 с DejaVu Sans и PostgreSQL. Его можно
+перенести на другую машину и запустить без доступа к реестру. По умолчанию Web
+доступен на `127.0.0.1:8137`. Проект `scanned-drawings-to-cad-v36-release-source`
+выделяет отдельные тома. [Запуск из исходников](DOCKER_V36.md) использует
+собственный проект `scanned-drawings-to-cad-source`.
 
 ## Установка
 
-Нужны Docker с Linux Engine, поддержка образов `linux/amd64`, Docker Compose
-2.24.4 или новее и закреплённый `cambria.ttc`. Шрифт берётся на машине
-пользователя и монтируется только для чтения. Его SHA-256 указан в манифесте.
-
-Распакованный комплект от сопровождающего содержит `manifest.json`,
-`images.tar` и `compose.yaml`. Сохраните все три файла вместе.
+Нужны Docker с Linux Engine, поддержка образов `linux/amd64` и Compose 2.24.4
+или новее для команд CLI. Сохраните `manifest.json`, `images.tar` и
+`compose.yaml` из комплекта в одном каталоге.
 
 ```bash
 python3 cli.py docker v36-release install release-assets/v36-release
-python3 cli.py docker v36-release --font /path/to/cambria.ttc up
+python3 cli.py docker v36-release up
 ```
 
-`install` сверяет размер и SHA-256 файлов, проверяет ID и платформу обоих
-образов и загружает их без тегов. `up` проверяет наличие образов и шрифта,
-запускает готовые образы по ID и ждёт готовности Web. При другом расположении
-комплекта передайте `--bundle DIRECTORY` перед `up`. Порт можно выбрать через
-`--port`. Для остановки используйте `python3 cli.py docker v36-release stop`
-с теми же параметрами проекта, комплекта и шрифта. В PowerShell используйте `py`.
+`install` сверяет размер и SHA-256 файлов, проверяет ID и платформу образов
+и загружает их без тегов. `up` использует эти ID без сборки и скачивания,
+проверяет проект и ждёт готовности Web. `--bundle DIRECTORY` выбирает другой
+каталог комплекта, `--port` меняет порт. Параметры передаются перед действием.
+Остановка — `python3 cli.py docker v36-release stop` с теми же параметрами.
 
-Для запуска без Git-репозитория сверяйте SHA-256 `images.tar`, `compose.yaml`
-и `cambria.ttc` с `manifest.json` из доверенной поставки. Загрузите архив командой
-`docker image load --input images.tar`, задайте абсолютный путь
-`CAD_CAMBRIA_TTC` и из каталога комплекта выполните:
+Для запуска без Git-репозитория сверяйте SHA-256 `images.tar` и `compose.yaml`
+с манифестом из доверенной поставки. Из каталога комплекта выполните:
 
 ```bash
-docker compose --project-name scanned-drawings-to-cad-v36-release -f compose.yaml up -d --no-build --pull never --wait
+docker image load --input images.tar
+docker compose --project-name scanned-drawings-to-cad-v36-release-source -f compose.yaml up -d --no-build --pull never --wait
 ```
 
 ## Сборка комплекта
 
-На машине сборки нужны закреплённый базовый образ V36, PostgreSQL из
-[описания текущей поставки](DOCKER_V36.md#запуск) и точный Cambria. Используйте
-тот же Docker context для загрузки образов и сборки. Например, на Linux:
+На машине сборки нужен сохранённый в Git checkout и доступ к публичным
+зависимостям первой сборки. Cambria входит в требования только исторического
+комплекта V36 / 4.2.
 
 ```bash
-python3 cli.py docker v36-release --font /path/to/cambria.ttc package release-assets/v36-release
+python3 cli.py docker v36-release package release-assets/v36-release
 ```
 
-`package` проверяет ID базы V36 и берёт инструкции сборки и адаптеры из
-выбранного Git-коммита. Затем собирает финальный образ с отключённой сетью
-для шагов сборки и проверяет запуск и PNG → DXF в отдельном временном
-проекте. После проверки команда сохраняет готовые образы приложения и
-PostgreSQL, итоговую конфигурацию Compose и манифест с Git SHA, ID образов
-и контрольными суммами. Каталог для нового комплекта должен быть свободным.
+`package` собирает образ, проверяет обработку PNG → DXF в отдельном проекте
+и сохраняет образы, самостоятельную Compose-конфигурацию и манифест с Git SHA,
+ID образов и контрольными суммами. Каталог для нового комплекта должен быть свободным.
+
+## Совместимость с комплектом V36 / 4.2
+
+Ранее собранные комплекты запускаются через `v36-release` с `--font` и используют
+исходный проект `scanned-drawings-to-cad-v36-release`. Для сборки такого комплекта
+используйте `package-legacy` и ресурсы из [исторической инструкции](DOCKER_V36_OFFLINE.md).
+В PowerShell используйте `py` вместо `python3`.

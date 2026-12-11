@@ -1,6 +1,6 @@
 # Docker: запуск и обслуживание
 
-Команды первого запуска приведены в [README](../README.md#быстрый-запуск), диагностика — в [QUICKSTART.md](QUICKSTART.md). Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Web V32 обрабатывает документы на CPU с локальными моделями.
+Чтобы запустить Web V32, выполните `python3 cli.py run v32`. Диагностика описана в [QUICKSTART.md](QUICKSTART.md). Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Web V32 обрабатывает документы на CPU с локальными моделями.
 
 ## Сервисы и данные
 
@@ -30,8 +30,8 @@
 python3 cli.py docker v32 healthcheck --preflight
 python3 cli.py docker v32 healthcheck
 python3 cli.py docker v32 smoke
-docker compose ps -a
-docker compose logs --tail 100 db setup web worker corrections tables trainer
+docker compose --project-directory . -f infra/compose/compose.yaml ps -a
+docker compose --project-directory . -f infra/compose/compose.yaml logs --tail 100 db setup web worker corrections tables trainer
 ```
 
 `healthcheck` проверяет контейнеры, инициализацию PostgreSQL и версию Web.
@@ -47,18 +47,18 @@ docker compose logs --tail 100 db setup web worker corrections tables trainer
 
 ```bash
 export CAD_HTTP_PORT=18095
-docker compose -p cad-smoke up --build -d --wait --wait-timeout 300
-docker compose -p cad-smoke run --rm --no-deps web check
-docker compose -p cad-smoke exec -T web python /app/docker/smoke_test.py
-docker compose -p cad-smoke exec -T web python /app/docker/smoke_edits.py
-docker compose -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke up --build -d --wait --wait-timeout 300
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke run --rm --no-deps web check
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke exec -T web python /app/docker/smoke_test.py
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke exec -T web python /app/docker/smoke_edits.py
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
 ```
 
 Тест создаёт синтетический чертёж с кириллицей, отправляет его через API в профиль по умолчанию, ждёт публикации, скачивает DXF, проверяет SHA и открывает его через ezdxf. Результат записывается в `/app/artifacts/profile-service-v1/docker-smoke-result.json`. Тестовый документ остаётся в списке документов.
 
 `smoke_edits.py` затем проверяет подготовку и публикацию размеченной области и правки названия через очереди `tables` и `corrections`, создавая новые версии тестового документа. Перед повторным запуском этого теста создайте новый тестовый документ командой `smoke_test.py`. В текущем Web V32 табличный редактор не принимает версии с `_manual_correction`: сначала выполняйте табличные правки, затем ручные правки метаданных. Это ограничение проверки исходного профиля приложения, независимо от Docker.
 
-`smoke_cad_editor.py` проверяет сохранение ревизии, повтор запроса, конфликт ревизий, ZIP со шрифтом, отдельный DXF для Windows и выгрузку обучающей пары. Интерфейс проверочного стека доступен на [127.0.0.1:18095](http://127.0.0.1:18095). Остановить его можно командой `docker compose -p cad-smoke down`.
+`smoke_cad_editor.py` проверяет сохранение ревизии, повтор запроса, конфликт ревизий, ZIP со шрифтом, отдельный DXF для Windows и выгрузку обучающей пары. Интерфейс проверочного стека доступен на [127.0.0.1:18095](http://127.0.0.1:18095). Остановить его можно командой `docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke down`.
 
 Для Docker Desktop выделите не менее 6 ГБ RAM. Каждый worker ограничен 4 ГБ; одновременная обработка документов и правок требует больше общей памяти.
 
@@ -108,27 +108,27 @@ CAD_SERVICE_TIMEOUT_SECONDS=3600
 Дождитесь завершения остальных выполняющихся задач и примените настройку:
 
 ```bash
-docker compose up -d --wait --wait-timeout 300
+docker compose --project-directory . -f infra/compose/compose.yaml up -d --wait --wait-timeout 300
 ```
 
-Compose пересоздаст контейнеры с новым окружением. `docker compose restart` изменение `.env` не применяет. Если в старом `.env` задано `CAD_SERVICE_TIMEOUT_SECONDS=900`, эта строка переопределяет новый предел по умолчанию: измените или удалите её.
+Compose пересоздаст контейнеры с новым окружением. `docker compose --project-directory . -f infra/compose/compose.yaml restart` изменение `.env` не применяет. Если в старом `.env` задано `CAD_SERVICE_TIMEOUT_SECONDS=900`, эта строка переопределяет новый предел по умолчанию: измените или удалите её.
 
 Откройте документ, перейдите в **«Версии» → «Создать новую версию»**. Исходный файл и предыдущие версии сохранятся. Не создавайте повторные задания, пока текущая версия ещё выполняется. Если задача завершается по лимиту снова, проверьте её диагностику и попробуйте отдельный лист; одно повышение лимита не устраняет все причины медленной обработки.
 
 ## Остановка и обновление
 
-После завершения текущих задач остановите сервис командой `docker compose down`. Для следующего запуска уже собранной версии выполните `docker compose up -d --wait --wait-timeout 300`.
+После завершения текущих задач остановите сервис командой `docker compose --project-directory . -f infra/compose/compose.yaml down`. Для следующего запуска уже собранной версии выполните `docker compose --project-directory . -f infra/compose/compose.yaml up -d --wait --wait-timeout 300`.
 
 Обновление после завершения текущей обработки:
 
 ```bash
 git pull --ff-only
-docker compose up --build -d --wait --wait-timeout 300
+docker compose --project-directory . -f infra/compose/compose.yaml up --build -d --wait --wait-timeout 300
 ```
 
 Для GPU-установки используйте [команды запуска GPU-стека](#обучение-на-nvidia-gpu). Чтобы восстановить полки диаметров профилем `processing-profile/12.0` на уже загруженном документе, нажмите **«Новая версия»** и запустите профиль по умолчанию. Существующую версию и её правки можно открыть из истории. Распознавание полок и текста выполняется внутри worker на CPU. CUDA используется фоновым тренером ролей.
 
-`docker compose down` сохраняет данные. `docker compose down -v` удаляет тома вместе с документами и БД; эта команда для обычной остановки не нужна.
+`docker compose --project-directory . -f infra/compose/compose.yaml down` сохраняет данные. `docker compose --project-directory . -f infra/compose/compose.yaml down -v` удаляет тома вместе с документами и БД; эта команда для обычной остановки не нужна.
 
 ## Резервная копия
 
@@ -164,8 +164,8 @@ Docker использует исправленный просмотрщик Web 
 Для обновления только просмотрщика без перезапуска БД и обработчиков:
 
 ```bash
-docker compose build web
-docker compose up -d --no-deps --wait --wait-timeout 180 web
+docker compose --project-directory . -f infra/compose/compose.yaml build web
+docker compose --project-directory . -f infra/compose/compose.yaml up -d --no-deps --wait --wait-timeout 180 web
 ```
 
-Откройте http://127.0.0.1:8000/v1/runtime: ожидаются `web_version: "32"` и `dxf_renderer_version: "comparison-svg/2.0"`. Затем обновите страницу сочетанием **Ctrl+F5**, заново откройте результат и отключите **«Исходник»**, чтобы увидеть DXF без наложения. Ранее обработанный файл преобразовывать заново не нужно. Если поля версии отсутствуют, запущен старый контейнер. Обычная команда `docker compose restart` образ не пересобирает.
+Откройте http://127.0.0.1:8000/v1/runtime: ожидаются `web_version: "32"` и `dxf_renderer_version: "comparison-svg/2.0"`. Затем обновите страницу сочетанием **Ctrl+F5**, заново откройте результат и отключите **«Исходник»**, чтобы увидеть DXF без наложения. Ранее обработанный файл преобразовывать заново не нужно. Если поля версии отсутствуют, запущен старый контейнер. Обычная команда `docker compose --project-directory . -f infra/compose/compose.yaml restart` образ не пересобирает.

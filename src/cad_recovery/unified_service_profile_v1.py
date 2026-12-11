@@ -10,14 +10,16 @@ from .unified_release_runtime_v1 import load_distribution, read, digest, read_nu
 ROOT = Path(__file__).resolve().parents[2]
 LABEL = 'CAD · актуальный объединённый'
 COMPACT_LABEL = 'CAD · компактный остаток'
-NAMES = (NAME, COMPACT_NAME)
-LABELS = {NAME: LABEL, COMPACT_NAME: COMPACT_LABEL}
+DEFENSE_NAME = 'native_cad_defense_draft'
+DEFENSE_LABEL = 'CAD · распознавание к защите'
+NAMES = (NAME, COMPACT_NAME, DEFENSE_NAME)
+LABELS = {NAME: LABEL, COMPACT_NAME: COMPACT_LABEL, DEFENSE_NAME: DEFENSE_LABEL}
 COMPACT_CONFIG = 'configs/unified-numerical-v3.json'
 PDF_LIMIT = 512 * 1024**2
 
 
 class ProcessingOptions(SelectedOptions):
-    profile: Literal['native_cad_unified_draft', 'native_cad_compact_draft'] = NAME
+    profile: Literal['native_cad_unified_draft', 'native_cad_compact_draft', 'native_cad_defense_draft'] = NAME
 
 
 def resolve_profile(name=NAME):
@@ -29,8 +31,10 @@ def resolve_profile(name=NAME):
         expected = contract['numerical']['profile_sha256']
     else:
         entries = [r for r in contract.get('additional_numerical_profiles', []) if r['profile_name'] == name]
-        allowed={(COMPACT_CONFIG,'unified-cad/3.0'),('configs/unified-numerical-v5.json','unified-cad/5.0')}
-        if len(entries) != 1 or (entries[0]['path'],entries[0]['schema_version']) not in allowed:
+        allowed={(COMPACT_NAME,COMPACT_CONFIG,'unified-cad/3.0'),
+                 (COMPACT_NAME,'configs/unified-numerical-v5.json','unified-cad/5.0'),
+                 (DEFENSE_NAME,'configs/unified-numerical-v6.json','unified-cad/6.0')}
+        if len(entries) != 1 or (name,entries[0]['path'],entries[0]['schema_version']) not in allowed:
             raise ProfileError('profile_contract_changed', 'Compact profile not pinned in this release')
         selected=entries[0]['path']
         path = inside(ROOT, selected)

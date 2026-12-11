@@ -1,16 +1,23 @@
-# Запуск ScannedDrawings2CAD
+# Быстрый запуск
 
-Оба способа запуска Web V32, через Docker Compose и через CLI, приведены
-в [быстром старте README](README.md#быстрый-запуск).
-Параметры остальных выпусков перечислены в справке CLI.
+Нужны Git, запущенный Docker с Linux containers и интернет для первой сборки.
 
-```text
-python3 cli.py --help
-python3 cli.py docker --help
+```powershell
+git clone https://github.com/pudoff/ScannedDrawings2CAD.git
+cd ScannedDrawings2CAD
+docker compose up --build -d --wait --wait-timeout 600
 ```
 
-В PowerShell используйте `py cli.py docker --help` для Docker и
-`py cli.py windows --help` для нативных Windows-пакетов.
-Отдельно описаны [диагностика Docker](docs/QUICKSTART.md),
-[переход на Docker V36](docs/DOCKER_V36.md#переход-со-старого-docker)
-и [резервирование данных и откат](docs/M7_DOCKER_AND_ROLLBACK.md).
+Откройте **http://127.0.0.1:8000**. Перед загрузкой выберите **«CAD · распознавание к защите»**, загрузите чертёж, дождитесь результата и скачайте DXF или ZIP со шрифтом. Старые результаты не пересчитываются автоматически.
+
+Runtime `6.2-source-linux.1` собирается из репозитория. Публичные Python, PostgreSQL и библиотеки Docker скачивает сам; OCR-модели и исходники уже находятся в Git. Передавать готовые образы, runtime-архивы или шрифт Cambria не требуется.
+
+Если порт 8000 занят, создайте `.env` со строкой `CAD_HTTP_PORT=8001`; адрес будет http://127.0.0.1:8001. Старую установку можно остановить, сохранив её тома. Новый проект `scanned-drawings-to-cad-source` имеет отдельную историю документов.
+
+Остановка: `docker compose down`. Повторный запуск: `docker compose up -d --wait --wait-timeout 600`. Не добавляйте `-v` к `down`, если нужны данные.
+
+Через CLI используйте `python3 cli.py run v36` для актуального V36,
+`python3 cli.py run v32` для Web V32 и `python3 cli.py docker --help` для остальных команд.
+[Офлайн-комплект](docs/DOCKER_V36_RELEASE.md) запускает готовые образы в отдельном проекте.
+
+[Полная инструкция и диагностика](docs/DOCKER_V36.md). Распознавание экспериментальное: размеры 15/31 не добавлены, большой лист «Тележка тяговая» по-прежнему может не пройти обработку. Шрифт в новой переносимой сборке — DejaVu Sans.

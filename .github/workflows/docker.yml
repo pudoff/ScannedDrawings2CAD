@@ -8,8 +8,87 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: docker-source-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   conversion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      COMPOSE_PROJECT_NAME: cad-source-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      SMOKE_OUTPUT: /app/artifacts/c12/ci-source-smoke
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build from checkout and wait for healthy services
+        timeout-minutes: 40
+        run: docker compose up --build -d --wait --wait-timeout 900
+
+      - name: Convert a fresh raster and audit its downloaded DXF
+        timeout-minutes: 40
+        run: >-
+          docker compose exec -T web python -I -S -B
+          /app/docker/smoke_source_release_v1.py
+          --output "$SMOKE_OUTPUT" --timeout 2100
+
+      - name: Preserve the first qualification for comparison
+        run: |
+          docker compose exec -T web python -I -S -B - "$SMOKE_OUTPUT" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          receipt = root / 'qualification.json'
+          saved = root / 'qualification-before-restart.json'
+          if saved.exists() or json.loads(receipt.read_text())['status'] != 'PASS':
+              raise SystemExit('Expected exactly one successful conversion receipt')
+          receipt.rename(saved)
+          PY
+
+      - name: Recreate containers and verify the same saved result
+        timeout-minutes: 10
+        run: |
+          docker compose down
+          docker compose up -d --no-build --wait --wait-timeout 420
+          docker compose exec -T web python -I -S -B /app/docker/smoke_source_release_v1.py --output "$SMOKE_OUTPUT" --resume --timeout 120
+          docker compose exec -T web python -I -S -B - "$SMOKE_OUTPUT" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          before = json.loads((root / 'qualification-before-restart.json').read_text())
+          after = json.loads((root / 'qualification.json').read_text())
+          fields = ('status', 'job_id', 'version', 'worker_identity', 'source_sha256',
+                    'runtime_version', 'runtime_index_sha256', 'profile_name', 'profile_sha256',
+                    'full_result_seal_verified', 'downloaded', 'DXF_entities', 'DXF_types',
+                    'audit_errors', 'audit_fixes')
+          changed = [key for key in fields if before[key] != after[key]]
+          if changed:
+              raise SystemExit('Result changed across restart: ' + ', '.join(changed))
+          print('Same job, request, worker attempt and downloaded bytes survived restart')
+          PY
+
+      - name: Collect logs and smoke receipts
+        if: always()
+        run: |
+          mkdir -p ci-results/smoke
+          docker compose ps -a > ci-results/compose-ps.txt 2>&1 || true
+          docker compose logs --no-color --timestamps > ci-results/compose.log 2>&1 || true
+          docker compose cp "web:$SMOKE_OUTPUT/." ci-results/smoke > ci-results/copy.log 2>&1 || true
+          docker image ls --digests > ci-results/images.txt 2>&1 || true
+
+      - name: Upload diagnostics and conversion evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-source-smoke-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Remove disposable CI containers and volumes
+        if: always()
+        run: docker compose down --volumes --remove-orphans
+
+  legacy-v32:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
@@ -24,9 +103,9 @@ jobs:
       - name: Validate Compose entry points
         run: python3 -B -m unittest discover -s tests -p test_compose_config.py
       - name: Build Linux runtime
-        run: docker compose build web
+        run: python3 -B cli.py docker v32 compose build web
       - name: Check frozen source integrity
-        run: docker compose run --rm --no-deps -v "$GITHUB_WORKSPACE:/qa:ro" --entrypoint python web -I -S -B /qa/tests/test_docker_legacy_source.py
+        run: python3 -B cli.py docker v32 compose run --rm --no-deps -v "$GITHUB_WORKSPACE:/qa:ro" --entrypoint python web -I -S -B /qa/tests/test_docker_legacy_source.py
       - name: Start services
         run: |
           python3 -B cli.py docker v32 --profile training healthcheck --preflight
@@ -34,17 +113,17 @@ jobs:
       - name: Check service health
         run: python3 -B cli.py docker v32 --profile training healthcheck
       - name: Convert and audit DXF
-        run: docker compose exec -T web python /app/docker/smoke_test.py
+        run: python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_test.py
       - name: Check editor, feedback pairs and trainer
-        run: docker compose exec -T web python /app/docker/smoke_cad_editor.py --exercise-training cpu
+        run: python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_cad_editor.py --exercise-training cpu
       - name: Preview and publish corrections and tables
-        run: docker compose exec -T web python /app/docker/smoke_edits.py
+        run: python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_edits.py
       - name: Check persistence after restart
         run: |
-          docker compose --profile training down
-          docker compose --profile training up -d --wait --wait-timeout 300
-          docker compose exec -T web python /app/docker/check_persistence.py
-          docker compose exec -T web python /app/docker/smoke_cad_editor.py --persistence
+          python3 -B cli.py docker v32 --profile training compose down
+          python3 -B cli.py docker v32 --profile training compose up -d --wait --wait-timeout 300
+          python3 -B cli.py docker v32 compose exec -T web python /app/docker/check_persistence.py
+          python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_cad_editor.py --persistence
       - name: Restore a backup in a separate project
         run: |
           backup_dir="$RUNNER_TEMP/cad-backup"
@@ -54,7 +133,7 @@ jobs:
           python3 -B cli.py docker v32 --project cad-ci-restore --port 18096 exec -T web python /app/docker/check_persistence.py
       - name: Logs
         if: always()
-        run: docker compose --profile training logs --no-color --tail 150
+        run: python3 -B cli.py docker v32 --profile training compose logs --no-color --tail 150
       - name: Stop
         if: always()
-        run: docker compose --profile training down
+        run: python3 -B cli.py docker v32 --profile training compose down

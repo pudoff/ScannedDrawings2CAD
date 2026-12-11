@@ -2,7 +2,7 @@
 import re
 
 from cad_recovery import cad_editor_api_v1 as editor
-from cad_recovery.unified_service_profile_v1 import NAME, LABEL, COMPACT_NAME, COMPACT_LABEL
+from cad_recovery.unified_service_profile_v1 import NAME, LABEL, COMPACT_NAME, COMPACT_LABEL, DEFENSE_NAME, DEFENSE_LABEL
 from cad_recovery.web_response_scope_v1 import replace_once
 from cad_recovery.frontend_asset_contract_v1 import validate_app_template
 
@@ -12,9 +12,10 @@ def html(source):
     pattern = re.escape(selector) + r'.*?</select>'
     source, count = re.subn(pattern, lambda _: selector +
         f'<option value="{NAME}" selected>{LABEL}</option>'
-        f'<option value="{COMPACT_NAME}">{COMPACT_LABEL}</option></select>'
+        f'<option value="{COMPACT_NAME}">{COMPACT_LABEL}</option>'
+        f'<option value="{DEFENSE_NAME}">{DEFENSE_LABEL}</option></select>'
         '<p id="unified-profile-note" class="fine-print" role="status">'
-        'Новая обработка использует текущий объединённый профиль. '
+        'Для новой обработки используется профиль, выбранный выше. '
         'Ранее сохранённые версии сохраняют свой результат и профиль.</p>', source, flags=re.S)
     if count != 1:
         raise ValueError('Unified profile selector changed')
@@ -57,6 +58,8 @@ def html(source):
 
 def javascript(source):
     source = validate_app_template(source)
+    from cad_recovery.cv_failure_diagnostics_v1 import upgrade_javascript
+    source = upgrade_javascript(source)
     # Historical result options remain untouched. Only the next run selection is reset.
     source = replace_once(source, "$('profile').value = o.profile;", f"$('profile').value = '{NAME}';")
     source = replace_once(source, '  function chooseFile(file) {', '''  function unifiedLimit(file) {
@@ -71,7 +74,9 @@ def javascript(source):
     source = replace_once(source, '  function renderState() {', '''  function renderUnifiedState() {
     const r = run(), binding = r?.options?._profile_binding || r?.summary?.processing_profile;
     const note = $('unified-profile-note');
-    note.textContent = r ? `Открыта версия v${r.version}: ${binding?.label || binding?.name || r.options?.profile || 'исторический профиль'}. Новая обработка — текущий объединённый профиль.` : 'Новая обработка использует текущий объединённый профиль.';
+    const profile = $('profile'), label = profile.selectedOptions[0]?.textContent.trim() || profile.value;
+    const next = `Новая обработка — ${label}.`;
+    note.textContent = r ? `Открыта версия v${r.version}: ${binding?.label || binding?.name || r.options?.profile || 'исторический профиль'}. ${next}` : next;
     note.title = binding?.sha256 || '';
     const cancel = $('cancel-processing');
     cancel.hidden = !['queued', 'running'].includes(r?.status);
@@ -92,7 +97,8 @@ def javascript(source):
   function renderState() {
     renderUnifiedState();''')
     source = replace_once(source, "  $('document-search').addEventListener",
-        "  $('cancel-processing').addEventListener('click', cancelProcessing);\n  $('document-search').addEventListener")
+        "  $('cancel-processing').addEventListener('click', cancelProcessing);\n"
+        "  $('profile').addEventListener('change', renderUnifiedState);\n  $('document-search').addEventListener")
     source = replace_once(source, '  const errorLabels = {',
         "  const errorLabels = { user_cancelled: 'Обработка отменена. Исходник сохранён.',")
     source = replace_once(source, "result.lastElementChild.textContent = statusLabels[status] || 'Ожидаем ваш файл';",

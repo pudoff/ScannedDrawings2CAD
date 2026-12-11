@@ -20,7 +20,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(cwd, cli.ROOT)
         self.assertEqual(command, [
             "docker", "compose", "--project-directory", str(cli.ROOT),
-            "-f", str(cli.ROOT / "compose.yaml"),
+            "-f", str(cli.ROOT / "infra/compose/compose.yaml"),
             "up", "-d", "--build", "--wait", "--wait-timeout", "300",
         ])
 
@@ -29,9 +29,9 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.command("run", "v32"), self.command("docker", "v32", "up"))
 
     def test_run_uses_requested_version_with_foreign_compose_file(self):
-        v32 = cli.ROOT / "compose.yaml"
-        v36 = cli.ROOT / "infra/compose/compose.v36.yaml"
-        for stack, expected, foreign, timeout in (("v32", v32, v36, "300"), ("v36", v36, v32, "240")):
+        v32 = cli.ROOT / "infra/compose/compose.yaml"
+        v36 = cli.ROOT / "compose.yaml"
+        for stack, expected, foreign, timeout in (("v32", v32, v36, "300"), ("v36", v36, v32, "600")):
             with self.subTest(stack=stack), patch.dict(os.environ, {"COMPOSE_FILE": str(foreign)}):
                 command, cwd, _ = self.command("run", stack)
                 self.assertEqual(cwd, cli.ROOT)
@@ -41,15 +41,16 @@ class CliTests(unittest.TestCase):
                 ])
 
     def test_run_v36_uses_same_docker_options_as_up(self):
-        options = ("--font", "font dir/cambria.ttc", "--project", "cad-test", "--port", "18099",
+        options = ("--project", "cad-test", "--port", "18099",
                    "--env-file", "test.env", "--profile", "training")
         self.assertEqual(self.command("run", "v36", *options), self.command("docker", "v36", *options, "up"))
 
     def test_each_docker_stack_uses_its_compose_files(self):
         expected = {
-            "v32": ("compose.yaml",),
-            "v36": ("infra/compose/compose.v36.yaml",),
-            "legacy": ("compose.yaml",),
+            "v32": ("infra/compose/compose.yaml",),
+            "v36": ("compose.yaml",),
+            "v36-offline": ("infra/compose/compose.v36.yaml",),
+            "legacy": ("infra/compose/compose.yaml",),
             "gpu": ("infra/compose/compose.yaml", "infra/compose/compose.gpu.yaml"),
             "legacy-gpu": ("infra/compose/compose.yaml", "infra/compose/compose.gpu.yaml"),
             "m7": ("infra/compose/qualification/compose.unified-v36.yaml",),

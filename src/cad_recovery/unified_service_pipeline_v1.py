@@ -22,7 +22,8 @@ BOOTSTRAP = (
     "r=json.loads(Path(sys.argv[2]).read_text('utf8'));"
     "import importlib;schema=r['profile_binding']['schema_version'];"
     "pipelines={'unified-cad/2.0':'unified_pipeline_v2','unified-cad/3.0':'unified_pipeline_v3',"
-    "'unified-cad/4.0':'unified_pipeline_v4','unified-cad/5.0':'unified_pipeline_v5'};"
+    "'unified-cad/4.0':'unified_pipeline_v4','unified-cad/5.0':'unified_pipeline_v5',"
+    "'unified-cad/6.0':'unified_pipeline_v6'};"
     "module=importlib.import_module('cad_recovery.'+pipelines[schema]);"
     "run_profile=module.run_profile;"
     "run_profile(r['source'],r['output'],r['options'],expected_binding=r['profile_binding'])"
@@ -80,9 +81,23 @@ def execute(request, progress):
     environment.pop('CAD_RUNTIME_PROGRESS', None)
     with progress.phase('document_conversion'):
         with (numerical/'process.log').open('xb') as log:
-            subprocess.run([sys.executable,'-I','-S','-B','-c',BOOTSTRAP,str(ROOT),str(numerical/'request.json')],
-                cwd=ROOT,env=environment,stdout=log,stderr=subprocess.STDOUT,check=True,
-                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            try:
+                subprocess.run([sys.executable,'-I','-S','-B','-c',BOOTSTRAP,str(ROOT),str(numerical/'request.json')],
+                    cwd=ROOT,env=environment,stdout=log,stderr=subprocess.STDOUT,check=True,
+                    creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            except subprocess.CalledProcessError as error:
+                # The retained Python exception exits with 1. Signals, OOM or
+                # launcher failures must not inherit an earlier CV diagnostic.
+                if error.returncode != 1:
+                    raise
+                from .nested_cv_failure_v1 import verified_nested_cv_failure
+                failure = verified_nested_cv_failure(ROOT, numerical, request, numerical_request)
+                if failure is not None:
+                    after = verify()
+                    if after['runtime_index_sha256'] != before['runtime_index_sha256']:
+                        raise ValueError('Service runtime changed during failed conversion')
+                    raise failure
+                raise
     with progress.phase('numerical_result_verification'):
         receipt = read(numerical/'unified-result.json')
         if (not receipt['complete'] or receipt['source_sha256'] != request['input_sha256']

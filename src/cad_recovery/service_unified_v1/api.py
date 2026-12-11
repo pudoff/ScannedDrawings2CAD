@@ -189,6 +189,8 @@ def add_routes(api, settings, values):
         return dict(job_id=str(job_id), version=row['version'], status=row['status'], error=row.get('error'))
 
     install_comparison(api, values)
+    from cad_recovery.cv_failure_diagnostics_v1 import install_api
+    install_api(api, repo)
     install_editor_geometry()
     editor.install(api, settings, values)
     return api

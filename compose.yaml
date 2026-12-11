@@ -1,5 +1,5 @@
-# Default local Web V32 stack.
-name: scanned-drawings-to-cad
+# V36 source build, with its own project and volumes.
+name: scanned-drawings-to-cad-source
 include:
-  - path: infra/compose/compose.yaml
+  - path: infra/compose/compose.v36-source.yaml
     project_directory: .

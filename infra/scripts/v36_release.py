@@ -16,7 +16,10 @@ from infra.scripts.docker_ops import CAMBRIA_SHA256, ComposeProject, checksum, s
 
 DEFAULT_PROJECT = "scanned-drawings-to-cad-v36-release"
 LEGACY_PROJECT = "scanned-drawings-to-cad"
+SOURCE_PROJECT = "scanned-drawings-to-cad-source"
+SOURCE_RELEASE_PROJECT = DEFAULT_PROJECT + "-source"
 DISTRIBUTION_LABEL = "org.scanned-drawings-to-cad.distribution"
+VARIANT_LABEL = "org.scanned-drawings-to-cad.variant"
 FORMAT = "scanned-drawings-to-cad/v36-release-v1"
 PLATFORM = "linux/amd64"
 IMAGES = "images.tar"
@@ -34,7 +37,9 @@ def load_manifest(directory):
         raise ValueError(f"Манифест комплекта V36 не найден: {path}. Укажите --bundle DIRECTORY.")
     value = json.loads(path.read_text(encoding="utf-8"))
     if (not isinstance(value, dict) or value.get("format") != FORMAT or value.get("platform") != PLATFORM
-            or value.get("font_sha256") != CAMBRIA_SHA256):
+            or value.get("variant", "legacy") not in ("source", "legacy")
+            or "font_sha256" not in value
+            or value["font_sha256"] != (None if value.get("variant") == "source" else CAMBRIA_SHA256)):
         raise ValueError("Неизвестный формат или платформа комплекта V36.")
     images = value.get("images")
     if (not isinstance(images, dict) or images.keys() != {"web", "db"}
@@ -155,6 +160,9 @@ def verify_project(project):
         labels = json.loads(project.docker("volume", "inspect", "--format", "{{json .Labels}}", name, capture=True))
         if (labels or {}).get(DISTRIBUTION_LABEL) != "v36-release":
             raise ValueError(f"Том {name} принадлежит другой установке. Выберите новый --project.")
+        variant = project.config["volumes"]["documents"]["labels"][VARIANT_LABEL]
+        if labels.get(VARIANT_LABEL, "legacy") != variant:
+            raise ValueError(f"Том {name} относится к другому выпуску V36. Выберите новый --project.")
 
 
 def portable_compose(config):
@@ -172,14 +180,74 @@ def portable_compose(config):
     return json.dumps(config, indent=2) + "\n"
 
 
-def package(directory, args, root, prefix, base_id):
+def build_environment(directory):
     if directory.exists():
         raise ValueError(f"Каталог уже существует: {directory}.")
     env = {key: value for key, value in os.environ.items() if not key.startswith(("COMPOSE_", "CAD_"))}
     env["COMPOSE_DISABLE_ENV_FILE"] = "1"
+    return env
+
+
+def export_bundle(directory, root, prefix, env, images, metadata, *, font=None):
+    source = metadata.get("variant") == "source"
+    release_args = SimpleNamespace(stack="v36-release", project=None, env_file=None,
+                                   port=None, profile=[], bundle=None, font=font)
+    command, settings = prefix(release_args, images, source_release=source)
+    env.update({key: value for key, value in settings.items()
+                if key.startswith("CAD_V36_RELEASE_") or key == "CAD_CAMBRIA_TTC" and font})
+    smoke(command, root, env, "v36", False, 2100 if source else 900)
+    all_profiles = ComposeProject([*command, "--profile", "training"], root, env)
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+    try:
+        (directory / COMPOSE).write_text(portable_compose(all_profiles.config), encoding="utf-8")
+        run(["docker", "image", "save", "--output", str(directory / IMAGES), *images.values()], root, env)
+        verify_archive(directory / IMAGES, images)
+        manifest = dict(format=FORMAT, platform=PLATFORM, images=images, **metadata,
+                        files={name: checksum(directory / name) for name in (IMAGES, COMPOSE)})
+        (directory / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    except BaseException:
+        rmtree(directory)
+        raise
+    print(f"Офлайн-комплект V36 проверен и собран: {directory}.")
+
+
+def remove_temporary_image(tag, root, env):
+    if run(["docker", "image", "ls", "--quiet", "--filter", f"reference={tag}"], root, env, capture=True).strip():
+        run(["docker", "image", "rm", tag], root, env)
+
+
+def package(directory, args, root, prefix):
+    env = build_environment(directory)
+    if args.font:
+        raise ValueError("Актуальный V36 включает DejaVu Sans. Для исторического Cambria используйте package-legacy.")
+    if run(["git", "status", "--porcelain"], root, env, capture=True).strip():
+        raise ValueError("Перед упаковкой актуального V36 сохраните изменения в Git.")
+    config = ComposeProject(["docker", "compose", "--project-directory", str(root), "-f",
+                             str(root / COMPOSE)], root, env)
+    db_reference = config.services["db"]["image"]
+    try:
+        db_id = local_image(db_reference, root, env)
+    except subprocess.CalledProcessError:
+        run(["docker", "pull", "--platform", PLATFORM, db_reference], root, env)
+        db_id = local_image(db_reference, root, env)
+    revision = run(["git", "rev-parse", "HEAD"], root, env, capture=True).decode().strip()
+    build = config.services["web"]["build"]
+    tag = "scanned-drawings-to-cad:v36-package-" + uuid4().hex[:12]
+    try:
+        run(["docker", "build", "--platform", PLATFORM, "--target", build["target"],
+             "--file", str(root / build["dockerfile"]), "--tag", tag, build["context"]], root, env)
+        images = {"web": local_image(tag, root, env), "db": db_id}
+        export_bundle(directory, root, prefix, env, images, dict(variant="source", source_commit=revision,
+                      postgres_reference=db_reference, font_sha256=None))
+    finally:
+        remove_temporary_image(tag, root, env)
+
+
+def package_legacy(directory, args, root, prefix, base_id):
+    env = build_environment(directory)
     font = args.font or os.environ.get("CAD_CAMBRIA_TTC")
     if not font:
-        raise ValueError("Укажите --font PATH перед package.")
+        raise ValueError("Укажите --font PATH перед package-legacy.")
     font = Path(font).resolve()
     if not font.is_file() or checksum(font)["sha256"] != CAMBRIA_SHA256:
         raise ValueError(f"Cambria отсутствует или SHA-256 не совпадает: {font}.")
@@ -212,28 +280,9 @@ def package(directory, args, root, prefix, base_id):
              "--tag", tag, str(root)], root, env, input_data=frozen_recipe.encode())
         web_id = local_image(tag, root, env)
         images = {"web": web_id, "db": db_id}
-        release_args = SimpleNamespace(stack="v36-release", project=None, env_file=None,
-                                       port=None, profile=[], bundle=None, font=font)
-        command, settings = prefix(release_args, images)
-        env.update({key: settings[key] for key in ("CAD_V36_RELEASE_APP", "CAD_V36_RELEASE_DB", "CAD_CAMBRIA_TTC")})
-        # Health and conversion run with the pinned images on disposable volumes.
-        smoke(command, root, env, "v36", False, 900)
-        all_profiles = ComposeProject([*command, "--profile", "training"], root, env)
-        directory.mkdir(mode=0o700, parents=True, exist_ok=False)
-        try:
-            (directory / COMPOSE).write_text(portable_compose(all_profiles.config), encoding="utf-8")
-            run(["docker", "image", "save", "--output", str(directory / IMAGES), web_id, db_id], root, env)
-            verify_archive(directory / IMAGES, images)
-            manifest = dict(format=FORMAT, platform=PLATFORM, images=images, source_commit=revision,
-                            base_image=base_id, postgres_reference=db_reference, font_sha256=CAMBRIA_SHA256,
-                            inputs={item.as_posix(): checksum(root / item)["sha256"] for item in inputs},
-                            files={name: checksum(directory / name) for name in (IMAGES, COMPOSE)})
-            (directory / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        except BaseException:
-            rmtree(directory)
-            raise
+        export_bundle(directory, root, prefix, env, images, dict(source_commit=revision, base_image=base_id,
+                      postgres_reference=db_reference, font_sha256=CAMBRIA_SHA256,
+                      inputs={item.as_posix(): checksum(root / item)["sha256"] for item in inputs}), font=font)
     finally:
         for temporary_tag in (tag, base_tag):
-            if run(["docker", "image", "ls", "--quiet", "--filter", f"reference={temporary_tag}"], root, env, capture=True).strip():
-                run(["docker", "image", "rm", temporary_tag], root, env)
-    print(f"Офлайн-комплект V36 проверен и собран: {directory}.")
+            remove_temporary_image(temporary_tag, root, env)

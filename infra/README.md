@@ -2,7 +2,7 @@
 
 | Каталог | Содержимое |
 |---|---|
-| `compose/` | Web V32, V36 / 4.2 и дополнение GPU для тренера V32 |
+| `compose/` | V36 из исходников, V36 / 4.2, офлайн-комплекты, Web V32 и дополнение GPU |
 | `compose/qualification/` | Общий шаблон трёх стендов Stage 4 и отдельная конфигурация M7 |
 | `docker/` | Dockerfile, lock-файл GPU и зафиксированные исходники V32 |
 | `scripts/build/` | Подготовка контекста и файлов поставки |
@@ -15,12 +15,14 @@
 `legacy-gpu` добавляют к этому профилю NVIDIA GPU через `compose.gpu.yaml`.
 Для `api-output-guard`, `api-frontend-guard` и `large-feedback` CLI передаёт
 шаблону Stage 4 имя проекта и закреплённый ID образа.
-Корневой `compose.yaml` подключает основной стек. Ему нужен Docker Compose
+Корневой `compose.yaml` подключает актуальный V36. Ему нужен Docker Compose
 с поддержкой [`include`](https://docs.docker.com/reference/compose-file/include/).
 CLI передаёт Compose каталог проекта, поэтому настройки берутся из корневого `.env`.
 При прямом запуске с `-f infra/compose/…` указывайте `--project-directory .`
 из корня репозитория.
-Подготовка V36 и порядок перехода с V32 описаны в [инструкции V36](../docs/DOCKER_V36.md).
+Сценарии описаны в [инструкции актуального V36](../docs/DOCKER_V36.md),
+[инструкции V36 / 4.2](../docs/DOCKER_V36_OFFLINE.md) и
+[инструкции офлайн-комплекта](../docs/DOCKER_V36_RELEASE.md).
 
 Контекст сборки и `.dockerignore` находятся в корне. Внутри собранных образов
 служебные скрипты сохраняют пути `/app/docker/` и `/opt/cad/`, на которые

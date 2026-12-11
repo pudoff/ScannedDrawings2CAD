@@ -14,8 +14,10 @@ docs/M7_*.md -text
 start_unified.txt -text
 tests/test_cad_editor_service_geometry_v1.py -text
 compose.yaml text eol=lf
+compose.v36.yaml text eol=lf
 infra/docker/** text eol=lf
 infra/docker/legacy-source/src/** -text
+infra/docker/source-snapshots-v36/** -text
 infra/compose/** text eol=lf
 infra/scripts/** text eol=lf
 artifacts/author-control-line-reading-v2.py -text

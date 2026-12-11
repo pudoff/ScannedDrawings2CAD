@@ -23,8 +23,8 @@ services:
 
 volumes:
   database:
-    labels:
+    labels: &release-labels
       org.scanned-drawings-to-cad.distribution: v36-release
+      org.scanned-drawings-to-cad.variant: ${CAD_V36_RELEASE_VARIANT:-legacy}
   documents:
-    labels:
-      org.scanned-drawings-to-cad.distribution: v36-release
+    labels: *release-labels

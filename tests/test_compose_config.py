@@ -13,7 +13,8 @@ import cli
 
 
 V32_IMAGE = "scanned-drawings-to-cad:local"
-V36_IMAGE = "scanned-drawings-to-cad:v36-4.2-local"
+V36_IMAGE = "scanned-drawings-to-cad:v36-source"
+V36_OFFLINE_IMAGE = "scanned-drawings-to-cad:v36-4.2-local"
 GPU_IMAGE = "scanned-drawings-to-cad:trainer-gpu"
 DEFAULT_PROJECT = "scanned-drawings-to-cad"
 BASE_SERVICES = {"db", "setup", "web", "worker"}
@@ -46,7 +47,8 @@ class ComposeConfigTests(unittest.TestCase):
     def test_stack_configuration(self):
         expected = {
             "v32": (DEFAULT_PROJECT, V32_IMAGE, V32_SERVICES, "8000"),
-            "v36": (DEFAULT_PROJECT, V36_IMAGE, BASE_SERVICES, "8000"),
+            "v36": ("scanned-drawings-to-cad-source", V36_IMAGE, BASE_SERVICES, "8000"),
+            "v36-offline": (DEFAULT_PROJECT, V36_OFFLINE_IMAGE, BASE_SERVICES, "8000"),
             "legacy": (DEFAULT_PROJECT, V32_IMAGE, V32_SERVICES | TRAINER, "8000"),
             "gpu": (DEFAULT_PROJECT, V32_IMAGE, V32_SERVICES | TRAINER, "8000"),
             "legacy-gpu": (DEFAULT_PROJECT, V32_IMAGE, V32_SERVICES | TRAINER, "8000"),
@@ -91,8 +93,9 @@ class ComposeConfigTests(unittest.TestCase):
     def test_version_selection_ignores_foreign_compose_file(self):
         with tempfile.TemporaryDirectory() as directory:
             env_file = Path(directory) / "foreign.env"
-            for stack, foreign, image in (("v32", "infra/compose/compose.v36.yaml", V32_IMAGE),
-                                          ("v36", "compose.yaml", V36_IMAGE)):
+            for stack, foreign, image in (("v32", "compose.yaml", V32_IMAGE),
+                                          ("v36", "infra/compose/compose.yaml", V36_IMAGE),
+                                          ("v36-offline", "compose.yaml", V36_OFFLINE_IMAGE)):
                 with self.subTest(stack=stack):
                     env_file.write_text(f"COMPOSE_FILE={foreign}\n", encoding="utf-8")
                     shell_config = self.render(stack, compose_file=foreign)
@@ -125,7 +128,7 @@ class ComposeConfigTests(unittest.TestCase):
                             images={"web": "sha256:" + "a" * 64, "db": "sha256:" + "b" * 64},
                             files={name: {"sha256": "a" * 64, "size": 1} for name in (release.IMAGES, release.COMPOSE)})
             (Path(directory) / release.MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
-            legacy = self.render("v36")
+            legacy = self.render("v36-offline")
             config = self.render("v36-release", "--bundle", directory, "--profile", "training")
             portable = Path(directory) / release.COMPOSE
             portable.write_text(release.portable_compose(config), encoding="utf-8")
@@ -144,3 +147,20 @@ class ComposeConfigTests(unittest.TestCase):
         for service in standalone["services"].values():
             self.assertNotIn("build", service)
             self.assertEqual(service["pull_policy"], "never")
+
+    def test_source_bundle_preserves_source_healthcheck_and_needs_no_font(self):
+        from infra.scripts import v36_release as release
+
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = dict(format=release.FORMAT, platform=release.PLATFORM, variant="source", font_sha256=None,
+                            images={"web": "sha256:" + "a" * 64, "db": "sha256:" + "b" * 64},
+                            files={name: {"sha256": "a" * 64, "size": 1} for name in (release.IMAGES, release.COMPOSE)})
+            (Path(directory) / release.MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
+            config = self.render("v36-release", "--bundle", directory)
+            source = self.render("v36")
+        self.assertEqual(config["name"], release.SOURCE_RELEASE_PROJECT)
+        self.assertEqual(source["name"], release.SOURCE_PROJECT)
+        self.assertNotIn("build", config["services"]["web"])
+        self.assertEqual(config["services"]["web"]["volumes"], source["services"]["web"]["volumes"])
+        self.assertEqual(config["services"]["web"]["healthcheck"], source["services"]["web"]["healthcheck"])
+        self.assertTrue(all(service["pull_policy"] == "never" for service in config["services"].values()))
