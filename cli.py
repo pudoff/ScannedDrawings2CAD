@@ -51,6 +51,10 @@ DOCKER_HELP = """Стек
 Действия
   up                 Запуск с обычными для стека параметрами.
   check              Проверка runtime в одноразовом контейнере `web`.
+  healthcheck [--preflight]  Состояние запущенного стека или проверка перед стартом.
+  smoke [--timeout SECONDS]  Конвертация PNG → DXF во временном проекте (900 с по умолчанию).
+  backup DIRECTORY   Согласованная копия PostgreSQL и тома документов.
+  restore DIRECTORY  Восстановление копии в новый проект с явным --project.
   load-image FILE    Загрузка локального Docker-архива.
   compose ...        Любая команда Compose с исходными параметрами.
   Любое другое действие передаётся Compose, например ps, logs, stop, build, config.
@@ -125,7 +129,7 @@ CPython 3.14 (для V36 — 3.14.6), Cambria и архивы выпуска. Е
 """
 
 
-def docker_command(args):
+def docker_prefix(args):
     env = os.environ.copy()
     files = DOCKER_STACKS[args.stack]
     if args.stack in QUALIFICATION_IMAGES:
@@ -152,7 +156,11 @@ def docker_command(args):
             raise ValueError(f"Стек {args.stack} использует шрифт из образа.")
         key = "CAD_FONT_FILE" if args.stack == "m7" else "CAD_CAMBRIA_TTC"
         env[key] = str(args.font.resolve())
+    return command, env
 
+
+def docker_command(args):
+    command, env = docker_prefix(args)
     action, tail = args.action, args.arguments
     if action == "load-image":
         if len(tail) != 1:
@@ -304,11 +312,20 @@ def main(argv=None):
         parser.print_help()
         return 0
     try:
+        if args.command == "docker" and args.action in {"healthcheck", "smoke", "backup", "restore"}:
+            from infra.scripts.docker_ops import operate
+
+            command, env = docker_prefix(args)
+            operate(args, command, ROOT, env, args.stack in LOCAL_BUILDS)
+            return 0
         command, cwd, env = args.handler(args)
         return run_child(command, cwd, env)
     except (OSError, ValueError) as error:
         print(f"cli: {error}", file=sys.stderr)
         return 1
+    except subprocess.CalledProcessError as error:
+        print(f"cli: команда {error.cmd[0]} завершилась с кодом {error.returncode}.", file=sys.stderr)
+        return error.returncode if error.returncode > 0 else 128 - error.returncode
     except KeyboardInterrupt:
         return 130
 

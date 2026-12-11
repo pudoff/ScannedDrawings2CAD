@@ -27,11 +27,23 @@
 ## Проверки и логи
 
 ```bash
+python3 cli.py docker v32 healthcheck --preflight
+python3 cli.py docker v32 healthcheck
+python3 cli.py docker v32 smoke
 docker compose ps -a
 docker compose logs --tail 100 db setup web worker corrections tables trainer
 ```
 
-Для проверки поднимите отдельный Compose-проект. В Bash используйте команды ниже. В PowerShell первой строкой выполните `$env:CAD_HTTP_PORT = '18095'`.
+`healthcheck` проверяет контейнеры, инициализацию PostgreSQL и версию Web.
+`healthcheck --preflight` проверяет Docker Engine, обязательные локальные
+образы, Cambria для V36 и конфликты портов с другими контейнерами Docker.
+`smoke` создаёт временный проект со своими томами, проверяет PNG → DXF и удаляет
+ресурсы проверки. Web временного проекта доступен только внутри его сети.
+Для существующего проекта передайте `--project`, `--env-file` и `--profile`
+перед действием, если использовали их при запуске. Для V36 выберите нужный стек
+и укажите Cambria, как при обычном запуске.
+
+Для проверки правок и редактора поднимите отдельный Compose-проект. В Bash используйте команды ниже. В PowerShell первой строкой выполните `$env:CAD_HTTP_PORT = '18095'`.
 
 ```bash
 export CAD_HTTP_PORT=18095
@@ -120,20 +132,24 @@ docker compose up --build -d --wait --wait-timeout 300
 
 ## Резервная копия
 
-Остановите приём/обработку, затем создайте согласованную копию базы и хранилища. Бинарные файлы копируются командами Docker, без перенаправления бинарного вывода PowerShell:
+Дождитесь завершения заданий обработки и правок, затем запустите:
 
 ```bash
-docker compose stop web worker corrections tables trainer
-docker compose exec db pg_dump -U cad_demo -d cad_recovery -Fc -f /tmp/cad-db.dump
-docker compose cp db:/tmp/cad-db.dump ./cad-db.dump
-docker compose run --rm --no-deps --entrypoint tar web -czf /app/artifacts/profile-service-v1/cad-storage.tar.gz -C /app/artifacts/profile-service-v1 storage
-docker compose run --name cad-backup-copy --no-deps --entrypoint true web
-docker cp cad-backup-copy:/app/artifacts/profile-service-v1/cad-storage.tar.gz ./cad-storage.tar.gz
-docker rm cad-backup-copy
-docker compose start web worker corrections tables trainer
+python3 cli.py docker v32 backup .update-backups/before-update
+python3 cli.py docker v32 --project cad-restore --port 18096 restore .update-backups/before-update
 ```
 
-Храните обе копии вместе: база привязана к идентификатору файлового хранилища. Для восстановления остановите приложение, восстановите дамп в БД и `storage` в томе `documents` с владельцем UID/GID 10001, затем запустите приложение. Не подменяйте работающие тома частичной копией.
+`backup` требует работающую БД. На время копирования он останавливает активные
+сервисы, которые могут писать данные, и запускает их снова после попытки.
+Выберите новый каталог для копии. Готовый комплект содержит
+`database.dump`, `documents.tar.gz` и `manifest.json` с SHA-256 и `storage_id`.
+Для восстановления сохраните точный образ Web, записанный в манифесте.
+
+`restore` принимает доверенную резервную копию, проверяет файлы и восстанавливает
+данные в новый Compose-проект с пустыми томами. Web запускается после проверки
+привязки восстановленной БД к хранилищу. Если восстановление прервалось, для новой
+попытки выберите другой проект. Для V36 используйте стек и параметры исходной
+установки, включая путь к Cambria. Для PowerShell замените `python3` на `py`.
 
 ## Linux runtime
 

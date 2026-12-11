@@ -17,7 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test launch CLI
-        run: python3 -B -m unittest discover -s tests -p test_cli.py
+        run: |
+          python3 -B -m unittest discover -s tests -p test_cli.py
+          python3 -B -m unittest discover -s tests -p test_docker_ops.py
       - name: Validate Compose entry points
         run: python3 -B -m unittest discover -s tests -p test_compose_config.py
       - name: Build Linux runtime
@@ -25,7 +27,11 @@ jobs:
       - name: Check frozen source integrity
         run: docker compose run --rm --no-deps -v "$GITHUB_WORKSPACE:/qa:ro" --entrypoint python web -I -S -B /qa/tests/test_docker_legacy_source.py
       - name: Start services
-        run: python3 -B cli.py run v32 --profile training
+        run: |
+          python3 -B cli.py docker v32 --profile training healthcheck --preflight
+          python3 -B cli.py run v32 --profile training
+      - name: Check service health
+        run: python3 -B cli.py docker v32 --profile training healthcheck
       - name: Convert and audit DXF
         run: docker compose exec -T web python /app/docker/smoke_test.py
       - name: Check editor, feedback pairs and trainer
@@ -38,6 +44,13 @@ jobs:
           docker compose --profile training up -d --wait --wait-timeout 300
           docker compose exec -T web python /app/docker/check_persistence.py
           docker compose exec -T web python /app/docker/smoke_cad_editor.py --persistence
+      - name: Restore a backup in a separate project
+        run: |
+          backup_dir="$RUNNER_TEMP/cad-backup"
+          trap 'python3 -B cli.py docker v32 --project cad-ci-restore --port 18096 down --volumes' EXIT
+          python3 -B cli.py docker v32 --profile training backup "$backup_dir"
+          python3 -B cli.py docker v32 --project cad-ci-restore --port 18096 restore "$backup_dir"
+          python3 -B cli.py docker v32 --project cad-ci-restore --port 18096 exec -T web python /app/docker/check_persistence.py
       - name: Logs
         if: always()
         run: docker compose --profile training logs --no-color --tail 150
