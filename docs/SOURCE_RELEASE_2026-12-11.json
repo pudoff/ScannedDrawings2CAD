@@ -1,0 +1,209 @@
+{
+  "schema_version": "portable-source-release-acceptance/1.0",
+  "status": "PASS",
+  "date": "2026-12-11",
+  "runtime_version": "unified-runtime/6.2-source-linux.1",
+  "runtime_index_sha256": "c0f76da2f1d116be0d5b362ef6a7cb433462ba6a3aaa931e3cc3ab5e70146b86",
+  "tested_image": "sha256:1c4f31f42cd0cee0ba5de08f3de7d6565f46ef945b690f4cd52b914bcb904182",
+  "fresh_Git_only_build": true,
+  "source_inputs_verified": 1547,
+  "ONNX": [
+    {
+      "path": "artifacts/models/ppocr-v5/ch_PP-LCNet_x0_25_textline_ori_cls_mobile.onnx",
+      "sha256": "54379ae5174d026780215fc748a7f31910dee36818e63d49e17dc598ecc82df7",
+      "size_bytes": 1018508,
+      "matches_runtime_inventory": true,
+      "matches_actual_running_container_bytes": true
+    },
+    {
+      "path": "artifacts/models/ppocr-v5/ch_PP-OCRv5_det_mobile.onnx",
+      "sha256": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "size_bytes": 4819576,
+      "matches_runtime_inventory": true,
+      "matches_actual_running_container_bytes": true
+    },
+    {
+      "path": "artifacts/models/ppocr-v5/eslav_PP-OCRv5_rec_mobile.onnx",
+      "sha256": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+      "size_bytes": 7911802,
+      "matches_runtime_inventory": true,
+      "matches_actual_running_container_bytes": true
+    }
+  ],
+  "profiles": [
+    {
+      "profile_name": "native_cad_unified_draft",
+      "profile_sha256": "5c406845b51dbb157b7b0359d1969b971fb24ca858a1aef810406fdb8e9eeb62",
+      "job_id": "3ff780ab-68e5-40dd-b978-c11efd03d31d",
+      "source_sha256": "1ecd0376634ee04f5060a5ccaf51a13a46ab9fb824317b9a96166d0a3a6ab649",
+      "DXF_entities": 485,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "profile_name": "native_cad_compact_draft",
+      "profile_sha256": "60556a37e89bc63cdf81c353d1712d6b40179aa2bb15187e520956af28ce6ef7",
+      "job_id": "819284a4-e7f1-4e96-b5b6-db6a034418fe",
+      "source_sha256": "1ecd0376634ee04f5060a5ccaf51a13a46ab9fb824317b9a96166d0a3a6ab649",
+      "DXF_entities": 25,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "profile_name": "native_cad_defense_draft",
+      "profile_sha256": "f8dc50005404dd954eb3eef9d6b09c7620dfddb51ff920e33db2fc8b62e1ebe6",
+      "job_id": "97dad3d8-70e3-48e4-a0b9-a246ba580d63",
+      "source_sha256": "1ecd0376634ee04f5060a5ccaf51a13a46ab9fb824317b9a96166d0a3a6ab649",
+      "DXF_entities": 25,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    }
+  ],
+  "real_controls": [
+    {
+      "case": "star",
+      "job_id": "05a7a640-fe14-4393-bb0e-63e5db79f3e4",
+      "source_sha256": "30fb4c7ec23d654e70feebea783faddd6c6a8c3b9923b9fdfdb1ec45be808def",
+      "entities": 2369,
+      "types": {
+        "ARC": 26,
+        "DIMENSION": 1,
+        "HATCH": 2051,
+        "LINE": 145,
+        "LWPOLYLINE": 93,
+        "TEXT": 53
+      },
+      "changed_fields": [],
+      "audit_errors": 0,
+      "audit_fixes": 0,
+      "downloaded": [
+        {
+          "filename": "page-001.dxf",
+          "sha256": "43306da9851a9f3486fa3c9a5322ff1690c28c443ca875657faccf7c34ffad0d",
+          "bytes": 1772051
+        },
+        {
+          "filename": "report.json",
+          "sha256": "4d2175ae575b2bf41968bfcff298423e1e3503d3d65ab3862760cb47efd6fdba",
+          "bytes": 2592545
+        }
+      ]
+    },
+    {
+      "case": "ruling",
+      "job_id": "559afbfd-206b-4478-8635-d12a98826faf",
+      "source_sha256": "00d52e50491c8d2fbf6c0be0e7010fd3892885c50ba943cee5f37eef132c3c31",
+      "entities": 1900,
+      "types": {
+        "ARC": 1,
+        "CIRCLE": 2,
+        "HATCH": 1340,
+        "LINE": 180,
+        "LWPOLYLINE": 295,
+        "TEXT": 82
+      },
+      "changed_fields": [],
+      "audit_errors": 0,
+      "audit_fixes": 0,
+      "downloaded": [
+        {
+          "filename": "page-001.dxf",
+          "sha256": "098b31218d2e27ad2ec545eb544fd519a9b494fcb7f848f5f65c63dc9f887914",
+          "bytes": 2248685
+        },
+        {
+          "filename": "report.json",
+          "sha256": "8eca935ba26facb952389354e8c5a445fbfabd0a919ff385563a335a5dd89fef",
+          "bytes": 2770674
+        }
+      ]
+    },
+    {
+      "case": "gear",
+      "job_id": "f4d21011-b9a9-431c-8df9-c736a0c8df4c",
+      "source_sha256": "3588cac419b6711bd326d21f94ecb660df819c183e281c652236f62c03a8c487",
+      "entities": 3870,
+      "types": {
+        "ARC": 8,
+        "HATCH": 2987,
+        "LINE": 547,
+        "LWPOLYLINE": 202,
+        "TEXT": 126
+      },
+      "changed_fields": [],
+      "audit_errors": 0,
+      "audit_fixes": 0,
+      "downloaded": [
+        {
+          "filename": "page-001.dxf",
+          "sha256": "92050cdcf789260b5317092cccddccbdf60889cd0f43fe14e3b8ebb6c7186b34",
+          "bytes": 4137289
+        },
+        {
+          "filename": "report.json",
+          "sha256": "d24e660fab13d9bef1d9d2727a59cdeee66221fa164e0c52d6969d6663ff019d",
+          "bytes": 3188451
+        }
+      ]
+    },
+    {
+      "case": "bolts",
+      "job_id": "95cd26a2-93dd-49e8-ae19-06aae927a3a0",
+      "source_sha256": "c2f022ddcd67b6adbb129958999966039fc5c4d078f326cc099c1742ceeb6331",
+      "entities": 1815,
+      "types": {
+        "ARC": 24,
+        "CIRCLE": 1,
+        "HATCH": 1367,
+        "LINE": 225,
+        "LWPOLYLINE": 141,
+        "TEXT": 57
+      },
+      "changed_fields": [],
+      "audit_errors": 0,
+      "audit_fixes": 0,
+      "downloaded": [
+        {
+          "filename": "page-001.dxf",
+          "sha256": "43a0d2bc4ef07c1e323547fe1364e4a906a07e93b6691d3b595691fd0c573ff8",
+          "bytes": 1883806
+        },
+        {
+          "filename": "report.json",
+          "sha256": "2166341df086698a765ef5f81c711de10070948daa9a047c35ca44ec2f233fad",
+          "bytes": 3495063
+        }
+      ]
+    }
+  ],
+  "editor_HTTP_and_ZIP": "PASS",
+  "interactive_browser_or_new_manual_CAD_acceptance": false,
+  "ZIP_font": "DejaVu Sans",
+  "ZIP_font_glyphs_and_metrics_match_runtime": true,
+  "persistence": {
+    "controls-persistence.json": "PASS",
+    "synthetic-persistence.json": "PASS",
+    "editor-database-persistence.json": "PASS"
+  },
+  "new_installation_counts": {
+    "documents": 7,
+    "runs": 7,
+    "revisions": 1,
+    "statuses": {
+      "completed": 7
+    }
+  },
+  "previous_installation_preserved": {
+    "documents": 20,
+    "runs": 22,
+    "revisions": 1,
+    "statuses": {
+      "failed": 5,
+      "completed": 17
+    }
+  },
+  "incoming_testing_files_preserved": 12,
+  "recognition_algorithms_changed": false,
+  "GitHub_Actions_run_performed": false,
+  "evidence_directory": "ProjectPractice44Labs/artifacts/final-source-release-2026-12-11"
+}

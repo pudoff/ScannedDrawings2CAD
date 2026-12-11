@@ -16,6 +16,7 @@ tests/test_cad_editor_service_geometry_v1.py -text
 Dockerfile text eol=lf
 compose.yaml text eol=lf
 docker/** text eol=lf
+docker/legacy-source/src/** -text
 artifacts/author-control-line-reading-v2.py -text
 artifacts/author-control-scope-readings-v3.py -text
 artifacts/c12-runtime-controls-v1/qualification.json -text
@@ -79,3 +80,6 @@ artifacts/native-cad-layers-candidate-v1/verification.json -text
 artifacts/native-frame-profile-v3/plan.json -text
 tests/test_local_axis_heads_v2.py -text
 tests/test_local_head_context_v2.py -text
+
+# Exact frozen source bytes used by the portable V36 builder.
+docker/source-snapshots-v36/** -text

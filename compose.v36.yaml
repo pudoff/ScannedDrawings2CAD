@@ -1,0 +1,4 @@
+name: scanned-drawings-to-cad-source
+# Compatibility alias: the default Compose now builds V36 from source.
+include:
+  - compose.yaml

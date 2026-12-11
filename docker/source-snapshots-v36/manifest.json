@@ -1,0 +1,104 @@
+{
+  "schema_version": "portable-retained-source-snapshots/1.0",
+  "recipe": "configs/unified-runtime-sources-v1.json",
+  "recipe_sha256": "ed4c013275c7477f76244cbdef84048c111a58ac58fd83a5205f8e1862b73a08",
+  "files": [
+    {
+      "path": "scripts/unified_runtime_probe_v1.py",
+      "sha256": "f688ac84fe1a8915fc6e5236379c06e9e72058e7aedb30b95888ff2497a4c2bb",
+      "size_bytes": 3975,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "src/cad_recovery/cad_editor_learning_v1.py",
+      "sha256": "67faf1dd260bd2e948fe74d4e5dcbe1242e665dfd8d6b3f53e9d2011800d2f58",
+      "size_bytes": 29290,
+      "source_commit": "9a2f3ef79fcf17d0a355c896863e2c05089455fc"
+    },
+    {
+      "path": "src/cad_recovery/exporter.py",
+      "sha256": "3bd214495adc5999de63ecc539249e40f2f36b7309bcc3400c126f2bc9da66e1",
+      "size_bytes": 13630,
+      "source_commit": "843e086f315bf6243030e89d4c99580e494f2c48"
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/api.py",
+      "sha256": "60c3952b76c24d1e80b0f18b2a5d1df1a013930c8cd9e6a7f373a16700c2654b",
+      "size_bytes": 12999,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/assets.py",
+      "sha256": "27595b0c7909f495ca36a22e3d20bc5851ac3bdcbc91052f8045628b525f8e29",
+      "size_bytes": 8302,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "src/cad_recovery/service_unified_v1/worker.py",
+      "sha256": "4b16868a1b300508228d3a7f5eae5010e80688c68680169bc50558c1bc339ec9",
+      "size_bytes": 4188,
+      "source_commit": "ded4484971e933846009faac8e9f774b3d11a43f"
+    },
+    {
+      "path": "src/cad_recovery/unified_release_runtime_v1.py",
+      "sha256": "1fb499de213313875aa49ae529536a0dd239c9c465f6134cf4a78da3ebb7ef3f",
+      "size_bytes": 12272,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "src/cad_recovery/unified_result_compat_v1.py",
+      "sha256": "3f4d79865093574f06be0b4355d7348f835182f276e96d0ade1243fa90aa0e1d",
+      "size_bytes": 9516,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "src/cad_recovery/unified_service_entry_v1.py",
+      "sha256": "c3773d70784d54d15101a4c2b5289c41e1ab30acf9c3c2f5ea34489af061c456",
+      "size_bytes": 19769,
+      "source_commit": "ded4484971e933846009faac8e9f774b3d11a43f"
+    },
+    {
+      "path": "src/cad_recovery/unified_service_pipeline_v1.py",
+      "sha256": "2af3bfe8ed3f90c7ca38d911eac002b6ece1fe894f0518c24f6a5e9b401e5cff",
+      "size_bytes": 7712,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "src/cad_recovery/unified_service_profile_v1.py",
+      "sha256": "9e96827a4d2ae0ea3ab0990be86419be305bc6acac7013eb5b76a794814de5be",
+      "size_bytes": 2539,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "src/cad_recovery/unified_service_runtime_v1.py",
+      "sha256": "b83831db4c13d6d2435bf1bc1f3b3523fae86317a343db4c87d44135314c93e1",
+      "size_bytes": 1539,
+      "source_commit": "bf03735f43b326580bacdab16e7b5eb2c2fc8015"
+    },
+    {
+      "path": "tests/test_unified_git_launcher.py",
+      "sha256": "f1263e1dda5928d87b82f321e14c48cdf58b06607d82e2e64a9bb9c5a6a0375c",
+      "size_bytes": 2126,
+      "source_commit": "441aa4fab4fcb82f263a8e2e8fc6db09a2187652"
+    },
+    {
+      "path": "tests/test_unified_release_runtime_v1.py",
+      "sha256": "89c60ea1fe99b680ec2fb46e58dfea9074814dd6837f242932fbb7f6b623f095",
+      "size_bytes": 18634,
+      "source_commit": "a13aff2378e21e9ec9cd795512c7379502117e95"
+    },
+    {
+      "path": "tests/test_unified_runtime_build_v1.py",
+      "sha256": "d41f8851d4455925881f7c34938d6e3b03ea6294c1ebfdddb92e2861813c0fe2",
+      "size_bytes": 10734,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    },
+    {
+      "path": "tests/test_unified_service_api_v1.py",
+      "sha256": "74ca26017aa8ae00beb067673d9e9be983e2897cfd0d8d8c5ee39aa08577d41e",
+      "size_bytes": 19678,
+      "source_commit": "eaf20488b0bb0ce8cc7d92586518dda4ec5772cf"
+    }
+  ],
+  "only_historical_source_no_environment": true
+}
