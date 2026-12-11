@@ -16,6 +16,12 @@ jobs:
       CAD_EDITOR_TRAIN_MIN_PAIRS: 4
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Compose entry points
+        run: |
+          docker compose config --quiet
+          docker compose --project-directory . -f infra/compose/compose.legacy.yaml config --quiet
+          docker compose --project-directory . -f infra/compose/compose.v36.yaml config --quiet
+          docker compose --project-directory . -f infra/compose/compose.yaml -f infra/compose/compose.gpu.yaml --profile training config --quiet
       - name: Build Linux runtime
         run: docker compose build web
       - name: Check frozen source integrity

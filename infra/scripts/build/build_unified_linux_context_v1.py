@@ -10,6 +10,7 @@ from zipfile import ZipFile
 
 INDEX_SHA='b02842ff61f2d28c155159c89fc998ebb71bd905213fe0ff4ab51b89a4055767'
 ARCHIVE_SHA='7e9e1027a3698986f67117714a6960f7bc81d78dcf7a8e48fde1f9cee9adb938'
+INFRA = Path(__file__).resolve().parents[2]
 
 
 def sha(path):
@@ -54,13 +55,14 @@ def prepare(source,output,archive=None,*,expected_index_sha=INDEX_SHA):
         for name in ('runtime/compact/index.json','src/cad_recovery/compact_trust_v1.py','unified-runtime-distribution.json'):
             target=payload/name;target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(source/name,target)
-        lock=Path(__file__).parent.parent/'requirements.runtime.lock'
+        lock=INFRA.parent/'requirements.runtime.lock'
         if not lock.is_file():lock=checkout_source/'requirements.runtime.lock'
         shutil.copyfile(lock,payload/'requirements.runtime.lock')
         destination=payload/'docker';destination.mkdir(parents=True,exist_ok=True)
-        for name in ('linux_prepare_v1.py','unified_linux_service_v1.py'):
-            shutil.copyfile(Path(__file__).parent/name,destination/name)
-        shutil.copyfile(Path(__file__).parent/'Dockerfile.unified-linux-v1',output/'Dockerfile')
+        shutil.copyfile(INFRA/'scripts/build/linux_prepare_v1.py', destination/'linux_prepare_v1.py')
+        shutil.copyfile(INFRA/'scripts/container/unified_linux_service_v1.py',
+                        destination/'unified_linux_service_v1.py')
+        shutil.copyfile(INFRA/'docker/Dockerfile.unified-linux-v1', output/'Dockerfile')
         pin=dict(schema_version='unified-linux-source-pin/1.0',index_sha256=expected_index_sha,
             adapter_files={name:sha(payload/name) for name in ('docker/linux_prepare_v1.py','docker/unified_linux_service_v1.py')})
         (payload/'linux-source-pin.json').write_text(json.dumps(pin,sort_keys=True,indent=2)+'\n',encoding='utf8')

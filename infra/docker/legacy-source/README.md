@@ -5,7 +5,7 @@ These two files are copied byte-for-byte from commit
 `runtime/compact/index.json`. Their SHA-256 values match that release index.
 Later V36 changes in the main source tree changed these shared modules.
 
-`docker/prepare_runtime.py` uses a snapshot only when the main source file
+`infra/scripts/build/prepare_runtime.py` uses a snapshot only when the main source file
 does not match the selected V32 index, and still requires the exact indexed
 SHA-256. A changed snapshot is rejected. The generated Linux index records
 which snapshots were used. No integrity check is skipped or re-pinned.

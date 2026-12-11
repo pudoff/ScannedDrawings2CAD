@@ -56,7 +56,7 @@ def main(source, target):
             continue
         path = sources[row['path'].casefold()]
         data, frozen = pinned_source_bytes(path, row['sha256'],
-                                          source / 'docker/legacy-source' / row['path'])
+                                          source / 'infra/docker/legacy-source' / row['path'])
         if frozen:
             frozen_sources.append(row['path'])
         destination = target / path.relative_to(source)

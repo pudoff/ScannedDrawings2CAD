@@ -1,7 +1,9 @@
 **
-!Dockerfile
-!docker/
-!docker/**
+!infra/
+!infra/docker/
+!infra/docker/**
+!infra/scripts/
+!infra/scripts/**
 !src/
 !src/**
 !scripts/

@@ -13,10 +13,11 @@ UNIFIED_WEB.md -text
 docs/M7_*.md -text
 start_unified.txt -text
 tests/test_cad_editor_service_geometry_v1.py -text
-Dockerfile text eol=lf
 compose.yaml text eol=lf
-docker/** text eol=lf
-docker/legacy-source/src/** -text
+infra/docker/** text eol=lf
+infra/docker/legacy-source/src/** -text
+infra/compose/** text eol=lf
+infra/scripts/** text eol=lf
 artifacts/author-control-line-reading-v2.py -text
 artifacts/author-control-scope-readings-v3.py -text
 artifacts/c12-runtime-controls-v1/qualification.json -text

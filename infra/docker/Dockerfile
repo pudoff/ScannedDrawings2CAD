@@ -17,8 +17,11 @@ COPY scripts /build/scripts
 COPY configs /build/configs
 COPY runtime/compact /build/runtime/compact
 COPY artifacts/models/ppocr-v5 /build/artifacts/models/ppocr-v5
-COPY docker /build/docker
-RUN python /build/docker/prepare_runtime.py /build /app
+COPY infra/scripts/container/service.py infra/scripts/container/healthcheck.py /build/docker/
+COPY infra/scripts/smoke/smoke_*.py infra/scripts/smoke/check_persistence.py /build/docker/
+COPY infra/docker/legacy-source /build/infra/docker/legacy-source
+COPY infra/scripts/build/prepare_runtime.py /build/prepare_runtime.py
+RUN python /build/prepare_runtime.py /build /app
 
 FROM base AS runtime
 WORKDIR /app
@@ -45,7 +48,7 @@ ENTRYPOINT ["python", "/app/docker/service.py"]
 CMD ["web"]
 
 FROM base AS gpu-deps
-COPY docker/requirements.gpu.lock /tmp/requirements.gpu.lock
+COPY infra/docker/requirements.gpu.lock /tmp/requirements.gpu.lock
 RUN python -m pip install --no-cache-dir --no-compile --no-deps --target /opt/cad-gpu \
     -r /tmp/requirements.gpu.lock
 

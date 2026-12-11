@@ -10,7 +10,11 @@ BASE_IMAGE='sha256:898e3aa3613dbb2ff6a2fa1c50241d009cb8aabec825f7ec66d2f6c620f92
 BASE_REFERENCE='cad-v36-compact-stage4:linux-v2'
 LINUX_ARCHIVE_SHA='3d882853a7ea95dd23d336115d5de8348e27b013655c5e992fb2728575a9abe6'
 LINUX_INDEX_SHA='53f3e74ec79e8b7638155159eedde331b949a789d1ddfd2575470e171d454a27'
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[3]
+CHECKOUT_PATHS = {
+    'docker/unified_linux_service_v2.py': 'infra/scripts/container/unified_linux_service_v2.py',
+    'docker/linux_large_feedback_metadata_v1.py': 'infra/scripts/build/linux_large_feedback_metadata_v1.py',
+}
 FILES=('src/cad_recovery/exporter.py','src/cad_recovery/service_unified_v1/api.py',
  'src/cad_recovery/unified_release_runtime_v1.py','src/cad_recovery/unified_result_compat_v1.py',
  'src/cad_recovery/unified_service_entry_v1.py','src/cad_recovery/unified_service_pipeline_v1.py',
@@ -22,9 +26,11 @@ FILES=('src/cad_recovery/exporter.py','src/cad_recovery/service_unified_v1/api.p
  'scripts/run_unified_candidate_v4.py','scripts/run_unified_candidate_v5.py',
  'scripts/unified_runtime_probe_v1.py','scripts/service_unified_v1.py',
  'configs/unified-release-v4.json','docker/unified_linux_service_v2.py',
- 'docker/linux_frontend_guard_metadata_v1.py',
+ 'docker/linux_large_feedback_metadata_v1.py',
  'src/cad_recovery/frontend_asset_contract_v1.py','src/cad_recovery/service_unified_v1/assets.py',
- 'docs/STAGE4_FRONTEND_CONTRACT.md')
+ 'docs/STAGE4_FRONTEND_CONTRACT.md',
+ 'src/cad_recovery/cad_editor_learning_v1.py','src/cad_recovery/raster_bitspool_v1.py',
+ 'docs/STAGE4_LARGE_FEEDBACK.md')
 
 
 def sha(path):
@@ -49,8 +55,8 @@ def replace(path,before,after):
 
 def prepare(output,archive,configuration):
     source_contract=json.loads(checked_path(ROOT,'configs/unified-release-v4.json').read_text('utf-8'))
-    if not isinstance(source_contract,dict) or source_contract.get('runtime_version')!='unified-runtime/4.1-api-frontend-guard':
-        raise ValueError('This context builder requires source release unified-runtime/4.1-api-frontend-guard; use its matching source checkout/builder')
+    if not isinstance(source_contract,dict) or source_contract.get('runtime_version')!='unified-runtime/4.2-large-feedback':
+        raise ValueError('This context builder requires source release unified-runtime/4.2-large-feedback; use its matching source checkout/builder')
     output=output.absolute();archive=archive.resolve();configuration=configuration.resolve()
     for parent in (output,*output.parents):
         if parent.is_symlink() or getattr(parent,'is_junction',lambda:False)():raise ValueError('Linked context destination')
@@ -61,7 +67,8 @@ def prepare(output,archive,configuration):
         raise ValueError('Original native Linux configuration differs')
     output.mkdir(parents=True);overlay=output/'overlay';original=[]
     for name in FILES:
-        source=checked_path(ROOT,name);original.append(dict(path=name,sha256=sha(source)))
+        source=checked_path(ROOT,CHECKOUT_PATHS.get(name,name))
+        original.append(dict(path=name,sha256=sha(source)))
         write(overlay/name,source.read_bytes())
     with ZipFile(archive) as source:
         for origin,target in (('runtime/compact/index.json','configs/original-linux-runtime-index-v1.json'),

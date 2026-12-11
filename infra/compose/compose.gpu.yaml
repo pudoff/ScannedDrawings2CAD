@@ -3,7 +3,7 @@ services:
     image: scanned-drawings-to-cad:trainer-gpu
     build:
       context: .
-      dockerfile: Dockerfile.legacy
+      dockerfile: infra/docker/Dockerfile.legacy
       target: training-gpu
     environment:
       CAD_EDITOR_TRAIN_DEVICE: cuda

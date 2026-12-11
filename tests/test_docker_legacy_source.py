@@ -8,7 +8,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location('prepare_runtime', ROOT / 'docker/prepare_runtime.py')
+SPEC = importlib.util.spec_from_file_location('prepare_runtime', ROOT / 'infra/scripts/build/prepare_runtime.py')
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
 
@@ -17,7 +17,7 @@ class LegacySourceTests(unittest.TestCase):
     def test_committed_snapshots_match_selected_release(self):
         index = json.loads((ROOT / 'runtime/compact/index.json').read_text('utf-8'))
         expected = {row['path']: row['sha256'] for row in index['files']}
-        snapshots = ROOT / 'docker/legacy-source'
+        snapshots = ROOT / 'infra/docker/legacy-source'
         paths = sorted(snapshots.rglob('*.py'))
         self.assertEqual(len(paths), 2)
         for path in paths:
