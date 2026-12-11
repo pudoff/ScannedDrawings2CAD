@@ -1,0 +1,30 @@
+name: scanned-drawings-to-cad-v36-release
+
+x-release: &release
+  image: ${CAD_V36_RELEASE_APP:?Load the V36 bundle through cli.py}
+  pull_policy: never
+
+services:
+  db:
+    image: ${CAD_V36_RELEASE_DB:?Load the V36 bundle through cli.py}
+    pull_policy: never
+    platform: linux/amd64
+  setup:
+    <<: *release
+  web:
+    <<: *release
+    build: !reset null
+    ports: !override
+      - "127.0.0.1:${CAD_V36_RELEASE_PORT:-8137}:8000"
+  worker:
+    <<: *release
+  trainer:
+    <<: *release
+
+volumes:
+  database:
+    labels:
+      org.scanned-drawings-to-cad.distribution: v36-release
+  documents:
+    labels:
+      org.scanned-drawings-to-cad.distribution: v36-release

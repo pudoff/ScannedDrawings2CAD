@@ -21,9 +21,14 @@ QUALIFICATION_IMAGES = {
     "large-feedback": "sha256:c886699cb92511c0f3b60e4a0dbfede8722856457ef2cc52463f8504a5cf9909",
 }
 DEFAULT_DOCKER_STACK = "v32"
+RELEASE_STACK = "v36-release"
+OPERATOR_ACTIONS = {"healthcheck", "smoke", "backup", "restore"}
+RELEASE_ACTIONS = OPERATOR_ACTIONS | {"package", "install", "up", "config", "ps", "logs", "port", "exec", "check",
+                                     "stop", "restart", "down"}
 DOCKER_STACKS = {
     "v32": V32_FILES,
     "v36": (COMPOSE / "compose.v36.yaml",),
+    RELEASE_STACK: (COMPOSE / "compose.v36.yaml", COMPOSE / "compose.v36-release.yaml"),
     "legacy": V32_FILES,
     "gpu": GPU_FILES,
     "legacy-gpu": GPU_FILES,
@@ -41,6 +46,7 @@ RETAINED_ZIP = "retained-c12-runtime-v1.zip"
 DOCKER_HELP = """Стек
   v32                 Web V32 из Git. Первый запуск скачивает зависимости и PostgreSQL.
   v36                 V36 / 4.2. Нужны локальные образы и закреплённый Cambria.
+  v36-release         Готовый офлайн-выпуск V36. Отдельный проект и порт 8137.
   legacy              V32 с автоматически включённым профилем training.
   gpu / legacy-gpu    V32 с профилем training и NVIDIA GPU для тренера.
   m7                  Изолированный V36/C12. По умолчанию порт 8136.
@@ -55,6 +61,8 @@ DOCKER_HELP = """Стек
   smoke [--timeout SECONDS]  Конвертация PNG → DXF во временном проекте (900 с по умолчанию).
   backup DIRECTORY   Согласованная копия PostgreSQL и тома документов.
   restore DIRECTORY  Восстановление копии в новый проект с явным --project.
+  package DIRECTORY  Собрать и проверить комплект v36-release на машине сборки.
+  install DIRECTORY  Проверить комплект v36-release и загрузить его образы.
   load-image FILE    Загрузка локального Docker-архива.
   compose ...        Любая команда Compose с исходными параметрами.
   Любое другое действие передаётся Compose, например ps, logs, stop, build, config.
@@ -70,6 +78,8 @@ DOCKER_HELP = """Стек
   python cli.py docker m7 --font /path/to/cambria.ttc check
   python cli.py docker v36 load-image ScannedDrawings2CAD-V36-4.2-base.tar
   python cli.py docker v36 --font /path/to/cambria.ttc up
+  python cli.py docker v36-release install release-assets/v36-release
+  python cli.py docker v36-release --font /path/to/cambria.ttc up
 
 Docker работает в режиме Linux containers с Compose, поддерживающим include.
 Приложение рассчитано на linux/amd64. Для Docker Desktop выделите от 6 ГБ памяти.
@@ -129,17 +139,30 @@ CPython 3.14 (для V36 — 3.14.6), Cambria и архивы выпуска. Е
 """
 
 
-def docker_prefix(args):
+def docker_prefix(args, release_images=None):
     env = os.environ.copy()
     files = DOCKER_STACKS[args.stack]
+    project = args.project
+    if args.stack == RELEASE_STACK:
+        from infra.scripts.v36_release import DEFAULT_PROJECT, LEGACY_PROJECT, load_manifest
+
+        project = project or DEFAULT_PROJECT
+        if project == LEGACY_PROJECT:
+            raise ValueError(f"Для {RELEASE_STACK} выберите проект, отличный от {LEGACY_PROJECT}.")
+        if release_images is None:
+            release_images = load_manifest(args.bundle or ROOT / "release-assets" / RELEASE_STACK)["images"]
+        env["CAD_V36_RELEASE_APP"] = release_images["web"]
+        env["CAD_V36_RELEASE_DB"] = release_images["db"]
+    elif getattr(args, "bundle", None):
+        raise ValueError("--bundle используется со стеком v36-release.")
     if args.stack in QUALIFICATION_IMAGES:
         env["CAD_QUALIFICATION_PROJECT"] = f"cad-v36-{args.stack}"
         env["CAD_QUALIFICATION_IMAGE"] = QUALIFICATION_IMAGES[args.stack]
     command = ["docker", "compose", "--project-directory", str(ROOT)]
     for path in files:
         command.extend(["-f", str(ROOT / path)])
-    if args.project:
-        command.extend(["--project-name", args.project])
+    if project:
+        command.extend(["--project-name", project])
     if args.env_file:
         command.extend(["--env-file", str(args.env_file.resolve())])
     profiles = list(args.profile)
@@ -148,9 +171,10 @@ def docker_prefix(args):
     for profile in profiles:
         command.extend(["--profile", profile])
     if args.port is not None:
-        if args.stack not in LOCAL_BUILDS | {"m7"}:
+        if args.stack not in LOCAL_BUILDS | {"m7", RELEASE_STACK}:
             raise ValueError(f"{args.stack} использует фиксированный порт 8000.")
-        env["CAD_UNIFIED_HTTP_PORT" if args.stack == "m7" else "CAD_HTTP_PORT"] = str(args.port)
+        port_var = {"m7": "CAD_UNIFIED_HTTP_PORT", RELEASE_STACK: "CAD_V36_RELEASE_PORT"}
+        env[port_var.get(args.stack, "CAD_HTTP_PORT")] = str(args.port)
     if args.font:
         if args.stack in LOCAL_BUILDS - {"v36"}:
             raise ValueError(f"Стек {args.stack} использует шрифт из образа.")
@@ -159,8 +183,8 @@ def docker_prefix(args):
     return command, env
 
 
-def docker_command(args):
-    command, env = docker_prefix(args)
+def docker_command(args, command_env=None):
+    command, env = command_env or docker_prefix(args)
     action, tail = args.action, args.arguments
     if action == "load-image":
         if len(tail) != 1:
@@ -174,7 +198,9 @@ def docker_command(args):
         command.extend(tail)
     elif action == "up":
         command.extend(["up", "-d"])
-        if args.stack in LOCAL_BUILDS:
+        if args.stack == RELEASE_STACK:
+            command.extend(["--no-build", "--pull", "never", "--wait", "--wait-timeout", "300"])
+        elif args.stack in LOCAL_BUILDS:
             command.extend(["--build", "--wait", "--wait-timeout",
                             "240" if args.stack == "v36" else "300"])
         command.extend(tail)
@@ -264,6 +290,18 @@ def run_child(command, cwd, env):
                 continue
 
 
+def release_command(args):
+    from infra.scripts.v36_release import install, package
+
+    if len(args.arguments) != 1 or args.bundle:
+        raise ValueError(f"Используйте {args.action} DIRECTORY после выбора v36-release.")
+    directory = Path(args.arguments[0]).resolve()
+    if args.action == "package":
+        package(directory, args, ROOT, docker_prefix, QUALIFICATION_IMAGES["large-feedback"])
+    else:
+        install(directory, ROOT, os.environ.copy())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Единая точка запуска ScannedDrawings2CAD.",
@@ -291,6 +329,7 @@ def main(argv=None):
     )
     docker.add_argument("stack", choices=DOCKER_STACKS, metavar="STACK")
     add_docker_options(docker)
+    docker.add_argument("--bundle", type=Path, help="каталог офлайн-комплекта v36-release")
     docker.add_argument("action", metavar="ACTION")
     docker.add_argument("arguments", nargs=argparse.REMAINDER, metavar="ARGS")
     docker.set_defaults(handler=docker_command)
@@ -312,13 +351,31 @@ def main(argv=None):
         parser.print_help()
         return 0
     try:
-        if args.command == "docker" and args.action in {"healthcheck", "smoke", "backup", "restore"}:
+        prefix = None
+        if args.command == "docker" and args.stack == RELEASE_STACK:
+            if args.action not in RELEASE_ACTIONS:
+                raise ValueError(f"Действие {args.action} недоступно для v36-release.")
+            if args.action in {"package", "install"}:
+                release_command(args)
+                return 0
+            if args.action == "up" and args.arguments:
+                raise ValueError("Укажите параметры v36-release перед up.")
+            prefix = docker_prefix(args)
+            if args.action != "config":
+                from infra.scripts.docker_ops import ComposeProject, preflight
+                from infra.scripts.v36_release import verify_project
+
+                project = ComposeProject(prefix[0], ROOT, prefix[1])
+                verify_project(project)
+                if args.action == "up":
+                    preflight(project, RELEASE_STACK, False)
+        if args.command == "docker" and args.action in OPERATOR_ACTIONS:
             from infra.scripts.docker_ops import operate
 
-            command, env = docker_prefix(args)
+            command, env = prefix or docker_prefix(args)
             operate(args, command, ROOT, env, args.stack in LOCAL_BUILDS)
             return 0
-        command, cwd, env = args.handler(args)
+        command, cwd, env = docker_command(args, prefix) if prefix else args.handler(args)
         return run_child(command, cwd, env)
     except (OSError, ValueError) as error:
         print(f"cli: {error}", file=sys.stderr)

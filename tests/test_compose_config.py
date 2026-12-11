@@ -54,7 +54,7 @@ class ComposeConfigTests(unittest.TestCase):
             **{name: (f"cad-v36-{name}", image, BASE_SERVICES | TRAINER, "8000")
                for name, image in cli.QUALIFICATION_IMAGES.items()},
         }
-        self.assertEqual(set(expected), set(cli.DOCKER_STACKS))
+        self.assertEqual(set(expected) | {"v36-release"}, set(cli.DOCKER_STACKS))
         for stack, (project, image, services, port) in expected.items():
             with self.subTest(stack=stack):
                 config = self.render(stack)
@@ -116,3 +116,31 @@ class ComposeConfigTests(unittest.TestCase):
         self.assertEqual(isolated["volumes"]["documents"]["name"], "cad-guard-test_documents")
         for manifest in (config, isolated):
             self.assertEqual(manifest["services"]["web"]["image"], cli.QUALIFICATION_IMAGES[stack])
+
+    def test_offline_v36_is_separate_and_has_no_build_steps(self):
+        from infra.scripts import v36_release as release
+
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = dict(format=release.FORMAT, platform=release.PLATFORM, font_sha256=release.CAMBRIA_SHA256,
+                            images={"web": "sha256:" + "a" * 64, "db": "sha256:" + "b" * 64},
+                            files={name: {"sha256": "a" * 64, "size": 1} for name in (release.IMAGES, release.COMPOSE)})
+            (Path(directory) / release.MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
+            legacy = self.render("v36")
+            config = self.render("v36-release", "--bundle", directory, "--profile", "training")
+            portable = Path(directory) / release.COMPOSE
+            portable.write_text(release.portable_compose(config), encoding="utf-8")
+            env = {**os.environ, "CAD_CAMBRIA_TTC": str(cli.ROOT / "cambria.ttc"), "COMPOSE_DISABLE_ENV_FILE": "1"}
+            standalone = json.loads(subprocess.check_output(["docker", "compose", "-p", release.DEFAULT_PROJECT,
+                                                             "-f", str(portable), "config", "--format", "json"], env=env))
+        self.assertIn("build", legacy["services"]["web"])
+        self.assertEqual(legacy["name"], DEFAULT_PROJECT)
+        self.assertEqual(standalone["name"], release.DEFAULT_PROJECT)
+        self.assertEqual(set(standalone["services"]), BASE_SERVICES)
+        self.assertEqual({volume["name"] for volume in standalone["volumes"].values()},
+                         {f"{release.DEFAULT_PROJECT}_database", f"{release.DEFAULT_PROJECT}_documents"})
+        self.assertEqual(standalone["services"]["db"]["image"], manifest["images"]["db"])
+        self.assertEqual(standalone["services"]["web"]["image"], manifest["images"]["web"])
+        self.assertEqual(str(standalone["services"]["web"]["ports"][0]["published"]), "8137")
+        for service in standalone["services"].values():
+            self.assertNotIn("build", service)
+            self.assertEqual(service["pull_policy"], "never")

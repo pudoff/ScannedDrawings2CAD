@@ -342,8 +342,10 @@ def restore(project, directory, edition):
         if int(project.sql("SHOW server_version_num")) // 10000 != manifest["postgres_major"]:
             raise ValueError("Версия PostgreSQL не совместима с резервной копией.")
         # Starting only db does not create the documents volume on all Compose versions.
-        project.docker("volume", "create", "--label", f"com.docker.compose.project={project.name}",
-                       "--label", "com.docker.compose.volume=documents", project.volumes["documents"], capture=True)
+        labels = {**project.config["volumes"]["documents"].get("labels", {}),
+                  "com.docker.compose.project": project.name, "com.docker.compose.volume": "documents"}
+        label_options = [value for key, label in labels.items() for value in ("--label", f"{key}={label}")]
+        project.docker("volume", "create", *label_options, project.volumes["documents"], capture=True)
         with (directory / DOCUMENTS).open("rb") as stream:
             project.document_tar(image, "restore", stream)
         with (directory / DUMP).open("rb") as stream:

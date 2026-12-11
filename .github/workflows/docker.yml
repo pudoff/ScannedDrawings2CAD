@@ -20,6 +20,7 @@ jobs:
         run: |
           python3 -B -m unittest discover -s tests -p test_cli.py
           python3 -B -m unittest discover -s tests -p test_docker_ops.py
+          python3 -B -m unittest discover -s tests -p test_v36_release.py
       - name: Validate Compose entry points
         run: python3 -B -m unittest discover -s tests -p test_compose_config.py
       - name: Build Linux runtime
