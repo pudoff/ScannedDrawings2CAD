@@ -13,8 +13,9 @@ import sys
 ROOT = Path(__file__).resolve().parent
 COMPOSE = Path("infra/compose")
 GPU = COMPOSE / "compose.gpu.yaml"
+DEFAULT_DOCKER_STACK = "v32"
 DOCKER_STACKS = {
-    "v32": (),
+    "v32": (Path("compose.yaml"),),
     "v36": (COMPOSE / "compose.v36.yaml",),
     "legacy": (COMPOSE / "compose.legacy.yaml",),
     "gpu": (COMPOSE / "compose.yaml", GPU),
@@ -227,6 +228,14 @@ def port_number(text):
     return value
 
 
+def add_docker_options(parser):
+    parser.add_argument("--project", help="имя Compose-проекта")
+    parser.add_argument("--env-file", type=Path, help="явный путь к файлу настроек")
+    parser.add_argument("--profile", action="append", default=[], help="профиль Compose, например training")
+    parser.add_argument("--port", type=port_number, help="HTTP-порт стека")
+    parser.add_argument("--font", type=Path, help="путь к закреплённому Cambria TTC")
+
+
 def run_child(command, cwd, env):
     with subprocess.Popen(command, cwd=cwd, env=env) as process:
         while True:
@@ -244,22 +253,27 @@ def main(argv=None):
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Для CLI достаточно системного Python 3.8+. Pip и .venv не нужны.\n"
                "В PowerShell используйте py вместо python, в Unix — python3.\n\n"
-               "Первый запуск: python cli.py docker v32 up\n"
-               "Справка:      python cli.py docker --help\n"
+               "Первый запуск: python cli.py run\n"
+               "Справка:      python cli.py run --help\n"
+               "              python cli.py docker --help\n"
                "              python cli.py windows --help",
     )
     commands = parser.add_subparsers(dest="command")
+    run = commands.add_parser(
+        "run", help="запустить Web V32 или V36 в Docker",
+        description="Запустите Web V32 (по умолчанию) или V36. Для V36 подготовьте образы и Cambria по docs/DOCKER_V36.md.",
+    )
+    run.add_argument("stack", nargs="?", choices=("v32", "v36"), default=DEFAULT_DOCKER_STACK)
+    add_docker_options(run)
+    run.set_defaults(handler=docker_command, action="up", arguments=())
+
     docker = commands.add_parser(
         "docker", help="Docker Compose на Linux, Windows и macOS",
         description="Выберите стек. Параметры CLI задаются перед действием, параметры Compose — после.",
         epilog=DOCKER_HELP, formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     docker.add_argument("stack", choices=DOCKER_STACKS, metavar="STACK")
-    docker.add_argument("--project", help="имя Compose-проекта")
-    docker.add_argument("--env-file", type=Path, help="явный путь к файлу настроек")
-    docker.add_argument("--profile", action="append", default=[], help="профиль Compose, например training")
-    docker.add_argument("--port", type=port_number, help="HTTP-порт стека")
-    docker.add_argument("--font", type=Path, help="путь к закреплённому Cambria TTC")
+    add_docker_options(docker)
     docker.add_argument("action", metavar="ACTION")
     docker.add_argument("arguments", nargs=argparse.REMAINDER, metavar="ARGS")
     docker.set_defaults(handler=docker_command)
