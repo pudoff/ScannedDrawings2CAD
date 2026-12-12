@@ -113,6 +113,81 @@ def layered_fixture(directory, compressed=False, wrong_diff=False, corrupt=False
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_source_package_loads_custom_builder_output_before_inspecting_it(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            config = SimpleNamespace(services={
+                "db": {"image": "postgres:pinned"},
+                "web": {"build": {"target": "service", "dockerfile": "infra/docker/Dockerfile.source",
+                                     "context": str(root)}},
+            })
+            loaded = set()
+            builds = []
+
+            def execute(command, cwd, env, **kwargs):
+                if command[:2] == ["docker", "buildx"] or command[:2] == ["docker", "build"]:
+                    builds.append(command)
+                    self.assertEqual(env["BUILDX_BUILDER"], "isolated-container-builder")
+                    if command[:3] == ["docker", "buildx", "build"] and "--load" in command:
+                        loaded.add(command[command.index("--tag") + 1])
+                return b"a" * 40 if command[:2] == ["git", "rev-parse"] else b""
+
+            def inspect(image, *_):
+                if image == "postgres:pinned":
+                    return "sha256:" + "b" * 64
+                self.assertIn(image, loaded, "The image remained in the builder cache")
+                return "sha256:" + "c" * 64
+
+            with patch.dict(release.os.environ, {"BUILDX_BUILDER": "isolated-container-builder",
+                                                 "DOCKER_BUILDKIT": "0"}), \
+                    patch.object(release, "ComposeProject", return_value=config), \
+                    patch.object(release, "run", side_effect=execute), \
+                    patch.object(release, "local_image", side_effect=inspect), \
+                    patch.object(release, "export_bundle") as export, \
+                    patch.object(release, "remove_temporary_image"):
+                release.package(root / "bundle", SimpleNamespace(font=None), root, Mock())
+            self.assertEqual(len(builds), 1)
+            self.assertIn("--load", builds[0])
+            self.assertEqual(builds[0][builds[0].index("--platform") + 1], "linux/amd64")
+            self.assertEqual(export.call_args.args[4], {"web": "sha256:" + "c" * 64,
+                                                       "db": "sha256:" + "b" * 64})
+
+    def test_legacy_package_loads_daemon_builder_output_using_its_local_base(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            recipe = root / release.RECIPE
+            recipe.parent.mkdir(parents=True)
+            recipe.write_text("# fixture\nFROM legacy:local\nRUN true\n", encoding="utf-8")
+            for adapter in release.ADAPTERS:
+                path = root / "infra/scripts/container" / adapter
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"# fixture\n")
+            font = root / "cambria.ttc"
+            font.write_bytes(b"fixture")
+            base_id, db_id, web_id = ("sha256:" + digit * 64 for digit in ("a", "b", "c"))
+
+            def execute(command, *args, **kwargs):
+                if command[:2] == ["git", "show"]:
+                    return (root / command[2].split(":", 1)[1]).read_bytes()
+                return b"d" * 40 if command[:2] == ["git", "rev-parse"] else b""
+
+            with patch.dict(release.os.environ, {"BUILDX_BUILDER": "isolated-container-builder"}), \
+                    patch.object(release, "checksum", return_value={"sha256": release.CAMBRIA_SHA256}), \
+                    patch.object(release, "ComposeProject", return_value=SimpleNamespace(
+                        services={"db": {"image": "postgres:pinned"}})), \
+                    patch.object(release, "run", side_effect=execute) as run, \
+                    patch.object(release, "local_image", side_effect=[base_id, db_id, web_id]), \
+                    patch.object(release, "export_bundle"), patch.object(release, "remove_temporary_image"):
+                release.package_legacy(root / "bundle", SimpleNamespace(font=str(font)), root, Mock(), base_id)
+            build = next(call for call in run.call_args_list if call.args[0][:3] == ["docker", "buildx", "build"])
+            command = build.args[0]
+            self.assertIn("--load", command)
+            self.assertEqual(command[command.index("--builder") + 1], "default")
+            self.assertIn("--pull=false", command)
+            self.assertIn("--network=none", command)
+            self.assertNotIn(b"FROM legacy:local", build.kwargs["input_data"])
+            self.assertIn(b"-base\n", build.kwargs["input_data"])
+
     def test_nonempty_raw_and_gzip_layers_produce_the_same_config_refs(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

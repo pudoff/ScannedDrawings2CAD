@@ -214,7 +214,8 @@ def package(directory, args, root, prefix):
     build = config.services["web"]["build"]
     tag = "scanned-drawings-to-cad:v36-package-" + uuid4().hex[:12]
     try:
-        run(["docker", "build", "--platform", PLATFORM, "--target", build["target"],
+        # Container builders keep their output only in the build cache unless exported.
+        run(["docker", "buildx", "build", "--load", "--platform", PLATFORM, "--target", build["target"],
              "--file", str(root / build["dockerfile"]), "--tag", tag, build["context"]], root, env)
         images = {"web": local_image(tag, root, env), "db": db_id}
         export_bundle(directory, root, prefix, env, images, dict(variant="source", source_commit=revision,
@@ -256,7 +257,9 @@ def package_legacy(directory, args, root, prefix, base_id):
         frozen_recipe = dockerfile.replace(f"\nFROM {base}\n", f"\nFROM {base_tag}\n", 1)
         if frozen_recipe == dockerfile:
             raise ValueError("Не удалось закрепить базу в Dockerfile V36.")
-        run(["docker", "build", "--platform", PLATFORM, "--pull=false", "--network=none", "--file", "-",
+        # The historical base is local to this daemon, so use its integrated builder.
+        run(["docker", "buildx", "build", "--builder", "default", "--load", "--platform", PLATFORM,
+             "--pull=false", "--network=none", "--file", "-",
              "--tag", tag, str(root)], root, env, input_data=frozen_recipe.encode())
         web_id = local_image(tag, root, env)
         images = {"web": web_id, "db": db_id}
