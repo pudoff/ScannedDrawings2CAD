@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 
 spec = importlib.util.spec_from_file_location('migration',
-    Path(__file__).resolve().parents[1]/'docker/v36_storage_migration.py')
+    Path(__file__).resolve().parents[1]/'infra/scripts/container/v36_storage_migration.py')
 migration = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(migration)
 

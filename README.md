@@ -55,9 +55,13 @@ FastAPI обслуживает Web и редактор. PostgreSQL хранит 
 - `src/cad_recovery/` — обработка, экспорт DXF, API и редактор.
 - `configs/`, `runtime/compact/` — описания и проверка состава профилей.
 - `artifacts/models/ppocr-v5/` — включённые в Git OCR-модели.
-- `docker/prepare_source_release_v1.py` — сборка Linux runtime из исходников и публичных зависимостей.
-- `docker/source-snapshots-v36/` — небольшие исторические исходники, необходимые для точного восстановления основы C12; отдельная история Git для сборки не нужна.
+- `infra/scripts/build/prepare_source_release_v1.py` — сборка Linux runtime из исходников и публичных зависимостей.
+- `infra/docker/source-snapshots-v36/` — исторические исходники для точного восстановления основы C12.
 - `requirements.runtime.lock` — закреплённые версии зависимостей.
 - `tests/`, `benchmarks/`, `docs/`, `TestingResults/` — проверки, материалы разработки и результаты испытаний.
 
-Основной путь установки — корневой `compose.yaml`. `compose.v36.yaml` ссылается на него для совместимости команды. Другие Compose-файлы и Windows-инструкции относятся к историческим выпускам; не смешивайте их базы и файловые тома с новой установкой.
+`docker compose up --build`, `python3 cli.py run` и `python3 cli.py run v36` запускают актуальный
+V36. Для исторического Web V32 укажите `python3 cli.py run v32` явно.
+Прежний V36 / 4.2 доступен через `python3 cli.py docker v36-offline up`.
+Для запуска из готовых образов используйте [отдельный офлайн-комплект V36](docs/DOCKER_V36_RELEASE.md).
+В PowerShell замените `python3` на `py`. [Структура инфраструктуры](infra/README.md).

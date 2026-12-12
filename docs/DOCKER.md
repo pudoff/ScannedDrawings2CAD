@@ -1,6 +1,6 @@
 # Docker: запуск и обслуживание
 
-Пошаговый первый запуск, переход с Python-сервиса и диагностика — [QUICKSTART.md](QUICKSTART.md). Из корня клонированного репозитория: `docker compose up --build -d --wait --wait-timeout 300`. Требуются Docker с Linux containers и Compose v2. Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Обработка использует локальные модели и CPU.
+Чтобы запустить Web V32, выполните `python3 cli.py run v32`. Диагностика описана в [QUICKSTART.md](QUICKSTART.md). Python 3.14.6 и зависимости устанавливаются внутри образа; модели OCR входят в Git. Windows runtime ZIP, Cambria и `.venv` для Docker не требуются. Первая сборка требует доступ к Docker Hub, Debian и PyPI. Web V32 обрабатывает документы на CPU с локальными моделями.
 
 ## Сервисы и данные
 
@@ -27,26 +27,38 @@
 ## Проверки и логи
 
 ```bash
-docker compose ps -a
-docker compose logs --tail 100 db setup web worker corrections tables trainer
+python3 cli.py docker v32 healthcheck --preflight
+python3 cli.py docker v32 healthcheck
+python3 cli.py docker v32 smoke
+docker compose --project-directory . -f infra/compose/compose.yaml ps -a
+docker compose --project-directory . -f infra/compose/compose.yaml logs --tail 100 db setup web worker corrections tables trainer
 ```
 
-Для проверки поднимите отдельный Compose-проект. В Bash используйте команды ниже. В PowerShell первой строкой выполните `$env:CAD_HTTP_PORT = '18095'`.
+`healthcheck` проверяет контейнеры, инициализацию PostgreSQL и версию Web.
+`healthcheck --preflight` проверяет Docker Engine, обязательные локальные
+образы, Cambria для V36 и конфликты портов с другими контейнерами Docker.
+`smoke` создаёт временный проект со своими томами, проверяет PNG → DXF и удаляет
+ресурсы проверки. Web временного проекта доступен только внутри его сети.
+Для существующего проекта передайте `--project`, `--env-file` и `--profile`
+перед действием, если использовали их при запуске. Для V36 выберите нужный стек
+и укажите Cambria, как при обычном запуске.
+
+Для проверки правок и редактора поднимите отдельный Compose-проект. В Bash используйте команды ниже. В PowerShell первой строкой выполните `$env:CAD_HTTP_PORT = '18095'`.
 
 ```bash
 export CAD_HTTP_PORT=18095
-docker compose -p cad-smoke up --build -d --wait --wait-timeout 300
-docker compose -p cad-smoke run --rm --no-deps web check
-docker compose -p cad-smoke exec -T web python /app/docker/smoke_test.py
-docker compose -p cad-smoke exec -T web python /app/docker/smoke_edits.py
-docker compose -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke up --build -d --wait --wait-timeout 300
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke run --rm --no-deps web check
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke exec -T web python /app/docker/smoke_test.py
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke exec -T web python /app/docker/smoke_edits.py
+docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
 ```
 
 Тест создаёт синтетический чертёж с кириллицей, отправляет его через API в профиль по умолчанию, ждёт публикации, скачивает DXF, проверяет SHA и открывает его через ezdxf. Результат записывается в `/app/artifacts/profile-service-v1/docker-smoke-result.json`. Тестовый документ остаётся в списке документов.
 
 `smoke_edits.py` затем проверяет подготовку и публикацию размеченной области и правки названия через очереди `tables` и `corrections`, создавая новые версии тестового документа. Перед повторным запуском этого теста создайте новый тестовый документ командой `smoke_test.py`. В текущем Web V32 табличный редактор не принимает версии с `_manual_correction`: сначала выполняйте табличные правки, затем ручные правки метаданных. Это ограничение проверки исходного профиля приложения, независимо от Docker.
 
-`smoke_cad_editor.py` проверяет сохранение ревизии, повтор запроса, конфликт ревизий, ZIP со шрифтом, отдельный DXF для Windows и выгрузку обучающей пары. Интерфейс проверочного стека доступен на [127.0.0.1:18095](http://127.0.0.1:18095). Остановить его можно командой `docker compose -p cad-smoke down`.
+`smoke_cad_editor.py` проверяет сохранение ревизии, повтор запроса, конфликт ревизий, ZIP со шрифтом, отдельный DXF для Windows и выгрузку обучающей пары. Интерфейс проверочного стека доступен на [127.0.0.1:18095](http://127.0.0.1:18095). Остановить его можно командой `docker compose --project-directory . -f infra/compose/compose.yaml -p cad-smoke down`.
 
 Для Docker Desktop выделите не менее 6 ГБ RAM. Каждый worker ограничен 4 ГБ; одновременная обработка документов и правок требует больше общей памяти.
 
@@ -76,12 +88,12 @@ docker compose -p cad-smoke exec -T web python /app/docker/smoke_cad_editor.py
 Конфигурация CUDA выделяет видеокарту только тренеру. Используйте драйвер и Docker с доступом к NVIDIA GPU, совместимым с CUDA 13.5. Построение модели выполняется в CuPy. [Требования CuPy](https://docs.cupy.dev/en/stable/install.html).
 
 ```bash
-docker compose -f compose.yaml -f compose.gpu.yaml build web trainer
-docker compose -f compose.yaml -f compose.gpu.yaml up -d --wait --wait-timeout 300
-docker compose -f compose.yaml -f compose.gpu.yaml exec -T trainer nvidia-smi
+python3 cli.py docker gpu build web trainer
+python3 cli.py docker gpu up
+python3 cli.py docker gpu exec -T trainer nvidia-smi
 ```
 
-Используйте оба Compose-файла при управлении GPU-стеком. В изолированном тестовом проекте передайте `--exercise-training cuda`, чтобы проверка потребовала GPU в отчёте обучения.
+Для управления GPU-стеком используйте режим `docker gpu`. В изолированном тестовом проекте передайте `--exercise-training cuda`, чтобы проверка потребовала GPU в отчёте обучения.
 
 ## Лимит обработки
 
@@ -96,48 +108,52 @@ CAD_SERVICE_TIMEOUT_SECONDS=3600
 Дождитесь завершения остальных выполняющихся задач и примените настройку:
 
 ```bash
-docker compose up -d --wait --wait-timeout 300
+docker compose --project-directory . -f infra/compose/compose.yaml up -d --wait --wait-timeout 300
 ```
 
-Compose пересоздаст контейнеры с новым окружением. `docker compose restart` изменение `.env` не применяет. Если в старом `.env` задано `CAD_SERVICE_TIMEOUT_SECONDS=900`, эта строка переопределяет новый предел по умолчанию: измените или удалите её.
+Compose пересоздаст контейнеры с новым окружением. `docker compose --project-directory . -f infra/compose/compose.yaml restart` изменение `.env` не применяет. Если в старом `.env` задано `CAD_SERVICE_TIMEOUT_SECONDS=900`, эта строка переопределяет новый предел по умолчанию: измените или удалите её.
 
 Откройте документ, перейдите в **«Версии» → «Создать новую версию»**. Исходный файл и предыдущие версии сохранятся. Не создавайте повторные задания, пока текущая версия ещё выполняется. Если задача завершается по лимиту снова, проверьте её диагностику и попробуйте отдельный лист; одно повышение лимита не устраняет все причины медленной обработки.
 
 ## Остановка и обновление
 
-После завершения текущих задач остановите сервис командой `docker compose down`. Для следующего запуска уже собранной версии выполните `docker compose up -d --wait --wait-timeout 300`.
+После завершения текущих задач остановите сервис командой `docker compose --project-directory . -f infra/compose/compose.yaml down`. Для следующего запуска уже собранной версии выполните `docker compose --project-directory . -f infra/compose/compose.yaml up -d --wait --wait-timeout 300`.
 
 Обновление после завершения текущей обработки:
 
 ```bash
 git pull --ff-only
-docker compose up --build -d --wait --wait-timeout 300
+docker compose --project-directory . -f infra/compose/compose.yaml up --build -d --wait --wait-timeout 300
 ```
 
-Для GPU-установки выполните `docker compose -f compose.yaml -f compose.gpu.yaml build web trainer`, затем `docker compose -f compose.yaml -f compose.gpu.yaml up -d --wait --wait-timeout 300`. Чтобы восстановить полки диаметров профилем `processing-profile/12.0` на уже загруженном документе, нажмите **«Новая версия»** и запустите профиль по умолчанию. Существующую версию и её правки можно открыть из истории. Распознавание полок и текста выполняется внутри worker на CPU. CUDA используется фоновым тренером ролей.
+Для GPU-установки используйте [команды запуска GPU-стека](#обучение-на-nvidia-gpu). Чтобы восстановить полки диаметров профилем `processing-profile/12.0` на уже загруженном документе, нажмите **«Новая версия»** и запустите профиль по умолчанию. Существующую версию и её правки можно открыть из истории. Распознавание полок и текста выполняется внутри worker на CPU. CUDA используется фоновым тренером ролей.
 
-`docker compose down` сохраняет данные. `docker compose down -v` удаляет тома вместе с документами и БД; эта команда для обычной остановки не нужна.
+`docker compose --project-directory . -f infra/compose/compose.yaml down` сохраняет данные. `docker compose --project-directory . -f infra/compose/compose.yaml down -v` удаляет тома вместе с документами и БД; эта команда для обычной остановки не нужна.
 
 ## Резервная копия
 
-Остановите приём/обработку, затем создайте согласованную копию базы и хранилища. Бинарные файлы копируются командами Docker, без перенаправления бинарного вывода PowerShell:
+Дождитесь завершения заданий обработки и правок, затем запустите:
 
 ```bash
-docker compose stop web worker corrections tables trainer
-docker compose exec db pg_dump -U cad_demo -d cad_recovery -Fc -f /tmp/cad-db.dump
-docker compose cp db:/tmp/cad-db.dump ./cad-db.dump
-docker compose run --rm --no-deps --entrypoint tar web -czf /app/artifacts/profile-service-v1/cad-storage.tar.gz -C /app/artifacts/profile-service-v1 storage
-docker compose run --name cad-backup-copy --no-deps --entrypoint true web
-docker cp cad-backup-copy:/app/artifacts/profile-service-v1/cad-storage.tar.gz ./cad-storage.tar.gz
-docker rm cad-backup-copy
-docker compose start web worker corrections tables trainer
+python3 cli.py docker v32 backup .update-backups/before-update
+python3 cli.py docker v32 --project cad-restore --port 18096 restore .update-backups/before-update
 ```
 
-Храните обе копии вместе: база привязана к идентификатору файлового хранилища. Для восстановления остановите приложение, восстановите дамп в БД и `storage` в томе `documents` с владельцем UID/GID 10001, затем запустите приложение. Не подменяйте работающие тома частичной копией.
+`backup` требует работающую БД. На время копирования он останавливает активные
+сервисы, которые могут писать данные, и запускает их снова после попытки.
+Выберите новый каталог для копии. Готовый комплект содержит
+`database.dump`, `documents.tar.gz` и `manifest.json` с SHA-256 и `storage_id`.
+Для восстановления сохраните точный образ Web, записанный в манифесте.
+
+`restore` принимает доверенную резервную копию, проверяет файлы и восстанавливает
+данные в новый Compose-проект с пустыми томами. Web запускается после проверки
+привязки восстановленной БД к хранилищу. Если восстановление прервалось, для новой
+попытки выберите другой проект. Для V36 используйте стек и параметры исходной
+установки. Актуальный стек `v36` содержит DejaVu Sans и не принимает `--font`; Cambria нужна только историческим `v36-offline` и M7. Для PowerShell замените `python3` на `py`.
 
 ## Linux runtime
 
-Сборщик `docker/prepare_runtime.py` проверяет исходные SHA из Windows compact index, переносит только исполняемые исходники/модели и устанавливает Linux-пакеты версий из `requirements.runtime.lock`. Windows DLL и PostgreSQL.exe в образ не попадают. Затем формируется отдельный Linux-инвентарь с SHA всех файлов и новым trust anchor. Проверки не отключаются.
+Сборщик `infra/scripts/build/prepare_runtime.py` проверяет исходные SHA из Windows compact index, переносит только исполняемые исходники/модели и устанавливает Linux-пакеты версий из `requirements.runtime.lock`. Windows DLL и PostgreSQL.exe в образ не попадают. Затем формируется отдельный Linux-инвентарь с SHA всех файлов и новым trust anchor. Проверки не отключаются.
 
 В Linux применяется свободный DejaVu Sans с проверкой кириллицы и инженерных символов. В DXF записывается `DejaVuSans.ttf`; Cambria не распространяется. Ширина и внешний вид текста могут отличаться. Linux-профили получают отдельные идентификаторы; перенос Windows-базы с её bindings не поддерживается автоматически. Геометрические алгоритмы и ONNX-модели сохраняются, но полное равенство численных результатов между платформами не заявляется.
 
@@ -148,8 +164,8 @@ Docker использует исправленный просмотрщик Web 
 Для обновления только просмотрщика без перезапуска БД и обработчиков:
 
 ```bash
-docker compose build web
-docker compose up -d --no-deps --wait --wait-timeout 180 web
+docker compose --project-directory . -f infra/compose/compose.yaml build web
+docker compose --project-directory . -f infra/compose/compose.yaml up -d --no-deps --wait --wait-timeout 180 web
 ```
 
-Откройте http://127.0.0.1:8000/v1/runtime: ожидаются `web_version: "32"` и `dxf_renderer_version: "comparison-svg/2.0"`. Затем обновите страницу сочетанием **Ctrl+F5**, заново откройте результат и отключите **«Исходник»**, чтобы увидеть DXF без наложения. Ранее обработанный файл преобразовывать заново не нужно. Если поля версии отсутствуют, запущен старый контейнер. Обычная команда `docker compose restart` образ не пересобирает.
+Откройте http://127.0.0.1:8000/v1/runtime: ожидаются `web_version: "32"` и `dxf_renderer_version: "comparison-svg/2.0"`. Затем обновите страницу сочетанием **Ctrl+F5**, заново откройте результат и отключите **«Исходник»**, чтобы увидеть DXF без наложения. Ранее обработанный файл преобразовывать заново не нужно. Если поля версии отсутствуют, запущен старый контейнер. Обычная команда `docker compose --project-directory . -f infra/compose/compose.yaml restart` образ не пересобирает.

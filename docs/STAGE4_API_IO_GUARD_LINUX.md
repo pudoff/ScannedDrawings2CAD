@@ -33,7 +33,7 @@ image, PostgreSQL18.6 image and external font from the release owner. The
 Linux capsule differs from the Windows ZIP with the same filename. Keep them
 in separate asset directories. No download or dependency installation occurs.
 
-For source reproduction, `docker/build_linux_io_guard_context_v2.py` accepts
+For source reproduction, `infra/scripts/build/build_linux_io_guard_context_v2.py` accepts
 `--output`, `--retained-runtime-archive` and `--retained-runtime-configuration`.
 The original base must be local tag `cad-v36-compact-stage4:linux-v2`, ID
 `sha256:898e3aa3613dbb2ff6a2fa1c50241d009cb8aabec825f7ec66d2f6c620f92fd1`.
@@ -47,9 +47,9 @@ ProjectPractice44Labs/artifacts/stage4-api-output-guard-v1.
 Set CAD_CAMBRIA_TTC to the exact host font path, then use:
 
 ```text
-docker compose -f compose.api-output-guard.yaml config --quiet
-docker compose -f compose.api-output-guard.yaml up -d
-docker compose -f compose.api-output-guard.yaml stop
+python3 cli.py docker api-output-guard config --quiet
+python3 cli.py docker api-output-guard up
+python3 cli.py docker api-output-guard stop
 ```
 
 This explicit Compose project uses separate database/documents volumes and

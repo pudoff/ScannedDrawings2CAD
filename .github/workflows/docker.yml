@@ -13,12 +13,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  infra-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate launch, backup, archive and Compose contracts
+        run: |
+          for test in test_cli.py test_docker_ops.py test_v36_release.py test_compose_config.py; do
+            python3 -B -m unittest discover -s tests -p "$test"
+          done
+
   conversion:
+    needs: infra-tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       COMPOSE_PROJECT_NAME: cad-source-ci-${{ github.run_id }}-${{ github.run_attempt }}
       SMOKE_OUTPUT: /app/artifacts/c12/ci-source-smoke
+      CAD_APP_IMAGE: cad-source-ci:${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
 
@@ -66,6 +79,43 @@ jobs:
           print('Same job, request, worker attempt and downloaded bytes survived restart')
           PY
 
+      - name: Restore the V36 backup into an isolated project
+        timeout-minutes: 15
+        run: |
+          restore_project="${COMPOSE_PROJECT_NAME}-restore"
+          backup_dir="$RUNNER_TEMP/cad-source-backup"
+          cleanup_restore() {
+            mkdir -p ci-results/restore/smoke
+            python3 -B cli.py docker v36 --project "$restore_project" --port 18096 ps -a > ci-results/restore/ps.txt 2>&1 || true
+            python3 -B cli.py docker v36 --project "$restore_project" --port 18096 logs --no-color --timestamps > ci-results/restore/compose.log 2>&1 || true
+            python3 -B cli.py docker v36 --project "$restore_project" --port 18096 compose cp "web:$SMOKE_OUTPUT/." ci-results/restore/smoke > ci-results/restore/copy.log 2>&1 || true
+            python3 -B cli.py docker v36 --project "$restore_project" --port 18096 down --volumes --remove-orphans || true
+          }
+          trap cleanup_restore EXIT
+          docker compose exec -T web python -I -S -B - "$SMOKE_OUTPUT" <<'PY'
+          import pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          (root / 'qualification.json').rename(root / 'qualification-after-restart.json')
+          PY
+          python3 -B cli.py docker v36 backup "$backup_dir"
+          python3 -B cli.py docker v36 healthcheck
+          python3 -B cli.py docker v36 --project "$restore_project" --port 18096 restore "$backup_dir"
+          python3 -B cli.py docker v36 --project "$restore_project" --port 18096 exec -T web python -I -S -B /app/docker/smoke_source_release_v1.py --output "$SMOKE_OUTPUT" --resume --timeout 120
+          python3 -B cli.py docker v36 --project "$restore_project" --port 18096 exec -T web python -I -S -B - "$SMOKE_OUTPUT" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          before = json.loads((root / 'qualification-after-restart.json').read_text())
+          restored = json.loads((root / 'qualification.json').read_text())
+          fields = ('status', 'job_id', 'version', 'worker_identity', 'source_sha256',
+                    'runtime_version', 'runtime_index_sha256', 'profile_name', 'profile_sha256',
+                    'full_result_seal_verified', 'downloaded', 'DXF_entities', 'DXF_types',
+                    'audit_errors', 'audit_fixes')
+          changed = [key for key in fields if before[key] != restored[key]]
+          if changed:
+              raise SystemExit('Result changed during restore: ' + ', '.join(changed))
+          print('The restored V36 project retained the exact saved result')
+          PY
+
       - name: Collect logs and smoke receipts
         if: always()
         run: |
@@ -87,3 +137,47 @@ jobs:
       - name: Remove disposable CI containers and volumes
         if: always()
         run: docker compose down --volumes --remove-orphans
+
+  legacy-v32:
+    needs: infra-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CAD_EDITOR_TRAIN_MIN_PAIRS: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux runtime
+        run: python3 -B cli.py docker v32 compose build web
+      - name: Check frozen source integrity
+        run: python3 -B cli.py docker v32 compose run --rm --no-deps -v "$GITHUB_WORKSPACE:/qa:ro" --entrypoint python web -I -S -B /qa/tests/test_docker_legacy_source.py
+      - name: Start services
+        run: |
+          python3 -B cli.py docker v32 --profile training healthcheck --preflight
+          python3 -B cli.py run v32 --profile training
+      - name: Check service health
+        run: python3 -B cli.py docker v32 --profile training healthcheck
+      - name: Convert and audit DXF
+        run: python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_test.py
+      - name: Check editor, feedback pairs and trainer
+        run: python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_cad_editor.py --exercise-training cpu
+      - name: Preview and publish corrections and tables
+        run: python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_edits.py
+      - name: Check persistence after restart
+        run: |
+          python3 -B cli.py docker v32 --profile training compose down
+          python3 -B cli.py docker v32 --profile training compose up -d --wait --wait-timeout 300
+          python3 -B cli.py docker v32 compose exec -T web python /app/docker/check_persistence.py
+          python3 -B cli.py docker v32 compose exec -T web python /app/docker/smoke_cad_editor.py --persistence
+      - name: Restore a backup in a separate project
+        run: |
+          backup_dir="$RUNNER_TEMP/cad-backup"
+          trap 'python3 -B cli.py docker v32 --project cad-ci-restore --port 18096 down --volumes' EXIT
+          python3 -B cli.py docker v32 --profile training backup "$backup_dir"
+          python3 -B cli.py docker v32 --project cad-ci-restore --port 18096 restore "$backup_dir"
+          python3 -B cli.py docker v32 --project cad-ci-restore --port 18096 exec -T web python /app/docker/check_persistence.py
+      - name: Logs
+        if: always()
+        run: python3 -B cli.py docker v32 --profile training compose logs --no-color --tail 150
+      - name: Stop
+        if: always()
+        run: python3 -B cli.py docker v32 --profile training compose down

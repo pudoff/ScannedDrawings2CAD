@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import pytest
 
-PATH=Path(__file__).resolve().parents[1]/'docker/build_unified_linux_context_v1.py'
+PATH=Path(__file__).resolve().parents[1]/'infra/scripts/build/build_unified_linux_context_v1.py'
 spec=importlib.util.spec_from_file_location('linux_context_under_test',PATH)
 builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 

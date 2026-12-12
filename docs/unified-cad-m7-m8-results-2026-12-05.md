@@ -36,7 +36,7 @@ py -3.14 run_unified.py --check
 py -3.14 run_unified.py --open
 ```
 
-Пакет уже установлен в `.unified-service/v36-c12`. Для чистого Git checkout сначала выполните установку по [start.txt](../start.txt). Runtime ZIP не хранится в Git. Комплект для передачи: `ProjectPractice44Labs/artifacts/unified-integration-v1/m7-final/delivery-kit` — исходный ZIP, runtime ZIP, README и SHA256SUMS.
+На стенде приёмки пакет был установлен в `.unified-service/v36-c12`. Для воспроизведения используйте [инструкцию Windows для M7](M7_WINDOWS_INSTALL.md). Runtime ZIP не хранится в Git. Комплект для передачи: `ProjectPractice44Labs/artifacts/unified-integration-v1/m7-final/delivery-kit` — исходный ZIP, runtime ZIP, README и SHA256SUMS.
 
 В **ProjectPractice44Labs**:
 

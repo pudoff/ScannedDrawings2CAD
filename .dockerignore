@@ -1,7 +1,9 @@
 **
-!Dockerfile
-!docker/
-!docker/**
+!infra/
+!infra/docker/
+!infra/docker/**
+!infra/scripts/
+!infra/scripts/**
 !src/
 !src/**
 !scripts/
@@ -91,13 +93,6 @@
 !configs/unified-release-v4.json
 !configs/web-c12-runtime-v1.json
 !configs/web-evidence-alias-v1.json
-!docker/Dockerfile.unified-linux-deps
-!docker/Dockerfile.unified-linux-v1
-!docker/build_unified_linux_context_v1.py
-!docker/check_unified_linux_v1.py
-!docker/linux_prepare_v1.py
-!docker/service.py
-!docker/unified_linux_service_v1.py
 !docs/
 !docs/COMPACT_RESIDUAL_COMPONENT.md
 !docs/M7_ACCEPTANCE.md
