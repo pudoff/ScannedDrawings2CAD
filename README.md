@@ -60,8 +60,8 @@ FastAPI обслуживает Web и редактор. PostgreSQL хранит 
 - `requirements.runtime.lock` — закреплённые версии зависимостей.
 - `tests/`, `benchmarks/`, `docs/`, `TestingResults/` — проверки, материалы разработки и результаты испытаний.
 
-`docker compose up --build` и `python3 cli.py run v36` запускают актуальный
-V36. `python3 cli.py run` и `python3 cli.py run v32` запускают Web V32.
+`docker compose up --build`, `python3 cli.py run` и `python3 cli.py run v36` запускают актуальный
+V36. Для исторического Web V32 укажите `python3 cli.py run v32` явно.
 Прежний V36 / 4.2 доступен через `python3 cli.py docker v36-offline up`.
 Для запуска из готовых образов используйте [отдельный офлайн-комплект V36](docs/DOCKER_V36_RELEASE.md).
 В PowerShell замените `python3` на `py`. [Структура инфраструктуры](infra/README.md).

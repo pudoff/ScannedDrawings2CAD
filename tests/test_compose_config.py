@@ -73,6 +73,23 @@ class ComposeConfigTests(unittest.TestCase):
                 self.assertEqual((published["host_ip"], str(published["published"]), published["target"]),
                                  ("127.0.0.1", port, 8000))
 
+    def test_source_app_image_override_keeps_database_project_and_volumes(self):
+        baseline = self.render("v36", "--profile", "training")
+        image = "cad-infra-review:v36-isolated"
+        with tempfile.TemporaryDirectory() as directory:
+            env_file = Path(directory) / "isolated.env"
+            env_file.write_text(f"CAD_APP_IMAGE={image}\n", encoding="utf-8")
+            config = self.render("v36", "--profile", "training", "--env-file", str(env_file))
+        self.assertEqual(set(config["services"]), BASE_SERVICES | TRAINER)
+        self.assertEqual(config["name"], baseline["name"])
+        self.assertEqual(config["volumes"], baseline["volumes"])
+        self.assertEqual(config["services"]["db"], baseline["services"]["db"])
+        for name in ("setup", "web", "worker", "trainer"):
+            self.assertEqual(baseline["services"][name]["image"], V36_IMAGE)
+            self.assertEqual(config["services"][name]["image"], image, name)
+            baseline["services"][name]["image"] = image
+        self.assertEqual(config, baseline)
+
     def test_training_uses_one_cpu_model_and_gpu_only_changes_trainer(self):
         cpu = self.render("v32", "--profile", "training")
         gpu = self.render("gpu")

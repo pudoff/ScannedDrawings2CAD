@@ -24,9 +24,13 @@ class CliTests(unittest.TestCase):
             "up", "-d", "--build", "--wait", "--wait-timeout", "300",
         ])
 
-    def test_run_defaults_to_v32(self):
-        self.assertEqual(self.command("run"), self.command("run", "v32"))
+    def test_run_defaults_to_current_v36(self):
+        self.assertEqual(self.command("run"), self.command("run", "v36"))
+        self.assertEqual(self.command("run"), self.command("docker", "v36", "up"))
+
+    def test_v32_requires_explicit_selection(self):
         self.assertEqual(self.command("run", "v32"), self.command("docker", "v32", "up"))
+        self.assertNotEqual(self.command("run"), self.command("run", "v32"))
 
     def test_run_uses_requested_version_with_foreign_compose_file(self):
         v32 = cli.ROOT / "infra/compose/compose.yaml"

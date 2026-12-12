@@ -2,7 +2,7 @@
 name: scanned-drawings-to-cad-source
 
 x-app: &app
-  image: scanned-drawings-to-cad:v36-source
+  image: ${CAD_APP_IMAGE:-scanned-drawings-to-cad:v36-source}
   pull_policy: never
   platform: linux/amd64
   init: true

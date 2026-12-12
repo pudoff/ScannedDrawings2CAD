@@ -3,15 +3,17 @@
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import re
 from shutil import rmtree
 import subprocess
 import tarfile
+import tempfile
 from types import SimpleNamespace
 from uuid import uuid4
 
 from infra.scripts.docker_ops import CAMBRIA_SHA256, ComposeProject, checksum, smoke
+from infra.scripts.image_archive import portable_archive, reference, verify_archive
 
 
 DEFAULT_PROJECT = "scanned-drawings-to-cad-v36-release"
@@ -21,6 +23,7 @@ SOURCE_RELEASE_PROJECT = DEFAULT_PROJECT + "-source"
 DISTRIBUTION_LABEL = "org.scanned-drawings-to-cad.distribution"
 VARIANT_LABEL = "org.scanned-drawings-to-cad.variant"
 FORMAT = "scanned-drawings-to-cad/v36-release-v1"
+PORTABLE_FORMAT = "scanned-drawings-to-cad/v36-release-v2"
 PLATFORM = "linux/amd64"
 IMAGES = "images.tar"
 COMPOSE = "compose.yaml"
@@ -36,16 +39,21 @@ def load_manifest(directory):
     if not path.is_file():
         raise ValueError(f"Манифест комплекта V36 не найден: {path}. Укажите --bundle DIRECTORY.")
     value = json.loads(path.read_text(encoding="utf-8"))
-    if (not isinstance(value, dict) or value.get("format") != FORMAT or value.get("platform") != PLATFORM
+    if (not isinstance(value, dict) or value.get("format") not in (FORMAT, PORTABLE_FORMAT) or value.get("platform") != PLATFORM
             or value.get("variant", "legacy") not in ("source", "legacy")
             or "font_sha256" not in value
             or value["font_sha256"] != (None if value.get("variant") == "source" else CAMBRIA_SHA256)):
         raise ValueError("Неизвестный формат или платформа комплекта V36.")
     images = value.get("images")
-    if (not isinstance(images, dict) or images.keys() != {"web", "db"}
-            or any(not isinstance(item, str) or not IMAGE_ID.fullmatch(item) for item in images.values())
-            or images["web"] == images["db"]):
-        raise ValueError("Манифест должен содержать два закреплённых ID образов.")
+    if not isinstance(images, dict) or images.keys() != {"web", "db"} or images["web"] == images["db"]:
+        raise ValueError("Manifest must identify two distinct images")
+    if value["format"] == PORTABLE_FORMAT:
+        configs = value.get("image_configs")
+        if (not isinstance(configs, dict) or configs.keys() != images.keys()
+                or any(images[key] != reference(configs[key]) for key in images)):
+            raise ValueError("Portable image refs must be derived from config digests")
+    elif any(not isinstance(item, str) or not IMAGE_ID.fullmatch(item) for item in images.values()):
+        raise ValueError("Legacy manifest must contain pinned image IDs")
     files = value.get("files")
     if not isinstance(files, dict) or files.keys() != {IMAGES, COMPOSE}:
         raise ValueError("Манифест должен описывать архив образов и конфигурацию Compose.")
@@ -55,75 +63,6 @@ def load_manifest(directory):
             raise ValueError("Неверная запись о контрольной сумме или размере файла.")
     return value
 
-
-def verify_archive(path, images):
-    """Only load archives with the expected two configs and no tag assignments."""
-    try:
-        with tarfile.open(path, "r:") as archive:
-            members = archive.getmembers()
-            names = set()
-            for entry in members:
-                name = PurePosixPath(entry.name)
-                if name.is_absolute() or ".." in name.parts or name in names or not (entry.isfile() or entry.isdir()):
-                    raise ValueError("Архив образов содержит небезопасные пути или типы файлов.")
-                names.add(name)
-            if PurePosixPath("repositories") in names and archive_json(archive, "repositories"):
-                raise ValueError("Архив выпуска должен содержать образы без тегов, меняющих локальные установки.")
-            if PurePosixPath("index.json") in names:
-                verify_oci_index(archive, set(images.values()))
-            metadata = archive_json(archive, "manifest.json")
-            if not isinstance(metadata, list) or len(metadata) != len(images):
-                raise ValueError("В архиве должно быть ровно два образа.")
-            actual = set()
-            for record in metadata:
-                if record.get("RepoTags") or record.get("RepoDigests"):
-                    raise ValueError("Архив выпуска должен содержать образы без тегов, меняющих локальные установки.")
-                config = archive.getmember(record["Config"])
-                if not config.isfile() or config.size > 4 * 1024 * 1024:
-                    raise ValueError("Неверная конфигурация образа в архиве.")
-                data = archive.extractfile(config).read()
-                config_json = json.loads(data)
-                if (config_json.get("os"), config_json.get("architecture")) != ("linux", "amd64"):
-                    raise ValueError("В комплект допускаются только образы linux/amd64.")
-                actual.add("sha256:" + hashlib.sha256(data).hexdigest())
-            if actual != set(images.values()):
-                raise ValueError("ID образов в архиве отличаются от манифеста выпуска.")
-    except (tarfile.TarError, KeyError, TypeError, AttributeError) as error:
-        raise ValueError("Некорректный архив Docker.") from error
-
-
-def archive_json(archive, name):
-    member = archive.getmember(name)
-    if not member.isfile() or member.size > 4 * 1024 * 1024:
-        raise ValueError(f"Некорректный файл метаданных Docker: {name}.")
-    return json.load(archive.extractfile(member))
-
-
-def verify_oci_index(archive, images):
-    """Newer Docker versions can load name references from the OCI index as well."""
-    index = archive_json(archive, "index.json")
-    pending = list(index["manifests"])
-    visited, configs = set(), set()
-    while pending:
-        entry = pending.pop()
-        annotations = entry.get("annotations") or {}
-        if any(annotations.get(key) for key in ("org.opencontainers.image.ref.name", "io.containerd.image.name")):
-            raise ValueError("Архив OCI выпуска должен содержать образы без тегов.")
-        digest = entry.get("digest", "")
-        if not IMAGE_ID.fullmatch(digest):
-            raise ValueError("Неверный digest в индексе OCI.")
-        if digest in visited:
-            continue
-        visited.add(digest)
-        descriptor = archive_json(archive, "blobs/sha256/" + digest.split(":", 1)[1])
-        if "manifests" in descriptor:
-            pending.extend(descriptor["manifests"])
-        else:
-            configs.add(descriptor["config"]["digest"])
-    # Docker's compatibility manifest can describe both images when index.json
-    # describes only the first one, particularly with mixed image stores.
-    if not configs or not configs <= images:
-        raise ValueError("ID образов в индексе OCI отличаются от манифеста выпуска.")
 
 
 def run(command, root, env, *, capture=False, input_data=None):
@@ -139,18 +78,52 @@ def local_image(reference, root, env):
     return image["Id"]
 
 
+def local_config_digest(image, root, env):
+    """Resolve rare equivalent aliases with different OCI transport metadata.
+
+Export by immutable ID, not by a mutable tag. This path is only needed when a
+release tag already exists with an ID not present in the incoming archive.
+"""
+    with tempfile.TemporaryDirectory(prefix="cad-release-identity-") as temporary:
+        path = Path(temporary) / "image.tar"
+        run(["docker", "image", "save", "--output", str(path), image], root, env)
+        with tarfile.open(path, "r:") as archive:
+            manifest = archive.getmember("manifest.json")
+            if not manifest.isfile() or manifest.size > 4 * 1024 * 1024:
+                raise ValueError("Invalid existing image metadata")
+            records = json.load(archive.extractfile(manifest))
+            if not isinstance(records, list) or len(records) != 1:
+                raise ValueError("Existing release ref does not identify one platform image")
+            member = archive.getmember(records[0]["Config"])
+            if not member.isfile() or member.size > 4 * 1024 * 1024:
+                raise ValueError("Invalid existing image config")
+            return "sha256:" + hashlib.sha256(archive.extractfile(member).read()).hexdigest()
+
+
 def install(directory, root, env):
     manifest = load_manifest(directory)
     for filename, specification in manifest["files"].items():
         path = directory / filename
         if path.is_symlink() or not path.is_file() or checksum(path) != specification:
             raise ValueError(f"Размер или SHA-256 файла {filename} не совпадает с манифестом.")
-    verify_archive(directory / IMAGES, manifest["images"])
+    inventory = verify_archive(directory / IMAGES, manifest["images"], manifest.get("image_configs"))
+    accepted = {role: {identity for identity, selected in inventory["identities"].items()
+                       if selected == {inventory["configs"][role]}}
+                for role in manifest["images"]}
+    if manifest["format"] == PORTABLE_FORMAT:
+        # Never allow docker load to repoint a pre-existing, different image.
+        for role, ref in manifest["images"].items():
+            present = run(["docker", "image", "ls", "--quiet", "--filter", f"reference={ref}"],
+                          root, env, capture=True).strip()
+            if present:
+                current = local_image(ref, root, env)
+                if current not in accepted[role] and local_config_digest(current, root, env) != inventory["configs"][role]:
+                    raise ValueError("Release tag already belongs to a different image: " + ref)
     run(["docker", "image", "load", "--input", str(directory / IMAGES)], root, env)
-    for image in manifest["images"].values():
-        if local_image(image, root, env) != image:
-            raise ValueError(f"После загрузки не найден образ {image}.")
-    print(f"Образы V36 загружены из {directory}.")
+    for role, image in manifest["images"].items():
+        if local_image(image, root, env) not in accepted[role]:
+            raise ValueError("Loaded image does not match the verified config or OCI manifest: " + image)
+    print(f"V36 images loaded from {directory}.")
 
 
 def verify_project(project):
@@ -196,15 +169,22 @@ def export_bundle(directory, root, prefix, env, images, metadata, *, font=None):
     env.update({key: value for key, value in settings.items()
                 if key.startswith("CAD_V36_RELEASE_") or key == "CAD_CAMBRIA_TTC" and font})
     smoke(command, root, env, "v36", False, 2100 if source else 900)
-    all_profiles = ComposeProject([*command, "--profile", "training"], root, env)
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     try:
+        raw = directory / ".source-images.tar"
+        run(["docker", "image", "save", "--output", str(raw), *images.values()], root, env)
+        references, configs = portable_archive(raw, directory / IMAGES, images)
+        raw.unlink()
+        portable_command, settings = prefix(release_args, references, source_release=source)
+        env.update({key: value for key, value in settings.items()
+                    if key.startswith("CAD_V36_RELEASE_") or key == "CAD_CAMBRIA_TTC" and font})
+        all_profiles = ComposeProject([*portable_command, "--profile", "training"], root, env)
         (directory / COMPOSE).write_text(portable_compose(all_profiles.config), encoding="utf-8")
-        run(["docker", "image", "save", "--output", str(directory / IMAGES), *images.values()], root, env)
-        verify_archive(directory / IMAGES, images)
-        manifest = dict(format=FORMAT, platform=PLATFORM, images=images, **metadata,
+        manifest = dict(format=PORTABLE_FORMAT, platform=PLATFORM, images=references,
+                        image_configs=configs, source_image_ids=images, **metadata,
                         files={name: checksum(directory / name) for name in (IMAGES, COMPOSE)})
         (directory / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
     except BaseException:
         rmtree(directory)
         raise

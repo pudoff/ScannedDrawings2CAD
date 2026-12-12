@@ -23,7 +23,7 @@ QUALIFICATION_IMAGES = {
     "api-frontend-guard": "sha256:a340280d39716f0dcb596c54ad7251825f24afda435e1e77b7b97af0dfdf5880",
     "large-feedback": "sha256:c886699cb92511c0f3b60e4a0dbfede8722856457ef2cc52463f8504a5cf9909",
 }
-DEFAULT_DOCKER_STACK = "v32"
+DEFAULT_DOCKER_STACK = "v36"
 RELEASE_STACK = "v36-release"
 OPERATOR_ACTIONS = {"healthcheck", "smoke", "backup", "restore"}
 RELEASE_ACTIONS = OPERATOR_ACTIONS | {"package", "package-legacy", "install", "up", "config", "ps", "logs", "port", "exec", "check",
@@ -330,7 +330,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command")
     run = commands.add_parser(
         "run", help="запустить Web V32 или V36 в Docker",
-        description="Запустите Web V32 (по умолчанию) или актуальный Web V36 из исходников.",
+        description="Запустите актуальный Web V36 из исходников (по умолчанию) или явно выберите V32.",
     )
     run.add_argument("stack", nargs="?", choices=("v32", "v36"), default=DEFAULT_DOCKER_STACK)
     add_docker_options(run)

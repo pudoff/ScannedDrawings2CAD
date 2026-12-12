@@ -154,7 +154,8 @@ def healthcheck(project, edition):
             problems.append(service)
     if problems:
         raise ValueError(f"Проект {project.name} не готов: {', '.join(problems)}.")
-    if containers["web"]["Config"]["Image"] != project.services["web"]["image"]:
+    if (containers["web"]["Config"]["Image"] != project.services["web"]["image"]
+            or containers["web"]["Image"] != project.image):
         raise ValueError(f"Проект {project.name} запущен с другим образом Web.")
     if project.sql("SELECT 1 FROM cad_service_v1.schema_version WHERE version = 1") != "1":
         raise ValueError(f"Модель данных проекта {project.name} не инициализирована.")
@@ -285,18 +286,23 @@ def backup(project, directory):
                     project.compose("exec", "-T", "db", "pg_dump", "--format=custom", *project.db_args, stdout=stream)
                 with (staged / DOCUMENTS).open("wb") as stream:
                     project.document_tar(image, "backup", stream)
+                if archive_storage_id(staged / DOCUMENTS, project.storage_mount) != storage_id:
+                    raise ValueError("База и архив документов относятся к разным хранилищам.")
+                manifest = dict(format=BACKUP_FORMAT, project=project.name, image=image,
+                                postgres_major=server_major, storage_mount=project.storage_mount,
+                                storage_id=storage_id, files={name: checksum(staged / name) for name in (DUMP, DOCUMENTS)})
+                for name in (DUMP, DOCUMENTS):
+                    (staged / name).rename(directory / name)
+                (staged / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+                (staged / MANIFEST).rename(directory / MANIFEST)
             finally:
                 if writers:
-                    project.docker("start", *writers, capture=True)
-            if archive_storage_id(staged / DOCUMENTS, project.storage_mount) != storage_id:
-                raise ValueError("База и архив документов относятся к разным хранилищам.")
-            manifest = dict(format=BACKUP_FORMAT, project=project.name, image=image,
-                            postgres_major=server_major, storage_mount=project.storage_mount,
-                            storage_id=storage_id, files={name: checksum(staged / name) for name in (DUMP, DOCUMENTS)})
-            for name in (DUMP, DOCUMENTS):
-                (staged / name).rename(directory / name)
-            (staged / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-            (staged / MANIFEST).rename(directory / MANIFEST)
+                    try:
+                        project.docker("start", *writers, capture=True)
+                    except (OSError, subprocess.CalledProcessError) as error:
+                        if (directory / MANIFEST).is_file():
+                            raise ValueError(f"Копия сохранена в {directory}, но сервисы не удалось запустить снова.") from error
+                        raise
         print(f"Резервная копия проекта {project.name}: {directory}", flush=True)
         if writers:
             wait_resumed(project, writers)
