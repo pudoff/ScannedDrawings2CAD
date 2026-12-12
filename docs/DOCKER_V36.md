@@ -107,3 +107,5 @@ python3 cli.py docker v36 --project cad-source-restored --port 18096 restore .up
 Актуальный V36 можно упаковать в [готовый офлайн-комплект](DOCKER_V36_RELEASE.md).
 
 [Source release acceptance, 2026-12-11](SOURCE_RELEASE_2026-12-11.md).
+
+[Ревью инфраструктуры и проверки развёртывания, 2026-12-12](INFRA_LAYOUT_REVIEW_2026-12-12.md).

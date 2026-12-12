@@ -167,6 +167,8 @@ class ReleaseTests(unittest.TestCase):
             base_id, db_id, web_id = ("sha256:" + digit * 64 for digit in ("a", "b", "c"))
 
             def execute(command, *args, **kwargs):
+                if command == ["docker", "context", "show"]:
+                    return b"remote-docker\n"
                 if command[:2] == ["git", "show"]:
                     return (root / command[2].split(":", 1)[1]).read_bytes()
                 return b"d" * 40 if command[:2] == ["git", "rev-parse"] else b""
@@ -182,7 +184,7 @@ class ReleaseTests(unittest.TestCase):
             build = next(call for call in run.call_args_list if call.args[0][:3] == ["docker", "buildx", "build"])
             command = build.args[0]
             self.assertIn("--load", command)
-            self.assertEqual(command[command.index("--builder") + 1], "default")
+            self.assertEqual(command[command.index("--builder") + 1], "remote-docker")
             self.assertIn("--pull=false", command)
             self.assertIn("--network=none", command)
             self.assertNotIn(b"FROM legacy:local", build.kwargs["input_data"])

@@ -37,6 +37,11 @@ docker compose --project-name scanned-drawings-to-cad-v36-release-source -f comp
 зависимостям первой сборки. Cambria входит в требования только исторического
 комплекта V36 / 4.2.
 
+Для упаковки нужен плагин Docker Buildx. Команда `package` поддерживает выбранный
+`BUILDX_BUILDER` и загружает результат сборки в локальное хранилище образов.
+Историческая команда `package-legacy` использует встроенный сборщик текущего
+Docker context, чтобы получить доступ к уже загруженному базовому образу.
+
 ```bash
 python3 cli.py docker v36-release package release-assets/v36-release
 ```

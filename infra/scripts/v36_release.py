@@ -250,6 +250,7 @@ def package_legacy(directory, args, root, prefix, base_id):
                                str(root / "infra/compose/compose.v36.yaml")], root, env)
     db_reference = existing.services["db"]["image"]
     db_id = local_image(db_reference, root, env)
+    context = run(["docker", "context", "show"], root, env, capture=True).decode().strip()
     tag = "scanned-drawings-to-cad:v36-package-" + uuid4().hex[:12]
     base_tag = tag + "-base"
     try:
@@ -258,7 +259,7 @@ def package_legacy(directory, args, root, prefix, base_id):
         if frozen_recipe == dockerfile:
             raise ValueError("Не удалось закрепить базу в Dockerfile V36.")
         # The historical base is local to this daemon, so use its integrated builder.
-        run(["docker", "buildx", "build", "--builder", "default", "--load", "--platform", PLATFORM,
+        run(["docker", "buildx", "build", "--builder", context, "--load", "--platform", PLATFORM,
              "--pull=false", "--network=none", "--file", "-",
              "--tag", tag, str(root)], root, env, input_data=frozen_recipe.encode())
         web_id = local_image(tag, root, env)
