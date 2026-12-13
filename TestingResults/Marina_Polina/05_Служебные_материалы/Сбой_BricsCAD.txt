@@ -1,0 +1,12 @@
+Сводка предоставленного crash report (без идентификаторов устройства и пользователя).
+Process:             bricscad [91160]
+Identifier:          com.bricsys.bricscadv24
+Version:             24.2.5 (24.2.5)
+Code Type:           X86-64 (Translated)
+Date/Time:           2026-12-13 12:59:07.0655 +0300
+OS Version:          macOS 27.2.1 (26B131)
+Triggered by Thread: 0  CrBrowserMain, Dispatch Queue: com.apple.main-thread
+Exception Type:    EXC_BAD_ACCESS (SIGSEGV)
+Exception Codes:   0x0000000000000001, 0x0000000100000007
+Termination Reason:  Namespace SIGNAL, Code 11, Segmentation fault: 11
+Сбой при работе с эталонным DXF 42; причина на уровне DXF не установлена.
