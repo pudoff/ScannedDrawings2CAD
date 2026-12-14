@@ -23,6 +23,11 @@ def test_selected_profile_hint_matches_next_options_and_preserves_saved_binding(
     selector = re.search(r'<select id="profile">(.*?)</select>', bundle['index.html'], re.S)[1]
     profiles = [dict(value=match[1], label=match[3]) for match in
                 re.finditer(r'<option value="([^"]+)"([^>]*)>(.*?)</option>', selector, re.S)]
+    assert profiles == [
+        dict(value='native_cad_unified_draft', label='Профиль по умолчанию'),
+        dict(value='native_cad_compact_draft', label='CAD · компактный остаток'),
+        dict(value='native_cad_defense_draft', label='Последний экспериментальный'),
+    ]
     default = re.search(r'<option value="([^"]+)" selected>', selector)[1]
     note = re.search(r'<p id="unified-profile-note"[^>]*>(.*?)</p>', bundle['index.html'], re.S)[1]
     result = subprocess.run([executable, str(Path(__file__).with_name('unified_profile_hint.cjs'))],

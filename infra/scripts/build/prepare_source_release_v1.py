@@ -112,6 +112,22 @@ def files(root):
     return result
 
 
+def source_input(source, name, *, historical=False):
+    """Resolve build-only documents without exposing them as current user guides."""
+    origin = checked(source, name)
+    archive = source/'infra/docker/source-inputs-v36'
+    manifest = archive/'manifest.json'
+    if manifest.is_file():
+        entries = read(manifest)['files']
+        require(len({entry['path'] for entry in entries}) == len(entries), 'Duplicate build input')
+        entry = next((entry for entry in entries if entry['path'] == name), None)
+        if entry is not None and (historical or not origin.is_file()):
+            origin = checked(archive, name)
+            require(origin.is_file() and sha(origin) == entry['sha256']
+                    and origin.stat().st_size == entry['size_bytes'], 'Archived build input differs: '+name)
+    return origin
+
+
 def reconstruct(source, stage):
     recipe = read(source/RECIPE)
     snapshots = source/'docker/source-snapshots-v36'
@@ -127,7 +143,8 @@ def reconstruct(source, stage):
         origin = snapshots if name in frozen else source
         if name in frozen:
             require(frozen[name]['sha256'] == entry['sha256'], 'Snapshot is outside historical recipe')
-        write(stage/name, exact_bytes(checked(origin, name), entry))
+        path = checked(origin, name) if name in frozen else source_input(source, name, historical=True)
+        write(stage/name, exact_bytes(path, entry))
     write(stage/RECIPE, recipe_bytes)
     print(json.dumps(dict(stage='selected_C12_source', files=len(recipe['files']), snapshots=len(frozen))), flush=True)
 
@@ -238,7 +255,7 @@ def current_sources(source, output):
     for name in sorted(names):
         require(not name.startswith(('runtime/algorithm-deps/', '.git/', 'artifacts/c12/')),
                 'Source recipe contains local runtime state')
-        origin = checked(source, name)
+        origin = source_input(source, name)
         require(origin.is_file(), 'Tracked current source missing: '+name)
         data = origin.read_bytes()
         # Pin source semantics independently of checkout CRLF settings.

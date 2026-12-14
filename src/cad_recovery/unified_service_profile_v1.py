@@ -8,10 +8,10 @@ from .profile_contract_v9 import ProfileError
 from .unified_release_runtime_v1 import load_distribution, read, digest, read_numerical, inside
 
 ROOT = Path(__file__).resolve().parents[2]
-LABEL = 'CAD · актуальный объединённый'
+LABEL = 'Профиль по умолчанию'
 COMPACT_LABEL = 'CAD · компактный остаток'
 DEFENSE_NAME = 'native_cad_defense_draft'
-DEFENSE_LABEL = 'CAD · распознавание к защите'
+DEFENSE_LABEL = 'Последний экспериментальный'
 NAMES = (NAME, COMPACT_NAME, DEFENSE_NAME)
 LABELS = {NAME: LABEL, COMPACT_NAME: COMPACT_LABEL, DEFENSE_NAME: DEFENSE_LABEL}
 COMPACT_CONFIG = 'configs/unified-numerical-v3.json'

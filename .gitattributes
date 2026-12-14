@@ -72,6 +72,7 @@ tests/test_stroke_ownership_v1.py -text
 tests/test_supported_role_overlay_v1.py -text
 
 # Preserve additional M4 release witnesses and regression inputs byte-for-byte.
+infra/docker/source-inputs-v36/** -text
 artifacts/cad-object-assembly-release-v1.json -text
 artifacts/cv-skeleton-runtime-v1/installed-files.json -text
 artifacts/native-annotations-release-v1.json -text

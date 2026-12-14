@@ -1,0 +1,50 @@
+{
+  "schema_version": "source-build-inputs/1.0",
+  "files": [
+    {
+      "path": "docs/COMPACT_RESIDUAL_COMPONENT.md",
+      "sha256": "327162468e1cf01751646ecce5bb4a4e0b38363ff7acd283e73663c554d74fca",
+      "size_bytes": 2514
+    },
+    {
+      "path": "docs/M7_ACCEPTANCE.md",
+      "sha256": "9c5d8ef002b848a9d6939da912e1cdf8a6a23a31eb1043e860e0e5d220446d3f",
+      "size_bytes": 31322
+    },
+    {
+      "path": "docs/M7_DOCKER_AND_ROLLBACK.md",
+      "sha256": "00d6093d7deb0278d52fb8708a963b1b33181a4e51fd8e33cac9798952f6a22e",
+      "size_bytes": 28000
+    },
+    {
+      "path": "docs/M7_WINDOWS_INSTALL.md",
+      "sha256": "68323cb62d36e17624791677bc44d3d464d86ecd13cb5a442851202f24e06e19",
+      "size_bytes": 29747
+    },
+    {
+      "path": "docs/STAGE4_API_IO_GUARD.md",
+      "sha256": "6d701b36b6b0c45d294517483851991edf673ae122cdb233b876d56affa0d0d8",
+      "size_bytes": 4882
+    },
+    {
+      "path": "docs/STAGE4_FRONTEND_CONTRACT.md",
+      "sha256": "854e622be1033b5ff1bd9c345116839d72d3c337c63d58629c008248d8739239",
+      "size_bytes": 2195
+    },
+    {
+      "path": "docs/STAGE4_LARGE_FEEDBACK.md",
+      "sha256": "6bf257ae22a6aef7046f169ba2af5ebc1c2c170111b6b269a102e1862a03d2ca",
+      "size_bytes": 4791
+    },
+    {
+      "path": "UNIFIED_RUNTIME.md",
+      "sha256": "dfd7dd88861847044a2d91341617c00bcebd4c33c9f741abfe8faf27cd1239b1",
+      "size_bytes": 8969
+    },
+    {
+      "path": "UNIFIED_WEB.md",
+      "sha256": "8b84ff7a5b45ca6368a83d222f62de8841c1f6e9c3182a7b01ba38010e0ea88c",
+      "size_bytes": 3683
+    }
+  ]
+}
