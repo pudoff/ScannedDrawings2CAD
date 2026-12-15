@@ -19,11 +19,9 @@ def main():
             check=True, stdout=subprocess.DEVNULL)
         service = runpy.run_path(SERVICE)
         service['configure_storage']()
-        source = Path('/app/artifacts/c12/storage')
-        if source.exists():
-            from cad_recovery.unified_service_entry_v1 import settings_from_environment
-            migration = runpy.run_path('/opt/cad/v36_storage_migration.py')
-            migration['migrate_database_storage'](source, settings_from_environment())
+        from cad_recovery.unified_service_entry_v1 import settings_from_environment
+        migration = runpy.run_path('/opt/cad/v36_storage_migration.py')
+        migration['migrate_database_storage'](Path('/app/artifacts/c12/storage'), settings_from_environment())
     os.execv(sys.executable, [sys.executable, '-I', '-S', '-B', SERVICE, mode])
 
 

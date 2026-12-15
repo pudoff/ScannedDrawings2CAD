@@ -98,6 +98,22 @@ class DockerOpsTests(unittest.TestCase):
             self.assertEqual(docker_ops.archive_storage_id(path, "/app/artifacts/c12"), STORAGE_ID)
             self.assertEqual(docker_ops.archive_storage_id(path, "/app/artifacts/profile-service-v1"), STORAGE_ID)
 
+    def test_v36_runtime_update_preserves_one_storage_identity(self):
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / docker_ops.DOCUMENTS
+            for other in (STORAGE_ID, "a4bfc9bc-6c8c-4cb0-97e4-6effd6dff501"):
+                with tarfile.open(path, "w:gz") as archive:
+                    for prefix, value in (("0"*16, STORAGE_ID), ("1"*16, other)):
+                        data = json.dumps({"storage_id": value}).encode()
+                        member = tarfile.TarInfo(f"./{prefix}/artifacts/service/storage/storage-id.json")
+                        member.size = len(data)
+                        archive.addfile(member, io.BytesIO(data))
+                if other == STORAGE_ID:
+                    self.assertEqual(docker_ops.archive_storage_id(path, "/app/artifacts/c12"), STORAGE_ID)
+                else:
+                    with self.assertRaises(ValueError):
+                        docker_ops.archive_storage_id(path, "/app/artifacts/c12")
+
     def test_archive_rejects_traversal_and_link_members(self):
         with tempfile.TemporaryDirectory() as name:
             path = Path(name) / docker_ops.DOCUMENTS

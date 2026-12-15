@@ -3,7 +3,7 @@
 Large source bytes stay authoritative. This adapter does not render, resample,
 extract CAD objects, rewrite text, or read any dataset/reference DXF.
 """
-import hashlib,math,zlib
+import hashlib,math,re,zlib
 from pathlib import Path
 import fitz
 from .dataset_layout_v1 import digest,encoded
@@ -36,13 +36,32 @@ def metadata(doc,index):
     return {k:doc.xref_get_key(index,k) for k in sorted(doc.xref_get_keys(index)) if k not in ('Length','Filter')}
 
 
-def stream(doc,index):
+def _encoded_length(doc,index):
+    """Resolve a direct integer or a reference to an integer before reading bytes."""
     kind,value=doc.xref_get_key(index,'Length')
-    if kind!='int' or not 0<=int(value)<=POLICY['maximum_stream_bytes']:
+    if kind=='xref':
+        # KOMPAS / Haru writes the length after the stream, e.g. /Length 6 0 R.
+        ref=re.fullmatch(r'([0-9]+) [0-9]+ R',value)
+        if not ref or not 0<int(ref[1])<doc.xref_length():
+            raise RasterInputError('pdf_stream_format','Invalid PDF stream length reference')
+        value=doc.xref_object(int(ref[1]),compressed=True)
+    if kind not in ('int','xref') or not re.fullmatch(r'[+-]?[0-9]{1,20}',value):
+        raise RasterInputError('pdf_stream_format','PDF stream length must be an integer')
+    length=int(value)
+    if not 0<=length<=POLICY['maximum_stream_bytes']:
         raise RasterInputError('pdf_stream_budget','PDF encoded stream length exceeds policy')
+    return length
+
+
+def stream(doc,index):
+    length=_encoded_length(doc,index)
     raw=doc.xref_stream_raw(index)
-    if len(raw)!=int(value):raise RasterInputError('pdf_stream_format','PDF stream length differs')
-    return raw,doc.xref_get_key(index,'Filter')[1]
+    if raw is None or len(raw)!=length:raise RasterInputError('pdf_stream_format','PDF stream length differs')
+    kind,value=doc.xref_get_key(index,'Filter')
+    # MuPDF saves a one-element Flate filter array as the equivalent name.
+    if kind=='array' and re.fullmatch(r'\[\s*/FlateDecode\s*\]',value):
+        value='/FlateDecode'
+    return raw,value
 
 
 def page_frames(doc):

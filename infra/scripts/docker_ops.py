@@ -229,7 +229,9 @@ def archive_storage_id(path, storage_mount):
                     identities.append(str(UUID(json.load(archive.extractfile(member))["storage_id"])))
     except (tarfile.TarError, EOFError, KeyError, TypeError) as error:
         raise ValueError("Архив документов или storage-id.json повреждён.") from error
-    if len(identities) != 1:
+    # A V36 update keeps a verified copy in the previous runtime directory.
+    # Every published copy must still identify the same database storage.
+    if len(set(identities)) != 1:
         raise ValueError("Архив должен содержать один идентификатор активного хранилища.")
     return identities[0]
 

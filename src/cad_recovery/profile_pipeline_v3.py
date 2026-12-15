@@ -18,7 +18,7 @@ def _working_ocr(ocr, summary):
     return result
 
 
-def run_profile(source, output, options, *, models=None, expected_binding=None):
+def run_profile(source, output, options, *, models=None, expected_binding=None, require_raster=False):
     options = ProcessingOptions.model_validate(options)
     binding = validate_binding(options.profile, expected_binding) if expected_binding is not None else resolve_profile(options.profile)
     if options.profile != EXPERIMENTAL:
@@ -38,8 +38,10 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
         render_dpi=options.render_dpi, image_dpi=options.image_dpi, rotation_deg=options.rotation_deg)
     for page in report['pages']:
         prefix = f"page-{page['page_index']+1:03d}"
-        # Native vector PDF extraction is preferable to rasterizing its CAD paths.
-        if page['demo_export']['mode'] == 'pdf_vector_draft':
+        # Older callers accept the direct DXF. Native CAD profiles also need
+        # the CV packet from the existing PDFium render, just like mixed PDFs.
+        vector_pdf = page['demo_export']['mode'] == 'pdf_vector_draft'
+        if vector_pdf and not require_raster:
             page['experimental_cv'] = {'branch':'direct_vector_pdf', 'raster_revectorization':False}
             continue
         gray = output/page['preprocessing']['artifacts']['grayscale']
@@ -64,6 +66,9 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
         archive.mkdir(parents=True)
         (output/old['dxf']).replace(archive/old['dxf'])
         (output/old['preview']).replace(archive/old['preview'])
+        if vector_pdf:
+            page['issues'].append({'code':'vector_pdf_rendered_for_cad', 'severity':'warning',
+                'message':'Для распознавания CAD-объектов использовано изображение векторной страницы PDF. Проверьте масштаб и текст.'})
         exported = export(packet, output/old['dxf'], ocr=_working_ocr(page['ocr'], packet['summary']))
         adapted = report.get('input_adaptation', {})
         exported.update(input_resized=adapted.get('resized', False) or packet['summary']['resized'],
@@ -107,7 +112,8 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
             'Нераспознанные штрихи сохранены отдельно; исходная штриховая подложка доступна в выключенном SOURCE_INK.',
             'OCR остаётся экспериментальным; распознанные TEXT находятся на выключенном OCR_OBSERVATIONS.',
             'Крупный растр может быть уменьшен до рабочей копии; оригинальный загруженный файл сохранён.',
-            'Векторный PDF использует прямое извлечение объектов вместо повторной векторизации растра.'])
+            ('CAD-объекты векторного PDF распознаются по изображению страницы.' if require_raster else
+             'Векторный PDF использует прямое извлечение объектов вместо повторной векторизации растра.')])
     report['parameters'].update(profile=EXPERIMENTAL, profile_version='3.0', raster_export='experimental_layered_native_geometry')
     write_json(output/'profile-contract.json', binding)
     write_json(output/'report.json', report)

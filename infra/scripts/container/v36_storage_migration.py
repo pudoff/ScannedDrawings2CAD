@@ -1,4 +1,4 @@
-"""Copy quiescent legacy storage, preserving every byte and its UUID.
+"""Copy quiescent legacy or previous V36 storage, preserving every byte and its UUID.
 
 Legacy files are never changed. Existing V36 storage is never recopied.
 Run only during setup, after stopping the legacy application containers.
@@ -6,6 +6,7 @@ Run only during setup, after stopping the legacy application containers.
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import stat
 from uuid import UUID, uuid4
@@ -43,6 +44,12 @@ def inventory(root):
     return result
 
 
+def copy_receipt(source, target, expected_id, before):
+    return dict(state='copied', storage_id=expected_id, files=len(before),
+        size_bytes=sum(row[0] for row in before.values()), source=str(source), target=str(target),
+        inventory_sha256=hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest())
+
+
 def copy_storage(source, target, expected_id):
     source, target = checked_root(source), checked_root(target)
     expected_id = str(UUID(str(expected_id)))
@@ -64,29 +71,88 @@ def copy_storage(source, target, expected_id):
     if target.exists():
         raise FileExistsError('Migration target appeared during copy')
     stage.rename(target)
-    receipt = dict(state='copied', storage_id=expected_id, files=len(before),
-        size_bytes=sum(row[0] for row in before.values()), source=str(source), target=str(target),
-        inventory_sha256=hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest())
+    receipt = copy_receipt(source, target, expected_id, before)
     with target.with_name('legacy-storage-migration-v1.json').open('x', encoding='utf8') as stream:
         json.dump(receipt, stream, sort_keys=True, indent=2)
         stream.write(chr(10))
     return receipt
 
 
-def migrate_database_storage(source, settings):
+def previous_stores(legacy, target):
+    """Only inspect published C12 caches and the original flat volume layout."""
+    legacy, target = checked_root(legacy), checked_root(target)
+    if target.exists():
+        # The service validates its own binding during init. Never replace a
+        # current store or try to infer ancestry from cache timestamps.
+        return []
+    candidates = [legacy]
+    for cache in legacy.parent.iterdir():
+        if re.fullmatch('[0-9a-f]{16}', cache.name):
+            store = checked_root(cache/'artifacts/service/storage')
+            if store != target:
+                candidates.append(store)
+    return [store for store in candidates if store.is_dir()]
+
+
+def select_store(candidates, expected_id):
+    expected_id = str(UUID(str(expected_id)))
+    matches = [store for store in candidates if identity(store) == expected_id]
+    if not matches:
+        raise ValueError('Previous storage and database identity disagree')
+    if len(matches) == 1:
+        return matches[0]
+    # Copies retain their UUID. Only follow receipts between known stores.
+    # Recheck each source against its snapshot to detect edits after rollback.
+    paths = {str(store): store for store in matches}
+    parents = {}
+    for store in matches:
+        path = checked_root(store.with_name('legacy-storage-migration-v1.json'))
+        if not path.exists():
+            continue
+        if not path.is_file() or path.stat().st_size > 65536:
+            raise ValueError('Invalid storage migration receipt: ' + str(path))
+        receipt = json.loads(path.read_text('utf8'))
+        origin = receipt.get('source') if isinstance(receipt, dict) else None
+        source = paths.get(origin) if isinstance(origin, str) else None
+        if source is None or source == store or receipt != copy_receipt(
+                source, store, expected_id, inventory(source)):
+            raise ValueError('Invalid storage migration receipt or changed source: ' + str(path))
+        parents[store] = source
+
+    # The sole leaf must trace back to every candidate exactly once.
+    leaves = set(matches) - set(parents.values())
+    if len(leaves) == 1:
+        latest = current = leaves.pop()
+        seen = set()
+        while current is not None and current not in seen:
+            seen.add(current)
+            current = parents.get(current)
+        if current is None and len(seen) == len(matches):
+            return latest
+    raise ValueError('Multiple previous storage directories match the database '
+                     'without a single verified migration chain: ' + ', '.join(map(str, matches)))
+
+
+def migrate_database_storage(legacy, settings):
     import fcntl
     import psycopg
-    source, target = checked_root(source), checked_root(settings.root)
+    legacy, target = checked_root(legacy), checked_root(settings.root)
+    if target.exists():
+        return
     target.parent.mkdir(parents=True, exist_ok=True)
-    with target.with_name('legacy-storage-migration.lock').open('a+b') as lock:
+    with checked_root(target.with_name('legacy-storage-migration.lock')).open('a+b') as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        candidates = previous_stores(legacy, target)
+        if not candidates:
+            return
         with psycopg.connect(settings.dsn, connect_timeout=5) as database:
             database.execute("SET statement_timeout = '10s'")
             if not database.execute("SELECT to_regclass('cad_service_v1.storage_binding')").fetchone()[0]:
                 raise ValueError('Legacy storage requires its matching existing database')
             bound = database.execute('SELECT storage_id FROM cad_service_v1.storage_binding WHERE singleton').fetchone()
-            if not bound or identity(source) != str(bound[0]):
-                raise ValueError('Legacy storage and database identity disagree')
+            if not bound:
+                raise ValueError('Previous storage requires its matching existing database')
+            source = select_store(candidates, bound[0])
             if not target.exists():
                 active = database.execute("SELECT count(*) FROM cad_service_v1.runs WHERE status IN ('queued','running')").fetchone()[0]
                 if active:

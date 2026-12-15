@@ -75,14 +75,14 @@ def upgrade_page(output,page,binding):
     return {'native_upgrade_applied':True,'review_example_applied':review_matched}
 
 
-def run_profile(source,output,options,*,models=None,expected_binding=None):
+def run_profile(source,output,options,*,models=None,expected_binding=None,require_raster=False):
     options = ProcessingOptions.model_validate(options)
     binding = validate_binding(options.profile,expected_binding) if expected_binding is not None else resolve_profile(options.profile)
     if options.profile not in NATIVE_PROFILES:
         return previous.run_profile(source,output,options.model_dump(),models=models,expected_binding=binding)
     started = time.perf_counter(); output = Path(output).resolve(); original_sha = digest(Path(source))
     legacy = {**options.model_dump(),'profile':'experimental_draft'}
-    report = previous.run_profile(source,output,legacy,models=models)
+    report = previous.run_profile(source,output,legacy,models=models,require_raster=require_raster)
     pages = [upgrade_page(output,page,binding) for page in report['pages']]
     if digest(Path(source))!=original_sha: raise ProfileError('input_integrity','Input changed')
     report.update(processing_profile=binding,processing_options=options.model_dump(),
@@ -92,7 +92,9 @@ def run_profile(source,output,options,*,models=None,expected_binding=None):
         limitations=['Демонстрационный CAD-экспорт; неполное распознавание и спорные участки требуют проверки.',
             'TEXT_DRAFT видим; TEXT_REVIEW сохранён выключенным вместе с исходными штрихами.',
             'Размеры unitless в px; подготовленные примеры явно отделены от автоматических связей.',
-            'Крупный растр может быть уменьшен; полный исходник сохранён. Векторный PDF извлекается напрямую.',
+            'Крупный растр может быть уменьшен. Полный исходник сохранён.',
+            ('Векторный PDF обрабатывается по изображению страницы.' if require_raster else
+             'Векторный PDF извлекается напрямую.'),
             'Правки OCR в разделе «Ваши правки» меняют метаданные; нативный текст текущего DXF редактируется в CAD-редакторе.'])
     report['parameters'].update(profile=options.profile,profile_version='4.0',raster_export='native_CAD_objects_and_annotations')
     from .profile_pipeline_v1 import validate_result

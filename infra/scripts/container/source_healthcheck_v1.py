@@ -2,7 +2,7 @@
 import json
 import urllib.request
 
-EXPECTED_RUNTIME = 'unified-runtime/6.2-source-linux.1'
+EXPECTED_RUNTIME = 'unified-runtime/6.2-source-linux.2'
 EXPECTED_PROFILES = {"native_cad_unified_draft", "native_cad_compact_draft", "native_cad_defense_draft"}
 for path in ("/health", "/v1/service-runtime", "/v1/profiles"):
     with urllib.request.urlopen("http://127.0.0.1:8000" + path, timeout=3) as response:

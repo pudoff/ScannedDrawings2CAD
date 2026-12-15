@@ -20,7 +20,7 @@ def upgrade_page(output, page):
     prefix = f"page-{page['page_index']+1:03d}"
     old = page['demo_export']
     if old['mode'] != 'native_annotations_draft':
-        raise ProfileError('candidate_unavailable','Candidate requires raster CAD observations; use the legacy profile for vector PDF')
+        raise ProfileError('candidate_unavailable','Native CAD observations unavailable for this page')
     observed = output/'private'/prefix/'experimental'
     packet, protection, annotations, _, _ = load_inputs(ROOT, observed, output/page['artifacts']['ocr_report'])
     target = output/'private'/prefix/'native-cad-v5'; target.mkdir()
@@ -52,7 +52,8 @@ def run_profile(source, output, options, *, models=None, expected_binding=None):
         return previous.run_profile(source,output,options.model_dump(),models=models,expected_binding=expected_binding)
     binding=validate_binding(CANDIDATE,expected_binding) if expected_binding is not None else resolve_profile(CANDIDATE)
     started=time.perf_counter(); output=Path(output).resolve(); original_sha=digest(Path(source))
-    report=previous.run_profile(source,output,{**options.model_dump(),'profile':NATIVE},models=models)
+    report=previous.run_profile(source,output,{**options.model_dump(),'profile':NATIVE},models=models,
+                                require_raster=Path(source).suffix.lower()=='.pdf')
     pages=[upgrade_page(output,page) for page in report['pages']]
     if digest(Path(source)) != original_sha:
         raise ProfileError('input_integrity','Input changed')

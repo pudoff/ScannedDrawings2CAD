@@ -21,7 +21,7 @@ import tempfile
 import zipfile
 
 sys.dont_write_bytecode = True
-VERSION = 'unified-runtime/6.2-source-linux.1'
+VERSION = 'unified-runtime/6.2-source-linux.2'
 RECIPE = 'configs/unified-runtime-sources-v1.json'
 INDEX = 'runtime/compact/index.json'
 TRUST = 'src/cad_recovery/compact_trust_v1.py'
@@ -168,14 +168,22 @@ def font_descriptor():
 
 
 def inner_adapter(source, root, work, font):
-    """Reuse the recorded Linux port, adding an explicit redistributable font."""
+    """Apply the current input adapter and font after checking historical bytes."""
     original = source/'docker/linux_prepare_v1.py'
     value = original.read_text('utf8')
     value = value.replace("ROOT = Path('/app')", 'ROOT = Path('+repr(str(root))+')', 1)
     value = value.replace("'linux-amd64-cambria-v1'", "'linux-amd64-dejavu-source-v1'")
     marker = '    # Fresh Linux bindings contain actual source hashes'
     require(value.count(marker) == 1, 'Linux adapter binding point changed')
+    # The worker opens PDFs inside the retained child. Install the same input
+    # module in both roots before computing the Linux registries and signatures.
+    pdf_modules = ('lossless_pdf_input_v1', 'profile_pipeline_v3', 'profile_pipeline_v4', 'profile_pipeline_v5')
+    pdf_inputs = {f'src/cad_recovery/{name}.py': checked(source, f'src/cad_recovery/{name}.py')
+                  for name in pdf_modules}
     value = value.replace(marker,
+        "    for name in "+repr(tuple(pdf_inputs))+":\n"
+        "        origin = Path("+repr(str(source))+")/name\n"
+        "        (ROOT/name).write_bytes(origin.read_bytes().replace(b'\\r\\n', b'\\n'))\n"
         "    original['font'] = "+repr(font)+"\n"
         "    patch('src/cad_recovery/native_annotation_export_v1.py',\n"
         "          \"FONT_FILE = 'cambria.ttc'\", \"FONT_FILE = 'DejaVuSans.ttf'\")\n"+marker)
@@ -203,6 +211,9 @@ def inner_adapter(source, root, work, font):
     write(root/'linux-source-pin.json', dict(schema_version='unified-linux-source-pin/1.0',
         index_sha256=sha(root/INDEX), adapter_files={name: sha(root/name) for name in adapters}))
     run(helper, cwd=root)
+    for name, origin in pdf_inputs.items():
+        require((root/name).read_bytes() == origin.read_bytes().replace(b'\r\n', b'\n'),
+                'Retained PDF adapter differs: '+name)
 
 
 def retain(inner, output):

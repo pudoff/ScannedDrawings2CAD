@@ -29,6 +29,27 @@
       "source_commit": "843e086f315bf6243030e89d4c99580e494f2c48"
     },
     {
+      "path": "src/cad_recovery/lossless_pdf_input_v1.py",
+      "sha256": "19b5412b428bbf91f53ce689da50736d859a6e855e860deefe58708bfa281deb",
+      "size_bytes": 6380,
+      "source_commit": "14214063b38ccb96636b7d287d7329c94c3ea357"
+    },
+    {
+      "path": "src/cad_recovery/profile_pipeline_v3.py",
+      "sha256": "a9ca891690d28d7703e437f54df2ca2fde5144436c0378eee6434a01392aef81",
+      "size_bytes": 8404
+    },
+    {
+      "path": "src/cad_recovery/profile_pipeline_v4.py",
+      "sha256": "157ae2ed9fa83e588509313117b95fd341d9f6e7fb35de7d93a9db49dce1b467",
+      "size_bytes": 8416
+    },
+    {
+      "path": "src/cad_recovery/profile_pipeline_v5.py",
+      "sha256": "5589d3234d2077f87267f00b1ba5f2323dad8d3aeac40dac6678a9811e4065cf",
+      "size_bytes": 4821
+    },
+    {
       "path": "src/cad_recovery/service_unified_v1/api.py",
       "sha256": "60c3952b76c24d1e80b0f18b2a5d1df1a013930c8cd9e6a7f373a16700c2654b",
       "size_bytes": 12999,
